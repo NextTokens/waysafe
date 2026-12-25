@@ -34,9 +34,11 @@ const NO_REASON: &str =
 pub struct Options<'a> {
     pub model: &'a str,
     pub limits: Limits,
-    /// Findings beyond this number are skipped, the least severe first. With a `reviewer`
-    /// they are in order already.
+    /// Findings beyond this number are skipped.
     pub max_findings: Option<usize>,
+    /// Whether the findings stand in the order in which they are to be checked. Otherwise the
+    /// most severe ones come first.
+    pub in_order: bool,
     /// For all findings together. As many are checked at the same time as have room in it
     /// for a whole share each.
     pub shared_tokens: Option<u64>,
@@ -72,7 +74,7 @@ pub async fn verify(
     let profile = Profile::load(VERIFIER).expect("a built-in profile").with_limits(&options.limits);
     let mut order: Vec<usize> =
         (0..findings.len()).filter(|i| findings[*i].status == FindingStatus::Triaged).collect();
-    if options.reviewer.is_none() {
+    if !options.in_order {
         order.sort_by(|a, b| rank(&findings[*b]).total_cmp(&rank(&findings[*a])));
     }
     let triaged = order.len();

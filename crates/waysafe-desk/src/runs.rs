@@ -251,10 +251,8 @@ impl Runs {
                     run.note = None;
                 });
                 let (status, note) = match all.work(&id).await {
-                    Ok((Status::Finished, note)) => {
-                        (Status::Finished, note.or(all.follow_up(&id).err().map(|e| e.to_string())))
-                    }
-                    Ok(ended) => ended,
+                    // Also what a review has found before it reached its limit.
+                    Ok((status, note)) => (status, note.or(all.follow_up(&id).err().map(|e| e.to_string()))),
                     Err(e) => (Status::Failed, Some(e.to_string())),
                 };
                 all.change(&id, |run| {
@@ -291,7 +289,11 @@ impl Runs {
         let name = folder.as_ref().and_then(|f| f.file_name()).map(|n| n.to_string_lossy().into_owned());
         Origin {
             project: name.unwrap_or_else(|| run.title.clone()),
-            repository: folder.as_deref().and_then(advisories::origin),
+            // As the owner has named it, because the folder can be a part of the project.
+            repository: run.choices["repository"]
+                .as_str()
+                .map(str::to_owned)
+                .or_else(|| folder.as_deref().and_then(advisories::origin)),
             folder,
             commit: report["commit"].as_str().map(str::to_owned),
             run: run.id.clone(),
@@ -376,7 +378,7 @@ impl Runs {
         Ok(match why {
             Some(why) => (Status::Stopped, Some(why)),
             None if ended.success() && has_gaps => {
-                let note = "Some questions got no answer. \"Go on\" asks only these again.";
+                let note = "Some questions are open, because the service did not answer or your limit was reached. \"Go on\" asks only these.";
                 (Status::Stopped, Some(note.to_owned()))
             }
             None if ended.success() => (Status::Finished, None),
@@ -407,6 +409,11 @@ impl Runs {
         self.change(id, |run| {
             run.status = Status::Waiting;
             run.token_limit = token_limit;
+            if run.choices["large"] == true {
+                let limit = "--max-total-tokens=";
+                run.args.retain(|arg| !arg.starts_with(limit));
+                run.args.extend(token_limit.map(|tokens| format!("{limit}{tokens}")));
+            }
         });
         self.start_waiting();
         Ok(())

@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::convert::Infallible;
 use std::fs;
-use std::net::SocketAddr;
+use std::net::{Ipv4Addr, SocketAddr, UdpSocket};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
@@ -49,6 +49,8 @@ pub struct Desk {
     pub address: SocketAddr,
     /// The link that opens the page. It holds the secret.
     pub link: String,
+    /// The same for other devices in the own network, if they may open it.
+    pub links_from_outside: Vec<String>,
     runs: Arc<Runs>,
     work: JoinHandle<()>,
 }
@@ -67,20 +69,26 @@ impl Desk {
         programs: Programs,
         port: u16,
         more_results: Vec<PathBuf>,
+        lan: bool,
     ) -> Result<Self> {
         fs::create_dir_all(data).map_err(|e| Error::new(format!("Cannot use {}: {e}", data.display())))?;
         let data = &paths::full_name(data.to_owned());
         let runs = Runs::open(data, programs)?;
         lock(&runs.settings).results.extend(more_results);
-        let listener = TcpListener::bind(("127.0.0.1", port)).await.map_err(|e| {
+        let lan = lan || lock(&runs.settings).lan;
+        let from = if lan { Ipv4Addr::UNSPECIFIED } else { Ipv4Addr::LOCALHOST };
+        let listener = TcpListener::bind((from, port)).await.map_err(|e| {
             Error::new(format!("Cannot open port {port}: {e}. Is WaySafe open already? Another one: --port"))
         })?;
-        let address = listener.local_addr().map_err(|e| Error::new(e.to_string()))?;
+        let port = listener.local_addr().map_err(|e| Error::new(e.to_string()))?.port();
+        let address = SocketAddr::from((Ipv4Addr::LOCALHOST, port));
         let token = secret(data)?;
-        let link = format!("http://{address}/open?key={token}");
-        let page = Page { runs: Arc::clone(&runs), token, port: address.port(), seen: Mutex::default() };
+        let link = |host: Ipv4Addr| format!("http://{host}:{port}/open?key={token}");
+        let links_from_outside = own_addresses().into_iter().filter(|_| lan).map(link).collect();
+        let link = link(Ipv4Addr::LOCALHOST);
+        let page = Page { runs: Arc::clone(&runs), token, port, seen: Mutex::default() };
         let work = tokio::spawn(accept(listener, Arc::new(page)));
-        Ok(Self { address, link, runs, work })
+        Ok(Self { address, link, links_from_outside, runs, work })
     }
 
     /// Stops what is running. Tests keep what they have finished.
@@ -105,17 +113,48 @@ fn secret(data: &Path) -> Result<String> {
     Ok(token)
 }
 
+/// This computer in its network, and in a VPN such as Tailscale. Asks the system which way it
+/// would go there, and sends nothing.
+fn own_addresses() -> Vec<Ipv4Addr> {
+    let towards = |place: Ipv4Addr| {
+        let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).ok()?;
+        socket.connect((place, 9)).ok()?;
+        match socket.local_addr().ok()? {
+            SocketAddr::V4(own) if is_near(*own.ip()) && !own.ip().is_loopback() => Some(*own.ip()),
+            _ => None,
+        }
+    };
+    let places = [Ipv4Addr::new(192, 0, 2, 1), Ipv4Addr::new(100, 100, 100, 100)];
+    let mut own: Vec<Ipv4Addr> = places.into_iter().filter_map(towards).collect();
+    own.dedup();
+    own
+}
+
+/// Whether an address belongs to this computer, a private network or a VPN such as Tailscale
+/// (100.64.0.0/10). Everybody else is refused, also if a router lets them through.
+fn is_near(address: Ipv4Addr) -> bool {
+    let [a, b, ..] = address.octets();
+    address.is_loopback()
+        || address.is_private()
+        || address.is_link_local()
+        || (a == 100 && (64..128).contains(&b))
+}
+
 async fn accept(listener: TcpListener, page: Arc<Page>) {
     loop {
-        let Ok((stream, _)) = listener.accept().await else {
+        let Ok((stream, from)) = listener.accept().await else {
             tokio::time::sleep(Duration::from_millis(100)).await;
             continue;
         };
+        let (SocketAddr::V4(from), Ok(here)) = (from, stream.local_addr()) else { continue };
+        if !is_near(*from.ip()) {
+            continue;
+        }
         let page = Arc::clone(&page);
         tokio::spawn(async move {
             let answer = service_fn(|request| {
                 let page = Arc::clone(&page);
-                async move { Ok::<_, Infallible>(page.answer(request).await) }
+                async move { Ok::<_, Infallible>(page.answer(request, here).await) }
             });
             let _ = http1::Builder::new()
                 .timer(TokioTimer::new())
@@ -236,11 +275,12 @@ struct NewTest {
 }
 
 impl Page {
-    async fn answer(&self, request: Request<Incoming>) -> Answer {
+    /// `here` is the address that the browser has reached.
+    async fn answer(&self, request: Request<Incoming>, here: SocketAddr) -> Answer {
         let headers = request.headers();
         // Another site can make a name of its own point to this computer.
         let host = text(headers, "host").unwrap_or_default().to_owned();
-        if ![format!("127.0.0.1:{}", self.port), format!("localhost:{}", self.port)].contains(&host) {
+        if host != here.to_string() && host != format!("localhost:{}", self.port) {
             return wrong(StatusCode::MISDIRECTED_REQUEST, "Unknown address.");
         }
         let cookie = format!("waysafe_{}", self.port);
@@ -683,6 +723,7 @@ impl Page {
                 }
             }
         }
+        let mut repository = None;
         if let Some(project) = new.advisories.as_deref().filter(|_| new.hunt && new.files.is_some()) {
             let (name, flaws) = self.published(project).await?;
             let folder = self.runs.data.join("published");
@@ -691,6 +732,7 @@ impl Page {
                 .map_err(|e| Error::new(format!("Cannot create {}: {e}", folder.display())))?;
             replace(&file, &document(&flaws), false)?;
             args.push(format!("--earlier-flaws={}", file.display()));
+            repository = Some(name);
         }
         let wish = new.wish.trim();
         if !wish.is_empty() {
@@ -706,7 +748,7 @@ impl Page {
         let run = self.runs.add(NewRun {
             kind: Kind::Review,
             title: name_of(&folder),
-            choices: json!({ "folder": folder, "files": new.files, "large": is_large, "cwes": new.cwes, "wish": wish, "hunt": new.hunt }),
+            choices: json!({ "folder": folder, "files": new.files, "large": is_large, "cwes": new.cwes, "wish": wish, "hunt": new.hunt, "repository": repository }),
             reviewer: Some(new.reviewer),
             judge: new.judge,
             test: None,
@@ -966,4 +1008,31 @@ fn folders(path: &str) -> Result<Value> {
     names.sort_by_key(|name| name.to_lowercase());
     names.truncate(500);
     Ok(json!({ "path": folder, "parent": folder.parent(), "folders": names }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_own_network_is_near() {
+        let is_near = |text: &str| is_near(text.parse().unwrap());
+        for near in [
+            "127.0.0.1",
+            "10.1.2.3",
+            "192.168.1.7",
+            "172.31.255.1",
+            "169.254.3.4",
+            "100.64.0.1",
+            "100.127.9.9",
+        ] {
+            assert!(is_near(near), "{near}");
+        }
+        for far in
+            ["8.8.8.8", "203.0.113.5", "172.32.0.1", "100.63.0.1", "100.128.0.1", "192.169.0.1", "0.0.0.0"]
+        {
+            assert!(!is_near(far), "{far}");
+        }
+        assert!(own_addresses().into_iter().all(|own| super::is_near(own) && !own.is_loopback()));
+    }
 }

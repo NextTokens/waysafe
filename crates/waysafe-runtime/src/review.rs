@@ -43,6 +43,8 @@ pub(crate) const ONLY_JSON: &str =
     "That was not one valid JSON object. Give the same answer again as the JSON object only.";
 const DECIDE: &str = "\nThis is all there is to see. Decide now, with the same JSON object, either \"confirmed\" or \"rejected\". Where the code leaves something open, take what is usual in such a project, and say which of the two is more likely.";
 
+pub(crate) const TIME_IS_UP: &str = "the time limit was reached";
+
 /// Sizes in bytes. A question stays below about 25,000 tokens.
 const FILE_SIZE: usize = 70_000;
 const JUDGED_SIZE: usize = 50_000;
@@ -202,7 +204,7 @@ impl Reviewer<'_> {
         };
         // What is asked already is paid for, so its answer may come after the time limit.
         if Instant::now() >= self.deadline {
-            return Err("the time limit was reached".to_owned());
+            return Err(TIME_IS_UP.to_owned());
         }
         let reply = self.provider.complete(&request).await?;
         talk.turns += 1;

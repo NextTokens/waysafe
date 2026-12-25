@@ -49,8 +49,8 @@ pub struct Args {
     #[arg(long, value_name = "path", requires = "hunt")]
     earlier_flaws: Option<String>,
     /// For a large project: chooses the files for --review in rounds and has every finding
-    /// judged. Without limits of its own. If it is interrupted, the same command with the same
-    /// output folder goes on where it was
+    /// judged. No limit but yours: --max-total-tokens then holds for the judge as well. If it
+    /// is interrupted, the same command with the same output folder goes on where it was
     #[arg(long, requires = "review")]
     large: bool,
     /// Filter SARIF output to judge-confirmed or validated findings only
@@ -202,6 +202,8 @@ pub async fn run(args: Args) -> Result<()> {
             }),
     };
     if args.large {
+        // The judge checks every finding, so a limit has to hold for both.
+        options.shared_max_total_tokens = options.limits.max_total_tokens;
         options.limits.max_total_tokens.get_or_insert(u64::MAX);
         options.limits.max_wall_time_ms.get_or_insert(A_DAY.as_millis() as u64);
     }
@@ -238,7 +240,7 @@ pub async fn run(args: Args) -> Result<()> {
     println!("Transcript: {}{redacted}", result.transcript.display());
     if result.can_go_on {
         println!(
-            "Some questions got no answer. The same command with the same output folder asks them again."
+            "Some questions are open. The same command with the same output folder goes on where it was, up to its limit."
         );
     }
     Ok(())

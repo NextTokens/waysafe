@@ -23,6 +23,9 @@ pub struct Settings {
     pub key_files: Vec<PathBuf>,
     /// Folders with results of earlier test runs. They are only read.
     pub results: Vec<PathBuf>,
+    /// Other devices in the own network can open the page too, as with `waysafe ui --lan`.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub lan: bool,
     /// Another address for GitHub's list of published flaws, such as a company's own GitHub.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub github: Option<String>,

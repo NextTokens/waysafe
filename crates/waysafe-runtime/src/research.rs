@@ -24,7 +24,7 @@ use crate::model::verifier::{self, verify};
 use crate::pipeline::{self, Assessment, assess, check_evidence, drift, gaps, new_run_id, take_inventory};
 use crate::ranking::map;
 use crate::ranking::project::Project;
-use crate::review::{self, ReviewOptions, Reviewed, Reviewer, compare, order_by_judge, review};
+use crate::review::{self, ReviewOptions, Reviewed, Reviewer, TIME_IS_UP, compare, order_by_judge, review};
 use crate::scanners::{JavaScript, Python};
 use crate::{ScanOptions, environment, history};
 
@@ -32,6 +32,8 @@ const DEFAULT_PROMPT: &str = "Analyze this authorized source inventory for high-
 
 /// For one question, which must not fail because the reviews took all the time.
 const COMPARISON_TIME: Duration = Duration::from_secs(180);
+
+const CHECK_TOKENS: u64 = 20_000;
 
 /// It does not ask for a finding: a wrong one costs the reader more than none.
 pub const WRAP_UP: &str = "[A limit of this run is near, so the inspection ends here. Only findings_submit still works. Submit now each flaw that you verified in code you have read, with exact lines and quotes, and that you have not submitted yet. Do not submit guesses. If there is nothing to submit, finish with a short summary, and say which relevant parts you did not get to see.]";
@@ -124,8 +126,8 @@ pub struct ResearchResult {
     pub sarif: Option<PathBuf>,
     pub transcript: PathBuf,
     pub read_files: Vec<String>,
-    /// Some questions of a large review got no answer. The same run with the same output
-    /// folder asks only these again.
+    /// Some questions of a large review are open, because the service failed or a limit was
+    /// reached. The same run with the same output folder asks only these.
     pub can_go_on: bool,
 }
 
@@ -276,10 +278,16 @@ pub async fn research(
         let model = own.model.as_deref().unwrap_or(&options.model);
         let name = own.provider.map_or(provider_name, |p| p.as_str());
         progress("judge", &format!("Running red-team verifier ({name}/{model}) over triaged candidates."));
+        let mut limits = own.limits;
+        if is_large {
+            // What a check usually takes, so that the last ones fit into a limit for all.
+            limits.max_total_tokens.get_or_insert(CHECK_TOKENS);
+        }
         let limits = verifier::Options {
             model,
-            limits: own.limits,
+            limits,
             max_findings: own.max_findings,
+            in_order: reviewer.is_some() && !is_large,
             shared_tokens: options.shared_max_total_tokens.map(|all| all.saturating_sub(talk.total_tokens)),
             total_time: options.total_wall_time.map(|all| all.saturating_sub(started.elapsed())),
             output_dir: Some(output_dir),
@@ -364,7 +372,11 @@ pub async fn research(
         .then(|| write_sarif(&report, output_dir, scan.sarif_confirmed_only))
         .transpose()
         .map_err(refused)?;
-    let can_go_on = saved.as_ref().is_some_and(Saved::has_gaps);
+    let stop = report.model.as_ref().map_or("", |m| &m.stop_reason);
+    let at_limit = stop.starts_with("budget_exhausted")
+        || stop.ends_with(TIME_IS_UP)
+        || report.judges.as_ref().is_some_and(|j| j.skipped > Some(0));
+    let can_go_on = saved.as_ref().is_some_and(|saved| saved.has_gaps() || at_limit);
     if let Some(saved) = saved.filter(|_| !can_go_on) {
         saved.remove().map_err(refused)?;
     }

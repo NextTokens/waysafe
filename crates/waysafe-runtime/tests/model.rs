@@ -542,6 +542,7 @@ async fn verification() {
             total_time: input["totalWallTimeMs"].as_u64().map(Duration::from_millis),
             output_dir: None,
             concurrency: input["concurrency"].as_u64().unwrap_or(3) as usize,
+            in_order: false,
             reviewer: None,
             asks_again: false,
         };
@@ -1294,6 +1295,7 @@ async fn findings_are_checked_together_as_far_as_the_tokens_go() {
             total_time: None,
             output_dir: None,
             concurrency: 3,
+            in_order: false,
             reviewer: None,
             asks_again: false,
         };
@@ -1579,7 +1581,10 @@ async fn a_large_project_is_reviewed_in_rounds() {
     let review = options.review.as_mut().unwrap();
     (review.files, review.large) = (70, true);
     options.shared_max_total_tokens = None;
+    let limited = ResearchOptions { shared_max_total_tokens: Some(10_000), ..options.clone() };
     let run = async |answered: &Arc<Mutex<Vec<String>>>, most: usize, is_silent: bool, unclear| {
+        // 9,999 stands for a run with a limit of tokens.
+        let options = if most == 9_999 { &limited } else { &options };
         let silent = Arc::new(tokio::sync::Notify::new());
         let model = || {
             let silent = is_silent.then(|| silent.clone());
@@ -1587,7 +1592,7 @@ async fn a_large_project_is_reviewed_in_rounds() {
         };
         let providers = Providers { researcher: model(), judge: Some(model()) };
         tokio::select! {
-            done = research(&options, &providers, &|_, _| {}) => Some(done.unwrap()),
+            done = research(options, &providers, &|_, _| {}) => Some(done.unwrap()),
             () = silent.notified() => None,
         }
     };
@@ -1631,6 +1636,12 @@ async fn a_large_project_is_reviewed_in_rounds() {
     // The service fails: the report has a gap, and the run can go on.
     let failed = run(&answered, 120, false, None).await.unwrap();
     assert_eq!((failed.can_go_on, failed.report.judges.unwrap().errors), (true, 23));
+    // A limit of 10,000 tokens holds for the judge too. The 73 answers of the review take
+    // 8,030, so there is room for 17 checks of 110 and the beginning of another one. The
+    // others can be done later.
+    let cut = run(&Arc::default(), 9_999, false, None).await.unwrap();
+    let judges = cut.report.judges.unwrap();
+    assert_eq!((cut.can_go_on, judges.judged, judges.skipped), (true, 18, Some(52)));
     let end = run(&answered, usize::MAX, false, None).await.unwrap();
     assert_eq!((end.can_go_on, kept.exists()), (false, false));
     let mut all = questions(&answered);

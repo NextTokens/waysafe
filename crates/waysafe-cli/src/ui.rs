@@ -15,6 +15,10 @@ pub struct Args {
     /// Also show the test results in this folder. Can be repeated
     #[arg(long, value_name = "directory")]
     results: Vec<PathBuf>,
+    /// Let other devices in your own network open the page too, with its link. The connection is
+    /// not encrypted. `"lan": true` in settings.json does the same at every start
+    #[arg(long)]
+    lan: bool,
     /// Do not open the browser
     #[arg(long)]
     no_open: bool,
@@ -38,8 +42,16 @@ pub async fn run(args: Args) -> Result<()> {
         std::env::current_exe().map_err(|e| Error::new(format!("Cannot find this program: {e}")))?;
     let bench = waysafe.with_file_name(format!("waysafe-bench{}", std::env::consts::EXE_SUFFIX));
     let programs = Programs { bench: bench.is_file().then_some(bench), waysafe };
-    let desk = Desk::start(&data, programs, args.port, args.results).await?;
-    println!("WaySafe is open at this address, only on this computer:\n\n  {}\n", desk.link);
+    let desk = Desk::start(&data, programs, args.port, args.results, args.lan).await?;
+    let others = &desk.links_from_outside;
+    let only = if others.is_empty() { ", only on this computer" } else { "" };
+    println!("WaySafe is open at this address{only}:\n\n  {}\n", desk.link);
+    if !others.is_empty() {
+        println!("On other devices in your network:\n\n  {}\n", others.join("\n  "));
+        println!(
+            "Whoever has such a link can use WaySafe and its keys. The connection is not encrypted, so use it only in a network that you trust.\n"
+        );
+    }
     println!(
         "Settings and results: {}\nTo close it, press Ctrl-C. A running test keeps what it has finished.",
         data.display()

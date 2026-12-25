@@ -261,19 +261,20 @@ function check() {
     h('div.fields', {}, h('label', {}, h('span', {}, 'Who reviews'), model.select, h('span.help', {}, 'Parts of the source code are sent to this service.')),
       h('label', {}, h('span', {}, 'Who judges'), judge.select, judged), limit.el), warn)
   const more = h('section.card.stack', {}, deep, what, h('label', {}, h('span', {}, 'Anything to add?'), wish))
-  // Measured: 11,500 tokens for a question about a file, 20,600 for a check by the judge, one
-  // finding for each file with two questions and one for every third file otherwise, 30 seconds
-  // for an answer, 12 questions or 6 checks at once, a sixth to a third of the tokens written.
+  // Measured in a large project with long files, Haiku as reviewer and Sonnet as judge: 28,000
+  // tokens for a question about a file, 30,000 for a check, three findings for two questions,
+  // four seconds for a question and two for a check. The reviewer wrote 16% of its tokens, the
+  // judge 3%.
   const count = () => {
-    const n = Number(files.input.value) || 0, who = judgeOf(judge.read(), 'same'), questions = n * (hunt.checked ? 2 : 1), checks = who ? n * (hunt.checked ? 1 : .35) : 0
-    const parts = [spend(questions * 11500 + n * 600, model.facts(), [.15, .35]), checks ? spend(checks * 20600, who === 'same' ? model.facts() : judge.facts(), [.15, .35]) : [0, 0]]
+    const n = Number(files.input.value) || 0, who = judgeOf(judge.read(), 'same'), questions = n * (hunt.checked ? 2 : 1), checks = who ? questions * 1.5 : 0
+    const parts = [spend(questions * 28000, model.facts(), [.12, .25]), checks ? spend(checks * 30000, who === 'same' ? model.facts() : judge.facts(), [.02, .1]) : [0, 0]]
     const price = parts.every(Boolean) && range([0, 1].map(i => parts[0][i] + parts[1][i]))
-    guess.replaceChildren(h('strong', {}, many(n, 'file')), `, about ${tokens(questions * 11500 + n * 600 + checks * 20600)} tokens${price ? `, ${price}` : ''}, about ${time(questions * 30 / 12 + checks * 30 / 6)}. `, h('span.quiet', {}, 'Estimated from earlier runs.'))
+    guess.replaceChildren(h('strong', {}, many(n, 'file')), `, about ${tokens(questions * 28000 + checks * 30000)} tokens${price ? `, ${price}` : ''}, about ${time(questions * 4 + checks * 2)}. `, h('span.quiet', {}, 'Estimated from a project with long files.'))
   }
   const follow = () => {
     const by = depth.read(); ai.hidden = by === 'scan'; more.hidden = by === 'scan'; what.hidden = deep.hidden = by === 'all'
     askGitHub.hidden = !hunt.checked; project.hidden = !lookup.checked
-    files.el.hidden = guess.hidden = by !== 'large'; judged.textContent = `The judge tries to refute ${by === 'large' ? 'every finding' : 'the first findings'}.`; count()
+    files.el.hidden = guess.hidden = by !== 'large'; judged.textContent = `The judge tries to refute ${by === 'large' ? 'every finding' : 'the first findings'}.`; limit.el.querySelector('.help').textContent = (by === 'large' ? 'For reviewer and judge together. ' : '') + 'Leave empty for no limit.'; count()
     const c = model.facts()?.c; warn.hidden = !c?.note; warn.textContent = c?.note ?? ''
   }
   for (const el of [depth.el, model.select, judge.select, hunt, lookup]) el.addEventListener('change', follow)
@@ -383,12 +384,24 @@ function results() {
 
 // --- one run ---------------------------------------------------------------------------------
 
+async function goOn(run) {
+  let tokenLimit = null
+  if (run.choices?.large && run.tokenLimit) {
+    const limit = prompt('Stop at how many million tokens in all, with those already used? Leave empty for no limit.', run.tokenLimit * 2 / 1e6)
+    if (limit === null) return
+    tokenLimit = limit.trim() ? Math.round(limit * 1e6) : null
+    if (Number.isNaN(tokenLimit)) throw new Error('That is not a number.')
+  }
+  await ask(`runs/${run.id}/continue`, { tokenLimit })
+  await refresh()
+}
+
 function actions(run) {
   if (data) return []
   const live = ['running', 'waiting'].includes(run.status)
   return [
     live && button('Stop', { look: 'danger' }, async () => { await ask(`runs/${run.id}/stop`, {}); await refresh() }),
-    !live && !run.earlier && ['stopped', 'failed'].includes(run.status) && button(run.kind === 'test' || run.choices?.large ? 'Go on' : 'Try again', { look: 'main' }, async () => { await ask(`runs/${run.id}/continue`, {}); await refresh() }),
+    !live && !run.earlier && ['stopped', 'failed'].includes(run.status) && button(run.kind === 'test' || run.choices?.large ? 'Go on' : 'Try again', { look: 'main' }, () => goOn(run)),
     !live && (run.cases?.length || run.report) && h('a.button.main', { href: `/api/runs/${run.id}/share`, download: '' }, 'Save to share'),
     !live && run.report && ['markdown', 'sarif', 'json'].map(f => h('a.button', { href: `/api/runs/${run.id}/report/${f}`, download: '' }, { markdown: 'Markdown', sarif: 'SARIF', json: 'JSON' }[f])),
     !live && button('Rename', {}, async () => { const title = prompt('New name', run.title); if (title) { await ask(`runs/${run.id}/rename`, { title }); await refresh(true) } }),

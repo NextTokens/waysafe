@@ -37,7 +37,7 @@ A trial that failed through our fault is given back once.
 
 ## The control page
 
-`waysafe ui` listens on 127.0.0.1 only. The link holds a random key, which becomes a cookie; other names for this computer and requests from other sites are refused. Everything that comes from projects, models and reports is shown as text, never as HTML.
+`waysafe ui` listens on 127.0.0.1 only, with `--lan` on all addresses, where it answers only private ones. The link holds a random key, which becomes a cookie; other names for this computer and requests from other sites are refused. Everything that comes from projects, models and reports is shown as text, never as HTML.
 
 Each scan, review or test is a program of its own (`waysafe`, `waysafe-bench`) with a folder for its results. It gets only the key it needs. Results are read from those folders, so a page can be closed at any time. A test runs with a copy of the program it was started with, because it can only go on with the very same one.
 

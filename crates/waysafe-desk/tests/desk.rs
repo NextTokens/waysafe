@@ -43,6 +43,7 @@ struct Page {
     client: Client,
     base: String,
     cookie: String,
+    lan: bool,
 }
 
 impl Page {
@@ -77,6 +78,7 @@ impl Page {
             client: Client::builder().no_proxy().redirect(redirect::Policy::none()).build().unwrap(),
             base: String::new(),
             cookie: String::new(),
+            lan: false,
         };
         page.start().await;
         page
@@ -87,7 +89,8 @@ impl Page {
             waysafe: self.folder.path().join("waysafe"),
             bench: Some(self.folder.path().join("waysafe-bench")),
         };
-        let desk = Desk::start(&self.folder.path().join("data"), programs, 0, vec![]).await.unwrap();
+        let desk =
+            Desk::start(&self.folder.path().join("data"), programs, 0, vec![], self.lan).await.unwrap();
         self.base = format!("http://{}", desk.address);
         let opened = self.client.get(&desk.link).send().await.unwrap();
         assert_eq!((opened.status().as_u16(), &opened.headers()["location"]), (303, &"/".parse().unwrap()));
@@ -408,6 +411,7 @@ async fn a_hunt_fills_the_log() {
     let args = page.file("args");
     assert!(args.contains("--review=15 --hunt --earlier-flaws="), "{args}");
     assert!(page.file("data/published/o--p.json").contains("Path traversal in unzip"));
+    assert_eq!(page.ask(&format!("/api/runs/{id}")).await["choices"]["repository"], "o/p");
 
     // What the judge confirmed is there. The other one comes if the owner wants it.
     let log = page.ask("/api/state").await["log"].clone();
@@ -448,8 +452,13 @@ async fn a_large_project_goes_on() {
     let page = Page::open().await;
     let samples: Value =
         serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
-    fs::write(page.folder.path().join("report.json"), samples["judges minimum"]["report"].to_string())
-        .unwrap();
+    let mut report = samples["judges minimum"]["report"].clone();
+    report["findings"] = json!([{ "id": "f1", "title": "Found before the limit", "category": "path", "severity": "high", "confidence": 0.9,
+        "status": "triaged", "description": "D", "attackScenario": "A", "remediation": "R", "source": "file-reviewer", "tags": [],
+        "evidence": [{ "kind": "sink", "tool": "t", "detail": "d", "file": "a.js", "line": 3, "snippet": "x" }],
+        "validation": [{ "validator": "redteam-verifier", "verdict": "confirmed", "rationale": "Because." }],
+        "novelty": { "status": "not_checked", "sources": [] } }]);
+    fs::write(page.folder.path().join("report.json"), report.to_string()).unwrap();
     fs::write(page.folder.path().join("gap"), "").unwrap();
     let who = json!({ "connection": "free", "model": "m" });
     let start = async |more: Value| {
@@ -461,17 +470,30 @@ async fn a_large_project_goes_on() {
 
     let id = start(json!({ "files": 200, "large": true, "hunt": true })).await;
     let run = page.until(&id, |r| r["status"] == "stopped").await;
-    assert!(run["note"].as_str().unwrap().contains("asks only these again"), "{run}");
+    assert!(run["note"].as_str().unwrap().contains("asks only these"), "{run}");
     assert!(run["report"].is_object() && run["choices"]["large"] == true, "{run}");
+    // What is confirmed by then is in the log, and stays there once.
+    let logged = async || page.ask("/api/state").await["log"].as_array().unwrap().len();
+    assert_eq!(logged().await, 1);
     let args = last();
     assert!(args.contains("--review=200 --large --hunt --judge") && !args.contains("--max-"), "{args}");
     page.tell(&format!("/api/runs/{id}/continue"), json!({})).await.unwrap();
     page.until(&id, |r| r["status"] == "finished").await;
-    assert_eq!(last(), args);
+    assert_eq!((last(), logged().await), (args, 1));
 
     let id = start(json!({ "files": 9999, "large": true, "tokenLimit": 7_000_000 })).await;
     page.until(&id, |r| r["status"] == "finished").await;
     assert!(last().contains("--review=5000 --large --judge --max-total-tokens=7000000"), "{}", last());
+    // At the limit the owner sets another one, or none.
+    for (limit, expected) in [(Some(9_000_000), "--judge --max-total-tokens=9000000 "), (None, "--judge -o ")]
+    {
+        fs::write(page.folder.path().join("gap"), "").unwrap();
+        let id = start(json!({ "files": 60, "large": true, "tokenLimit": 7_000_000 })).await;
+        page.until(&id, |r| r["status"] == "stopped").await;
+        page.tell(&format!("/api/runs/{id}/continue"), json!({ "tokenLimit": limit })).await.unwrap();
+        let run = page.until(&id, |r| r["status"] == "finished").await;
+        assert!(run["tokenLimit"] == json!(limit) && last().contains(expected), "{}", last());
+    }
     // Everything else is as it was.
     let id = start(json!({ "files": 9999 })).await;
     page.until(&id, |r| r["status"] == "finished").await;
@@ -480,6 +502,47 @@ async fn a_large_project_goes_on() {
         args.contains("--max-wall-minutes=120 --review=100 --judge --max-total-tokens=20000000"),
         "{args}"
     );
+}
+
+/// Other devices reach the page only if the owner wants it, and only with the link.
+#[tokio::test]
+async fn the_own_network_can_be_let_in() {
+    let mut page = Page::open().await;
+    let status = async |page: &Page, host: &str, name: Option<&str>, cookie: &str| {
+        let port = page.desk.as_ref().unwrap().address.port();
+        let request = page.client.get(format!("http://{host}:{port}/")).header("cookie", cookie);
+        let request = match name {
+            Some(name) => request.header("host", name.replace("PORT", &port.to_string())),
+            None => request,
+        };
+        request.send().await.ok().map(|answer| answer.status().as_u16())
+    };
+    // The whole of 127.0.0.0/8 is this computer, so 127.0.0.2 stands for its address in a network.
+    assert_eq!(status(&page, "127.0.0.2", None, &page.cookie).await, None);
+    assert!(page.desk.as_ref().unwrap().links_from_outside.is_empty());
+
+    page.desk.take().unwrap().close().await;
+    page.lan = true;
+    page.start().await;
+    for host in ["127.0.0.1", "127.0.0.2", "localhost"] {
+        assert_eq!(status(&page, host, None, &page.cookie).await, Some(200), "{host}");
+        assert_eq!(status(&page, host, None, "").await, Some(401), "{host}");
+    }
+    for name in ["evil.example", "evil.example:PORT", "127.0.0.3:PORT", "127.0.0.2"] {
+        assert_eq!(status(&page, "127.0.0.2", Some(name), &page.cookie).await, Some(421), "{name}");
+    }
+
+    // The same as a setting, which stays when the page changes others.
+    page.desk.take().unwrap().close().await;
+    page.lan = false;
+    let mut settings: Value = serde_json::from_str(&page.file("data/settings.json")).unwrap();
+    assert!(settings["lan"].is_null());
+    settings["lan"] = json!(true);
+    fs::write(page.folder.path().join("data/settings.json"), settings.to_string()).unwrap();
+    page.start().await;
+    assert_eq!(status(&page, "127.0.0.2", None, &page.cookie).await, Some(200));
+    page.tell("/api/results/add", json!({ "folder": page.folder.path() })).await.unwrap();
+    assert!(page.file("data/settings.json").contains("\"lan\": true"));
 }
 
 /// The judge's check of saved answers is shown as what it is, and not as a test.

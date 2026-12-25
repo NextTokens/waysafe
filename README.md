@@ -22,7 +22,7 @@ WaySafe runs on Linux and Windows. macOS is not tested.
 cargo build --release --locked && target/release/waysafe ui
 ```
 
-Opens a page in your browser where you check projects, run tests, follow them, and compare or share the results. It is only reachable on this computer. See [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md).
+Opens a page in your browser where you check projects, run tests, follow them, and compare or share the results. It is only reachable on this computer, or with `--lan` also in your own network. See [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md).
 
 ## Scan without a model
 
@@ -69,7 +69,7 @@ To look for flaws that nobody has reported yet, add `--hunt`. Each file then get
 waysafe research /path/to/source --provider anthropic --model <model> --review 15 --hunt --judge
 ```
 
-For a project with hundreds or thousands of code files, add `--large`. The model then chooses the files for `--review` in rounds, from about twice as many as are reviewed, and the judge checks every finding instead of the first ones. There is no limit of time or tokens unless you set one. Answers are kept in the output folder until the report is written: if the run is interrupted, the same command goes on where it was. The control page shows about what it costs before it starts.
+For a project with hundreds or thousands of code files, add `--large`. The model then chooses the files for `--review` in rounds, from about twice as many as are reviewed, and the judge checks every finding instead of the first ones. There is no limit of tokens unless you set one with `--max-total-tokens`, which then holds for the judge as well. Answers are kept in the output folder until everything is done: if the run is interrupted or reaches its limit, the same command goes on where it was. The control page shows about what it costs before it starts.
 
 ```bash
 waysafe research /path/to/source --provider anthropic --model <model> --review 200 --large --hunt --judge

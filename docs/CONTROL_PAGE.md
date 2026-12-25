@@ -9,7 +9,7 @@ A page opens in your browser. If it does not, copy the link from the terminal. T
 ## What you can do
 
 - **Check a project.** Choose a folder and how thorough to be. The quick scan needs no AI and costs nothing. With AI, parts of the source code are sent to the model service that you choose.
-- **Check a large project.** *Large project* under *How thorough* reviews as many files as you say, chosen in rounds, and every finding is judged. Before you start you see about how many tokens it takes, what that costs if you have entered prices, and how long.
+- **Check a large project.** *Large project* under *How thorough* reviews as many files as you say, chosen in rounds, and every finding is judged. Before you start you see about how many tokens it takes, what that costs if you have entered prices, and how long. A limit of tokens holds for the reviewer and the judge together, and the most severe findings are judged first. *Go on* continues after it.
 - **Look for flaws that nobody has reported.** A choice under *Check a project*. For each file the AI gets two questions instead of one: where can input from outside go wrong, and which place did the existing protection forget? What the project has fixed before is a hint, from its change log and, if you want, from GitHub. This takes about twice the tokens. It is new and has not been measured yet.
 - **Follow up findings.** The main findings of a check with AI go into the *Findings log* by themselves; from other results you add them. There you say what you think of each (real, proven, reported, fixed, known, not a flaw), keep notes, and get a draft of a report for the makers of the project. WaySafe sends nothing by itself.
 - **See what is public already.** Optional, for each finding in the log: GitHub is asked for the published flaws of the project, and similar ones are shown. Only the name of the project is sent. That nothing is similar does not prove that a finding is new.
@@ -29,6 +29,14 @@ Under *Models and tests* you add model services with their address and key, and 
 - An address without encryption is only accepted on this computer.
 - Tests can be [VLoc Bench](https://github.com/cisco-foundation-ai/vulnerability-localization-benchmark), [OWASP BenchmarkPython](https://github.com/OWASP-Benchmark/BenchmarkPython), [RealVuln](https://github.com/kolega-ai/Real-Vuln-Benchmark), or your own in the form of VLoc Bench (`data/manifest.csv`).
 - A test with RealVuln gives a score and the place that WaySafe would have in its public ranking ([more](BENCHMARK_REALVULN.md)). It begins with a trial on a few projects. Nothing is handed in.
+
+## From another device
+
+`waysafe ui --lan` also lets other devices in your own network open the page. It prints the links for them, with the address of this computer in your network and in a VPN such as Tailscale. `"lan": true` in `settings.json` does the same at every start.
+
+- **Whoever has the link can use WaySafe**, with your keys and the folders of this computer. Pass it on to nobody.
+- The connection is not encrypted. Use it only in a network that you trust, or over a VPN.
+- Addresses outside of private networks are refused. Do not forward the port in your router.
 
 ## Where things are
 

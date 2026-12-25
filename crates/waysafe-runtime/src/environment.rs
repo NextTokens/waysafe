@@ -7,7 +7,6 @@ use std::time::Duration;
 use regex::Regex;
 use waysafe_core::TOOL_VERSION;
 use waysafe_core::types::{Extra, ReportEnvironment};
-use waysafe_core::util::text::trim_space;
 use waysafe_core::util::time;
 
 use crate::ScanOptions;
@@ -66,10 +65,51 @@ async fn probe(command: &str, pattern: &str) -> Option<String> {
 
 async fn git_commit(target: &str) -> Option<String> {
     let folder = Path::new(target);
-    if !folder.join(".git").exists() {
+    if !folder.ancestors().any(|folder| folder.join(".git").exists()) {
         return None;
     }
-    let run = Process::new("git", folder).args(["rev-parse", "HEAD"]).timeout(Duration::from_secs(10)).run();
+    let run = Process::new("git", folder)
+        .args(["rev-parse", "HEAD", "HEAD:./"])
+        .timeout(Duration::from_secs(10))
+        .run();
     let out = run.await.ok().filter(|o| o.succeeded())?;
-    Some(trim_space(&out.stdout).to_owned()).filter(|commit| commit.len() == 40)
+    // The second one is this folder in that commit. A folder that only lies inside of another
+    // project, such as an unpacked copy, has none, and then git fails.
+    let mut lines = out.stdout.lines();
+    let commit = lines.next().filter(|commit| commit.len() == 40)?;
+    lines.next().map(|_| commit.to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn the_commit_is_known_for_a_part_of_a_project_too() {
+        let work = tempfile::tempdir().unwrap();
+        let folder = |name: &str| work.path().join(name).to_string_lossy().into_owned();
+        assert_eq!(git_commit(&folder("")).await, None);
+        for name in ["server/api", "unpacked"] {
+            std::fs::create_dir_all(folder(name)).unwrap();
+        }
+        std::fs::write(work.path().join("server/api/a.js"), "1\n").unwrap();
+        std::fs::write(work.path().join(".gitignore"), "unpacked\n").unwrap();
+        std::fs::write(work.path().join("unpacked/b.js"), "2\n").unwrap();
+        let git = |args: &[&str]| {
+            let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
+            let out = std::process::Command::new("git").args(who).args(args).current_dir(&work).output();
+            let out = out.unwrap();
+            assert!(out.status.success(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
+            String::from_utf8(out.stdout).unwrap().trim().to_owned()
+        };
+        git(&["init", "-q"]);
+        git(&["add", "."]);
+        git(&["commit", "-q", "-m", "First"]);
+        let commit = Some(git(&["rev-parse", "HEAD"]));
+        for name in ["", "server", "server/api"] {
+            assert_eq!(git_commit(&folder(name)).await, commit, "{name}");
+        }
+        // It only lies there.
+        assert_eq!(git_commit(&folder("unpacked")).await, None);
+    }
 }
