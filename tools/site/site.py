@@ -71,6 +71,8 @@ FOLLOWED = {
 }
 # The browser refuses to connect the demo with any other address.
 LOCK = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">"""
+# Where the second opinion, from another model, is not the same.
+SECOND = {3: ("rejected", 35, "The numbers can be predicted only by somebody who sees many of them, and they go out by mail. What counts is how often a code can be tried, and that page is not shown here.")}
 HAIKU = {"name": "claude-haiku-5-5", "label": "Haiku 5.5", "input": 0.1, "output": 0.5}
 SONNET = {"name": "claude-sonnet-5-6", "label": "Sonnet 5.6", "input": 2.0, "output": 10.0}
 
@@ -81,7 +83,7 @@ def line_of(file, text):
     return lines.index(text) + 1
 
 
-def answer(question):
+def answer(question, model):
     """What the scripted model says to a question of WaySafe."""
     asked = re.search(r"File under review: (\S+)", question)
     if asked:
@@ -92,8 +94,9 @@ def answer(question):
     if '{"order"' in question:
         numbers = {title.strip(): int(number) for number, title in re.findall(r"^(\d+)\. (.*) \(\S+:\d+: ", question, re.M)}
         return {"order": [{"report": numbers[about["title"]], "why": "Who can use it, and what they gain."} for _, _, _, about, _ in FLAWS]}
-    for file, at, _, _, (decision, likelihood, reason) in FLAWS:
+    for number, (file, at, _, _, first) in enumerate(FLAWS):
         if f"in {file}, line {line_of(file, at)}" in question:
+            decision, likelihood, reason = SECOND.get(number, first) if model == SONNET["name"] else first
             return {"decision": decision, "likelihood": likelihood, "reason": reason}
     raise ValueError(question[:300])
 
@@ -102,7 +105,8 @@ class Model(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
         content = body["messages"][0]["content"]
-        said = json.dumps(answer(content if isinstance(content, str) else "".join(part["text"] for part in content)))
+        question = content if isinstance(content, str) else "".join(part["text"] for part in content)
+        said = json.dumps(answer(question, body["model"]))
         size = len(json.dumps(body))
         reply = json.dumps({
             "id": "x", "type": "message", "role": "assistant", "content": [{"type": "text", "text": said}], "stop_reason": "end_turn",
@@ -159,12 +163,17 @@ def demo(program):
                     time.sleep(0.2)
                 return run
 
-            haiku = {"connection": "claude", "model": HAIKU["name"]}
+            haiku, sonnet = ({"connection": "claude", "model": model["name"]} for model in (HAIKU, SONNET))
             runs = [finished("scan", {}), finished("review", {"reviewer": haiku, "judge": haiku, "files": 15, "hunt": True})]
             report = ask("runs/" + runs[1])["report"]
             verdicts = {finding["title"]: finding["judge"]["verdict"] for finding in report["findings"]}
             assert verdicts == {about["title"]: said[0] for _, _, _, about, said in FLAWS}, verdicts
             entries = {entry["title"]: entry["id"] for entry in ask("state")["log"]}
+            runs += ask("log/opinion", {"entries": list(entries.values()), "judge": sonnet})["runs"]
+            while ask("runs/" + runs[2])["status"] in ("running", "waiting"):
+                time.sleep(0.2)
+            agree = {entry["title"]: entry["opinions"][0]["verdict"] for entry in ask("state")["log"]}
+            assert list(agree.values()).count("confirmed") == 3, agree
             for number, steps in FOLLOWED.items():
                 for state, note in steps:
                     ask(f"log/{entries[FLAWS[number][3]['title']]}/update", {"state": state, "note": note})

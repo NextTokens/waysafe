@@ -227,3 +227,58 @@ fn reviews_file_by_file() {
     let out = run(&["--review", "1", "--cwe", "x"]);
     assert!(String::from_utf8_lossy(&out.stderr).contains("not a CWE number"));
 }
+
+/// Another model judges what an earlier review has found, and nothing else is asked.
+#[test]
+fn a_second_opinion_asks_only_the_judge() {
+    let setup = Setup::new();
+    let endpoint = format!("http://{}/v1", setup.endpoint);
+    let run = |model: &str, more: &[&str]| {
+        setup.requests.lock().unwrap().clear();
+        let out = Command::new(env!("CARGO_BIN_EXE_waysafe"))
+            .args(["research", "app", "-o", "out", "--model", model, "--base-url", &endpoint])
+            .arg("--allow-insecure-http-base-url")
+            .args(more)
+            .current_dir(&setup.folder)
+            .env_clear()
+            .env("PATH", std::env::var("PATH").unwrap())
+            .env("OPENAI_API_KEY", "k")
+            .output()
+            .unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        let report = text.lines().find_map(|l| l.strip_prefix("JSON report: ")).map(str::to_owned);
+        (report, String::from_utf8(out.stderr).unwrap(), setup.requests.lock().unwrap().clone())
+    };
+    let read = |report: &str| -> Value {
+        serde_json::from_str(&fs::read_to_string(setup.folder.join(report)).unwrap()).unwrap()
+    };
+    let (first, ..) = run("m", &["--review", "10", "--cwe", "78", "--judge"]);
+    let first = first.unwrap();
+    let id = read(&first)["findings"][0]["id"].as_str().unwrap().to_owned();
+
+    let (second, error, asked) = run("other", &["--recheck", &first, "--finding", &id, "--cwe", "78"]);
+    assert_eq!((asked.len(), &asked[0]["model"]), (1, &json!("other")), "{error}");
+    let second = read(&second.unwrap());
+    assert_eq!(second["findings"].as_array().unwrap().len(), 1);
+    let finding = &second["findings"][0];
+    assert_eq!((&finding["id"], &finding["status"]), (&json!(id), &json!("triaged")));
+    // Nothing of the first opinion is left in it.
+    let judged = |v: &&Value| v["validator"] == "redteam-verifier";
+    assert_eq!(finding["validation"].as_array().unwrap().iter().filter(judged).count(), 1);
+    assert_eq!((&second["judges"]["model"], &second["judges"]["confirmed"]), (&json!("other"), &json!(1)));
+
+    // The code is not the same any more, so there is nothing to ask.
+    fs::write(setup.folder.join("app/vulnerable.py"), "print('new')\n").unwrap();
+    let (third, _, asked) = run("other", &["--recheck", &first]);
+    assert_eq!((&read(&third.unwrap())["findings"][0]["status"], asked.len()), (&json!("rejected"), 0));
+
+    for (more, expected) in [
+        (vec!["--recheck", &first, "--finding", "none"], "it has no finding none"),
+        (vec!["--recheck", "known.json"], "Cannot read the report known.json"),
+        (vec!["--recheck", &first, "--review", "3"], "cannot be used with"),
+        (vec!["--finding", "x"], "--recheck"),
+    ] {
+        let (report, error, _) = run("other", &more);
+        assert!(report.is_none() && error.contains(expected), "{more:?} {error}");
+    }
+}

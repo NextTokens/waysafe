@@ -75,6 +75,8 @@ pub struct Entry {
     /// Published flaws of the project that look like this one, and how many there are.
     #[serde(default)]
     pub known: Option<Comparison>,
+    #[serde(default)]
+    pub opinions: Vec<Opinion>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -82,6 +84,17 @@ pub struct Comparison {
     pub at: String,
     pub all: usize,
     pub similar: Vec<KnownFlaw>,
+}
+
+/// What another model says about a finding, without knowing the verdict of the first judge.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Opinion {
+    pub at: String,
+    pub model: String,
+    /// `confirmed`, `rejected`, `inconclusive`, or `gone` if the code is not there any more.
+    pub verdict: String,
+    pub why: String,
+    pub run: String,
 }
 
 /// Where a finding comes from.
@@ -158,6 +171,7 @@ impl Log {
                 notes: vec![],
                 proven: false,
                 known: None,
+                opinions: vec![],
             });
             Ok(id)
         })
@@ -191,6 +205,14 @@ impl Log {
             let similar = similar.into_iter().take(SIMILAR).map(|(_, flaw)| flaw.clone()).collect();
             entry.repository = Some(repository.to_owned());
             entry.known = Some(Comparison { at: now_iso(), all: flaws.len(), similar });
+        })
+    }
+
+    /// Another opinion of the same model takes the place of its earlier one.
+    pub fn add_opinion(&self, id: &str, opinion: Opinion) -> Result<()> {
+        self.edit(id, |entry| {
+            entry.opinions.retain(|other| other.model != opinion.model);
+            entry.opinions.push(opinion);
         })
     }
 
@@ -229,7 +251,8 @@ impl Entry {
         let f = &self.finding;
         json!({ "id": self.id, "project": self.project, "repository": self.repository, "state": self.state,
             "foundAt": self.found_at, "seenAt": self.seen_at, "title": f["title"], "severity": f["severity"], "cwe": f["cwe"],
-            "file": f["file"], "line": f["line"], "judge": f["judge"]["verdict"], "run": self.run })
+            "file": f["file"], "line": f["line"], "judge": f["judge"]["verdict"], "run": self.run,
+            "opinions": self.opinions.iter().map(|o| json!({ "model": o.model, "verdict": o.verdict })).collect::<Vec<_>>() })
     }
 
     /// A draft for the people who maintain the project. The owner reads, changes and sends it.

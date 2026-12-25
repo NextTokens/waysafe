@@ -27,7 +27,8 @@ const FINAL_INSTRUCTION: &str = "Inspection step limit reached. Do not call any 
 const DECIDE_NOW: &str = "You ended your turn without a decision. Do not call any further tools. Based strictly on the files and lines you already inspected, output your final fenced JSON decision object now: {\"decision\": \"confirmed\" | \"rejected\" | \"inconclusive\", \"evidenceChecked\": [...], \"reason\": \"...\"}.";
 /// For a check that was blocked or ended before it began.
 const MAX_RESTARTS: usize = 2;
-const NO_DECISION: &str = "Red-team verifier output contained no parsable decision JSON or DECISION line.";
+pub(crate) const NO_DECISION: &str =
+    "Red-team verifier output contained no parsable decision JSON or DECISION line.";
 const NO_REASON: &str =
     "Red-team verifier returned a decision without a detailed rationale; treat as low-weight advisory.";
 

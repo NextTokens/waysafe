@@ -15,6 +15,7 @@ use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper::{Method, Request, Response, StatusCode};
 use hyper_util::rt::{TokioIo, TokioTimer};
+use indexmap::IndexMap;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -247,6 +248,12 @@ struct NewEntry {
 }
 
 #[derive(Deserialize)]
+struct NewOpinion {
+    entries: Vec<String>,
+    judge: Who,
+}
+
+#[derive(Deserialize)]
 struct NewNote {
     state: Option<State>,
     #[serde(default)]
@@ -389,6 +396,7 @@ impl Page {
                 }
             }
             ["api", "log", "add"] => self.follow_up(&read(body)?),
+            ["api", "log", "opinion"] => self.second_opinion(read(body)?),
             ["api", "log", id, "update"] => {
                 let NewNote { state, note } = read(body)?;
                 self.runs.log.update(id, state, &note).map(|()| json!({}))
@@ -686,6 +694,60 @@ impl Page {
         let finding = findings.as_array().into_iter().flatten().find(|f| f["id"] == new.finding);
         let finding = finding.ok_or_else(|| Error::new("There is no such finding."))?;
         Ok(json!({ "id": self.runs.log.add(&origin, finding)? }))
+    }
+
+    /// Lets another model judge findings of the log. Those of the same run go together.
+    fn second_opinion(&self, new: NewOpinion) -> Result<Value> {
+        self.check_who(&new.judge, false)?;
+        let mut by_run: IndexMap<String, Vec<Entry>> = IndexMap::new();
+        for id in &new.entries {
+            let entry = self.runs.log.get(id)?;
+            by_run.entry(entry.run.clone()).or_default().push(entry);
+        }
+        let model = self.label_of(&new.judge);
+        let mut all = vec![];
+        for (found_in, entries) in by_run {
+            let title = entries[0].finding["title"].as_str().unwrap_or_default();
+            let gone = |what: &str| Error::new(format!("No second opinion about \"{title}\": {what}"));
+            let run = self
+                .runs
+                .get(&found_in)
+                .map_err(|_| gone("it comes from a test, or its result was removed."))?;
+            let folder = entries[0].folder.as_ref().filter(|folder| folder.is_dir());
+            let folder = folder.ok_or_else(|| gone("the code is not on this computer any more."))?;
+            let report = results::report_file(&self.runs.output(&found_in));
+            let report = report.ok_or_else(|| gone("its report is missing."))?;
+            let mut args = vec!["research".to_owned(), folder.to_string_lossy().into_owned()];
+            args.extend(["--progress".to_owned(), format!("--recheck={}", report.display())]);
+            let mut opinion_for = json!({});
+            for entry in &entries {
+                let finding = entry.finding["id"].as_str().unwrap_or_default();
+                args.push(format!("--finding={finding}"));
+                opinion_for[finding] = json!(entry.id);
+            }
+            // The same question that the first judge got.
+            let cwes = run.choices["cwes"].as_array().into_iter().flatten();
+            let cwes: Vec<String> = cwes.filter_map(Value::as_u64).map(|cwe| cwe.to_string()).collect();
+            if !cwes.is_empty() {
+                args.push(format!("--cwe={}", cwes.join(",")));
+            }
+            let wish = run.choices["wish"].as_str().unwrap_or_default();
+            if !wish.is_empty() {
+                args.push(format!("--prompt={wish}"));
+            }
+            let run = self.runs.add(NewRun {
+                kind: Kind::Review,
+                title: format!("Second opinion: {}", run.title),
+                choices: json!({ "folder": folder, "opinionFor": opinion_for, "model": model, "repository": entries[0].repository }),
+                reviewer: Some(new.judge.clone()),
+                judge: None,
+                test: None,
+                token_limit: None,
+                args,
+            })?;
+            all.push(run.id);
+        }
+        Ok(json!({ "runs": all }))
     }
 
     /// Sends the name of the project to GitHub, and nothing else.

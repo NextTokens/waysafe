@@ -11,6 +11,7 @@ use reqwest::{Client, redirect};
 use serde_json::{Value, json};
 use waysafe_desk::Desk;
 use waysafe_desk::runs::Programs;
+use waysafe_runtime::model::verifier::read_decision;
 
 /// Finishes four projects, 1000 tokens each. Hangs after the second, but only once. For RealVuln
 /// it copies what lies in the folder `real`.
@@ -502,6 +503,99 @@ async fn a_large_project_goes_on() {
         args.contains("--max-wall-minutes=120 --review=100 --judge --max-total-tokens=20000000"),
         "{args}"
     );
+}
+
+/// Another model judges findings of the log. Its opinion stands next to the first one.
+#[tokio::test]
+async fn a_finding_gets_a_second_opinion() {
+    let page = Page::open().await;
+    let samples: Value =
+        serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
+    let finding = |id: &str, status: &str, verdict: &str| {
+        json!({ "id": id, "title": format!("Finding {id}"), "category": "path", "severity": "high", "confidence": 0.9,
+        "status": status, "description": "D", "attackScenario": "A", "remediation": "R", "source": "file-reviewer", "tags": [],
+        "evidence": [{ "kind": "sink", "tool": "t", "detail": "d", "file": format!("{id}.js"), "line": 3, "snippet": "x" }],
+        "validation": [{ "validator": "redteam-verifier", "verdict": verdict, "rationale": "Because." }],
+        "novelty": { "status": "not_checked", "sources": [] } })
+    };
+    let write = |findings: Value| {
+        let mut report = samples["judges minimum"]["report"].clone();
+        report["findings"] = findings;
+        fs::write(page.folder.path().join("report.json"), report.to_string()).unwrap();
+    };
+    let ids = ["a", "b", "c"];
+    write(json!(ids.map(|id| finding(id, "triaged", "confirmed"))));
+    let who = json!({ "connection": "free", "model": "m" });
+    let source = page.folder.path().join("vloc");
+    let body = json!({ "folder": source, "reviewer": who, "judge": who, "files": 5, "cwes": [22], "wish": "Look closely" });
+    let id = page.tell("/api/start/review", body).await.unwrap()["id"].as_str().unwrap().to_owned();
+    page.until(&id, |r| r["status"] == "finished").await;
+    let log = async || page.ask("/api/state").await["log"].as_array().unwrap().clone();
+    let entries: Vec<Value> = log().await.iter().map(|e| e["id"].clone()).collect();
+    assert_eq!(entries.len(), 3);
+
+    let mut gone = finding("c", "rejected", "confirmed");
+    gone["validation"] = json!([]);
+    write(json!([finding("a", "triaged", "confirmed"), finding("b", "triaged", "rejected"), gone]));
+    let other = json!({ "connection": "one", "model": "m" });
+    let started = page.tell("/api/log/opinion", json!({ "entries": entries, "judge": other })).await.unwrap();
+    let second = started["runs"][0].as_str().unwrap().to_owned();
+    assert_eq!(started["runs"].as_array().unwrap().len(), 1);
+    let run = page.until(&second, |r| r["status"] == "finished").await;
+    assert!(run["title"].as_str().unwrap().starts_with("Second opinion: vloc"), "{run}");
+    let args = page.file("args").lines().last().unwrap().to_owned();
+    assert!(args.contains(&format!("runs/{id}/out/research-")) && args.contains("--recheck="), "{args}");
+    assert!(
+        args.contains("--finding=a") && args.contains("--finding=c") && !args.contains("--judge"),
+        "{args}"
+    );
+    assert!(args.contains("--cwe=22") && args.contains("--prompt=Look closely"), "{args}");
+    let opinions = |log: Vec<Value>| -> Vec<Value> {
+        let mut all: Vec<Value> = log.iter().map(|e| json!([e["title"], e["opinions"]])).collect();
+        all.sort_by_key(|e| e[0].as_str().unwrap().to_owned());
+        all
+    };
+    let expected = [("a", "confirmed"), ("b", "rejected"), ("c", "gone")].map(
+        |(id, verdict)| json!([format!("Finding {id}"), [{ "model": "Model <M>", "verdict": verdict }]]),
+    );
+    assert_eq!(opinions(log().await), expected);
+
+    // The same model once more: its new opinion counts.
+    write(json!([finding("a", "triaged", "rejected")]));
+    let a = log().await.iter().find(|e| e["title"] == "Finding a").unwrap()["id"].clone();
+    let started = page.tell("/api/log/opinion", json!({ "entries": [a], "judge": other })).await.unwrap();
+    page.until(started["runs"][0].as_str().unwrap(), |r| r["status"] == "finished").await;
+    assert_eq!(opinions(log().await)[0][1], json!([{ "model": "Model <M>", "verdict": "rejected" }]));
+
+    // Who fails or declines has no opinion, and an earlier one stays.
+    let silent = |id: &str, why: &str| {
+        let mut finding = finding(id, "triaged", "inconclusive");
+        finding["validation"][0]["rationale"] =
+            json!(format!("[advisory red-team verifier; lifecycle status unchanged] {why}"));
+        finding
+    };
+    let failed = silent("b", "The check failed: Request failed (500)");
+    let odd = silent("c", &read_decision("I would rather not say.").rationale);
+    write(json!([silent("a", "The model declined to check this finding."), failed, odd]));
+    let started = page.tell("/api/log/opinion", json!({ "entries": entries, "judge": other })).await.unwrap();
+    let run = page.until(started["runs"][0].as_str().unwrap(), |r| r["status"] == "finished").await;
+    let expected = "The AI declined to judge 1 of 3 findings. Ask another one about them. There was no readable answer about 2 of 3 findings. Ask again about them.";
+    assert_eq!(run["note"], expected);
+    let verdicts: Vec<Value> = opinions(log().await).iter().map(|e| e[1][0]["verdict"].clone()).collect();
+    assert_eq!(verdicts, ["rejected", "rejected", "gone"]);
+    // But being unsure is one.
+    write(json!([silent("a", "Likelihood 50%. It depends on a function that is not shown.")]));
+    let started = page.tell("/api/log/opinion", json!({ "entries": [a], "judge": other })).await.unwrap();
+    let run = page.until(started["runs"][0].as_str().unwrap(), |r| r["status"] == "finished").await;
+    assert_eq!(
+        (&run["note"], &opinions(log().await)[0][1][0]["verdict"]),
+        (&json!(null), &json!("inconclusive"))
+    );
+
+    // Without the result where it was found there is nothing to judge.
+    page.tell(&format!("/api/runs/{id}/remove"), json!({})).await.unwrap();
+    let refused = page.tell("/api/log/opinion", json!({ "entries": [a], "judge": other })).await;
+    assert!(refused.unwrap_err().contains("its result was removed"));
 }
 
 /// Other devices reach the page only if the owner wants it, and only with the link.

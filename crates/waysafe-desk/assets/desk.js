@@ -113,7 +113,7 @@ function shortResult(run) {
 function runTable(runs, choose) {
   const row = run => h('tr', {},
     choose && h('td', {}, run.kind === 'test' && run.numbers?.done && !isReal(run) ? h('input', { type: 'checkbox', checked: choose.has(run.id), 'aria-label': `Choose ${run.title}`, onchange: e => choose.toggle(run.id, e.target.checked) }) : null),
-    h('td.name', {}, h('a', { href: link('run/' + run.id) }, run.title), h('div.small.quiet', {}, { test: 'Test', review: 'Review', scan: 'Scan without AI' }[run.kind], run.numbers?.projects ? `, ${many(run.numbers.projects, 'project')}` : '')),
+    h('td.name', {}, h('a', { href: link('run/' + run.id) }, run.title), h('div.small.quiet', {}, run.choices?.opinionFor ? 'Second opinion' : { test: 'Test', review: 'Review', scan: 'Scan without AI' }[run.kind], run.numbers?.projects ? `, ${many(run.numbers.projects, 'project')}` : '')),
     h('td', {}, modelName(run.reviewer) ?? 'None'),
     h('td', {}, shortResult(run)),
     h('td', {}, statusTag(run)),
@@ -551,7 +551,7 @@ function reviewReport(run) {
   const spent = (r.model?.tokens ?? 0) + (r.judge?.tokens ?? 0)
   return [
     h('div.tiles', {}, plainTile('Findings', number(shown.length), main.length ? `${main.length} of them ${main.length === 1 ? 'is a main finding' : 'are main findings'}` : 'Candidates to look at, not proven flaws'),
-      plainTile('Files in the project', number(r.fileCount), r.model?.filesRead ? `${number(r.model.filesRead)} were reviewed` : 'Scanned with fixed rules'), r.model && plainTile('Tokens', tokens(spent), r.judge && `The judge agreed with ${r.judge.confirmed} of ${r.judge.confirmed + r.judge.rejected + r.judge.inconclusive}`)),
+      plainTile('Files in the project', number(r.fileCount), run.choices?.opinionFor ? 'Only the places of these findings were read' : r.model?.filesRead ? `${number(r.model.filesRead)} were reviewed` : 'Scanned with fixed rules'), r.model && plainTile('Tokens', tokens(spent), r.judge && `The judge agreed with ${r.judge.confirmed} of ${r.judge.confirmed + r.judge.rejected + r.judge.inconclusive}`)),
     !shown.length && h('div.card.empty', {}, h('h2', {}, 'Nothing was found'), h('p.quiet', {}, 'That does not prove that the project is safe. See below what was not looked at.')),
     main.length > 0 && h('section.stack', {}, h('h2', {}, 'Main findings'), main.map(f => finding(f, false, keep(run.id, f)))),
     more.length > 0 && h('section.stack', {}, h('h2', {}, main.length ? 'Further findings' : 'Findings'), more.map(f => finding(f, false, keep(run.id, f)))),
@@ -590,6 +590,34 @@ function onlyRun(id) {
 const STATES = { open: ['warn', '?', 'To check'], real: ['busy', '!', 'Real'], proven: ['busy', '★', 'Proven'], reported: ['busy', '→', 'Reported'], fixed: ['good', '✓', 'Fixed'], known: ['', '=', 'Known already'], dismissed: ['', '✕', 'Not a flaw'] }
 let logFilter = 'open'
 
+const OPINION = { ...VERDICT, confirmed: ['good', '✓', 'Agrees'], rejected: ['bad', '✕', 'Disagrees'], inconclusive: ['', '?', 'Unsure'], gone: ['warn', '–', 'Code has changed'] }
+
+/** How many of the judges agree. */
+function agreement(e) {
+  const all = [e.judge, ...e.opinions.map(o => o.verdict)].filter(Boolean), yes = all.filter(v => v === 'confirmed').length
+  return all.length ? tag(yes === all.length ? 'good' : yes ? 'warn' : 'bad', yes === all.length ? '✓' : yes ? '?' : '✕', `${yes} of ${all.length}`) : null
+}
+
+/** Lets another model judge findings of the log. */
+function askAnother(entries) {
+  const n = entries.length, model = modelChoice(false), guess = h('p.quiet'), box = h('dialog', { 'aria-label': 'Ask another AI' })
+  const count = () => {
+    const facts = model.facts(), price = cost(n * 30000, facts, [.02, .15])
+    guess.textContent = facts ? `About ${tokens(n * 30000)} tokens${price ? `, ${price}` : ''}. ${facts.c.note ?? ''}` : 'Choose a model.'
+  }
+  model.select.addEventListener('change', count); count()
+  box.append(h('div.stack', {}, h('h2', {}, 'Ask another AI'),
+    h('p', {}, `It judges ${many(n, 'finding')} and tries to refute ${n === 1 ? 'it' : 'them'}. It does not learn what the first judge said. Choose another model than the first judge.`),
+    h('label', {}, h('span', {}, 'Who judges'), model.select, h('span.help', {}, 'The code around each finding is sent to this service.')), guess,
+    h('div.row', {}, button('Start', { look: 'main' }, async () => {
+      if (!model.read().connection) throw new Error('Choose a model first.')
+      const { runs } = await ask('log/opinion', { entries: entries.map(e => e.id), judge: model.read() })
+      box.close(); await refresh(); go('run/' + runs[0])
+    }), h('button', { type: 'button', onclick: () => box.close() }, 'Cancel'))))
+  box.addEventListener('close', () => box.remove())
+  document.body.append(box); box.showModal()
+}
+
 function log(id) {
   if (id) return logEntry(id)
   const count = s => state.log.filter(e => s === 'all' || e.state === s).length
@@ -600,10 +628,11 @@ function log(id) {
     h('td.name', {}, h('a', { href: link('log/' + e.id) }, e.title), h('div.small.quiet', {}, e.repository ?? e.project)),
     h('td.mono.name.small', {}, e.file, e.line ? ':' + e.line : ''),
     h('td', {}, tag(SEVERITY[e.severity], '▲', e.severity[0].toUpperCase() + e.severity.slice(1))),
-    h('td', {}, tag(...STATES[e.state])), h('td.small.quiet', {}, date(e.foundAt)))
-  frame('log', head('Findings log', 'What WaySafe found and you follow up. Main findings of a check with AI come here by themselves; others with “Add to the log”.'),
+    h('td', {}, agreement(e)), h('td', {}, tag(...STATES[e.state])), h('td.small.quiet', {}, date(e.foundAt)))
+  const shown = state.log.filter(e => logFilter === 'all' || e.state === logFilter), canAsk = state.connections.length > 0 && shown.length > 0
+  frame('log', head('Findings log', 'What WaySafe found and you follow up. Main findings of a check with AI come here by themselves; others with “Add to the log”.', canAsk && h('button', { type: 'button', onclick: () => askAnother(shown) }, `Ask another AI about ${shown.length === 1 ? 'this one' : `these ${shown.length}`}`)),
     state.log.length ? [h('div.row', { role: 'group', 'aria-label': 'State' }, tabs), h('section.card', {}, h('div.scroll', {}, h('table', {},
-      h('thead', {}, h('tr', {}, ['Finding', 'Where', 'Severity', 'State', 'Found'].map(t => h('th', {}, t)))), h('tbody', {}, state.log.filter(e => logFilter === 'all' || e.state === logFilter).map(row)))))]
+      h('thead', {}, h('tr', {}, ['Finding', 'Where', 'Severity', 'Judges that agree', 'State', 'Found'].map(t => h('th', {}, t)))), h('tbody', {}, shown.map(row)))))]
       : h('div.card.empty', {}, h('h2', {}, 'Nothing here yet'), h('p.quiet', {}, 'Check a project with AI, or open a result and add a finding.'), h('a.button.main', { href: link('check') }, 'Check a project')))
 }
 
@@ -623,6 +652,8 @@ function logEntry(id) {
     frame('log', h('header.head', {}, h('div', {}, h('a.small', { href: link('log') }, '← Findings log'), h('div.row', {}, h('h1', {}, e.finding.title), tag(...STATES[e.state])), h('p.quiet', {}, e.repository ?? e.project, `, found ${date(e.foundAt)}`, e.commit && `, version ${e.commit.slice(0, 10)}`)),
       h('div.row.no-print', {}, h('a.button', { href: `/api/log/${id}/report`, download: '' }, 'Draft of a report'), h('a.button', { href: link('run/' + e.run) }, 'Where it was found'))),
       facts,
+      h('section.card.stack', {}, h('h2', {}, 'Second opinion'), e.opinions.length ? e.opinions.map(o => h('div.stack', {}, h('div.row', {}, h('strong', {}, o.model), tag(...(OPINION[o.verdict] ?? OPINION.inconclusive)), h('a.small', { href: link('run/' + o.run) }, date(o.at))), h('p.name', {}, o.why)))
+        : h('p.quiet', {}, 'Another AI can judge this finding without knowing what the first judge said. If it disagrees, look twice. If it agrees, that is still no proof: some models agree with almost everything.'), h('div', {}, button('Ask another AI', {}, async () => askAnother([e])))),
       h('section.card.stack', {}, h('h2', {}, 'What do you think?'), e.state === 'open' && h('p.quiet', {}, 'Read the code at this place first. WaySafe can be wrong.'), note, h('div.row', {}, next.map(([s, text, look]) => move(s, text, look)), move(null, 'Only save the note'))),
       h('section.card.stack', {}, h('h2', {}, 'Is it public already?'), h('p.quiet', {}, 'Optional. Asks GitHub for the published flaws of the project. Only its name is sent, not the finding.'), like, h('div.row', {}, project, button('Ask GitHub', {}, async () => { await ask(`log/${id}/compare`, { repository: project.value }); await again() }))),
       h('section.card.stack', {}, h('h2', {}, 'History'), h('ul', {}, h('li', {}, date(e.foundAt), ': found'), e.notes.map(n => h('li.name', {}, date(n.at), ': ', n.text)), e.seenAt !== e.foundAt && h('li', {}, date(e.seenAt), ': found again'))),

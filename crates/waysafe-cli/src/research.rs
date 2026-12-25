@@ -1,5 +1,8 @@
+use std::fs;
 use std::time::Duration;
 
+use waysafe_core::documents::{Document, open};
+use waysafe_core::types::Finding;
 use waysafe_core::{Error, Result, known};
 use waysafe_runtime::model::endpoint::{
     Endpoint, EndpointOptions, ProviderName, Reasoning, process_environment,
@@ -11,6 +14,7 @@ use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, ReviewOpti
 use crate::scan::{SourceArgs, positive};
 
 #[derive(clap::Args)]
+#[command(group = clap::ArgGroup::new("what").args(["review", "recheck"]))]
 pub struct Args {
     #[command(flatten)]
     source: SourceArgs,
@@ -39,8 +43,15 @@ pub struct Args {
     #[arg(long, conflicts_with_all = ["review", "cwe"])]
     audit: bool,
     /// Kinds of weakness to review for, as CWE numbers. All kinds without it
-    #[arg(long, value_name = "list", value_delimiter = ',', value_parser = crate::map::cwe, requires = "review")]
+    #[arg(long, value_name = "list", value_delimiter = ',', value_parser = crate::map::cwe, requires = "what")]
     cwe: Vec<u32>,
+    /// A second opinion: this model judges the findings of an earlier report, without a new
+    /// review. Whose quotes are not in the code any more are rejected
+    #[arg(long, value_name = "report", conflicts_with_all = ["audit", "judge", "judge_model", "judge_provider", "judge_base_url"])]
+    recheck: Option<String>,
+    /// Only this finding of --recheck. Can be repeated
+    #[arg(long, value_name = "id", requires = "recheck")]
+    finding: Vec<String>,
     /// Look for flaws that nobody has reported yet: two questions for each file instead of
     /// one, with what the project has fixed before as a hint, and more findings are judged
     #[arg(long, requires = "review")]
@@ -117,6 +128,21 @@ fn given(text: Option<String>) -> Option<String> {
     text.filter(|t| !t.is_empty())
 }
 
+/// What a reviewer has submitted, as it was before anybody checked it.
+fn submitted(path: &str, ids: &[String]) -> Result<Vec<Finding>> {
+    let refused = |e: String| Error::new(format!("Cannot read the report {path}: {e}"));
+    let text = fs::read_to_string(path).map_err(|e| refused(e.to_string()))?;
+    let Document::Report(report) = open(&text).map_err(|e| refused(e.to_string()))?.document else {
+        return Err(refused("it is not a report of this version".to_owned()));
+    };
+    let mut all: Vec<Finding> = report.agents.into_iter().flat_map(|agent| agent.findings).collect();
+    if let Some(id) = ids.iter().find(|id| all.iter().all(|f| f.id != **id)) {
+        return Err(refused(format!("it has no finding {id}")));
+    }
+    all.retain(|f| ids.is_empty() || ids.contains(&f.id));
+    if all.is_empty() { Err(refused("it has no findings".to_owned())) } else { Ok(all) }
+}
+
 /// What a review looks for, in words.
 fn weakness(cwes: &[u32], prompt: Option<&str>) -> String {
     let mut out = if cwes.is_empty() {
@@ -142,19 +168,21 @@ pub async fn run(args: Args) -> Result<()> {
     scan.redact_tool_outputs = args.redact_transcript;
 
     let known_flaws = args.earlier_flaws.as_deref().map(known::read).transpose()?.unwrap_or_default();
-    let is_judged = args.judge || judge_model.is_some() || judge_provider.is_some();
+    let earlier = args.recheck.as_deref().map(|path| submitted(path, &args.finding)).transpose()?;
+    let is_recheck = earlier.is_some();
+    let is_judged = args.judge || judge_model.is_some() || judge_provider.is_some() || is_recheck;
     // The judge's address needs saying only if it may be another one.
     let has_own_judge = is_judged && (judge_provider.is_some() || judge_base_url.is_some());
     let mut options = ResearchOptions {
         wrap_up: Some(waysafe_runtime::research::WRAP_UP),
         map: None,
-        review: args.review.or(args.audit.then_some(1)).map(|files| ReviewOptions {
+        review: args.review.or((args.audit || is_recheck).then_some(1)).map(|files| ReviewOptions {
             audit: args.audit,
             files: files.max(1),
             large: args.large,
             weakness: weakness(&args.cwe, args.prompt.as_deref()),
             cwes: args.cwe.clone(),
-            earlier: None,
+            earlier,
             hunt: args.hunt,
             known_flaws: known_flaws.clone(),
         }),

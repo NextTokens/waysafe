@@ -21,7 +21,7 @@ use waysafe_core::report::REDTEAM_VALIDATOR_ID;
 use waysafe_core::types::*;
 
 use crate::model::agent_loop::Conversation;
-use crate::model::verifier::{Decision, read_decision};
+use crate::model::verifier::{Decision, NO_DECISION, read_decision};
 use crate::model::{Pending, Provider, Request, text_block};
 use crate::ranking::classes::CLASSES;
 use crate::ranking::map;
@@ -337,16 +337,16 @@ impl Reviewer<'_> {
         let unclear = |why: String| Decision { verdict: Verdict::Inconclusive, rationale: why };
         let project = self.project;
         let Some((file, question)) = claim(project, self.weakness, finding) else {
-            return (talk, unclear("The place of this finding is not in the reviewed code.".to_owned()));
+            return (talk, unclear(NO_PLACE.to_owned()));
         };
         let answer = match self.ask(&mut talk, &question).await {
             Ok(answer) => answer,
             Err(e) => {
                 talk.error = Some(e.clone());
-                return (talk, unclear(format!("The check failed: {e}")));
+                return (talk, unclear(format!("{CHECK_FAILED} {e}")));
             }
         };
-        let declined = || unclear("The model declined to check this finding.".to_owned());
+        let declined = || unclear(DECLINED.to_owned());
         if talk.stop_reason.starts_with("refused") {
             return (talk, declined());
         }
@@ -366,6 +366,17 @@ impl Reviewer<'_> {
             }
         }
     }
+}
+
+const NO_PLACE: &str = "The place of this finding is not in the reviewed code.";
+const CHECK_FAILED: &str = "The check failed:";
+/// Why there is no verdict if the judge did not want to give one.
+pub const DECLINED: &str = "The model declined to check this finding.";
+
+/// Whether a judge has given an opinion, by the reason of its verdict. An unclear verdict can
+/// also mean that it was not reached, declined, or wrote something else.
+pub fn is_opinion(reason: &str) -> bool {
+    ![NO_PLACE, CHECK_FAILED, DECLINED, NO_DECISION].iter().any(|start| reason.starts_with(start))
 }
 
 /// The question with which one finding is checked, and the file it is about. None if the

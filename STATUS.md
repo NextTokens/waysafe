@@ -1,6 +1,6 @@
 # Status
 
-December 2026, version 0.4.1.
+December 2026, version 0.4.2.
 
 **Works:** the control page (`waysafe ui`), scan without a model, map, research with a model (long conversation, file by file with `--review`, whole project with `--audit`), judge, cases and reproduction in Docker, reports as JSON, Markdown and SARIF, the hosted service, and the benchmarks.
 

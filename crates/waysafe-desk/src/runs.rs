@@ -23,8 +23,9 @@ use waysafe_runtime::advisories;
 use waysafe_runtime::model::endpoint::{ProviderName, WORKSPACE};
 use waysafe_runtime::model::saved::Saved;
 use waysafe_runtime::research::JUDGE_KEY;
+use waysafe_runtime::review::{DECLINED, is_opinion};
 
-use crate::log::{Log, Origin};
+use crate::log::{Log, Opinion, Origin};
 use crate::results;
 use crate::settings::{Connection, Settings, replace};
 
@@ -252,7 +253,9 @@ impl Runs {
                 });
                 let (status, note) = match all.work(&id).await {
                     // Also what a review has found before it reached its limit.
-                    Ok((status, note)) => (status, note.or(all.follow_up(&id).err().map(|e| e.to_string()))),
+                    Ok((status, note)) => {
+                        (status, note.or(all.follow_up(&id).unwrap_or_else(|e| Some(e.to_string()))))
+                    }
                     Err(e) => (Status::Failed, Some(e.to_string())),
                 };
                 all.change(&id, |run| {
@@ -267,13 +270,50 @@ impl Runs {
     }
 
     /// Puts what a review found into the log: the main findings, and what the judge
-    /// confirmed. The owner can add others.
-    fn follow_up(&self, id: &str) -> Result<()> {
+    /// confirmed. The owner can add others. A second opinion goes to the findings it is about.
+    /// Says so if some of them have not got one.
+    fn follow_up(&self, id: &str) -> Result<Option<String>> {
         let run = self.get(id)?;
         if run.kind != Kind::Review {
-            return Ok(());
+            return Ok(None);
         }
         let report = results::report(&self.output(id))?;
+        if let Some(entries) = run.choices["opinionFor"].as_object() {
+            let text = |value: &Value| value.as_str().unwrap_or_default().to_owned();
+            let (mut declined, mut unanswered) = (0, 0);
+            for finding in report["findings"].as_array().into_iter().flatten() {
+                let Some(entry) = finding["id"].as_str().and_then(|id| entries.get(id)?.as_str()) else {
+                    continue;
+                };
+                let (verdict, why) = if finding["status"] == "rejected" {
+                    ("gone".to_owned(), "The quoted code is not at this place any more.".to_owned())
+                } else {
+                    (text(&finding["judge"]["verdict"]), text(&finding["judge"]["why"]))
+                };
+                // An earlier opinion of the same model stays.
+                if why.starts_with(DECLINED) {
+                    declined += 1;
+                    continue;
+                }
+                if verdict.is_empty() || !is_opinion(&why) {
+                    unanswered += 1;
+                    continue;
+                }
+                let (at, model) = (now_iso(), text(&run.choices["model"]));
+                self.log.add_opinion(entry, Opinion { at, model, verdict, why, run: run.id.clone() })?;
+            }
+            let all = entries.len();
+            let notes = [
+                (declined, "The AI declined to judge", "Ask another one about them."),
+                (unanswered, "There was no readable answer about", "Ask again about them."),
+            ];
+            let notes: Vec<String> = notes
+                .iter()
+                .filter(|(n, ..)| *n > 0)
+                .map(|(n, what, then)| format!("{what} {n} of {all} findings. {then}"))
+                .collect();
+            return Ok((!notes.is_empty()).then(|| notes.join(" ")));
+        }
         let origin = self.origin(&run, &report);
         let findings = report["findings"].as_array().into_iter().flatten();
         for finding in findings.filter(|f| f["status"] != "rejected") {
@@ -281,7 +321,7 @@ impl Runs {
                 self.log.add(&origin, finding)?;
             }
         }
-        Ok(())
+        Ok(None)
     }
 
     pub fn origin(&self, run: &Run, report: &Value) -> Origin {

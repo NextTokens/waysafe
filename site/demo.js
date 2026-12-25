@@ -22,7 +22,7 @@
 
   function start(demo, kind, body) {
     if (body.folder.replace(/\/$/, '') !== FOLDER) refuse(`The demo has only one project: ${FOLDER}`)
-    const like = Object.values(demo.runs).find(run => run.kind === kind)
+    const like = Object.values(demo.runs).find(run => run.kind === kind && !run.choices.opinionFor)
     const run = { ...copy(like), id: 'demo-' + Date.now(), status: 'running', createdAt: now(), startedAt: now(), endedAt: null, numbers: null, report: null, like: like.id }
     if (kind === 'review') Object.assign(run, { reviewer: body.reviewer, judge: body.judge, choices: { ...run.choices, files: body.files, large: body.large, hunt: body.hunt } })
     demo.runs[run.id] = run
@@ -47,7 +47,7 @@
 
   // --- the answers -----------------------------------------------------------------------------
 
-  const short = entry => ({ id: entry.id, project: entry.project, repository: entry.repository, run: entry.run, state: entry.state, foundAt: entry.foundAt, title: entry.finding.title, severity: entry.finding.severity, file: entry.finding.file, line: entry.finding.line })
+  const short = entry => ({ id: entry.id, project: entry.project, repository: entry.repository, run: entry.run, state: entry.state, foundAt: entry.foundAt, title: entry.finding.title, severity: entry.finding.severity, file: entry.finding.file, line: entry.finding.line, judge: entry.finding.judge?.verdict, opinions: entry.opinions.map(({ model, verdict }) => ({ model, verdict })) })
 
   const WAYS = [
     [/^state$/, demo => { follow(demo); return demo.state }],
@@ -71,7 +71,7 @@
     [/^runs\/([^/]+)$/, (demo, _, id) => { follow(demo); return demo.runs[id] ?? refuse('There is no such run.') }],
     [/^log\/add$/, (demo, body) => {
       const run = demo.runs[body.run], finding = run.report.findings.find(f => f.id === body.finding)
-      const entry = { id: 'demo-' + Date.now(), project: run.title, repository: null, commit: null, run: run.id, state: 'open', foundAt: now(), seenAt: now(), finding, notes: [], known: null }
+      const entry = { id: 'demo-' + Date.now(), project: run.title, repository: null, commit: null, run: run.id, state: 'open', foundAt: now(), seenAt: now(), finding, notes: [], known: null, opinions: [] }
       entry.seenAt = entry.foundAt
       demo.entries[entry.id] = entry
       demo.state.log.unshift(short(entry))
@@ -85,6 +85,7 @@
       Object.assign(demo.state.log.find(e => e.id === id), short(entry))
       return {}
     }],
+    [/^log\/opinion$/, () => refuse('The real program sends the finding to the AI that you choose. In the demo the findings in the log have a second opinion already.')],
     [/^log\/[^/]+\/compare$/, () => refuse('The real program asks GitHub here. This shop is invented, so there is nothing to ask.')],
     [/^log\/([^/]+)$/, (demo, _, id) => demo.entries[id] ?? refuse('There is no such finding.')],
   ]

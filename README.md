@@ -75,6 +75,12 @@ For a project with hundreds or thousands of code files, add `--large`. The model
 waysafe research /path/to/source --provider anthropic --model <model> --review 200 --large --hunt --judge
 ```
 
+For a second opinion, `--recheck report.json` lets another model judge what an earlier run has found, without a new review and without the verdict of the first judge. `--finding <id>` takes only some of them. A finding whose code has changed since is rejected without asking.
+
+```bash
+waysafe research /path/to/source --provider openai --model <another model> --recheck reports/<run>.json
+```
+
 Without `--review`, the model can list, read and search files, run the scanners, and submit findings. It cannot change files, run commands, or decide a finding's status. `--judge` lets a second model try to refute each finding; its opinion is advice. `--redact-transcript` keeps source out of the saved transcript.
 
 ## Cases and reproduction
