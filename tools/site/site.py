@@ -66,7 +66,7 @@ FLAWS = [
 ]
 # What the owner of the demo has done with them: state and note, one after the other.
 FOLLOWED = {
-    0: [("real", "Opened /invoice?file=../../../etc/hostname on my test server and got the name of the server."), ("proven", ""), ("reported", "Sent to the shop in private.")],
+    0: [("real", "Opened /invoice?file=../../../etc/hostname on my test server and got the name of the server."), ("reported", "Sent to the shop in private.")],
     1: [("real", "Tried it with two test customers. The address of the other one is on the page.")],
 }
 # The browser refuses to connect the demo with any other address.

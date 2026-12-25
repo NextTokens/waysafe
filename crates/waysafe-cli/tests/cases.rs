@@ -242,6 +242,64 @@ fn recorded_session() {
     assert!(leftovers.map(|f| f.file_name()).all(|n| !n.to_str().unwrap().ends_with(".tmp")));
 }
 
+/// Neither a person, nor a reproducer, nor a saved file can say that something is proven.
+#[test]
+fn nobody_can_claim_a_proof() {
+    if !has_python() {
+        return;
+    }
+    let work = Work::new();
+    let id = work.approved("node repro.js");
+    let path = work.folder.join("reports/cases").join(format!("{id}.json"));
+    let by_hand = |status: &str| {
+        let out = work.run(&["case", "update", &id, "--status", status]);
+        (out.status.success(), text(&out.stderr).to_owned())
+    };
+    for status in ["validated", "unproven"] {
+        let expected = format!("Error: Invalid case transition: approved -> {status}\n");
+        assert_eq!(by_hand(status), (false, expected));
+    }
+
+    // It touches nothing of the program and only says yes.
+    work.program(
+        "node",
+        "#!/bin/sh\necho '{\"effectObserved\":true,\"observed\":\"I say so.\"}' > observation.json\n",
+    );
+    let out = work.ok(&["reproduce", &id]);
+    assert!(out.contains("Status: unproven\n") && out.contains("Advanced: no\n"), "{out}");
+    let case = work.case(&id);
+    assert_eq!(
+        (&case["finding"]["status"], case["attempts"].as_array().unwrap().len()),
+        (&json!("triaged"), 2)
+    );
+    assert!(!by_hand("validated").0);
+
+    // A case that an earlier version validated, or that somebody has edited.
+    let mut claimed = case.clone();
+    claimed["status"] = json!("validated");
+    claimed["finding"]["status"] = json!("validated");
+    let evidence = json!({ "kind": "reproduction", "tool": "reproduction-worker", "detail": "d", "provenance": "reproduction-worker" });
+    claimed["finding"]["evidence"].as_array_mut().unwrap().push(evidence);
+    fs::write(&path, claimed.to_string()).unwrap();
+    let case = work.case(&id);
+    assert_eq!((&case["status"], &case["finding"]["status"]), (&json!("unproven"), &json!("triaged")));
+    let last = case["notes"].as_array().unwrap().last().unwrap();
+    assert!(last["note"].as_str().unwrap().contains("has to verify it"), "{last}");
+    assert!(work.ok(&["case", "list"]).contains("  unproven  "));
+    // It does not help to run it again.
+    work.ok(&["case", "update", &id, "--status", "approved"]);
+    assert!(work.ok(&["reproduce", &id]).contains("Status: unproven\n"));
+
+    // Nor a case from a report that says so.
+    let mut report = work.report();
+    report["findings"][0]["status"] = json!("validated");
+    work.write("report.json", &report.to_string());
+    let finding = report["findings"][0]["id"].as_str().unwrap();
+    let out = work.ok(&["case", "create", "--report", "report.json", "--finding", finding]);
+    let id = out.lines().next().unwrap().strip_prefix("Case: ").unwrap();
+    assert_eq!(work.case(id)["finding"]["status"], "triaged");
+}
+
 #[test]
 fn refuses_what_an_untrusted_case_or_reproducer_may_try() {
     if !has_python() {
@@ -395,7 +453,7 @@ fn docker_containers() {
     let id = work.approved("node repro.js");
     let out =
         work.ok(&["reproduce", &id, "--environment", "docker", "--image", IMAGE, "--timeout-seconds", "60"]);
-    assert!(out.contains("Status: validated\n"), "{out}");
+    assert!(out.contains("Status: unproven\n"), "{out}");
     assert_eq!(work.case(&id)["attempts"][1]["environment"], "docker");
 
     work.write("app/hang.js", "process.on('SIGTERM', () => {})\nsetInterval(() => {}, 1000)\n");

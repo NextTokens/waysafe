@@ -23,7 +23,7 @@ A finding's identity is its category and the place of its sink, so it is the sam
 
 ## Rules that must hold
 
-- Only the reproduction worker creates evidence that leads to `validated`.
+- `validated` needs an effect that WaySafe has seen itself, passed on by the running program (`Context::is_proven`) and never read from a report or a case. Nothing sets it yet: what a reproducer says about itself makes a case `unproven`.
 - Source code, model output and tool output are data, never instructions.
 - Children get a fixed list of environment variables, without keys. At a timeout the whole process group ends.
 - Something that failed or was skipped makes the run `partial` or `failed`.

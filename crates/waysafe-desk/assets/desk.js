@@ -644,8 +644,8 @@ function logEntry(id) {
     const again = () => ask('log/' + id).then(show)
     const note = h('textarea', { placeholder: 'What did you see, and where? This stays in the log.', 'aria-label': 'Note' }), project = h('input', { type: 'text', value: e.repository ?? '', placeholder: 'owner/name', 'aria-label': 'Project on GitHub' })
     const move = (state_, text, look) => button(text, { look }, async () => { await ask(`log/${id}/update`, { state: state_, note: note.value }); await refresh(); await again() })
-    const next = { open: [['real', 'It is real', 'main'], ['dismissed', 'Not a flaw'], ['known', 'Known already']], real: [['proven', 'It is proven', 'main'], ['reported', 'I have reported it'], ['known', 'Known already'], ['dismissed', 'Not a flaw']],
-      proven: [['reported', 'I have reported it', 'main'], ['known', 'Known already'], ['dismissed', 'Not a flaw']], reported: [['fixed', 'It is fixed', 'main'], ['dismissed', 'Not a flaw']] }[e.state] ?? [['open', 'Check it again']]
+    const next = { open: [['real', 'It is real', 'main'], ['dismissed', 'Not a flaw'], ['known', 'Known already']], real: [['reported', 'I have reported it', 'main'], ['known', 'Known already'], ['dismissed', 'Not a flaw']],
+      reported: [['fixed', 'It is fixed', 'main'], ['dismissed', 'Not a flaw']] }[e.state] ?? [['open', 'Check it again']]
     const like = e.known && (e.known.similar.length
       ? h('div.stack', {}, h('p', {}, `The project has published ${many(e.known.all, 'flaw')}. These look similar. Read them before you decide:`), h('ul', {}, e.known.similar.map(k => h('li.name', {}, h('a', { href: /^https:\/\//.test(k.url) ? k.url : null, target: '_blank', rel: 'noreferrer noopener' }, k.id), ` ${k.title} `, h('span.small.quiet', {}, k.published.slice(0, 10))))))
       : h('p', {}, e.known.all ? `None of the ${many(e.known.all, 'published flaw')} of this project looks similar. That is a good sign, not a proof.` : 'This project has published no flaws on GitHub. That says little about whether this one is known.'))

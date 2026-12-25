@@ -82,6 +82,8 @@ names!(CaseStatus {
     Approved = "approved",
     Rejected = "rejected",
     Failed = "failed",
+    // The reproducer says that it worked, and nothing else has seen it.
+    Unproven = "unproven",
     Validated = "validated",
     Closed = "closed",
 });

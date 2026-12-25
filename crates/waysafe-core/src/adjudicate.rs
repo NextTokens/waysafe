@@ -35,6 +35,9 @@ pub struct Context<'a> {
     /// Scanner findings that can confirm a submitted source-to-sink connection.
     pub corroborating: &'a [Finding],
     pub known_findings_path: Option<&'a str>,
+    /// WaySafe itself has just seen the effect of these findings. It is never read from a
+    /// file: whatever a report or a case says about its own proof can be written by anybody.
+    pub is_proven: bool,
 }
 
 /// Fails only when a finding arrives in a state from which its verdict is not reachable.
@@ -55,7 +58,7 @@ pub fn adjudicate(
     let findings = findings
         .into_iter()
         .map(|f| {
-            let judged = judge(f, cache.as_mut(), context.corroborating, &mut summary)?;
+            let judged = judge(f, cache.as_mut(), context, &mut summary)?;
             apply_baseline(judged, &known)
         })
         .collect::<Result<_, _>>()?;
@@ -118,7 +121,7 @@ impl Decision {
 fn judge(
     finding: Finding,
     cache: Option<&mut SnapshotCache>,
-    corroborating: &[Finding],
+    context: &Context,
     summary: &mut ValidationSummary,
 ) -> Result<Finding, InvalidTransition> {
     let has = |kind: EvidenceKind| finding.evidence.iter().any(|e| e.kind == kind);
@@ -126,15 +129,16 @@ fn judge(
         let decision = Decision::reject("No dangerous sink or data-flow evidence was supplied.");
         return record(finding, decision, None);
     }
-    // Only a reproduction worker's own evidence counts. A model can claim a reproduction
-    // but cannot set where the evidence came from.
-    let reproduced = finding.evidence.iter().any(|e| {
+    // Only a reproduction worker's own evidence counts, and only while it runs. A model can
+    // claim a reproduction, and a file can claim to come from the worker.
+    let is_from_worker = |e: &Evidence| {
         e.kind == EvidenceKind::Reproduction && e.provenance == Some(Provenance::ReproductionWorker)
-    });
+    };
+    let reproduced = context.is_proven && finding.evidence.iter().any(is_from_worker);
 
     let has_manifest = cache.is_some();
     let (checks, unverified) = cache.map_or_else(Default::default, |c| verify(&finding, c, summary));
-    let mut decision = decide(&finding, &checks, has_manifest, unverified, corroborating);
+    let mut decision = decide(&finding, &checks, has_manifest, unverified, context.corroborating);
     match decision.status {
         FindingStatus::Rejected
             if checks.unknown_paths + checks.line_mismatches + checks.snippet_mismatches > 0 =>

@@ -57,6 +57,8 @@ pub fn create(
     if finding.status == FindingStatus::Rejected {
         return Err(Error::new("Rejected findings cannot enter the review queue."));
     }
+    let mut finding = finding.clone();
+    finding.withdraw_proof();
     let now = time::now_iso();
     let short_time = now[..19].replace([':', '.'], "-");
     let case = ResearchCase {
@@ -124,7 +126,10 @@ pub fn load(output_dir: &str, id: &str) -> Result<ResearchCase> {
     let path = file(output_dir, id)?;
     let opened = fs::read_to_string(path).ok().and_then(|text| open(&text).ok());
     match opened.map(|o| o.document) {
-        Some(Document::Case(case)) => Ok(*case),
+        Some(Document::Case(mut case)) => {
+            case.withdraw_proof();
+            Ok(*case)
+        }
         _ => Err(Error::new(format!("Case not found or unreadable: {id}"))),
     }
 }
@@ -146,15 +151,30 @@ impl ResearchCase {
         self.notes.push(CaseNote { at, actor: actor.to_owned(), note, extra: Extra::new() });
     }
 
-    /// An analyst approves or rejects. Only a reproduction can validate.
+    /// A saved case can say anything about itself, and until version 0.4.2 its reproducer's
+    /// own word was enough. So it is no proof, whatever it says.
+    fn withdraw_proof(&mut self) {
+        let was_validated = self.status == CaseStatus::Validated;
+        if was_validated {
+            self.status = CaseStatus::Unproven;
+        }
+        if self.finding.withdraw_proof() || was_validated {
+            let note = "This was called validated without an effect that WaySafe has seen itself. It is unproven: a person has to verify it.";
+            self.add_note("waysafe", note.to_owned());
+        }
+    }
+
+    /// What an analyst can do. Nobody can say by hand that a case is validated or that its
+    /// reproducer worked.
     pub fn transition(&mut self, to: CaseStatus, note: Option<String>) -> Result<()> {
         use CaseStatus::*;
         let from = self.status;
         let allowed: &[CaseStatus] = match from {
             Queued => &[Approved, Rejected],
-            Approved => &[Validated, Failed, Rejected],
+            Approved => &[Failed, Rejected],
             Rejected => &[Queued],
             Failed => &[Approved, Rejected, Closed],
+            Unproven => &[Approved, Rejected, Closed],
             Validated => &[Closed],
             Closed => &[],
         };

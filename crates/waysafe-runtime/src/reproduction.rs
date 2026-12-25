@@ -1,5 +1,5 @@
 //! Runs an approved reproducer twice, each time in a fresh copy of the files as they were
-//! scanned. Only this can turn a finding into a validated one.
+//! scanned. What the reproducer says about itself is kept, but it proves nothing.
 
 use std::fs;
 use std::path::Path;
@@ -14,7 +14,7 @@ use waysafe_core::manifest::sha256;
 use waysafe_core::paths::{check_boundary, safe_child};
 use waysafe_core::types::*;
 use waysafe_core::util::text::{decode_utf8, trim_space, utf16_prefix, utf16_slice};
-use waysafe_core::util::{number, time};
+use waysafe_core::util::time;
 use waysafe_core::{Error, Result};
 
 use crate::pipeline::blocking;
@@ -89,37 +89,28 @@ pub async fn reproduce(
         return Ok(Reproduction { case, advanced: false, reason });
     }
 
-    let mut finding = case.finding.clone();
-    finding.evidence.push(evidence(&finding, &reproducer, &attempts));
-    let manifest = case.manifest.clone();
+    let (finding, manifest) = (case.finding.clone(), case.manifest.clone());
     let checked = blocking(move || {
         let context = Context { manifest: Some(&manifest), ..Context::default() };
         adjudicate(vec![finding], &context).map_err(|e| Error::new(e.to_string()))
     });
     let (mut findings, _) = checked.await?;
-    let finding = findings.pop().ok_or_else(|| Error::new("The adjudicator returned no finding."))?;
-    let advanced = finding.status == FindingStatus::Validated;
-    let last = finding.validation.last();
-    let reason = if advanced {
-        let confidence = last.and_then(|v| v.verifier_confidence).unwrap_or(0.0);
-        format!(
-            "Reproduced and independently validated; finding advanced to validated (verifier confidence {}).",
-            number::to_fixed(confidence, 2)
-        )
-    } else {
-        let rationale = last.map_or("no rationale", |v| v.rationale.as_str());
-        format!("The adjudicator did not validate the finding ({rationale}).")
-    };
-    case.status = if advanced { CaseStatus::Validated } else { CaseStatus::Failed };
-    case.finding = finding;
+    case.finding = findings.pop().ok_or_else(|| Error::new("The adjudicator returned no finding."))?;
     case.attempts.extend(attempts);
-    case.add_note(
-        ACTOR,
-        format!(
-            "Reproduced in two fresh {environment} environments with independently validated observations."
-        ),
+    let status = case.finding.status;
+    if status == FindingStatus::Rejected {
+        case.status = CaseStatus::Failed;
+        let rationale = case.finding.validation.last().map_or("no rationale", |v| v.rationale.as_str());
+        let reason = format!("The adjudicator did not validate the finding ({rationale}).");
+        return Ok(Reproduction { case, advanced: false, reason });
+    }
+    // The reproducer has written this itself, so it is a claim and no proof.
+    let reason = format!(
+        "The reproducer reported the expected effect in two fresh {environment} environments, but only in its own words: WaySafe has not seen the effect itself. The finding remains {status}, and a person has to verify it."
     );
-    Ok(Reproduction { case, advanced, reason })
+    case.status = CaseStatus::Unproven;
+    case.add_note(ACTOR, reason.clone());
+    Ok(Reproduction { case, advanced: false, reason })
 }
 
 /// Copies every pinned file, but only if it is still the one that was scanned.
@@ -352,31 +343,4 @@ fn failure(attempt: &ReproductionAttempt) -> Option<String> {
     }
     let is_seen = attempt.observation.as_ref().is_some_and(|o| o.effect_observed);
     (!is_seen).then(|| "observation states the effect was not observed".to_owned())
-}
-
-/// The only evidence that can validate a finding. It is made here and nowhere else.
-fn evidence(finding: &Finding, reproducer: &ReproducerSpec, attempts: &[ReproductionAttempt]) -> Evidence {
-    let sink = finding.evidence.iter().find(|e| e.kind == EvidenceKind::Sink && e.has_file());
-    let (primary, replay) = (&attempts[0], &attempts[1]);
-    let observed = primary.observation.as_ref().map_or("", |o| o.observed.as_str());
-    let command = format!("{} {}", reproducer.command, reproducer.args.join(" "));
-    let command = if reproducer.args.is_empty() { &reproducer.command } else { &command };
-    let place = &primary.environment;
-    Evidence {
-        kind: EvidenceKind::Reproduction,
-        tool: ACTOR.to_owned(),
-        detail: format!(
-            "Minimal reproducer \"{command}\" demonstrated the expected effect twice in fresh {place} environments, each time exiting 0 and writing a harness-validated observation asserting the effect. Observed (primary attempt): \"{}\". Expected effect: {}. Primary at {}, replay at {}.",
-            utf16_prefix(observed, 500),
-            reproducer.expected_effect,
-            primary.at,
-            replay.at
-        ),
-        provenance: Some(Provenance::ReproductionWorker),
-        file: sink.and_then(|e| e.file.clone()),
-        line: sink.and_then(|e| e.line),
-        snippet: sink.and_then(|e| e.snippet.clone()).filter(|s| !s.is_empty()),
-        layout: EvidenceLayout::Submitted,
-        extra: Extra::new(),
-    }
 }

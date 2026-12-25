@@ -428,6 +428,10 @@ async fn a_hunt_fills_the_log() {
     page.tell(&format!("/api/log/{entry}/update"), json!({ "state": "real", "note": "Read." }))
         .await
         .unwrap();
+    // The page has no button for it, and the address behind it refuses it too.
+    let refused =
+        page.tell(&format!("/api/log/{entry}/update"), json!({ "state": "proven", "note": "" })).await;
+    assert!(refused.unwrap_err().contains("Nobody can say by hand"));
     page.tell(&format!("/api/log/{entry}/compare"), json!({ "repository": "o/p" })).await.unwrap();
     let shown = page.ask(&format!("/api/log/{entry}")).await;
     assert_eq!((&shown["state"], &shown["known"]["similar"][0]["id"]), (&json!("real"), &json!("GHSA-1")));

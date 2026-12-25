@@ -51,7 +51,10 @@ fn finding(evidence: Value) -> Finding {
 fn every_kind_provenance_and_snapshot_state() {
     let g = stored("adjudication/matrix.json");
     let work = Work::new("matrix", &g["files"]);
-    let context = Context { manifest: Some(&work.manifest), ..Default::default() };
+    // The stored decisions are those for an effect that WaySafe has just seen itself.
+    let context = Context { manifest: Some(&work.manifest), is_proven: true, ..Default::default() };
+    let claimed = Context { manifest: Some(&work.manifest), ..Default::default() };
+    let mut without_proof = 0;
     assert_eq!(list(&g["rows"]).len(), 1080);
     for row in list(&g["rows"]) {
         let (kind, provenance, state) = (&row[0], &row[1], row[2].as_str().unwrap());
@@ -65,6 +68,10 @@ fn every_kind_provenance_and_snapshot_state() {
             "with source" => json!([item, g["source"]]),
             _ => json!([item, g["sink"]]),
         };
+        // The same evidence out of a file is a claim: it never makes a finding validated.
+        let (said, _) = adjudicate(vec![finding(evidence.clone())], &claimed).unwrap();
+        assert!(!matches!(said[0].status.as_str(), "reproduced" | "validated"), "{row}");
+        without_proof += usize::from(row[4] == "validated");
         let (out, summary) = adjudicate(vec![finding(evidence)], &context).unwrap();
         let last = json!(out[0].validation.last().unwrap());
         let checks = last["checks"].as_object().map(|c| c.values().cloned().collect::<Vec<_>>());
@@ -82,6 +89,7 @@ fn every_kind_provenance_and_snapshot_state() {
         ]);
         assert_eq!(got, *row);
     }
+    assert!(without_proof > 0);
 }
 
 fn summary_json(s: &ValidationSummary) -> Value {
@@ -130,6 +138,7 @@ fn decisions() {
             manifest: (case["options"]["withManifest"] != false).then_some(&work.manifest),
             corroborating: &corroborating,
             known_findings_path: name.starts_with("known").then_some(path.to_str().unwrap()),
+            is_proven: true,
         };
         let (out, summary) = match adjudicate(findings, &context) {
             Ok(done) => done,

@@ -1235,7 +1235,7 @@
    "30"
   ],
   "code": 0,
-  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-06037d36<random>\nStatus: validated\nFinding: fe85cb56131c38e9 -> validated\nAdvanced: yes\nReproduced and independently validated; finding advanced to validated (verifier confidence 0.90).\nAttempts: 2\n",
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-06037d36<random>\nStatus: unproven\nFinding: fe85cb56131c38e9 -> triaged\nAdvanced: no\nThe reproducer reported the expected effect in two fresh local-sandbox environments, but only in its own words: WaySafe has not seen the effect itself. The finding remains triaged, and a person has to verify it.\nAttempts: 2\n",
   "stderr": ""
  },
  {
@@ -1258,7 +1258,7 @@
     "agent": "javascript-ast-taint-hunter"
    },
    "target": "<root:work>/cases/app",
-   "status": "validated",
+   "status": "unproven",
    "hypothesis": "Potential attacker-controlled filesystem path: An attacker may escape an intended root and read or overwrite arbitrary files.",
    "finding": {
     "id": "fe85cb56131c38e9",
@@ -1267,7 +1267,7 @@
     "cwe": "CWE-22",
     "severity": "high",
     "confidence": 0.86,
-    "status": "validated",
+    "status": "triaged",
     "description": "Attacker-controlled data reaches a filesystem path operation.",
     "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
     "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
@@ -1298,15 +1298,6 @@
       "line": 7,
       "snippet": "fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))",
       "detail": "Dangerous sink: fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))"
-     },
-     {
-      "kind": "reproduction",
-      "tool": "reproduction-worker",
-      "detail": "Minimal reproducer \"node repro.js\" demonstrated the expected effect twice in fresh local-sandbox environments, each time exiting 0 and writing a harness-validated observation asserting the effect. Observed (primary attempt): \"the effect ok\". Expected effect: effect shown. Primary at <time>, replay at <time>.",
-      "provenance": "reproduction-worker",
-      "file": "repro.js",
-      "line": 7,
-      "snippet": "fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))"
      }
     ],
     "validation": [
@@ -1328,12 +1319,12 @@
      {
       "validator": "independent-evidence-adjudicator",
       "verdict": "confirmed",
-      "rationale": "Verified 4 cited path(s), 4 line(s), and 3 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
       "verifierConfidence": 0.9,
       "checks": {
-       "pathsChecked": 4,
-       "locationsChecked": 4,
-       "snippetsChecked": 3,
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
        "unknownPaths": 0,
        "lineMismatches": 0,
        "snippetMismatches": 0,
@@ -1483,7 +1474,7 @@
     {
      "at": "<time>",
      "actor": "reproduction-worker",
-     "note": "Reproduced in two fresh local-sandbox environments with independently validated observations."
+     "note": "The reproducer reported the expected effect in two fresh local-sandbox environments, but only in its own words: WaySafe has not seen the effect itself. The finding remains triaged, and a person has to verify it."
     }
    ]
   }
@@ -1495,7 +1486,7 @@
   ],
   "code": 1,
   "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\n",
-  "thrown": "Only approved cases can be reproduced (current status: validated)."
+  "thrown": "Only approved cases can be reproduced (current status: unproven)."
  },
  {
   "args": [

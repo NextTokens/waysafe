@@ -4,7 +4,7 @@
 
 WaySafe looks for vulnerabilities in source code that you are allowed to analyse, and reports only what it can back with evidence. It is one program, written in Rust.
 
-A finding is a **candidate** until its evidence was checked: every file, line and snippet it cites must match a SHA-256 snapshot taken at the start. Nothing is called validated before a reproducer has shown the effect twice, and nothing is called a zero-day by a scanner or a model.
+A finding is a **candidate** until its evidence was checked: every file, line and snippet it cites must match a SHA-256 snapshot taken at the start. Nothing is called validated on the word of a person, a model or a reproducer, and nothing is called a zero-day by a scanner or a model.
 
 ## Install
 
@@ -91,7 +91,7 @@ waysafe case update <case> --status approved --reproducer-command "node repro.js
 waysafe reproduce <case> --environment docker --image node:22-slim
 ```
 
-The reproducer runs twice, each time in a new copy of the snapshot, and must write `observation.json` with `{"effectObserved": true, "observed": "..."}`. `--environment local-sandbox` runs it **with your own rights**; use Docker for anything you do not trust.
+The reproducer runs twice, each time in a new copy of the snapshot, and must write `observation.json` with `{"effectObserved": true, "observed": "..."}`. That is its own word, so the case is then `unproven` and a person has to verify it. WaySafe cannot check an effect by itself yet, so at the moment nothing becomes `validated`. `--environment local-sandbox` runs it **with your own rights**; use Docker for anything you do not trust.
 
 ## Hosted service
 

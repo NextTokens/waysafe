@@ -1,6 +1,6 @@
 {
  "state": {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "connections": [
    {
     "id": "claude",
@@ -56,19 +56,19 @@
   "typical": {},
   "log": [
    {
-    "id": "264cbb11",
+    "id": "0728ecab",
     "project": "paper-shop",
     "repository": null,
     "state": "open",
-    "foundAt": "2026-12-25T21:28:11.067Z",
-    "seenAt": "2026-12-25T21:28:11.067Z",
+    "foundAt": "2026-12-25T23:15:58.362Z",
+    "seenAt": "2026-12-25T23:15:58.362Z",
     "title": "The code for a new password can be guessed",
     "severity": "medium",
     "cwe": "CWE-338",
     "file": "shop/accounts.py",
     "line": 27,
     "judge": "confirmed",
-    "run": "2026-12-25-21-28-10-25fd1e",
+    "run": "2026-12-25-23-15-58-c5b7d7",
     "opinions": [
      {
       "model": "Sonnet 5.6",
@@ -77,19 +77,19 @@
     ]
    },
    {
-    "id": "6c9759c5",
+    "id": "5f2e41e0",
     "project": "paper-shop",
     "repository": null,
     "state": "open",
-    "foundAt": "2026-12-25T21:28:11.062Z",
-    "seenAt": "2026-12-25T21:28:11.062Z",
+    "foundAt": "2026-12-25T23:15:58.357Z",
+    "seenAt": "2026-12-25T23:15:58.357Z",
     "title": "The sort order goes into the database query unchecked",
     "severity": "high",
     "cwe": "CWE-89",
     "file": "shop/search.py",
     "line": 11,
     "judge": "confirmed",
-    "run": "2026-12-25-21-28-10-25fd1e",
+    "run": "2026-12-25-23-15-58-c5b7d7",
     "opinions": [
      {
       "model": "Sonnet 5.6",
@@ -98,19 +98,19 @@
     ]
    },
    {
-    "id": "7f3dc805",
+    "id": "e44e3cdb",
     "project": "paper-shop",
     "repository": null,
     "state": "real",
-    "foundAt": "2026-12-25T21:28:11.057Z",
-    "seenAt": "2026-12-25T21:28:11.057Z",
+    "foundAt": "2026-12-25T23:15:58.352Z",
+    "seenAt": "2026-12-25T23:15:58.352Z",
     "title": "Customers can print the orders of others",
     "severity": "high",
     "cwe": "CWE-639",
     "file": "shop/orders.py",
     "line": 24,
     "judge": "confirmed",
-    "run": "2026-12-25-21-28-10-25fd1e",
+    "run": "2026-12-25-23-15-58-c5b7d7",
     "opinions": [
      {
       "model": "Sonnet 5.6",
@@ -119,19 +119,19 @@
     ]
    },
    {
-    "id": "076fdcaa",
+    "id": "a922aa5f",
     "project": "paper-shop",
     "repository": null,
     "state": "reported",
-    "foundAt": "2026-12-25T21:28:11.052Z",
-    "seenAt": "2026-12-25T21:28:11.052Z",
+    "foundAt": "2026-12-25T23:15:58.347Z",
+    "seenAt": "2026-12-25T23:15:58.347Z",
     "title": "Customers can download any file of the server",
     "severity": "high",
     "cwe": "CWE-22",
     "file": "shop/invoices.py",
     "line": 17,
     "judge": "confirmed",
-    "run": "2026-12-25-21-28-10-25fd1e",
+    "run": "2026-12-25-23-15-58-c5b7d7",
     "opinions": [
      {
       "model": "Sonnet 5.6",
@@ -142,13 +142,13 @@
   ],
   "runs": [
    {
-    "id": "2026-12-25-21-28-11-8f54eb",
+    "id": "2026-12-25-23-15-58-d7ea00",
     "kind": "review",
     "title": "Second opinion: paper-shop",
     "status": "finished",
-    "createdAt": "2026-12-25T21:28:11.169Z",
-    "startedAt": "2026-12-25T21:28:11.175Z",
-    "endedAt": "2026-12-25T21:28:11.285Z",
+    "createdAt": "2026-12-25T23:15:58.454Z",
+    "startedAt": "2026-12-25T23:15:58.460Z",
+    "endedAt": "2026-12-25T23:15:58.554Z",
     "note": null,
     "reviewer": {
      "connection": "claude",
@@ -159,10 +159,10 @@
     "choices": {
      "folder": "/home/me/paper-shop",
      "opinionFor": {
-      "90ced2f71e37aa6e": "264cbb11",
-      "84dfedee8af31221": "6c9759c5",
-      "1b2d1a4d09bc3273": "7f3dc805",
-      "d43dfee636a188e0": "076fdcaa"
+      "90ced2f71e37aa6e": "0728ecab",
+      "84dfedee8af31221": "5f2e41e0",
+      "1b2d1a4d09bc3273": "e44e3cdb",
+      "d43dfee636a188e0": "a922aa5f"
      },
      "model": "Sonnet 5.6",
      "repository": null
@@ -175,13 +175,13 @@
     }
    },
    {
-    "id": "2026-12-25-21-28-10-25fd1e",
+    "id": "2026-12-25-23-15-58-c5b7d7",
     "kind": "review",
     "title": "paper-shop",
     "status": "finished",
-    "createdAt": "2026-12-25T21:28:10.949Z",
-    "startedAt": "2026-12-25T21:28:10.958Z",
-    "endedAt": "2026-12-25T21:28:11.073Z",
+    "createdAt": "2026-12-25T23:15:58.234Z",
+    "startedAt": "2026-12-25T23:15:58.243Z",
+    "endedAt": "2026-12-25T23:15:58.367Z",
     "note": null,
     "reviewer": {
      "connection": "claude",
@@ -209,13 +209,13 @@
     }
    },
    {
-    "id": "2026-12-25-21-28-10-c7b20a",
+    "id": "2026-12-25-23-15-58-64e9ed",
     "kind": "scan",
     "title": "paper-shop",
     "status": "finished",
-    "createdAt": "2026-12-25T21:28:10.735Z",
-    "startedAt": "2026-12-25T21:28:10.741Z",
-    "endedAt": "2026-12-25T21:28:10.806Z",
+    "createdAt": "2026-12-25T23:15:58.021Z",
+    "startedAt": "2026-12-25T23:15:58.026Z",
+    "endedAt": "2026-12-25T23:15:58.070Z",
     "note": null,
     "reviewer": null,
     "judge": null,
@@ -233,14 +233,14 @@
   ]
  },
  "runs": {
-  "2026-12-25-21-28-10-c7b20a": {
-   "id": "2026-12-25-21-28-10-c7b20a",
+  "2026-12-25-23-15-58-64e9ed": {
+   "id": "2026-12-25-23-15-58-64e9ed",
    "kind": "scan",
    "title": "paper-shop",
    "status": "finished",
-   "createdAt": "2026-12-25T21:28:10.735Z",
-   "startedAt": "2026-12-25T21:28:10.741Z",
-   "endedAt": "2026-12-25T21:28:10.806Z",
+   "createdAt": "2026-12-25T23:15:58.021Z",
+   "startedAt": "2026-12-25T23:15:58.026Z",
+   "endedAt": "2026-12-25T23:15:58.070Z",
    "note": null,
    "reviewer": null,
    "judge": null,
@@ -263,8 +263,8 @@
      "No candidate is automatically labeled a zero-day.",
      "Semgrep was disabled because no trusted local ruleset was supplied."
     ],
-    "startedAt": "2026-12-25T21:28:10.748Z",
-    "completedAt": "2026-12-25T21:28:10.804Z",
+    "startedAt": "2026-12-25T23:15:58.033Z",
+    "completedAt": "2026-12-25T23:15:58.069Z",
     "fileCount": 11,
     "languages": {
      "python": 10,
@@ -360,14 +360,14 @@
     "judge": null
    }
   },
-  "2026-12-25-21-28-10-25fd1e": {
-   "id": "2026-12-25-21-28-10-25fd1e",
+  "2026-12-25-23-15-58-c5b7d7": {
+   "id": "2026-12-25-23-15-58-c5b7d7",
    "kind": "review",
    "title": "paper-shop",
    "status": "finished",
-   "createdAt": "2026-12-25T21:28:10.949Z",
-   "startedAt": "2026-12-25T21:28:10.958Z",
-   "endedAt": "2026-12-25T21:28:11.073Z",
+   "createdAt": "2026-12-25T23:15:58.234Z",
+   "startedAt": "2026-12-25T23:15:58.243Z",
+   "endedAt": "2026-12-25T23:15:58.367Z",
    "note": null,
    "reviewer": {
     "connection": "claude",
@@ -408,8 +408,8 @@
      "The transcript may contain source excerpts and must be protected as sensitive project data.",
      "Adversarial judge verdicts via anthropic/claude-haiku-5-5 are advisory model opinions and do not change candidate status (judged 6: 4 confirmed, 1 rejected, 1 inconclusive)."
     ],
-    "startedAt": "2026-12-25T21:28:10.970Z",
-    "completedAt": "2026-12-25T21:28:11.050Z",
+    "startedAt": "2026-12-25T23:15:58.255Z",
+    "completedAt": "2026-12-25T23:15:58.345Z",
     "fileCount": 11,
     "languages": {
      "python": 10,
@@ -657,14 +657,14 @@
     }
    }
   },
-  "2026-12-25-21-28-11-8f54eb": {
-   "id": "2026-12-25-21-28-11-8f54eb",
+  "2026-12-25-23-15-58-d7ea00": {
+   "id": "2026-12-25-23-15-58-d7ea00",
    "kind": "review",
    "title": "Second opinion: paper-shop",
    "status": "finished",
-   "createdAt": "2026-12-25T21:28:11.169Z",
-   "startedAt": "2026-12-25T21:28:11.175Z",
-   "endedAt": "2026-12-25T21:28:11.285Z",
+   "createdAt": "2026-12-25T23:15:58.454Z",
+   "startedAt": "2026-12-25T23:15:58.460Z",
+   "endedAt": "2026-12-25T23:15:58.554Z",
    "note": null,
    "reviewer": {
     "connection": "claude",
@@ -675,10 +675,10 @@
    "choices": {
     "folder": "/home/me/paper-shop",
     "opinionFor": {
-     "90ced2f71e37aa6e": "264cbb11",
-     "84dfedee8af31221": "6c9759c5",
-     "1b2d1a4d09bc3273": "7f3dc805",
-     "d43dfee636a188e0": "076fdcaa"
+     "90ced2f71e37aa6e": "0728ecab",
+     "84dfedee8af31221": "5f2e41e0",
+     "1b2d1a4d09bc3273": "e44e3cdb",
+     "d43dfee636a188e0": "a922aa5f"
     },
     "model": "Sonnet 5.6",
     "repository": null
@@ -704,8 +704,8 @@
      "The transcript may contain source excerpts and must be protected as sensitive project data.",
      "Adversarial judge verdicts via anthropic/claude-sonnet-5-6 are advisory model opinions and do not change candidate status (judged 4: 3 confirmed, 1 rejected, 0 inconclusive)."
     ],
-    "startedAt": "2026-12-25T21:28:11.184Z",
-    "completedAt": "2026-12-25T21:28:11.261Z",
+    "startedAt": "2026-12-25T23:15:58.469Z",
+    "completedAt": "2026-12-25T23:15:58.531Z",
     "fileCount": 11,
     "languages": {
      "python": 10,
@@ -881,21 +881,21 @@
   }
  },
  "output": {
-  "2026-12-25-21-28-10-c7b20a": "Run: scan-2026-12-25T21-28-10-748Z-252ef87e\nRun status: complete\nManifest files: 11\nCandidates retained: 2\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-c7b20a/out/scan-2026-12-25T21-28-10-748Z-252ef87e.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-c7b20a/out/scan-2026-12-25T21-28-10-748Z-252ef87e.md\nSARIF report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-c7b20a/out/scan-2026-12-25T21-28-10-748Z-252ef87e.sarif\n",
-  "2026-12-25-21-28-10-25fd1e": "Model research will send source excerpts and tool output to api.anthropic.com (http://, provider \"anthropic\").\nAdversarial judge will send source excerpts to api.anthropic.com (http://, provider \"anthropic\", model \"claude-haiku-5-5\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n[inventory] Building bounded source inventory and SHA-256 manifest.\n[research] Running anthropic/claude-haiku-5-5 over 11 manifest file(s).\n[choice] Choosing the files to review.\n[review] 1 of 10: shop/invoices.py\n[review] 2 of 10: shop/orders.py\n[review] 3 of 10: shop/search.py\n[review] 4 of 10: shop/pictures.py\n[review] 5 of 10: shop/accounts.py\n[review] 6 of 10: shop/access.py\n[review] 7 of 10: app.py\n[review] 8 of 10: shop/db.py\n[review] 9 of 10: shop/mail.py\n[review] 10 of 10: shop/__init__.py\n[adjudication] Verifying 6 submitted candidate(s) against SHA-256 snapshot.\n[comparison] Putting the findings in order.\n[judge] Running red-team verifier (anthropic/claude-haiku-5-5) over triaged candidates.\n[judge] 1 of 6\n[judge] 2 of 6\n[judge] 3 of 6\n[judge] 4 of 6\n[judge] 5 of 6\n[judge] 6 of 6\n[reporting] Writing JSON, Markdown, and SARIF reports.\nRun: research-2026-12-25T21-28-10-970Z-8a78a7ae\nRun status: partial (1 manifest file(s) uninspected)\nProvider/model: anthropic/claude-haiku-5-5\nJudge: anthropic/claude-haiku-5-5 (4 confirmed, 1 rejected, 1 inconclusive)\nTurns/tool calls: 22/0\nStop reason: stop\nCandidates submitted: 6\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-25fd1e/out/research-2026-12-25T21-28-10-970Z-8a78a7ae.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-25fd1e/out/research-2026-12-25T21-28-10-970Z-8a78a7ae.md\nSARIF report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-25fd1e/out/research-2026-12-25T21-28-10-970Z-8a78a7ae.sarif\nTranscript: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-10-25fd1e/out/research-2026-12-25T21-28-10-970Z-8a78a7ae.transcript.json\n",
-  "2026-12-25-21-28-11-8f54eb": "Model research will send source excerpts and tool output to api.anthropic.com (http://, provider \"anthropic\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n[inventory] Building bounded source inventory and SHA-256 manifest.\n[research] Running anthropic/claude-sonnet-5-6 over 11 manifest file(s).\n[adjudication] Verifying 4 submitted candidate(s) against SHA-256 snapshot.\n[judge] Running red-team verifier (anthropic/claude-sonnet-5-6) over triaged candidates.\n[judge] 1 of 4\n[judge] 2 of 4\n[judge] 3 of 4\n[judge] 4 of 4\n[reporting] Writing JSON, Markdown, and SARIF reports.\nRun: research-2026-12-25T21-28-11-184Z-1f7900d4\nRun status: partial (11 manifest file(s) uninspected)\nProvider/model: anthropic/claude-sonnet-5-6\nJudge: anthropic/claude-sonnet-5-6 (3 confirmed, 1 rejected, 0 inconclusive)\nTurns/tool calls: 0/0\nStop reason: stop\nCandidates submitted: 4\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-11-8f54eb/out/research-2026-12-25T21-28-11-184Z-1f7900d4.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-11-8f54eb/out/research-2026-12-25T21-28-11-184Z-1f7900d4.md\nTranscript: /home/me/.local/share/waysafe/runs/2026-12-25-21-28-11-8f54eb/out/research-2026-12-25T21-28-11-184Z-1f7900d4.transcript.json\n"
+  "2026-12-25-23-15-58-64e9ed": "Run: scan-2026-12-25T23-15-58-033Z-e606c25e\nRun status: complete\nManifest files: 11\nCandidates retained: 2\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-64e9ed/out/scan-2026-12-25T23-15-58-033Z-e606c25e.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-64e9ed/out/scan-2026-12-25T23-15-58-033Z-e606c25e.md\nSARIF report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-64e9ed/out/scan-2026-12-25T23-15-58-033Z-e606c25e.sarif\n",
+  "2026-12-25-23-15-58-c5b7d7": "Model research will send source excerpts and tool output to api.anthropic.com (http://, provider \"anthropic\").\nAdversarial judge will send source excerpts to api.anthropic.com (http://, provider \"anthropic\", model \"claude-haiku-5-5\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n[inventory] Building bounded source inventory and SHA-256 manifest.\n[research] Running anthropic/claude-haiku-5-5 over 11 manifest file(s).\n[choice] Choosing the files to review.\n[review] 1 of 10: shop/invoices.py\n[review] 2 of 10: shop/search.py\n[review] 3 of 10: shop/orders.py\n[review] 4 of 10: shop/accounts.py\n[review] 5 of 10: shop/pictures.py\n[review] 6 of 10: shop/access.py\n[review] 7 of 10: shop/db.py\n[review] 8 of 10: app.py\n[review] 9 of 10: shop/mail.py\n[review] 10 of 10: shop/__init__.py\n[adjudication] Verifying 6 submitted candidate(s) against SHA-256 snapshot.\n[comparison] Putting the findings in order.\n[judge] Running red-team verifier (anthropic/claude-haiku-5-5) over triaged candidates.\n[judge] 1 of 6\n[judge] 2 of 6\n[judge] 3 of 6\n[judge] 4 of 6\n[judge] 5 of 6\n[judge] 6 of 6\n[reporting] Writing JSON, Markdown, and SARIF reports.\nRun: research-2026-12-25T23-15-58-255Z-073d7374\nRun status: partial (1 manifest file(s) uninspected)\nProvider/model: anthropic/claude-haiku-5-5\nJudge: anthropic/claude-haiku-5-5 (4 confirmed, 1 rejected, 1 inconclusive)\nTurns/tool calls: 22/0\nStop reason: stop\nCandidates submitted: 6\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-c5b7d7/out/research-2026-12-25T23-15-58-255Z-073d7374.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-c5b7d7/out/research-2026-12-25T23-15-58-255Z-073d7374.md\nSARIF report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-c5b7d7/out/research-2026-12-25T23-15-58-255Z-073d7374.sarif\nTranscript: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-c5b7d7/out/research-2026-12-25T23-15-58-255Z-073d7374.transcript.json\n",
+  "2026-12-25-23-15-58-d7ea00": "Model research will send source excerpts and tool output to api.anthropic.com (http://, provider \"anthropic\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n[inventory] Building bounded source inventory and SHA-256 manifest.\n[research] Running anthropic/claude-sonnet-5-6 over 11 manifest file(s).\n[adjudication] Verifying 4 submitted candidate(s) against SHA-256 snapshot.\n[judge] Running red-team verifier (anthropic/claude-sonnet-5-6) over triaged candidates.\n[judge] 1 of 4\n[judge] 2 of 4\n[judge] 3 of 4\n[judge] 4 of 4\n[reporting] Writing JSON, Markdown, and SARIF reports.\nRun: research-2026-12-25T23-15-58-469Z-60184ef1\nRun status: partial (11 manifest file(s) uninspected)\nProvider/model: anthropic/claude-sonnet-5-6\nJudge: anthropic/claude-sonnet-5-6 (3 confirmed, 1 rejected, 0 inconclusive)\nTurns/tool calls: 0/0\nStop reason: stop\nCandidates submitted: 4\nJSON report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-d7ea00/out/research-2026-12-25T23-15-58-469Z-60184ef1.json\nMarkdown report: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-d7ea00/out/research-2026-12-25T23-15-58-469Z-60184ef1.md\nTranscript: /home/me/.local/share/waysafe/runs/2026-12-25-23-15-58-d7ea00/out/research-2026-12-25T23-15-58-469Z-60184ef1.transcript.json\n"
  },
  "entries": {
-  "264cbb11": {
-   "id": "264cbb11",
+  "0728ecab": {
+   "id": "0728ecab",
    "project": "paper-shop",
    "folder": "/home/me/paper-shop",
    "repository": null,
    "commit": null,
-   "run": "2026-12-25-21-28-10-25fd1e",
+   "run": "2026-12-25-23-15-58-c5b7d7",
    "state": "open",
-   "foundAt": "2026-12-25T21:28:11.067Z",
-   "seenAt": "2026-12-25T21:28:11.067Z",
+   "foundAt": "2026-12-25T23:15:58.362Z",
+   "seenAt": "2026-12-25T23:15:58.362Z",
    "finding": {
     "id": "90ced2f71e37aa6e",
     "title": "The code for a new password can be guessed",
@@ -934,28 +934,27 @@
     }
    },
    "notes": [],
-   "proven": false,
    "known": null,
    "opinions": [
     {
-     "at": "2026-12-25T21:28:11.280Z",
+     "at": "2026-12-25T23:15:58.550Z",
      "model": "Sonnet 5.6",
      "verdict": "rejected",
      "why": "Likelihood 35%. The numbers can be predicted only by somebody who sees many of them, and they go out by mail. What counts is how often a code can be tried, and that page is not shown here.",
-     "run": "2026-12-25-21-28-11-8f54eb"
+     "run": "2026-12-25-23-15-58-d7ea00"
     }
    ]
   },
-  "6c9759c5": {
-   "id": "6c9759c5",
+  "5f2e41e0": {
+   "id": "5f2e41e0",
    "project": "paper-shop",
    "folder": "/home/me/paper-shop",
    "repository": null,
    "commit": null,
-   "run": "2026-12-25-21-28-10-25fd1e",
+   "run": "2026-12-25-23-15-58-c5b7d7",
    "state": "open",
-   "foundAt": "2026-12-25T21:28:11.062Z",
-   "seenAt": "2026-12-25T21:28:11.062Z",
+   "foundAt": "2026-12-25T23:15:58.357Z",
+   "seenAt": "2026-12-25T23:15:58.357Z",
    "finding": {
     "id": "84dfedee8af31221",
     "title": "The sort order goes into the database query unchecked",
@@ -994,28 +993,27 @@
     }
    },
    "notes": [],
-   "proven": false,
    "known": null,
    "opinions": [
     {
-     "at": "2026-12-25T21:28:11.269Z",
+     "at": "2026-12-25T23:15:58.539Z",
      "model": "Sonnet 5.6",
      "verdict": "confirmed",
      "why": "Likelihood 93%. The value reaches the query without any check, and a CASE in ORDER BY is valid in SQLite. No login is needed.",
-     "run": "2026-12-25-21-28-11-8f54eb"
+     "run": "2026-12-25-23-15-58-d7ea00"
     }
    ]
   },
-  "7f3dc805": {
-   "id": "7f3dc805",
+  "e44e3cdb": {
+   "id": "e44e3cdb",
    "project": "paper-shop",
    "folder": "/home/me/paper-shop",
    "repository": null,
    "commit": null,
-   "run": "2026-12-25-21-28-10-25fd1e",
+   "run": "2026-12-25-23-15-58-c5b7d7",
    "state": "real",
-   "foundAt": "2026-12-25T21:28:11.057Z",
-   "seenAt": "2026-12-25T21:28:11.057Z",
+   "foundAt": "2026-12-25T23:15:58.352Z",
+   "seenAt": "2026-12-25T23:15:58.352Z",
    "finding": {
     "id": "1b2d1a4d09bc3273",
     "title": "Customers can print the orders of others",
@@ -1055,32 +1053,31 @@
    },
    "notes": [
     {
-     "at": "2026-12-25T21:28:11.401Z",
+     "at": "2026-12-25T23:15:58.687Z",
      "text": "To check → Real: Tried it with two test customers. The address of the other one is on the page."
     }
    ],
-   "proven": false,
    "known": null,
    "opinions": [
     {
-     "at": "2026-12-25T21:28:11.274Z",
+     "at": "2026-12-25T23:15:58.544Z",
      "model": "Sonnet 5.6",
      "verdict": "confirmed",
      "why": "Likelihood 94%. show() has the check in line 13 and printed() does not. Both take the number from the address. The change log says that this was fixed, but only for one of the two pages.",
-     "run": "2026-12-25-21-28-11-8f54eb"
+     "run": "2026-12-25-23-15-58-d7ea00"
     }
    ]
   },
-  "076fdcaa": {
-   "id": "076fdcaa",
+  "a922aa5f": {
+   "id": "a922aa5f",
    "project": "paper-shop",
    "folder": "/home/me/paper-shop",
    "repository": null,
    "commit": null,
-   "run": "2026-12-25-21-28-10-25fd1e",
+   "run": "2026-12-25-23-15-58-c5b7d7",
    "state": "reported",
-   "foundAt": "2026-12-25T21:28:11.052Z",
-   "seenAt": "2026-12-25T21:28:11.052Z",
+   "foundAt": "2026-12-25T23:15:58.347Z",
+   "seenAt": "2026-12-25T23:15:58.347Z",
    "finding": {
     "id": "d43dfee636a188e0",
     "title": "Customers can download any file of the server",
@@ -1120,35 +1117,30 @@
    },
    "notes": [
     {
-     "at": "2026-12-25T21:28:11.383Z",
+     "at": "2026-12-25T23:15:58.669Z",
      "text": "To check → Real: Opened /invoice?file=../../../etc/hostname on my test server and got the name of the server."
     },
     {
-     "at": "2026-12-25T21:28:11.389Z",
-     "text": "Real → Proven"
-    },
-    {
-     "at": "2026-12-25T21:28:11.396Z",
-     "text": "Proven → Reported: Sent to the shop in private."
+     "at": "2026-12-25T23:15:58.681Z",
+     "text": "Real → Reported: Sent to the shop in private."
     }
    ],
-   "proven": true,
    "known": null,
    "opinions": [
     {
-     "at": "2026-12-25T21:28:11.263Z",
+     "at": "2026-12-25T23:15:58.533Z",
      "model": "Sonnet 5.6",
      "verdict": "confirmed",
      "why": "Likelihood 96%. os.path.join keeps ../ and takes a full path as it is, and send_file opens whatever it gets. The login does not help, because every customer has one.",
-     "run": "2026-12-25-21-28-11-8f54eb"
+     "run": "2026-12-25-23-15-58-d7ea00"
     }
    ]
   }
  },
  "drafts": {
-  "264cbb11": "# The code for a new password can be guessed\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/accounts.py`, line 27\n- Kind of weakness: CWE-338\n- Severity, estimated: medium\n\n## What is wrong\n\nrandom is made for games, not for secrets: whoever sees some of its numbers can work out the next ones. Six digits are also few, and the code never ends.\n\n## The code\n\nshop/accounts.py:24\n\n```\nmail = request.form[\"mail\"]\n```\n\nshop/accounts.py:27\n\n```\ncode = str(random.randint(100000, 999999))\n```\n\n## How it happens\n\nMany requests to /forgot, then trying codes\n\n## A possible fix\n\nUse secrets.token_urlsafe, and let the code end after a few minutes and a few attempts.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this.\n",
-  "6c9759c5": "# The sort order goes into the database query unchecked\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/search.py`, line 11\n- Kind of weakness: CWE-89\n- Severity, estimated: high\n\n## What is wrong\n\nThe words to search for are passed as a value, but the sort order is written into the text of the query. Whoever sets it can ask the database about other tables, one yes or no at a time.\n\n## The code\n\nshop/search.py:9\n\n```\norder = request.args.get(\"sort\", \"name\")\n```\n\nshop/search.py:11\n\n```\nrows = g.db.execute(query, (f\"%{words}%\",)).fetchall()\n```\n\n## How it happens\n\n/search?sort=(CASE WHEN (SELECT admin FROM customers LIMIT 1) THEN name ELSE price END)\n\n## A possible fix\n\nTake the sort order from a fixed list of columns.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this.\n",
-  "7f3dc805": "# Customers can print the orders of others\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/orders.py`, line 24\n- Kind of weakness: CWE-639\n- Severity, estimated: high\n\n## What is wrong\n\nThe order page compares the customer of the order with the one who is logged in. The page for printing loads the same order and forgets this check. So names, addresses and orders of all customers can be read by counting up the number.\n\n## The code\n\nshop/orders.py:20\n\n```\ndef printed(number):\n```\n\nshop/orders.py:24\n\n```\nreturn render_template(\"print.html\", order=order)\n```\n\n## How it happens\n\nA customer opens /orders/1001/print with the number of an order that is not theirs\n\n## A possible fix\n\nLoad the order in one function that both pages use and that also compares the customer.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe and checked by reading the code. It was not reproduced.\n",
-  "076fdcaa": "# Customers can download any file of the server\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/invoices.py`, line 17\n- Kind of weakness: CWE-22\n- Severity, estimated: high\n\n## What is wrong\n\nThe name of the file comes from the address and is joined to the folder of the invoices. Nothing checks that the result is still in this folder. With ../ or a full path the page sends any file that the server can read.\n\n## The code\n\nshop/invoices.py:15\n\n```\nname = request.args[\"file\"]\n```\n\nshop/invoices.py:17\n\n```\nreturn send_file(path)\n```\n\n## How it happens\n\nAny customer opens /invoice?file=../../../etc/passwd\n\n## A possible fix\n\nUse send_from_directory, which refuses names that lead out of the folder, and check that the invoice belongs to the customer.\n\n## How sure this is\n\nIt was reproduced. (Describe the steps and what happened.)\n"
+  "0728ecab": "# The code for a new password can be guessed\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/accounts.py`, line 27\n- Kind of weakness: CWE-338\n- Severity, estimated: medium\n\n## What is wrong\n\nrandom is made for games, not for secrets: whoever sees some of its numbers can work out the next ones. Six digits are also few, and the code never ends.\n\n## The code\n\nshop/accounts.py:24\n\n```\nmail = request.form[\"mail\"]\n```\n\nshop/accounts.py:27\n\n```\ncode = str(random.randint(100000, 999999))\n```\n\n## How it happens\n\nMany requests to /forgot, then trying codes\n\n## A possible fix\n\nUse secrets.token_urlsafe, and let the code end after a few minutes and a few attempts.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this.\n",
+  "5f2e41e0": "# The sort order goes into the database query unchecked\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/search.py`, line 11\n- Kind of weakness: CWE-89\n- Severity, estimated: high\n\n## What is wrong\n\nThe words to search for are passed as a value, but the sort order is written into the text of the query. Whoever sets it can ask the database about other tables, one yes or no at a time.\n\n## The code\n\nshop/search.py:9\n\n```\norder = request.args.get(\"sort\", \"name\")\n```\n\nshop/search.py:11\n\n```\nrows = g.db.execute(query, (f\"%{words}%\",)).fetchall()\n```\n\n## How it happens\n\n/search?sort=(CASE WHEN (SELECT admin FROM customers LIMIT 1) THEN name ELSE price END)\n\n## A possible fix\n\nTake the sort order from a fixed list of columns.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this.\n",
+  "e44e3cdb": "# Customers can print the orders of others\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/orders.py`, line 24\n- Kind of weakness: CWE-639\n- Severity, estimated: high\n\n## What is wrong\n\nThe order page compares the customer of the order with the one who is logged in. The page for printing loads the same order and forgets this check. So names, addresses and orders of all customers can be read by counting up the number.\n\n## The code\n\nshop/orders.py:20\n\n```\ndef printed(number):\n```\n\nshop/orders.py:24\n\n```\nreturn render_template(\"print.html\", order=order)\n```\n\n## How it happens\n\nA customer opens /orders/1001/print with the number of an order that is not theirs\n\n## A possible fix\n\nLoad the order in one function that both pages use and that also compares the customer.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe and checked by reading the code. It was not reproduced.\n",
+  "a922aa5f": "# Customers can download any file of the server\n\n- Project: paper-shop\n- Version: (add the version or commit)\n- Where: `shop/invoices.py`, line 17\n- Kind of weakness: CWE-22\n- Severity, estimated: high\n\n## What is wrong\n\nThe name of the file comes from the address and is joined to the folder of the invoices. Nothing checks that the result is still in this folder. With ../ or a full path the page sends any file that the server can read.\n\n## The code\n\nshop/invoices.py:15\n\n```\nname = request.args[\"file\"]\n```\n\nshop/invoices.py:17\n\n```\nreturn send_file(path)\n```\n\n## How it happens\n\nAny customer opens /invoice?file=../../../etc/passwd\n\n## A possible fix\n\nUse send_from_directory, which refuses names that lead out of the folder, and check that the invoice belongs to the customer.\n\n## How sure this is\n\nIt was found by a review of the source code with WaySafe and checked by reading the code. It was not reproduced.\n"
  }
 }

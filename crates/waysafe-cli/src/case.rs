@@ -69,7 +69,7 @@ pub enum Command {
     Update {
         #[arg(value_name = "caseId")]
         id: String,
-        /// Next status (queued|approved|rejected|failed|validated|closed)
+        /// Next status (queued|approved|rejected|failed|closed). Nobody can set "validated"
         #[arg(long, value_name = "status", allow_hyphen_values = true)]
         status: String,
         /// Analyst note recorded with the transition

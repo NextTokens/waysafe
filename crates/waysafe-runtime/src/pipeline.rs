@@ -107,6 +107,7 @@ pub(crate) async fn check_evidence(
             manifest: Some(&manifest),
             corroborating: &corroborating,
             known_findings_path: known.as_deref(),
+            is_proven: false,
         };
         adjudicate(findings, &context).map_err(|e| Error::new(e.to_string()))
     })

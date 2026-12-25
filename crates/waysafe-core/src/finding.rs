@@ -62,6 +62,17 @@ impl Finding {
         Ok(self)
     }
 
+    /// Takes back what only a proof can give, and says whether there was any. The evidence
+    /// stays as it is.
+    pub fn withdraw_proof(&mut self) -> bool {
+        use FindingStatus::*;
+        let had_proof = matches!(self.status, Reproduced | Validated | NoveltyChecked | ProbableZeroDay);
+        if had_proof {
+            self.status = Triaged;
+        }
+        had_proof
+    }
+
     /// The place, from 1, that a comparison of all findings gave this one.
     pub fn priority(&self) -> Option<usize> {
         self.tags.iter().find_map(|t| t.strip_prefix(PRIORITY)?.parse().ok())

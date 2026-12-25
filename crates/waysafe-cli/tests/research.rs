@@ -267,6 +267,19 @@ fn a_second_opinion_asks_only_the_judge() {
     assert_eq!(finding["validation"].as_array().unwrap().iter().filter(judged).count(), 1);
     assert_eq!((&second["judges"]["model"], &second["judges"]["confirmed"]), (&json!("other"), &json!(1)));
 
+    // A report that brings its own proof.
+    let mut claimed = read(&first);
+    let evidence = json!({ "kind": "reproduction", "tool": "reproduction-worker", "detail": "d", "provenance": "reproduction-worker" });
+    for agent in claimed["agents"].as_array_mut().unwrap() {
+        for finding in agent["findings"].as_array_mut().unwrap() {
+            finding["evidence"].as_array_mut().unwrap().push(evidence.clone());
+        }
+    }
+    fs::write(setup.folder.join("claimed.json"), claimed.to_string()).unwrap();
+    let (report, error, _) = run("other", &["--recheck", "claimed.json"]);
+    let report = read(&report.unwrap_or_else(|| panic!("{error}")));
+    assert_eq!(report["findings"][0]["status"], "triaged");
+
     // The code is not the same any more, so there is nothing to ask.
     fs::write(setup.folder.join("app/vulnerable.py"), "print('new')\n").unwrap();
     let (third, _, asked) = run("other", &["--recheck", &first]);

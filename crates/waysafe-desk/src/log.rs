@@ -23,7 +23,7 @@ pub enum State {
     Open,
     /// Somebody has read the code and agrees.
     Real,
-    /// It was shown to happen.
+    /// WaySafe has seen it happen. Nobody can say so by hand.
     Proven,
     Reported,
     Fixed,
@@ -70,8 +70,6 @@ pub struct Entry {
     pub finding: Value,
     #[serde(default)]
     pub notes: Vec<Note>,
-    #[serde(default)]
-    pub proven: bool,
     /// Published flaws of the project that look like this one, and how many there are.
     #[serde(default)]
     pub known: Option<Comparison>,
@@ -120,11 +118,17 @@ impl Log {
     pub fn open(data: &Path) -> Result<Self> {
         let file = data.join("log.json");
         let refused = |e: String| Error::new(format!("Cannot read the log {}: {e}", file.display()));
-        let entries = match fs::read_to_string(&file) {
+        let mut entries: Vec<Entry> = match fs::read_to_string(&file) {
             Ok(text) => serde_json::from_str(&text).map_err(|e| refused(e.to_string()))?,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => vec![],
             Err(e) => return Err(refused(e.to_string())),
         };
+        // Until version 0.4.2 a click was enough to call something proven.
+        for entry in entries.iter_mut().filter(|e| e.state == State::Proven) {
+            entry.state = State::Real;
+            let text = "Proven → Real: somebody has said that it is proven, and WaySafe has not seen it.";
+            entry.notes.push(Note { at: now_iso(), text: text.to_owned() });
+        }
         Ok(Self { file, entries: Mutex::new(entries) })
     }
 
@@ -169,7 +173,6 @@ impl Log {
                 seen_at: at,
                 finding: finding.clone(),
                 notes: vec![],
-                proven: false,
                 known: None,
                 opinions: vec![],
             });
@@ -177,14 +180,19 @@ impl Log {
         })
     }
 
+    /// What somebody says about a finding.
     pub fn update(&self, id: &str, state: Option<State>, note: &str) -> Result<()> {
+        if state == Some(State::Proven) {
+            return Err(Error::new(
+                "Nobody can say by hand that a finding is proven. Say that it is real, and describe in the note what you saw.",
+            ));
+        }
         self.edit(id, |entry| {
             let mut text = note.trim().chars().take(4000).collect::<String>();
             if let Some(state) = state.filter(|state| *state != entry.state) {
                 let moved = format!("{} → {}", entry.state.words(), state.words());
                 text = if text.is_empty() { moved } else { format!("{moved}: {text}") };
                 entry.state = state;
-                entry.proven |= state == State::Proven;
             }
             if !text.is_empty() {
                 entry.notes.push(Note { at: now_iso(), text });
@@ -293,7 +301,6 @@ impl Entry {
         part(
             "How sure this is",
             match self.state {
-                _ if self.proven => "It was reproduced. (Describe the steps and what happened.)",
                 State::Open => {
                     "It was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this."
                 }
@@ -337,7 +344,9 @@ mod tests {
         log.update(&id, Some(State::Real), " Read it. ").unwrap();
         log.update(&id, Some(State::Real), "").unwrap();
         assert!(log.get(&id).unwrap().draft().contains("was not reproduced"));
-        log.update(&id, Some(State::Proven), "").unwrap();
+        // A click is no proof, and the draft says so to the end.
+        assert!(log.update(&id, Some(State::Proven), "I am sure.").is_err());
+        assert_eq!(log.get(&id).unwrap().state, State::Real);
         log.update(&id, Some(State::Reported), "").unwrap();
 
         let flaw = |id: &str, title: &str, cwe: &str| KnownFlaw {
@@ -352,14 +361,24 @@ mod tests {
         // It is all there after a restart.
         let entry = Log::open(folder.path()).unwrap().get(&id).unwrap();
         let notes: Vec<&str> = entry.notes.iter().map(|n| n.text.as_str()).collect();
-        assert_eq!(notes, ["To check → Real: Read it.", "Real → Proven", "Proven → Reported"]);
+        assert_eq!(notes, ["To check → Real: Read it.", "Real → Reported"]);
         let known = entry.known.as_ref().unwrap();
         assert_eq!((known.all, known.similar.len(), &*known.similar[0].id), (2, 1, "G2"));
         let draft = entry.draft();
-        assert!(draft.contains("- Project: o/p\n") && draft.contains("It was reproduced"), "{draft}");
+        assert!(draft.contains("- Project: o/p\n") && draft.contains("It was not reproduced"), "{draft}");
         assert!(draft.contains("lib/a.rb:10\n\n````\nx = `a ``` b`\n````"), "{draft}");
         // Folders of this computer are nobody else's business.
         assert!(!draft.contains("/home/me"));
+
+        // What an earlier version let somebody call proven, by a click or in the file itself.
+        let file = folder.path().join("log.json");
+        let saved = fs::read_to_string(&file).unwrap();
+        assert!(saved.contains(r#""state": "reported""#), "{saved}");
+        fs::write(&file, saved.replace(r#""state": "reported""#, r#""proven": true, "state": "proven""#))
+            .unwrap();
+        let old = Log::open(folder.path()).unwrap().get(&id).unwrap();
+        assert!(old.state == State::Real && old.draft().contains("It was not reproduced"), "{old:?}");
+        assert!(old.notes.last().unwrap().text.starts_with("Proven → Real"), "{old:?}");
 
         log.remove(&id).unwrap();
         assert!(log.get(&id).is_err() && log.all().len() == 2);
