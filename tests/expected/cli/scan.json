@@ -1,0 +1,523 @@
+[
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=-1"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=abc"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb="
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb= "
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb= 2 "
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=0x1"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=1e-3"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=1e-9"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (2 source file(s) left out (too large, or not a regular file with a safe name))\nManifest files: 0\nCandidates retained: 0\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=Infinity"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=NaN"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=1_0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=2.5"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=2,5"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=+1"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=.5"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=5."
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=1e400"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=0b1"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb=\u0663"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--max-file-mb",
+   "-1"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "scan",
+   "app"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/reports/scan-<run>.json\nMarkdown report: <root:work>/values/reports/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-oout2"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out2/scan-<run>.json\nMarkdown report: <root:work>/values/out2/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--output=out3",
+   "--sarif"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out3/scan-<run>.json\nMarkdown report: <root:work>/values/out3/scan-<run>.md\nSARIF report: <root:work>/values/out3/scan-<run>.sarif\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "--sarif",
+   "app",
+   "-o",
+   "out"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\nSARIF report: <root:work>/values/out/scan-<run>.sarif\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "-o",
+   "out",
+   "--",
+   "app"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "a",
+   "-o",
+   "b"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/b/scan-<run>.json\nMarkdown report: <root:work>/values/b/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   ""
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/scan-<run>.json\nMarkdown report: <root:work>/values/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "missing",
+   "-o",
+   "out"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Target is not an accessible directory: <root:work>/values/missing"
+ },
+ {
+  "args": [
+   "scan",
+   "app-file.txt",
+   "-o",
+   "out"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Target is not an accessible directory: <root:work>/values/app-file.txt"
+ },
+ {
+  "args": [
+   "scan",
+   "//server/share",
+   "-o",
+   "out"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "remote share path refused before filesystem access: //server/share"
+ },
+ {
+  "args": [
+   "scan",
+   "/",
+   "-o",
+   "out"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Refusing to scan an entire filesystem root. Select a project directory."
+ },
+ {
+  "args": [
+   "scan",
+   "/dev",
+   "-o",
+   "out"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "special device path refused: /dev"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "app"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Output directory must not be the scan target itself."
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "//server/share"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "remote share path refused before filesystem access: //server/share"
+ },
+ {
+  "args": [
+   "scan",
+   "none",
+   "-o",
+   "out"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 0\nCandidates retained: 0\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--python",
+   "no-such-python"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (python-ast-taint-hunter failed)\nManifest files: 2\nCandidates retained: 2\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--python",
+   "false"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (python-ast-taint-hunter failed)\nManifest files: 2\nCandidates retained: 2\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--python",
+   ""
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (python-ast-taint-hunter failed)\nManifest files: 2\nCandidates retained: 2\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--known-findings",
+   "known.json"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--known-findings",
+   "bad.json"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (known-findings baseline could not be loaded)\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--known-findings",
+   "missing.json"
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: partial (known-findings baseline could not be loaded)\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o",
+   "out",
+   "--known-findings",
+   ""
+  ],
+  "code": 0,
+  "stdout": "Run: scan-<run>\nRun status: complete\nManifest files: 2\nCandidates retained: 4\nJSON report: <root:work>/values/out/scan-<run>.json\nMarkdown report: <root:work>/values/out/scan-<run>.md\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "scan",
+   "missing",
+   "--max-file-mb",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ }
+]

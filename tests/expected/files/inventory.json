@@ -1,0 +1,1134 @@
+{
+ "created": [
+  "a.js",
+  "B.js",
+  "b.js",
+  "á.js",
+  "z.JS",
+  "x.Ts",
+  "c.mjs",
+  "c.cjs",
+  "c.jsx",
+  "c.tsx",
+  "c.mts",
+  "c.cts",
+  "m.py",
+  "m.pyi",
+  "k.rb",
+  "k.php",
+  "k.go",
+  "k.rs",
+  "k.java",
+  "k.kt",
+  "k.cs",
+  "k.c",
+  "k.h",
+  "k.cpp",
+  "k.scala",
+  "k.swift",
+  "k.sh",
+  "k.sql",
+  "k.yml",
+  "k.yaml",
+  "k.json",
+  "k.toml",
+  "k.xml",
+  "k.html",
+  "k.vue",
+  "k.svelte",
+  "k.tf",
+  "k.graphql",
+  "k.proto",
+  "k.ejs",
+  "k.md",
+  "k.txt",
+  "k.png",
+  "Dockerfile",
+  "dockerfile",
+  "Makefile",
+  "Dockerfile.dev",
+  "Jenkinsfile",
+  "Gemfile",
+  "Rakefile",
+  ".env",
+  ".env.local",
+  ".hidden.js",
+  ".hidden/a.js",
+  ".github/workflows/ci.yml",
+  ".gitignore",
+  "constructor",
+  "__proto__",
+  "toString",
+  "a.constructor",
+  "a.__proto__",
+  "noext",
+  "dot.",
+  "two.min.js",
+  "two.js.map",
+  "package.json",
+  "package-lock.json",
+  "yarn.lock",
+  "pnpm-lock.yaml",
+  "Cargo.lock",
+  "composer.lock",
+  "Gemfile.lock",
+  "poetry.lock",
+  "node_modules/p/i.js",
+  "sub/node_modules/p/i.js",
+  "Node_Modules/p/i.js",
+  "dist/i.js",
+  "build/i.js",
+  "coverage/i.js",
+  "vendor/i.js",
+  "sub/vendor/i.js",
+  ".venv/i.py",
+  "venv/i.py",
+  "__pycache__/i.py",
+  ".git/config.js",
+  "out/i.js",
+  "target/i.js",
+  "git-ignored.js",
+  "sp ace.js",
+  "new\nline.js",
+  "uni/日本.ts",
+  "uni/😀.ts",
+  "deep/a/b/c/d.py",
+  "aux.js",
+  "sub/con.py",
+  "trail /a.js"
+ ],
+ "maxFileBytes": 100,
+ "inventory": {
+  "root": "<root:work>/tree",
+  "files": [
+   {
+    "absolutePath": "<root:work>/tree/.github/workflows/ci.yml",
+    "relativePath": ".github/workflows/ci.yml",
+    "extension": ".yml",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/.hidden.js",
+    "relativePath": ".hidden.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/.hidden/a.js",
+    "relativePath": ".hidden/a.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/a.js",
+    "relativePath": "a.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/á.js",
+    "relativePath": "á.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/aux.js",
+    "relativePath": "aux.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/b.js",
+    "relativePath": "b.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/B.js",
+    "relativePath": "B.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/bad-utf8.js",
+    "relativePath": "bad-utf8.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 4
+   },
+   {
+    "absolutePath": "<root:work>/tree/bom.js",
+    "relativePath": "bom.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 13
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.cjs",
+    "relativePath": "c.cjs",
+    "extension": ".cjs",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.cts",
+    "relativePath": "c.cts",
+    "extension": ".cts",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.jsx",
+    "relativePath": "c.jsx",
+    "extension": ".jsx",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.mjs",
+    "relativePath": "c.mjs",
+    "extension": ".mjs",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.mts",
+    "relativePath": "c.mts",
+    "extension": ".mts",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/c.tsx",
+    "relativePath": "c.tsx",
+    "extension": ".tsx",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/deep/a/b/c/d.py",
+    "relativePath": "deep/a/b/c/d.py",
+    "extension": ".py",
+    "language": "python",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/dockerfile",
+    "relativePath": "dockerfile",
+    "extension": "",
+    "language": "iac",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/Dockerfile",
+    "relativePath": "Dockerfile",
+    "extension": "",
+    "language": "iac",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/empty.js",
+    "relativePath": "empty.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 0
+   },
+   {
+    "absolutePath": "<root:work>/tree/Gemfile",
+    "relativePath": "Gemfile",
+    "extension": "",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/git-ignored.js",
+    "relativePath": "git-ignored.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/hard.js",
+    "relativePath": "hard.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.c",
+    "relativePath": "k.c",
+    "extension": ".c",
+    "language": "c",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.cpp",
+    "relativePath": "k.cpp",
+    "extension": ".cpp",
+    "language": "cpp",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.cs",
+    "relativePath": "k.cs",
+    "extension": ".cs",
+    "language": "csharp",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.ejs",
+    "relativePath": "k.ejs",
+    "extension": ".ejs",
+    "language": "template",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.go",
+    "relativePath": "k.go",
+    "extension": ".go",
+    "language": "go",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.graphql",
+    "relativePath": "k.graphql",
+    "extension": ".graphql",
+    "language": "graphql",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.h",
+    "relativePath": "k.h",
+    "extension": ".h",
+    "language": "c",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.html",
+    "relativePath": "k.html",
+    "extension": ".html",
+    "language": "template",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.java",
+    "relativePath": "k.java",
+    "extension": ".java",
+    "language": "java",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.json",
+    "relativePath": "k.json",
+    "extension": ".json",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.kt",
+    "relativePath": "k.kt",
+    "extension": ".kt",
+    "language": "kotlin",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.php",
+    "relativePath": "k.php",
+    "extension": ".php",
+    "language": "php",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.proto",
+    "relativePath": "k.proto",
+    "extension": ".proto",
+    "language": "protobuf",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.rb",
+    "relativePath": "k.rb",
+    "extension": ".rb",
+    "language": "ruby",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.rs",
+    "relativePath": "k.rs",
+    "extension": ".rs",
+    "language": "rust",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.scala",
+    "relativePath": "k.scala",
+    "extension": ".scala",
+    "language": "scala",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.sh",
+    "relativePath": "k.sh",
+    "extension": ".sh",
+    "language": "shell",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.sql",
+    "relativePath": "k.sql",
+    "extension": ".sql",
+    "language": "sql",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.svelte",
+    "relativePath": "k.svelte",
+    "extension": ".svelte",
+    "language": "template",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.swift",
+    "relativePath": "k.swift",
+    "extension": ".swift",
+    "language": "swift",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.tf",
+    "relativePath": "k.tf",
+    "extension": ".tf",
+    "language": "iac",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.toml",
+    "relativePath": "k.toml",
+    "extension": ".toml",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.vue",
+    "relativePath": "k.vue",
+    "extension": ".vue",
+    "language": "template",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.xml",
+    "relativePath": "k.xml",
+    "extension": ".xml",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.yaml",
+    "relativePath": "k.yaml",
+    "extension": ".yaml",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/k.yml",
+    "relativePath": "k.yml",
+    "extension": ".yml",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/limit-100.js",
+    "relativePath": "limit-100.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 100
+   },
+   {
+    "absolutePath": "<root:work>/tree/m.py",
+    "relativePath": "m.py",
+    "extension": ".py",
+    "language": "python",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/Makefile",
+    "relativePath": "Makefile",
+    "extension": "",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/new\nline.js",
+    "relativePath": "new\nline.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/Node_Modules/p/i.js",
+    "relativePath": "Node_Modules/p/i.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/out/i.js",
+    "relativePath": "out/i.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/package.json",
+    "relativePath": "package.json",
+    "extension": ".json",
+    "language": "config",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/Rakefile",
+    "relativePath": "Rakefile",
+    "extension": "",
+    "language": "ruby",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/sp ace.js",
+    "relativePath": "sp ace.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/sub/con.py",
+    "relativePath": "sub/con.py",
+    "extension": ".py",
+    "language": "python",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/target/i.js",
+    "relativePath": "target/i.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/trail /a.js",
+    "relativePath": "trail /a.js",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/uni/😀.ts",
+    "relativePath": "uni/😀.ts",
+    "extension": ".ts",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/uni/日本.ts",
+    "relativePath": "uni/日本.ts",
+    "extension": ".ts",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/x.Ts",
+    "relativePath": "x.Ts",
+    "extension": ".ts",
+    "language": "typescript",
+    "size": 2
+   },
+   {
+    "absolutePath": "<root:work>/tree/z.JS",
+    "relativePath": "z.JS",
+    "extension": ".js",
+    "language": "javascript",
+    "size": 2
+   }
+  ],
+  "skippedFiles": 1,
+  "languages": {
+   "config": 9,
+   "javascript": 23,
+   "typescript": 6,
+   "python": 3,
+   "iac": 3,
+   "c": 2,
+   "cpp": 1,
+   "csharp": 1,
+   "template": 4,
+   "go": 1,
+   "graphql": 1,
+   "java": 1,
+   "kotlin": 1,
+   "php": 1,
+   "protobuf": 1,
+   "ruby": 2,
+   "rust": 1,
+   "scala": 1,
+   "shell": 1,
+   "sql": 1,
+   "swift": 1
+  }
+ },
+ "manifest": {
+  "root": "<root:work>/tree",
+  "createdAt": "<time>",
+  "files": [
+   {
+    "relativePath": ".github/workflows/ci.yml",
+    "absolutePath": "<root:work>/tree/.github/workflows/ci.yml",
+    "language": "config",
+    "extension": ".yml",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": ".hidden.js",
+    "absolutePath": "<root:work>/tree/.hidden.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": ".hidden/a.js",
+    "absolutePath": "<root:work>/tree/.hidden/a.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "a.js",
+    "absolutePath": "<root:work>/tree/a.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "á.js",
+    "absolutePath": "<root:work>/tree/á.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "aux.js",
+    "absolutePath": "<root:work>/tree/aux.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "b.js",
+    "absolutePath": "<root:work>/tree/b.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "B.js",
+    "absolutePath": "<root:work>/tree/B.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "bad-utf8.js",
+    "absolutePath": "<root:work>/tree/bad-utf8.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 4,
+    "sha256": "79420886f9d11b1a31a0e9ecb2a3c87cfdc6534c0c58bcc517d911d7e30e1e09"
+   },
+   {
+    "relativePath": "bom.js",
+    "absolutePath": "<root:work>/tree/bom.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 13,
+    "sha256": "06999e6e06b62879c76f2d9a3ec0554d42307d0b3805c76b9fa29fe9cd9aca39"
+   },
+   {
+    "relativePath": "c.cjs",
+    "absolutePath": "<root:work>/tree/c.cjs",
+    "language": "javascript",
+    "extension": ".cjs",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "c.cts",
+    "absolutePath": "<root:work>/tree/c.cts",
+    "language": "typescript",
+    "extension": ".cts",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "c.jsx",
+    "absolutePath": "<root:work>/tree/c.jsx",
+    "language": "javascript",
+    "extension": ".jsx",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "c.mjs",
+    "absolutePath": "<root:work>/tree/c.mjs",
+    "language": "javascript",
+    "extension": ".mjs",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "c.mts",
+    "absolutePath": "<root:work>/tree/c.mts",
+    "language": "typescript",
+    "extension": ".mts",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "c.tsx",
+    "absolutePath": "<root:work>/tree/c.tsx",
+    "language": "typescript",
+    "extension": ".tsx",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "deep/a/b/c/d.py",
+    "absolutePath": "<root:work>/tree/deep/a/b/c/d.py",
+    "language": "python",
+    "extension": ".py",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "dockerfile",
+    "absolutePath": "<root:work>/tree/dockerfile",
+    "language": "iac",
+    "extension": "",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "Dockerfile",
+    "absolutePath": "<root:work>/tree/Dockerfile",
+    "language": "iac",
+    "extension": "",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "empty.js",
+    "absolutePath": "<root:work>/tree/empty.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "relativePath": "Gemfile",
+    "absolutePath": "<root:work>/tree/Gemfile",
+    "language": "config",
+    "extension": "",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "git-ignored.js",
+    "absolutePath": "<root:work>/tree/git-ignored.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "hard.js",
+    "absolutePath": "<root:work>/tree/hard.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.c",
+    "absolutePath": "<root:work>/tree/k.c",
+    "language": "c",
+    "extension": ".c",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.cpp",
+    "absolutePath": "<root:work>/tree/k.cpp",
+    "language": "cpp",
+    "extension": ".cpp",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.cs",
+    "absolutePath": "<root:work>/tree/k.cs",
+    "language": "csharp",
+    "extension": ".cs",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.ejs",
+    "absolutePath": "<root:work>/tree/k.ejs",
+    "language": "template",
+    "extension": ".ejs",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.go",
+    "absolutePath": "<root:work>/tree/k.go",
+    "language": "go",
+    "extension": ".go",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.graphql",
+    "absolutePath": "<root:work>/tree/k.graphql",
+    "language": "graphql",
+    "extension": ".graphql",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.h",
+    "absolutePath": "<root:work>/tree/k.h",
+    "language": "c",
+    "extension": ".h",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.html",
+    "absolutePath": "<root:work>/tree/k.html",
+    "language": "template",
+    "extension": ".html",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.java",
+    "absolutePath": "<root:work>/tree/k.java",
+    "language": "java",
+    "extension": ".java",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.json",
+    "absolutePath": "<root:work>/tree/k.json",
+    "language": "config",
+    "extension": ".json",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.kt",
+    "absolutePath": "<root:work>/tree/k.kt",
+    "language": "kotlin",
+    "extension": ".kt",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.php",
+    "absolutePath": "<root:work>/tree/k.php",
+    "language": "php",
+    "extension": ".php",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.proto",
+    "absolutePath": "<root:work>/tree/k.proto",
+    "language": "protobuf",
+    "extension": ".proto",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.rb",
+    "absolutePath": "<root:work>/tree/k.rb",
+    "language": "ruby",
+    "extension": ".rb",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.rs",
+    "absolutePath": "<root:work>/tree/k.rs",
+    "language": "rust",
+    "extension": ".rs",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.scala",
+    "absolutePath": "<root:work>/tree/k.scala",
+    "language": "scala",
+    "extension": ".scala",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.sh",
+    "absolutePath": "<root:work>/tree/k.sh",
+    "language": "shell",
+    "extension": ".sh",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.sql",
+    "absolutePath": "<root:work>/tree/k.sql",
+    "language": "sql",
+    "extension": ".sql",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.svelte",
+    "absolutePath": "<root:work>/tree/k.svelte",
+    "language": "template",
+    "extension": ".svelte",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.swift",
+    "absolutePath": "<root:work>/tree/k.swift",
+    "language": "swift",
+    "extension": ".swift",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.tf",
+    "absolutePath": "<root:work>/tree/k.tf",
+    "language": "iac",
+    "extension": ".tf",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.toml",
+    "absolutePath": "<root:work>/tree/k.toml",
+    "language": "config",
+    "extension": ".toml",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.vue",
+    "absolutePath": "<root:work>/tree/k.vue",
+    "language": "template",
+    "extension": ".vue",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.xml",
+    "absolutePath": "<root:work>/tree/k.xml",
+    "language": "config",
+    "extension": ".xml",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.yaml",
+    "absolutePath": "<root:work>/tree/k.yaml",
+    "language": "config",
+    "extension": ".yaml",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "k.yml",
+    "absolutePath": "<root:work>/tree/k.yml",
+    "language": "config",
+    "extension": ".yml",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "limit-100.js",
+    "absolutePath": "<root:work>/tree/limit-100.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 100,
+    "sha256": "09ecb6ebc8bcefc733f6f2ec44f791abeed6a99edf0cc31519637898aebd52d8"
+   },
+   {
+    "relativePath": "m.py",
+    "absolutePath": "<root:work>/tree/m.py",
+    "language": "python",
+    "extension": ".py",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "Makefile",
+    "absolutePath": "<root:work>/tree/Makefile",
+    "language": "config",
+    "extension": "",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "new\nline.js",
+    "absolutePath": "<root:work>/tree/new\nline.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "Node_Modules/p/i.js",
+    "absolutePath": "<root:work>/tree/Node_Modules/p/i.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "out/i.js",
+    "absolutePath": "<root:work>/tree/out/i.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "package.json",
+    "absolutePath": "<root:work>/tree/package.json",
+    "language": "config",
+    "extension": ".json",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "Rakefile",
+    "absolutePath": "<root:work>/tree/Rakefile",
+    "language": "ruby",
+    "extension": "",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "sp ace.js",
+    "absolutePath": "<root:work>/tree/sp ace.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "sub/con.py",
+    "absolutePath": "<root:work>/tree/sub/con.py",
+    "language": "python",
+    "extension": ".py",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "target/i.js",
+    "absolutePath": "<root:work>/tree/target/i.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "trail /a.js",
+    "absolutePath": "<root:work>/tree/trail /a.js",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "uni/😀.ts",
+    "absolutePath": "<root:work>/tree/uni/😀.ts",
+    "language": "typescript",
+    "extension": ".ts",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "uni/日本.ts",
+    "absolutePath": "<root:work>/tree/uni/日本.ts",
+    "language": "typescript",
+    "extension": ".ts",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "x.Ts",
+    "absolutePath": "<root:work>/tree/x.Ts",
+    "language": "typescript",
+    "extension": ".ts",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   },
+   {
+    "relativePath": "z.JS",
+    "absolutePath": "<root:work>/tree/z.JS",
+    "language": "javascript",
+    "extension": ".js",
+    "size": 2,
+    "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+   }
+  ]
+ },
+ "languages": {
+  "config": 9,
+  "javascript": 23,
+  "typescript": 6,
+  "python": 3,
+  "iac": 3,
+  "c": 2,
+  "cpp": 1,
+  "csharp": 1,
+  "template": 4,
+  "go": 1,
+  "graphql": 1,
+  "java": 1,
+  "kotlin": 1,
+  "php": 1,
+  "protobuf": 1,
+  "ruby": 2,
+  "rust": 1,
+  "scala": 1,
+  "shell": 1,
+  "sql": 1,
+  "swift": 1
+ }
+}

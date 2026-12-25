@@ -1,0 +1,699 @@
+[
+ {
+  "name": "not enabled",
+  "script": null,
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Disabled: pass --semgrep-config with a trusted local ruleset to enable Semgrep."
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "program missing",
+  "script": null,
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "severities",
+  "script": "cat <<'END'\n{\"results\":[{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":1},\"extra\":{\"message\":\"M\",\"severity\":\"ERROR\"}},{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":2},\"extra\":{\"message\":\"M\",\"severity\":\"WARNING\"}},{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\",\"severity\":\"INFO\"}},{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":4},\"extra\":{\"message\":\"M\",\"severity\":\"error\"}},{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":5},\"extra\":{\"message\":\"M\"}}]}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [
+    {
+     "id": "040f05b4c73d81a3",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "high",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 1,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "9bdcf148156e6967",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "medium",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 2,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "9eee31878e129178",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "high",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 4,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "b69ce232c002299e",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "d6446ec371113e02",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 5,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    }
+   ],
+   "notes": [
+    "Semgrep returned 5 findings within the run manifest.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "metadata",
+  "script": "cat <<'END'\n{\"results\":[{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\",\"metadata\":{\"cwe\":\"CWE-78: X\",\"category\":\"security\"}}},{\"check_id\":\"rules.exec\",\"path\":\"b.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\",\"metadata\":{\"cwe\":[\"CWE-79\",\"CWE-80\"]}}},{\"check_id\":\"rules.exec\",\"path\":\"c.js\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\",\"metadata\":{\"cwe\":[]}}},{\"check_id\":\"rules.exec\",\"path\":\"c.js\",\"start\":{\"line\":9},\"extra\":{\"message\":\"M\",\"metadata\":{},\"lines\":\"\"}}]}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [
+    {
+     "id": "2fd1ab8489fa8ef2",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "c.js",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "53ddf8622bcf1d10",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "c.js",
+       "line": 9,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "616e662eac82fc53",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "cwe": "CWE-79",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "b.py",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "b69ce232c002299e",
+     "title": "rules.exec",
+     "category": "security",
+     "cwe": "CWE-78: X",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    }
+   ],
+   "notes": [
+    "Semgrep returned 4 findings within the run manifest.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "long lines",
+  "script": "cat <<'END'\n{\"results\":[{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\",\"lines\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\ud83d\ude00z\"}},{\"check_id\":\"rules.exec\",\"path\":\"a.py\",\"start\":{\"line\":4},\"extra\":{\"message\":\"M\",\"lines\":\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"}}]}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [
+    {
+     "id": "9eee31878e129178",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 4,
+       "snippet": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "b69ce232c002299e",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 3,
+       "snippet": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\ud83d\ude00",
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    }
+   ],
+   "notes": [
+    "Semgrep returned 2 findings within the run manifest.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "path forms",
+  "script": "cat <<'END'\n{\"results\":[{\"check_id\":\"rules.exec\",\"path\":\"./a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}},{\"check_id\":\"rules.exec\",\"path\":\"././b.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}},{\"check_id\":\"rules.exec\",\"path\":\"<root:work>/tree/c.js\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}},{\"check_id\":\"rules.exec\",\"path\":\"../a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}},{\"check_id\":\"rules.exec\",\"path\":\"/etc/passwd\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}},{\"check_id\":\"rules.exec\",\"path\":\"sub\\\\a.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}}]}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [
+    {
+     "id": "2fd1ab8489fa8ef2",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "c.js",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    },
+    {
+     "id": "b69ce232c002299e",
+     "title": "rules.exec",
+     "category": "semgrep_finding",
+     "severity": "low",
+     "confidence": 0.65,
+     "status": "candidate",
+     "description": "M",
+     "attackScenario": "Requires contextual exploitability analysis.",
+     "remediation": "Review the matched rule guidance and replace the unsafe construct.",
+     "source": "semgrep-adapter",
+     "evidence": [
+      {
+       "kind": "tool_output",
+       "tool": "semgrep-adapter",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 3,
+       "detail": "M"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "static-analysis",
+      "semgrep"
+     ]
+    }
+   ],
+   "notes": [
+    "Semgrep returned 2 findings within the run manifest.",
+    "4 Semgrep result(s) referenced files outside the run manifest and were discarded.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "4 Semgrep result(s) referenced files outside the run manifest and were discarded.",
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "all outside",
+  "script": "cat <<'END'\n{\"results\":[{\"check_id\":\"rules.exec\",\"path\":\"zzz.py\",\"start\":{\"line\":3},\"extra\":{\"message\":\"M\"}}]}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep returned 0 findings within the run manifest.",
+    "1 Semgrep result(s) referenced files outside the run manifest and were discarded.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "1 Semgrep result(s) referenced files outside the run manifest and were discarded.",
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "no results key",
+  "script": "cat <<'END'\n{}\nEND\n",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep returned 0 findings within the run manifest.",
+    "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [
+     "Semgrep does not report per-file analysis coverage; eligible-file counts reflect the run manifest only."
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "arguments and folder",
+  "script": "echo \"$@\" >&2; pwd >&2; exit 1",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep unavailable: scan --config /rules/r.yml --json --quiet .\n<root:work>/tree"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "exit 1 without a message",
+  "script": "exit 1",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep unavailable: Semgrep failed."
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "not JSON",
+  "script": "echo nope",
+  "result": {
+   "agent": "semgrep-adapter",
+   "findings": [],
+   "notes": [
+    "Semgrep unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "semgrep-adapter",
+    "languages": [
+     "multi"
+    ],
+    "eligibleFiles": 3,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ }
+]

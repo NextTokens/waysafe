@@ -1,0 +1,595 @@
+//! The control page as a browser sees it. Scripts stand in for the programs that it starts,
+//! so no model is asked.
+#![cfg(unix)]
+
+use std::fs;
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use reqwest::{Client, redirect};
+use serde_json::{Value, json};
+use waysafe_desk::Desk;
+use waysafe_desk::runs::Programs;
+
+/// Finishes four projects, 1000 tokens each. Hangs after the second, but only once. For RealVuln
+/// it copies what lies in the folder `real`.
+const BENCH: &str = r#"#!/bin/sh
+here=$(dirname "$0"); main=HERE; kind=$1
+echo "$@" >> "$main/args"; echo "$OPENAI_API_KEY|$WAYSAFE_JUDGE_API_KEY" >> "$main/keys"
+echo "$ANTHROPIC_API_KEY|$ANTHROPIC_WORKSPACE_ID" >> "$main/claude"
+while [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; shift; done
+if [ "$kind" = realvuln ]; then mkdir -p "$out"; cp -r "$main/real/." "$out"; [ ! -f "$main/slow" ] || sleep 60; exit; fi
+mkdir -p "$out"; echo '{"totalAdvisories":4,"phases":["a"]}' > "$out/sample-manifest.json"; echo '{"params":{"settings":{"review":15}}}' > "$out/run-fingerprint.json"
+touch "$out/vloc-results.jsonl"; n=$(wc -l < "$out/vloc-results.jsonl")
+while [ $n -lt 4 ]; do n=$((n+1))
+  echo "{\"alphaId\":\"p$n\",\"repoFullName\":\"o/p$n\",\"ecosystem\":\"npm\",\"phase\":\"a\",\"outcome\":\"scored\",\"researcherTokens\":1000,\"groundTruthFiles\":[\"src/a.js\"],\"submittedJudgePrimary\":[\"src/$([ $n = 1 ] && echo b || echo a).js\"]}" >> "$out/vloc-results.jsonl"
+  if [ $n = 2 ] && [ ! -f "$out/hung" ]; then touch "$out/hung"; sleep 60; fi
+done
+echo "Error: secret problem" >&2; [ ! -f "$main/fail" ]
+"#;
+
+/// Writes the report that lies next to it.
+const WAYSAFE: &str = r#"#!/bin/sh
+main=HERE; echo "$@" >> "$main/args"
+while [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; shift; done
+mkdir -p "$out"; cp "$main/report.json" "$out/research-2026-01-01T00-00-00-000Z-00000000.json"
+"#;
+
+struct Page {
+    folder: tempfile::TempDir,
+    desk: Option<Desk>,
+    client: Client,
+    base: String,
+    cookie: String,
+}
+
+impl Page {
+    async fn open() -> Self {
+        let folder = tempfile::tempdir().unwrap();
+        for (name, script) in [("waysafe-bench", BENCH), ("waysafe", WAYSAFE)] {
+            let program = folder.path().join(name);
+            fs::write(&program, script.replace("HERE", folder.path().to_str().unwrap())).unwrap();
+            fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        fs::create_dir_all(folder.path().join("vloc/data")).unwrap();
+        fs::write(folder.path().join("vloc/data/manifest.csv"), "").unwrap();
+        fs::write(folder.path().join("keys"), "").unwrap();
+        fs::write(folder.path().join("my.env"), "KEY_ONE=secret-one\nKEY_TWO=secret-two\n").unwrap();
+        let service = |id: &str, key: Option<&str>, port: u16, by_hand: bool| {
+            json!({ "id": id, "name": id, "provider": "openai-compatible", "baseUrl": format!("http://127.0.0.1:{port}/v1"),
+                "keyName": key, "models": [{ "name": "m", "label": "Model <M>", "input": 0.1, "output": 0.5 }], "byHandOnly": by_hand })
+        };
+        let settings = json!({
+            "connections": [service("one", Some("KEY_ONE"), 1, false), service("two", Some("KEY_TWO"), 2, false),
+                service("free", None, 3, false), service("hand", Some("KEY_ONE"), 4, true), service("gone", Some("KEY_NO"), 5, false)],
+            "tests": [{ "id": "t", "name": "T", "kind": "vloc", "folder": folder.path().join("vloc"), "cases": 4, "ids": ["p1", "p2"],
+                "reviewer": { "connection": "one", "model": "m" } }],
+            "keyFiles": [folder.path().join("my.env")],
+        });
+        let data = folder.path().join("data");
+        fs::create_dir(&data).unwrap();
+        fs::write(data.join("settings.json"), settings.to_string()).unwrap();
+        let mut page = Self {
+            folder,
+            desk: None,
+            client: Client::builder().no_proxy().redirect(redirect::Policy::none()).build().unwrap(),
+            base: String::new(),
+            cookie: String::new(),
+        };
+        page.start().await;
+        page
+    }
+
+    async fn start(&mut self) {
+        let programs = Programs {
+            waysafe: self.folder.path().join("waysafe"),
+            bench: Some(self.folder.path().join("waysafe-bench")),
+        };
+        let desk = Desk::start(&self.folder.path().join("data"), programs, 0, vec![]).await.unwrap();
+        self.base = format!("http://{}", desk.address);
+        let opened = self.client.get(&desk.link).send().await.unwrap();
+        assert_eq!((opened.status().as_u16(), &opened.headers()["location"]), (303, &"/".parse().unwrap()));
+        let cookie = opened.headers()["set-cookie"].to_str().unwrap().to_owned();
+        assert!(cookie.contains("HttpOnly") && cookie.contains("SameSite=Strict"));
+        self.cookie = cookie.split(';').next().unwrap().to_owned();
+        self.desk = Some(desk);
+    }
+
+    async fn get(&self, path: &str) -> String {
+        let answer = self.client.get(format!("{}{path}", self.base)).header("cookie", &self.cookie);
+        answer.send().await.unwrap().text().await.unwrap()
+    }
+
+    async fn ask(&self, path: &str) -> Value {
+        serde_json::from_str(&self.get(path).await).unwrap()
+    }
+
+    async fn tell(&self, path: &str, body: Value) -> Result<Value, String> {
+        let request = self.client.post(format!("{}{path}", self.base)).header("cookie", &self.cookie);
+        let answer =
+            request.header("content-type", "application/json").body(body.to_string()).send().await.unwrap();
+        let is_good = answer.status().is_success();
+        let value: Value = serde_json::from_str(&answer.text().await.unwrap()).unwrap();
+        if is_good { Ok(value) } else { Err(value["error"].as_str().unwrap().to_owned()) }
+    }
+
+    async fn test(&self, reviewer: &str, judge: Option<&str>, limit: Option<u64>) -> Result<String, String> {
+        let who = |id: &str| json!({ "connection": id, "model": "m" });
+        let body = json!({ "test": "t", "reviewer": who(reviewer), "judge": judge.map(who), "cases": 4, "files": 15, "fixedToo": false,
+            "parallel": 2, "tokenLimit": limit });
+        self.tell("/api/start/test", body).await.map(|v| v["id"].as_str().unwrap().to_owned())
+    }
+
+    async fn until(&self, id: &str, is_there: impl Fn(&Value) -> bool) -> Value {
+        let end = Instant::now() + Duration::from_secs(20);
+        loop {
+            let run = self.ask(&format!("/api/runs/{id}")).await;
+            if is_there(&run) {
+                return run;
+            }
+            assert!(Instant::now() < end, "{run}");
+            tokio::time::sleep(Duration::from_millis(40)).await;
+        }
+    }
+
+    fn file(&self, name: &str) -> String {
+        fs::read_to_string(self.folder.path().join(name)).unwrap_or_default()
+    }
+}
+
+fn all_text(folder: &Path) -> String {
+    let mut out = String::new();
+    let mut folders: Vec<PathBuf> = vec![folder.to_owned()];
+    while let Some(folder) = folders.pop() {
+        for path in fs::read_dir(folder).unwrap().map(|e| e.unwrap().path()) {
+            if path.is_dir() {
+                folders.push(path)
+            } else {
+                out += &String::from_utf8_lossy(&fs::read(path).unwrap())
+            }
+        }
+    }
+    out
+}
+
+#[tokio::test]
+async fn only_whoever_has_the_link_gets_in() {
+    let page = Page::open().await;
+    let status = async |request: reqwest::RequestBuilder| request.send().await.unwrap().status().as_u16();
+    let get = |path: &str| page.client.get(format!("{}{path}", page.base));
+    for path in ["/", "/api/state", "/desk.js", "/open", "/open?key=", "/open?key=0000"] {
+        assert_eq!(status(get(path)).await, 401, "{path}");
+    }
+    assert_eq!(status(get("/").header("cookie", &page.cookie)).await, 200);
+    // A name that leads here from elsewhere.
+    assert_eq!(status(get("/").header("cookie", &page.cookie).header("host", "evil.example")).await, 421);
+    let post = |kind: &str| {
+        let request =
+            page.client.post(format!("{}/api/start/scan", page.base)).header("cookie", &page.cookie);
+        request.header("content-type", kind.to_owned()).body("{}")
+    };
+    assert_eq!(status(post("text/plain")).await, 403);
+    assert_eq!(status(post("application/json").header("origin", "http://evil.example")).await, 403);
+    assert_eq!(status(post("application/json").header("origin", &page.base)).await, 400);
+    let answer = get("/").header("cookie", &page.cookie).send().await.unwrap();
+    assert!(answer.headers()["content-security-policy"].to_str().unwrap().starts_with("default-src 'none'"));
+}
+
+#[tokio::test]
+async fn a_stopped_test_goes_on_where_it_was() {
+    let mut page = Page::open().await;
+    let id = page.test("one", Some("one"), None).await.unwrap();
+    let run = page.until(&id, |r| r["numbers"]["done"] == 2).await;
+    assert_eq!((&run["status"], &run["numbers"]["total"]), (&json!("running"), &json!(4)));
+    // The next one waits.
+    let next = page.test("one", None, None).await.unwrap();
+    assert_eq!(page.ask(&format!("/api/runs/{next}")).await["status"], "waiting");
+    page.tell(&format!("/api/runs/{next}/stop"), json!({})).await.unwrap();
+    assert!(
+        page.tell(&format!("/api/runs/{id}/remove"), json!({})).await.unwrap_err().contains("Stop it first")
+    );
+    page.tell(&format!("/api/runs/{id}/stop"), json!({})).await.unwrap();
+    let run = page.until(&id, |r| r["status"] == "stopped").await;
+    assert_eq!(run["note"], "You stopped it.");
+
+    page.tell(&format!("/api/runs/{id}/continue"), json!({})).await.unwrap();
+    let run = page.until(&id, |r| r["status"] == "finished").await;
+    let found = &run["numbers"]["measures"][0];
+    assert_eq!((&found["id"], &found["good"], &found["total"]), (&json!("found"), &json!(3), &json!(4)));
+    assert_eq!((run["cases"].as_array().unwrap().len(), &run["numbers"]["tokens"]), (4, &json!(4000)));
+    let args = page.file("args");
+    assert!(
+        args.contains("--no-judge") == args.lines().count().gt(&2) && args.contains("--only-ids=p1,p2"),
+        "{args}"
+    );
+
+    // It is still there after a new start, and the next one can go on then.
+    page.desk.take().unwrap().close().await;
+    page.start().await;
+    assert_eq!(page.ask(&format!("/api/runs/{id}")).await["status"], "finished");
+    page.tell(&format!("/api/runs/{next}/continue"), json!({ "tokenLimit": 1500 })).await.unwrap();
+    let run = page.until(&next, |r| r["status"] == "stopped").await;
+    assert_eq!(
+        (&run["note"], &run["numbers"]["done"]),
+        (&json!("Your limit of tokens was reached."), &json!(2))
+    );
+
+    // Side by side, on what both have done.
+    let both = page.ask(&format!("/api/compare?runs={id},{next}")).await;
+    assert_eq!(
+        (&both["common"], &both["leftOut"], &both["runs"][1]["found"]["won"]),
+        (&json!(2), &json!(2), &json!(0))
+    );
+    // One file to share: no folder of this computer, and nothing that could run.
+    let shared = page.get(&format!("/api/runs/{id}/share")).await;
+    assert!(shared.contains("Model \\u003cM>") && !shared.contains("Model <M>"));
+    assert!(!shared.contains(page.folder.path().to_str().unwrap()));
+    page.tell(&format!("/api/runs/{id}/remove"), json!({})).await.unwrap();
+    assert!(page.folder.path().join("data/removed").join(&id).join("run.json").is_file());
+}
+
+#[tokio::test]
+async fn each_service_gets_only_its_own_key() {
+    let page = Page::open().await;
+    for (reviewer, judge, keys) in [
+        ("one", Some("two"), "secret-one|secret-two"),
+        ("one", Some("free"), "secret-one|local-no-key"),
+        ("two", Some("two"), "secret-two|"),
+    ] {
+        fs::write(page.folder.path().join("keys"), "").unwrap();
+        let id = page.test(reviewer, judge, None).await.unwrap();
+        page.until(&id, |r| r["numbers"]["done"] == 2).await;
+        page.tell(&format!("/api/runs/{id}/stop"), json!({})).await.unwrap();
+        page.until(&id, |r| r["status"] == "stopped").await;
+        assert_eq!(page.file("keys").trim(), keys);
+    }
+    let refused = page.test("hand", None, None).await.unwrap_err();
+    assert!(refused.contains("Its terms forbid scripts"), "{refused}");
+    assert!(page.test("one", Some("hand"), None).await.is_err());
+    assert!(page.test("gone", None, None).await.unwrap_err().contains("missing"));
+    assert!(page.test("nobody", None, None).await.is_err());
+
+    // A key is taken in, but never shown or written anywhere else.
+    page.tell("/api/models/key", json!({ "name": "KEY_NO", "key": "secret-three" })).await.unwrap();
+    let state = page.get("/api/state").await;
+    assert!(!state.contains("secret") && state.contains("\"hasKey\":true"));
+    let saved = all_text(&page.folder.path().join("data"));
+    assert_eq!((saved.matches("secret-three").count(), saved.contains("secret-one")), (1, false));
+    // One that comes from the owner's file has to be changed there, or the old one stays in use.
+    let refused = page.tell("/api/models/key", json!({ "name": "KEY_ONE", "key": "secret-four" })).await;
+    assert!(refused.unwrap_err().contains("my.env. Change it there"));
+    assert!(!all_text(&page.folder.path().join("data")).contains("secret-four"));
+}
+
+#[tokio::test]
+async fn says_why_something_failed() {
+    let page = Page::open().await;
+    fs::write(page.folder.path().join("fail"), "").unwrap();
+    let id = page.test("free", None, None).await.unwrap();
+    page.until(&id, |r| r["numbers"]["done"] == 2).await;
+    page.tell(&format!("/api/runs/{id}/stop"), json!({})).await.unwrap();
+    page.until(&id, |r| r["status"] == "stopped").await;
+    page.tell(&format!("/api/runs/{id}/continue"), json!({})).await.unwrap();
+    let run = page.until(&id, |r| r["status"] == "failed").await;
+    assert_eq!(run["note"], "secret problem");
+    assert!(
+        page.ask(&format!("/api/runs/{id}/log")).await["text"].as_str().unwrap().contains("secret problem")
+    );
+
+    let wrong = page.tell("/api/start/scan", json!({ "folder": "relative" })).await.unwrap_err();
+    assert!(wrong.starts_with("This folder does not exist"));
+    // The page cannot name a program to start.
+    let service = json!({ "id": "one", "name": "One", "provider": "openai-compatible", "baseUrl": "http://127.0.0.1:1/v1",
+        "keyName": "KEY_ONE", "models": [], "helper": { "command": ["/bin/touch", "x"] } });
+    page.tell("/api/models/save", service).await.unwrap();
+    assert!(!page.file("data/settings.json").contains("/bin/touch"));
+    let unencrypted = json!({ "name": "N", "provider": "openai-compatible", "baseUrl": "http://x.example", "keyName": "KEY_ONE", "models": [] });
+    assert!(page.tell("/api/models/save", unencrypted).await.unwrap_err().contains("not encrypted"));
+    let level =
+        json!({ "name": "N", "provider": "openai", "keyName": "KEY_ONE", "reasoning": "lots", "models": [] });
+    assert!(page.tell("/api/models/save", level).await.unwrap_err().contains("low, medium, high"));
+    assert!(page.ask("/api/runs/..%2f..%2fx").await["error"].is_string());
+}
+
+/// Answers every question like GitHub, and keeps the first line of it.
+async fn github(answer: Value) -> (String, std::sync::Arc<std::sync::Mutex<Vec<String>>>) {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://{}", listener.local_addr().unwrap());
+    let asked = std::sync::Arc::new(std::sync::Mutex::new(vec![]));
+    let seen = std::sync::Arc::clone(&asked);
+    tokio::spawn(async move {
+        while let Ok((mut stream, _)) = listener.accept().await {
+            let mut question = vec![0; 4096];
+            let size = stream.read(&mut question).await.unwrap();
+            let question = String::from_utf8_lossy(&question[..size]).into_owned();
+            seen.lock().unwrap().push(question.lines().next().unwrap_or_default().to_owned());
+            let body = answer.to_string();
+            let head =
+                format!("HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n", body.len());
+            stream.write_all((head + &body).as_bytes()).await.unwrap();
+        }
+    });
+    (address, asked)
+}
+
+/// Answers like Claude if the key is for a whole organization.
+async fn claude() -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        while let Ok((mut stream, _)) = listener.accept().await {
+            let mut question = vec![0; 4096];
+            let size = stream.read(&mut question).await.unwrap();
+            let question = String::from_utf8_lossy(&question[..size]).to_lowercase();
+            let failed = |text: &str| json!({ "error": { "message": text } });
+            let (status, body) = match question.split_once("anthropic-workspace-id: ") {
+                None => (400, failed("The request must include the anthropic-workspace-id header.")),
+                Some((_, id)) if id.starts_with("wrkspc_1\r\n") => (200, json!({ "data": [{ "id": "m" }] })),
+                Some(_) => (404, failed("Workspace not found.")),
+            };
+            let body = body.to_string();
+            let size = body.len();
+            let head = format!("HTTP/1.1 {status} X\r\ncontent-length: {size}\r\nconnection: close\r\n\r\n");
+            stream.write_all((head + &body).as_bytes()).await.unwrap();
+        }
+    });
+    address
+}
+
+#[tokio::test]
+async fn a_claude_key_can_need_a_workspace() {
+    let page = Page::open().await;
+    let address = claude().await;
+    let save = async |workspace: &str| {
+        let service = json!({ "id": "claude", "name": "Claude", "provider": "anthropic", "baseUrl": address,
+            "keyName": "KEY_ONE", "workspace": workspace, "models": [{ "name": "m" }] });
+        page.tell("/api/models/save", service).await
+    };
+    let check = async || page.tell("/api/models/claude/check", json!({})).await;
+    save("").await.unwrap();
+    assert!(check().await.unwrap_err().contains("platform.claude.com/settings/workspaces"));
+    assert!(save("default").await.unwrap_err().contains("begins with wrkspc_"));
+    save("wrkspc_2").await.unwrap();
+    assert_eq!(check().await.unwrap_err(), "The service answered with status 404: Workspace not found.");
+    save(" wrkspc_1 ").await.unwrap();
+    assert_eq!(check().await.unwrap()["models"], json!(["m"]));
+
+    // A test gets it with the key, and a test with another service gets neither.
+    for service in ["claude", "one"] {
+        let id = page.test(service, None, Some(2000)).await.unwrap();
+        page.until(&id, |run| run["status"] == "stopped").await;
+    }
+    assert_eq!(page.file("claude"), "secret-one|wrkspc_1\n|\n");
+
+    // It can also lie next to the key.
+    save("").await.unwrap();
+    let keys = page.file("my.env") + "ANTHROPIC_WORKSPACE_ID=wrkspc_1\n";
+    fs::write(page.folder.path().join("my.env"), keys).unwrap();
+    assert!(check().await.is_ok());
+}
+
+#[tokio::test]
+async fn a_hunt_fills_the_log() {
+    let mut page = Page::open().await;
+    let public = json!([{ "ghsa_id": "GHSA-1", "summary": "Path traversal in unzip", "description": "In archive.js.",
+        "published_at": "2026-01-02T00:00:00Z", "cwe_ids": ["CWE-22"], "html_url": "https://github.com/advisories/GHSA-1" }]);
+    let (address, asked) = github(public).await;
+    let mut settings: Value = serde_json::from_str(&page.file("data/settings.json")).unwrap();
+    settings["github"] = json!(address);
+    fs::write(page.folder.path().join("data/settings.json"), settings.to_string()).unwrap();
+    page.desk.take().unwrap().close().await;
+    page.start().await;
+
+    let source = page.folder.path().join("my-project");
+    fs::create_dir_all(source.join(".git")).unwrap();
+    fs::write(source.join(".git/config"), "[remote \"origin\"]\n\turl = https://github.com/o/p.git\n")
+        .unwrap();
+    let finding = |id: &str, verdict: &str| {
+        json!({ "id": id, "title": format!("Finding {id}"), "category": "path", "cwe": "CWE-22", "severity": "high",
+        "confidence": 0.9, "status": "triaged", "description": "D", "attackScenario": "A", "remediation": "R", "source": "file-reviewer",
+        "evidence": [{ "kind": "sink", "tool": "t", "detail": "d", "file": format!("lib/{id}.js"), "line": 3, "snippet": "x" }],
+        "validation": [{ "validator": "redteam-verifier", "verdict": verdict, "rationale": "Because." }],
+        "novelty": { "status": "not_checked", "sources": [] }, "tags": [] })
+    };
+    let samples: Value =
+        serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
+    let mut report = samples["judges minimum"]["report"].clone();
+    report["findings"] = json!([finding("archive", "confirmed"), finding("other", "rejected")]);
+    fs::write(page.folder.path().join("report.json"), report.to_string()).unwrap();
+
+    let who = json!({ "connection": "free", "model": "m" });
+    let body = json!({ "folder": source, "reviewer": who, "judge": who, "files": 15, "hunt": true, "advisories": "https://github.com/o/p" });
+    let id = page.tell("/api/start/review", body).await.unwrap()["id"].as_str().unwrap().to_owned();
+    page.until(&id, |r| r["status"] == "finished").await;
+    let args = page.file("args");
+    assert!(args.contains("--review=15 --hunt --earlier-flaws="), "{args}");
+    assert!(page.file("data/published/o--p.json").contains("Path traversal in unzip"));
+
+    // What the judge confirmed is there. The other one comes if the owner wants it.
+    let log = page.ask("/api/state").await["log"].clone();
+    assert_eq!(
+        (log.as_array().unwrap().len(), &log[0]["title"], &log[0]["repository"]),
+        (1, &json!("Finding archive"), &json!("o/p"))
+    );
+    let entry = log[0]["id"].as_str().unwrap();
+    let added = page.tell("/api/log/add", json!({ "run": id, "finding": "other" })).await.unwrap();
+    assert_ne!(added["id"], entry);
+    assert!(page.tell("/api/log/add", json!({ "run": id, "finding": "none" })).await.is_err());
+
+    page.tell(&format!("/api/log/{entry}/update"), json!({ "state": "real", "note": "Read." }))
+        .await
+        .unwrap();
+    page.tell(&format!("/api/log/{entry}/compare"), json!({ "repository": "o/p" })).await.unwrap();
+    let shown = page.ask(&format!("/api/log/{entry}")).await;
+    assert_eq!((&shown["state"], &shown["known"]["similar"][0]["id"]), (&json!("real"), &json!("GHSA-1")));
+    let draft = page.get(&format!("/api/log/{entry}/report")).await;
+    assert!(draft.starts_with("# Finding archive\n") && draft.contains("- Project: o/p"), "{draft}");
+    assert!(!draft.contains(page.folder.path().to_str().unwrap()));
+    // GitHub learns the name of the project and nothing about the finding.
+    let asked = asked.lock().unwrap().clone();
+    assert_eq!(asked.len(), 2);
+    assert!(
+        asked.iter().all(|q| q.starts_with("GET /repos/o/p/security-advisories?state=published")),
+        "{asked:?}"
+    );
+    for wrong in ["", "../x", "o/p/q"] {
+        let refused = page.tell(&format!("/api/log/{entry}/compare"), json!({ "repository": wrong })).await;
+        assert!(refused.unwrap_err().contains("owner/name"));
+    }
+}
+
+/// The judge's check of saved answers is shown as what it is, and not as a test.
+#[tokio::test]
+async fn a_check_of_saved_answers_is_no_test() {
+    let page = Page::open().await;
+    let folder = page.folder.path().join("results");
+    let case = |id: &str, confirmed: u32, rejected: u32, unclear: u32| {
+        json!({ "alphaId": id, "repoFullName": format!("o/{id}"), "ecosystem": "npm", "phase": "a", "outcome": "scored",
+            "judgeJudged": confirmed + rejected + unclear, "judgeConfirmed": confirmed, "judgeRejected": rejected,
+            "judgeInconclusive": unclear, "judgeTokens": 500, "groundTruthFiles": ["src/a.js"], "submittedJudgePrimary": ["src/a.js"],
+            "answers": { "reports": 9, "unusable": 1, "places": confirmed + rejected + unclear, "declined": unclear } })
+    };
+    for (name, answers) in [("check", json!("1234")), ("test", Value::Null)] {
+        let run = folder.join(name);
+        fs::create_dir_all(&run).unwrap();
+        let settings = json!({ "params": { "settings": { "answers": answers, "models": { "judge": { "model": "m" } } } } });
+        fs::write(run.join("run-fingerprint.json"), settings.to_string()).unwrap();
+        fs::write(run.join("sample-manifest.json"), r#"{"totalAdvisories":2,"phases":["a"]}"#).unwrap();
+        fs::write(
+            run.join("vloc-results.jsonl"),
+            format!("{}\n{}\n", case("p1", 2, 1, 1), case("p2", 0, 3, 0)),
+        )
+        .unwrap();
+    }
+    page.tell("/api/results/add", json!({ "folder": folder })).await.unwrap();
+    let state = page.ask("/api/state").await;
+    let runs = state["runs"].as_array().unwrap();
+    let named = |name: &str| runs.iter().find(|r| r["title"] == name).unwrap();
+    let (check, test) = (named("check"), named("test"));
+    let numbers = &check["numbers"];
+    let measure = &numbers["measures"][0];
+    assert_eq!(
+        (&measure["id"], &measure["good"], &measure["total"]),
+        (&json!("confirmed"), &json!(2), &json!(7))
+    );
+    assert_eq!(
+        (&numbers["rejected"], &numbers["unclear"], &numbers["declined"]),
+        (&json!(4), &json!(1), &json!(1))
+    );
+    assert!(numbers["guess"].is_null() && numbers["check"] == true, "{numbers}");
+    assert_eq!(
+        (&test["numbers"]["measures"][0]["id"], &test["numbers"]["check"]),
+        (&json!("found"), &json!(false))
+    );
+
+    let id = |run: &Value| run["id"].as_str().unwrap().to_owned();
+    let cases = page.ask(&format!("/api/runs/{}", id(check))).await["cases"].clone();
+    let facts: Vec<_> =
+        cases.as_array().unwrap().iter().map(|c| (c["right"] == true, c["confirmed"].clone())).collect();
+    assert_eq!(facts, [(true, json!(2)), (false, json!(0))]);
+    let refused = page.ask(&format!("/api/compare?runs={},{}", id(check), id(test))).await;
+    assert!(refused["error"].as_str().unwrap().contains("no test"), "{refused}");
+}
+
+/// From adding RealVuln to the score, the place and the findings of one project.
+#[tokio::test]
+async fn realvuln_gets_a_score_and_a_place() {
+    let page = Page::open().await;
+    let write = |name: &str, text: String| {
+        let path = page.folder.path().join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    };
+    let project = |language: &str| json!({ "repo_url": "https://example.com/x", "commit_sha": "a".repeat(40), "language": language });
+    let list = json!({ "repos": { "realvuln-dsvpwa": project("python"), "vc-one": project("python"), "vc-two": project("java") } });
+    write("rv/benchmark-manifest.json", list.to_string());
+    let folder = page.folder.path().join("rv");
+    page.tell("/api/tests/save", json!({ "folder": folder, "name": "RealVuln" })).await.unwrap();
+    let test = page.ask("/api/state").await["tests"][1].clone();
+    assert_eq!((&test["kind"], &test["cases"]), (&json!("realvuln"), &json!(3)));
+    // Saving the settings keeps the model that another test is meant for.
+    assert!(
+        page.file("data/settings.json")
+            .replace([' ', '\n'], "")
+            .contains(r#""reviewer":{"connection":"one","model":"m"}"#)
+    );
+    let python = &test["languages"][0];
+    assert_eq!(
+        (&python["id"], &python["projects"], &python["known"]),
+        (&json!("python"), &json!(2), &json!(1))
+    );
+
+    // What the program leaves behind: a project that is done, one that failed, a score.
+    let usage =
+        json!({ "questions": 7, "declined": 1, "inputTokens": 3000, "outputTokens": 600, "cost": 0.0006 });
+    let done = |name: &str, finished: bool| {
+        json!({ "name": name, "language": "python", "finished": finished, "error": (!finished).then_some("out of order"), "stopReason": "stop",
+            "findings": 2, "usage": usage, "durationMs": 5000 })
+    };
+    let sums = |found: u32| json!({ "found": found, "wrong": 1, "missed": 2, "f3": 61.5 });
+    let row = |name: &str, own: bool| json!({ "name": name, "by": "x", "f3": 61.5, "own": own });
+    let ranking =
+        json!({ "label": "Python", "place": 2, "of": 2, "rows": [row("Best", false), row("WaySafe", true)] });
+    let score = json!({ "matcher": "m", "rankingFrom": "2026-11-27", "all": sums(3), "fresh": sums(1),
+        "projects": { "realvuln-dsvpwa": sums(2), "vc-one": sums(1) }, "rankings": [ranking] });
+    write(
+        "real/realvuln-results.jsonl",
+        format!("{}\n{}\n", done("realvuln-dsvpwa", true), done("vc-one", false)),
+    );
+    write("real/sample-manifest.json", json!({ "projects": [{}, {}] }).to_string());
+    write(
+        "real/run-fingerprint.json",
+        json!({ "params": { "settings": { "models": { "researcher": { "model": "m" } } } } }).to_string(),
+    );
+    write("real/usage.json", usage.to_string());
+    let samples: Value =
+        serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
+    let report = samples["judges minimum"]["report"].clone();
+    write(
+        "real/case-runs/realvuln-dsvpwa/research-2026-01-01T00-00-00-000Z-00000000.json",
+        report.to_string(),
+    );
+
+    // It stops at the limit, which counts every answer, and has no score then.
+    write("slow", String::new());
+    let start = |judge: Value| {
+        json!({ "test": "realvuln", "reviewer": { "connection": "one", "model": "m" }, "judge": judge, "language": "python", "trial": true,
+            "parallel": 2, "tokenLimit": 3600 })
+    };
+    let judged = page.tell("/api/start/test", start(json!({ "connection": "one", "model": "m" }))).await;
+    assert!(judged.unwrap_err().contains("has no judge"));
+    let id =
+        page.tell("/api/start/test", start(Value::Null)).await.unwrap()["id"].as_str().unwrap().to_owned();
+    let run = page.until(&id, |r| r["status"] == "stopped").await;
+    assert_eq!(run["note"], "Your limit of tokens was reached.");
+    assert_eq!(run["title"], "RealVuln · Python, trial · Model <M>");
+    assert!(run["numbers"]["score"].is_null(), "{run}");
+    let args = page.file("args");
+    let expected = format!(
+        "realvuln --concurrency=2 --realvuln-dir={} --languages=python --trial --prices=0.1,0.5 -o ",
+        folder.display()
+    );
+    assert!(args.starts_with(&expected) && !args.contains("judge"), "{args}");
+
+    fs::remove_file(page.folder.path().join("slow")).unwrap();
+    write("real/summary.json", json!({ "score": score }).to_string());
+    page.tell(&format!("/api/runs/{id}/continue"), json!({})).await.unwrap();
+    let run = page.until(&id, |r| r["status"] == "finished").await;
+    let numbers = &run["numbers"];
+    let facts =
+        ["total", "done", "unfinished", "tokens", "questions", "declined", "cost"].map(|key| &numbers[key]);
+    assert_eq!(json!(facts), json!([2, 1, 1, 3600, 7, 1, 0.0006]));
+    assert_eq!(numbers["score"]["rankings"][0]["place"], 2);
+    let cases = run["cases"].as_array().unwrap();
+    assert_eq!((&cases[0]["known"], &cases[0]["score"]["found"]), (&json!(true), &json!(2)));
+    assert_eq!((&cases[1]["finished"], &cases[1]["why"]), (&json!(false), &json!("out of order")));
+    let case = page.ask(&format!("/api/runs/{id}/case?id=realvuln-dsvpwa")).await;
+    assert_eq!(case["findings"].as_array().unwrap().len(), report["findings"].as_array().unwrap().len());
+    let shared = page.get(&format!("/api/runs/{id}/share")).await;
+    assert!(shared.contains("rankingFrom") && !shared.contains(page.folder.path().to_str().unwrap()));
+    let refused = page.ask(&format!("/api/compare?runs={id},{id}")).await;
+    assert!(refused["error"].as_str().unwrap().contains("Compare those"), "{refused}");
+}

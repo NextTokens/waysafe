@@ -1,0 +1,106 @@
+{
+ "findings": [
+  {
+   "id": "fb6add367c10fcb5",
+   "title": "Potential untrusted command execution",
+   "category": "command_injection",
+   "cwe": "CWE-78",
+   "severity": "high",
+   "confidence": 0.86,
+   "status": "candidate",
+   "description": "Attacker-controlled data reaches a shell command execution API.",
+   "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+   "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+   "source": "javascript-ast-taint-hunter",
+   "evidence": [
+    {
+     "kind": "source",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 5,
+     "snippet": "const command = req.query.command",
+     "detail": "Attacker-controlled input expression: req.query.command"
+    },
+    {
+     "kind": "data_flow",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 6,
+     "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+    },
+    {
+     "kind": "sink",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 6,
+     "snippet": "exec(command)",
+     "detail": "Dangerous sink: exec(command)"
+    }
+   ],
+   "validation": [],
+   "novelty": {
+    "status": "not_checked",
+    "sources": []
+   },
+   "tags": [
+    "static-analysis",
+    "compiler-ast",
+    "intraprocedural-taint"
+   ]
+  },
+  {
+   "id": "e290f7b98a0cea94",
+   "title": "Potential attacker-controlled filesystem path",
+   "category": "path_traversal",
+   "cwe": "CWE-22",
+   "severity": "high",
+   "confidence": 0.86,
+   "status": "candidate",
+   "description": "Attacker-controlled data reaches a filesystem path operation.",
+   "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+   "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+   "source": "javascript-ast-taint-hunter",
+   "evidence": [
+    {
+     "kind": "source",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 10,
+     "snippet": "const requested = req.params.name",
+     "detail": "Attacker-controlled input expression: req.params.name"
+    },
+    {
+     "kind": "data_flow",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 11,
+     "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+    },
+    {
+     "kind": "sink",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "vulnerable.ts",
+     "line": 11,
+     "snippet": "return await readFile(requested, 'utf8')",
+     "detail": "Dangerous sink: readFile(requested, 'utf8')"
+    }
+   ],
+   "validation": [],
+   "novelty": {
+    "status": "not_checked",
+    "sources": []
+   },
+   "tags": [
+    "static-analysis",
+    "compiler-ast",
+    "intraprocedural-taint"
+   ]
+  }
+ ]
+}

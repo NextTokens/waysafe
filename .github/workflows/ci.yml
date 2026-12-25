@@ -1,0 +1,46 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  CARGO_BUILD_JOBS: 4
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+  # Everything but the Python scanner must work without Python.
+  without-python:
+    runs-on: ubuntu-latest
+    container: rust:1.99.1-slim-trixie
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends git
+      - uses: actions/checkout@v4
+      - run: "! command -v python3"
+      - run: useradd -m tester && chown -R tester . && su tester -c 'PATH=/usr/local/cargo/bin:$PATH CARGO_HOME=/tmp/cargo cargo test --workspace --locked'
+  with-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 --version && docker pull node:22-slim
+      - run: cargo test --workspace --locked
+      - run: python3 tools/smoke_page.py target/debug/waysafe tests/fixtures/sample-app 4
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace --locked --no-fail-fast
+      # Tests that need a Unix shell are left out there. This uses the real program and its page.
+      - run: py tools/smoke_page.py target/debug/waysafe.exe tests/fixtures/sample-app 4
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-deny --locked && cargo deny check
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target core -t waysafe:core . && docker build -t waysafe . && sh tools/smoke.sh

@@ -1,0 +1,322 @@
+[
+ {
+  "from": "candidate",
+  "to": "candidate",
+  "ok": "candidate"
+ },
+ {
+  "from": "candidate",
+  "to": "triaged",
+  "ok": "triaged"
+ },
+ {
+  "from": "candidate",
+  "to": "reproduced",
+  "error": "Invalid finding transition: candidate -> reproduced"
+ },
+ {
+  "from": "candidate",
+  "to": "validated",
+  "error": "Invalid finding transition: candidate -> validated"
+ },
+ {
+  "from": "candidate",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: candidate -> novelty_checked"
+ },
+ {
+  "from": "candidate",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: candidate -> probable_zero_day"
+ },
+ {
+  "from": "candidate",
+  "to": "known",
+  "error": "Invalid finding transition: candidate -> known"
+ },
+ {
+  "from": "candidate",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "triaged",
+  "to": "candidate",
+  "error": "Invalid finding transition: triaged -> candidate"
+ },
+ {
+  "from": "triaged",
+  "to": "triaged",
+  "ok": "triaged"
+ },
+ {
+  "from": "triaged",
+  "to": "reproduced",
+  "ok": "reproduced"
+ },
+ {
+  "from": "triaged",
+  "to": "validated",
+  "error": "Invalid finding transition: triaged -> validated"
+ },
+ {
+  "from": "triaged",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: triaged -> novelty_checked"
+ },
+ {
+  "from": "triaged",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: triaged -> probable_zero_day"
+ },
+ {
+  "from": "triaged",
+  "to": "known",
+  "error": "Invalid finding transition: triaged -> known"
+ },
+ {
+  "from": "triaged",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "reproduced",
+  "to": "candidate",
+  "error": "Invalid finding transition: reproduced -> candidate"
+ },
+ {
+  "from": "reproduced",
+  "to": "triaged",
+  "error": "Invalid finding transition: reproduced -> triaged"
+ },
+ {
+  "from": "reproduced",
+  "to": "reproduced",
+  "ok": "reproduced"
+ },
+ {
+  "from": "reproduced",
+  "to": "validated",
+  "ok": "validated"
+ },
+ {
+  "from": "reproduced",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: reproduced -> novelty_checked"
+ },
+ {
+  "from": "reproduced",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: reproduced -> probable_zero_day"
+ },
+ {
+  "from": "reproduced",
+  "to": "known",
+  "error": "Invalid finding transition: reproduced -> known"
+ },
+ {
+  "from": "reproduced",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "validated",
+  "to": "candidate",
+  "error": "Invalid finding transition: validated -> candidate"
+ },
+ {
+  "from": "validated",
+  "to": "triaged",
+  "error": "Invalid finding transition: validated -> triaged"
+ },
+ {
+  "from": "validated",
+  "to": "reproduced",
+  "error": "Invalid finding transition: validated -> reproduced"
+ },
+ {
+  "from": "validated",
+  "to": "validated",
+  "ok": "validated"
+ },
+ {
+  "from": "validated",
+  "to": "novelty_checked",
+  "ok": "novelty_checked"
+ },
+ {
+  "from": "validated",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: validated -> probable_zero_day"
+ },
+ {
+  "from": "validated",
+  "to": "known",
+  "ok": "known"
+ },
+ {
+  "from": "validated",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "candidate",
+  "error": "Invalid finding transition: novelty_checked -> candidate"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "triaged",
+  "error": "Invalid finding transition: novelty_checked -> triaged"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "reproduced",
+  "error": "Invalid finding transition: novelty_checked -> reproduced"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "validated",
+  "error": "Invalid finding transition: novelty_checked -> validated"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "novelty_checked",
+  "ok": "novelty_checked"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "probable_zero_day",
+  "ok": "probable_zero_day"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "known",
+  "ok": "known"
+ },
+ {
+  "from": "novelty_checked",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "candidate",
+  "error": "Invalid finding transition: probable_zero_day -> candidate"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "triaged",
+  "error": "Invalid finding transition: probable_zero_day -> triaged"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "reproduced",
+  "error": "Invalid finding transition: probable_zero_day -> reproduced"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "validated",
+  "error": "Invalid finding transition: probable_zero_day -> validated"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: probable_zero_day -> novelty_checked"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "probable_zero_day",
+  "ok": "probable_zero_day"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "known",
+  "ok": "known"
+ },
+ {
+  "from": "probable_zero_day",
+  "to": "rejected",
+  "ok": "rejected"
+ },
+ {
+  "from": "known",
+  "to": "candidate",
+  "error": "Invalid finding transition: known -> candidate"
+ },
+ {
+  "from": "known",
+  "to": "triaged",
+  "error": "Invalid finding transition: known -> triaged"
+ },
+ {
+  "from": "known",
+  "to": "reproduced",
+  "error": "Invalid finding transition: known -> reproduced"
+ },
+ {
+  "from": "known",
+  "to": "validated",
+  "error": "Invalid finding transition: known -> validated"
+ },
+ {
+  "from": "known",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: known -> novelty_checked"
+ },
+ {
+  "from": "known",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: known -> probable_zero_day"
+ },
+ {
+  "from": "known",
+  "to": "known",
+  "ok": "known"
+ },
+ {
+  "from": "known",
+  "to": "rejected",
+  "error": "Invalid finding transition: known -> rejected"
+ },
+ {
+  "from": "rejected",
+  "to": "candidate",
+  "error": "Invalid finding transition: rejected -> candidate"
+ },
+ {
+  "from": "rejected",
+  "to": "triaged",
+  "error": "Invalid finding transition: rejected -> triaged"
+ },
+ {
+  "from": "rejected",
+  "to": "reproduced",
+  "error": "Invalid finding transition: rejected -> reproduced"
+ },
+ {
+  "from": "rejected",
+  "to": "validated",
+  "error": "Invalid finding transition: rejected -> validated"
+ },
+ {
+  "from": "rejected",
+  "to": "novelty_checked",
+  "error": "Invalid finding transition: rejected -> novelty_checked"
+ },
+ {
+  "from": "rejected",
+  "to": "probable_zero_day",
+  "error": "Invalid finding transition: rejected -> probable_zero_day"
+ },
+ {
+  "from": "rejected",
+  "to": "known",
+  "error": "Invalid finding transition: rejected -> known"
+ },
+ {
+  "from": "rejected",
+  "to": "rejected",
+  "ok": "rejected"
+ }
+]

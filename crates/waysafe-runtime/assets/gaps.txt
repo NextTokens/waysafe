@@ -1,0 +1,23 @@
+Weakness in question:
+{weakness}
+
+File under review: {path}{part}
+{file}
+Functions of other files that it calls:
+{called}
+{check}{earlier}
+The authors of this code have already thought about misuse. It has limits, checks, lists, escaping, locks, and steps in a certain order. What is still unknown is mostly a place that such a protection does not reach. Look for those places:
+1. List what this file protects, and with which line. If it protects nothing itself, list what its callers will take for granted.
+2. For each, look for the place without it:
+   - A sibling: another function, branch, option, kind of message or older format that does the same work without the protection.
+   - The early way out: what has already been stored, opened, sent, or left without anyone who handles its errors, when the code returns early, says no, or fails halfway.
+   - The moment: a check after the work instead of before it, after a callback that already uses the value, or only when a value is written and not when it is read.
+   - The list: names, types, characters or cases that belong on it and are missing.
+   - Two readers: a value is checked in one form and used in another, because something in between decodes, parses, converts or shortens it once more, or because the program that receives the output reads it by other rules.
+   - The cost: what is counted is not what costs. How often can each loop, search, copy, pattern or lookup run for one message, and who chooses that number? Think of the hidden work in library calls, too.
+3. For each such place follow one exact input or sequence of events through the code. Keep it if nothing shown here stops it. If that depends on code that is not shown, keep it with a low certainty.
+
+Do not report what only the owner of the program could do to themselves. Report the same cause once.
+
+Answer with one JSON object and nothing else:
+{"protects": ["<line>: <what it promises, in a few words>"], "flaws": [{"title": "<a few words>", "line": <where it goes wrong, in this file>, "entry": <the line in this file where the value comes in>, "cwe": <number>, "input": "<the exact input or sequence>", "why": "<at most three sentences>", "fix": "<one sentence>", "severity": "low" | "medium" | "high" | "critical", "certainty": <0 to 100>}]}

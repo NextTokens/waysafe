@@ -1,0 +1,509 @@
+[
+ {
+  "mode": null,
+  "input": {
+   "runId": "research-synthetic-0-abcd",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "User ```\nkept\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "Before\n```js\nsecret()\n```\nafter ```inline fence``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`"
+      },
+      {
+       "type": "text",
+       "text": "Unclosed ```\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+       "type": "text",
+       "text": "Tick over a line `cccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccc` end"
+      },
+      {
+       "type": "text",
+       "text": ""
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "title": "Title ```kept```",
+        "description": "D ```x```",
+        "attackScenario": "A `qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq`",
+        "remediation": "R plain",
+        "confidence": 0.5,
+        "evidence": [
+         {
+          "kind": "sink",
+          "detail": "see ```y```",
+          "snippet": "secret()",
+          "file": "a.js",
+          "line": 2
+         },
+         {
+          "kind": "source",
+          "detail": 5,
+          "snippet": 6
+         },
+         {
+          "kind": "source"
+         }
+        ]
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "description": 1,
+        "evidence": "not a list"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "prefix_findings_submit",
+       "input": {
+        "description": "P ```x```"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c3",
+       "name": "source_search_code",
+       "input": {
+        "query": "needle",
+        "caseSensitive": true
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c4",
+       "name": "source_search_code",
+       "input": {
+        "query": 5
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c5",
+       "name": "source_search_code",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c6",
+       "name": "source_read_file",
+       "input": {
+        "path": "a.js"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "four"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c3",
+       "content": "😀é日"
+      },
+      {
+       "type": "text",
+       "text": "User text ```kept```"
+      }
+     ]
+    }
+   ]
+  },
+  "fileName": "research-synthetic-0-abcd.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-0-abcd\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"User ```\\nkept\\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`\"\n        }\n      ]\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Before\\n```js\\nsecret()\\n```\\nafter ```inline fence``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Unclosed ```\\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tick over a line `cccccccccccccccccccccccccccccc\\ncccccccccccccccccccccccccccccc` end\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"\"\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"title\": \"Title ```kept```\",\n            \"description\": \"D ```x```\",\n            \"attackScenario\": \"A `qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq`\",\n            \"remediation\": \"R plain\",\n            \"confidence\": 0.5,\n            \"evidence\": [\n              {\n                \"kind\": \"sink\",\n                \"detail\": \"see ```y```\",\n                \"snippet\": \"secret()\",\n                \"file\": \"a.js\",\n                \"line\": 2\n              },\n              {\n                \"kind\": \"source\",\n                \"detail\": 5,\n                \"snippet\": 6\n              },\n              {\n                \"kind\": \"source\"\n              }\n            ]\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"description\": 1,\n            \"evidence\": \"not a list\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c2\",\n          \"name\": \"prefix_findings_submit\",\n          \"input\": {\n            \"description\": \"P ```x```\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c3\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": \"needle\",\n            \"caseSensitive\": true\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c4\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": 5\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c5\",\n          \"name\": \"source_search_code\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c6\",\n          \"name\": \"source_read_file\",\n          \"input\": {\n            \"path\": \"a.js\"\n          }\n        }\n      ]\n    },\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c1\",\n          \"content\": \"four\"\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c2\",\n          \"content\": \"\",\n          \"isError\": true\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c3\",\n          \"content\": \"😀é日\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"User text ```kept```\"\n        }\n      ]\n    }\n  ]\n}\n"
+ },
+ {
+  "mode": "full",
+  "input": {
+   "runId": "research-synthetic-0-full",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "User ```\nkept\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "Before\n```js\nsecret()\n```\nafter ```inline fence``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`"
+      },
+      {
+       "type": "text",
+       "text": "Unclosed ```\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+       "type": "text",
+       "text": "Tick over a line `cccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccc` end"
+      },
+      {
+       "type": "text",
+       "text": ""
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "title": "Title ```kept```",
+        "description": "D ```x```",
+        "attackScenario": "A `qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq`",
+        "remediation": "R plain",
+        "confidence": 0.5,
+        "evidence": [
+         {
+          "kind": "sink",
+          "detail": "see ```y```",
+          "snippet": "secret()",
+          "file": "a.js",
+          "line": 2
+         },
+         {
+          "kind": "source",
+          "detail": 5,
+          "snippet": 6
+         },
+         {
+          "kind": "source"
+         }
+        ]
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "description": 1,
+        "evidence": "not a list"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "prefix_findings_submit",
+       "input": {
+        "description": "P ```x```"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c3",
+       "name": "source_search_code",
+       "input": {
+        "query": "needle",
+        "caseSensitive": true
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c4",
+       "name": "source_search_code",
+       "input": {
+        "query": 5
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c5",
+       "name": "source_search_code",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c6",
+       "name": "source_read_file",
+       "input": {
+        "path": "a.js"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "four"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c3",
+       "content": "😀é日"
+      },
+      {
+       "type": "text",
+       "text": "User text ```kept```"
+      }
+     ]
+    }
+   ]
+  },
+  "fileName": "research-synthetic-0-full.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-0-full\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"User ```\\nkept\\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`\"\n        }\n      ]\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Before\\n```js\\nsecret()\\n```\\nafter ```inline fence``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Unclosed ```\\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tick over a line `cccccccccccccccccccccccccccccc\\ncccccccccccccccccccccccccccccc` end\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"\"\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"title\": \"Title ```kept```\",\n            \"description\": \"D ```x```\",\n            \"attackScenario\": \"A `qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq`\",\n            \"remediation\": \"R plain\",\n            \"confidence\": 0.5,\n            \"evidence\": [\n              {\n                \"kind\": \"sink\",\n                \"detail\": \"see ```y```\",\n                \"snippet\": \"secret()\",\n                \"file\": \"a.js\",\n                \"line\": 2\n              },\n              {\n                \"kind\": \"source\",\n                \"detail\": 5,\n                \"snippet\": 6\n              },\n              {\n                \"kind\": \"source\"\n              }\n            ]\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"description\": 1,\n            \"evidence\": \"not a list\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c2\",\n          \"name\": \"prefix_findings_submit\",\n          \"input\": {\n            \"description\": \"P ```x```\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c3\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": \"needle\",\n            \"caseSensitive\": true\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c4\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": 5\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c5\",\n          \"name\": \"source_search_code\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c6\",\n          \"name\": \"source_read_file\",\n          \"input\": {\n            \"path\": \"a.js\"\n          }\n        }\n      ]\n    },\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c1\",\n          \"content\": \"four\"\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c2\",\n          \"content\": \"\",\n          \"isError\": true\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c3\",\n          \"content\": \"😀é日\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"User text ```kept```\"\n        }\n      ]\n    }\n  ]\n}\n"
+ },
+ {
+  "mode": "redacted",
+  "input": {
+   "runId": "research-synthetic-0-redacted",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "User ```\nkept\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "Before\n```js\nsecret()\n```\nafter ```inline fence``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`"
+      },
+      {
+       "type": "text",
+       "text": "Unclosed ```\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+       "type": "text",
+       "text": "Tick over a line `cccccccccccccccccccccccccccccc\ncccccccccccccccccccccccccccccc` end"
+      },
+      {
+       "type": "text",
+       "text": ""
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "title": "Title ```kept```",
+        "description": "D ```x```",
+        "attackScenario": "A `qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq`",
+        "remediation": "R plain",
+        "confidence": 0.5,
+        "evidence": [
+         {
+          "kind": "sink",
+          "detail": "see ```y```",
+          "snippet": "secret()",
+          "file": "a.js",
+          "line": 2
+         },
+         {
+          "kind": "source",
+          "detail": 5,
+          "snippet": 6
+         },
+         {
+          "kind": "source"
+         }
+        ]
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {
+        "description": 1,
+        "evidence": "not a list"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "findings_submit",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "prefix_findings_submit",
+       "input": {
+        "description": "P ```x```"
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c3",
+       "name": "source_search_code",
+       "input": {
+        "query": "needle",
+        "caseSensitive": true
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c4",
+       "name": "source_search_code",
+       "input": {
+        "query": 5
+       }
+      },
+      {
+       "type": "tool_call",
+       "id": "c5",
+       "name": "source_search_code",
+       "input": {}
+      },
+      {
+       "type": "tool_call",
+       "id": "c6",
+       "name": "source_read_file",
+       "input": {
+        "path": "a.js"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "four"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c3",
+       "content": "😀é日"
+      },
+      {
+       "type": "text",
+       "text": "User text ```kept```"
+      }
+     ]
+    }
+   ]
+  },
+  "fileName": "research-synthetic-0-redacted.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-0-redacted\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"User ```\\nkept\\n``` and `uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu`\"\n        }\n      ]\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Before\\n```\\n[redacted code excerpt]\\n```\\nafter ```\\n[redacted code excerpt]\\n``` and `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` and `[redacted excerpt]` and `[redacted excerpt]` and `😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x`\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Unclosed ```\\nstays zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"Tick over a line `cccccccccccccccccccccccccccccc\\ncccccccccccccccccccccccccccccc` end\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"\"\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"title\": \"Title ```kept```\",\n            \"description\": \"D ```\\n[redacted code excerpt]\\n```\",\n            \"attackScenario\": \"A `[redacted excerpt]`\",\n            \"remediation\": \"R plain\",\n            \"confidence\": 0.5,\n            \"evidence\": [\n              {\n                \"kind\": \"sink\",\n                \"detail\": \"see ```\\n[redacted code excerpt]\\n```\",\n                \"snippet\": \"[redacted]\",\n                \"file\": \"a.js\",\n                \"line\": 2\n              },\n              {\n                \"kind\": \"source\",\n                \"detail\": 5,\n                \"snippet\": 6\n              },\n              {\n                \"kind\": \"source\"\n              }\n            ]\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {\n            \"description\": 1,\n            \"evidence\": \"not a list\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c1\",\n          \"name\": \"findings_submit\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c2\",\n          \"name\": \"prefix_findings_submit\",\n          \"input\": {\n            \"description\": \"P ```\\n[redacted code excerpt]\\n```\"\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c3\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": \"[redacted]\",\n            \"caseSensitive\": true\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c4\",\n          \"name\": \"source_search_code\",\n          \"input\": {\n            \"query\": 5\n          }\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c5\",\n          \"name\": \"source_search_code\",\n          \"input\": {}\n        },\n        {\n          \"type\": \"tool_call\",\n          \"id\": \"c6\",\n          \"name\": \"source_read_file\",\n          \"input\": {\n            \"path\": \"a.js\"\n          }\n        }\n      ]\n    },\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c1\",\n          \"content\": \"[redacted: 4 characters of tool output]\"\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c2\",\n          \"content\": \"[redacted: 0 characters of tool output]\",\n          \"isError\": true\n        },\n        {\n          \"type\": \"tool_result\",\n          \"toolCallId\": \"c3\",\n          \"content\": \"[redacted: 4 characters of tool output]\"\n        },\n        {\n          \"type\": \"text\",\n          \"text\": \"User text ```kept```\"\n        }\n      ]\n    }\n  ],\n  \"redacted\": true\n}\n"
+ },
+ {
+  "mode": null,
+  "input": {
+   "runId": "research-synthetic-1-abcd",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": []
+  },
+  "fileName": "research-synthetic-1-abcd.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-1-abcd\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": []\n}\n"
+ },
+ {
+  "mode": "full",
+  "input": {
+   "runId": "research-synthetic-1-full",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": []
+  },
+  "fileName": "research-synthetic-1-full.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-1-full\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": []\n}\n"
+ },
+ {
+  "mode": "redacted",
+  "input": {
+   "runId": "research-synthetic-1-redacted",
+   "provider": "p",
+   "model": "m",
+   "agent": "security-researcher",
+   "turns": 2,
+   "toolCalls": 3,
+   "stopReason": "stop",
+   "messages": []
+  },
+  "fileName": "research-synthetic-1-redacted.transcript.json",
+  "text": "{\n  \"runId\": \"research-synthetic-1-redacted\",\n  \"provider\": \"p\",\n  \"model\": \"m\",\n  \"agent\": \"security-researcher\",\n  \"turns\": 2,\n  \"toolCalls\": 3,\n  \"stopReason\": \"stop\",\n  \"messages\": [],\n  \"redacted\": true\n}\n"
+ }
+]

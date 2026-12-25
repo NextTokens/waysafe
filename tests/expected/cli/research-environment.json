@@ -1,0 +1,113 @@
+[
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "-o",
+   "out-env"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL uses plain HTTP (http://<root:endpoint>/env). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly.",
+  "env": {
+   "OPENAI_BASE_URL": "http://<root:endpoint>/env"
+  },
+  "requests": []
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "-o",
+   "out-env",
+   "--allow-insecure-http-base-url"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out-env/research-<run>.json\nMarkdown report: <root:work>/research/out-env/research-<run>.md\nTranscript: <root:work>/research/out-env/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {
+   "OPENAI_BASE_URL": "http://<root:endpoint>/env"
+  },
+  "requests": [
+   {
+    "url": "/env/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/env/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "-o",
+   "out-env"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL is not a valid URL: ",
+  "env": {
+   "OPENAI_BASE_URL": ""
+  },
+  "requests": []
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "-o",
+   "out-env",
+   "--provider",
+   "anthropic",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to a.example (https://, provider \"anthropic\").\n\n",
+  "thrown": "--max-turns must be a positive number.",
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "requests": []
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "-o",
+   "out-env",
+   "--provider",
+   "gemini",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to g.example (https://, provider \"gemini\").\n\n",
+  "thrown": "--max-turns must be a positive number.",
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "requests": []
+ }
+]

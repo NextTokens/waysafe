@@ -1,0 +1,10 @@
+[
+ {
+  "args": [
+   "agents"
+  ],
+  "code": 0,
+  "stdout": "javascript-ast-taint-hunter: Trace attacker-controlled JavaScript and TypeScript expressions into dangerous sinks.\npython-ast-taint-hunter: Trace attacker-controlled Python values into command, code, SQL, template, deserialization, and path sinks.\nsemgrep-adapter: Run a trusted local Semgrep ruleset and normalize its findings into the evidence model.\nindependent-evidence-adjudicator: Mandatory candidate filtering, snapshot evidence verification, and state transitions\nsecurity-researcher: Inspect authorized source inventories to surface evidence-backed vulnerability candidates.\nredteam-verifier: Independently challenge and verify triaged candidates with read-only source inspection.\n",
+  "stderr": ""
+ }
+]

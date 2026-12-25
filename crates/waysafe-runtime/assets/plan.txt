@@ -1,0 +1,19 @@
+Weakness in question:
+{weakness}
+
+One project is to be reviewed for this, but only {count} of its files can be read. Choose them, and say for each what the review should find out.
+
+A program has put the files in order by how much their code has to do with it. Its order is rough: it counts words and operations and understands nothing. Below each file are its most relevant functions and some of their lines.
+
+{files}
+{rest}
+{earlier}Think about what this project does, who relies on it, and what it promises to them. Then ask:
+- Where does data from strangers first get taken apart, measured, compared, or turned into something else?
+- Which code decides, for all others, what is allowed? A flaw there matters more than one in a single feature.
+- Where is the same work done in more than one place: a second format, an older version of a protocol, another kind of message, a faster way for a special case? Protection is often added to one of them only.
+- Which code writes something that another program reads by its own rules: a shell, a browser, a database, a log?
+
+Take files that do the work rather than files that only pass it on, define types, or list exports. Code that every user runs counts more than a tool for developers, an example, or generated code. Spread the choice over the different places and the different kinds of weakness that are likely here; not all of it on one idea.
+
+Answer with one JSON object and nothing else, with exactly {count} files, the most likely first. Use the numbers, or for a file without a number its path:
+{"choose": [{"file": <number or "path">, "check": "<what must always hold in this file, and what could break it, in at most 30 words>"}]}

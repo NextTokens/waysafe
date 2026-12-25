@@ -1,0 +1,12 @@
+These are reports from a review of one project. It was made file by file, so one cause can be listed many times, and small things look as important as big ones.
+
+{reports}
+Make the final list, as an experienced reviewer would hand it to the owner of the project:
+- One entry for each cause. If reports have the same cause, such as one missing check that covers many routes, one helper that is used everywhere, or the same careless pattern repeated in one file, keep the one report at the place where it has to be fixed, and leave out the others. Reports that each need a fix of their own stay.
+- Leave out what is no weakness of its own: general hardening, a missing second precaution, ordinary bugs, what needs power that the attacker already has, and what another report already covers from another side.
+- Leave out reports that the quoted code does not bear out.
+- Do keep real weaknesses that are small: no limit on login attempts, an unsafe cookie, a secret in the code, an answer that tells too much, a missing record of security events.
+- Correct the CWE number if another one fits better, and rate your own certainty.
+
+Answer with one JSON object and nothing else, with the numbers of the reports that stay:
+{"keep": [{"report": <number>, "cwe": <number>, "certainty": <0 to 100>}]}

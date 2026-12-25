@@ -1,0 +1,18 @@
+All files of this project:
+{tree}
+
+Files under review:
+{files}
+Functions of other files that are called there:
+{called}
+
+Find every security weakness in the files under review. This pass looks for: {focus}
+
+- Go through the files one by one, and through each function, route, setting and template in them.
+- Report each place on its own. If the same weakness is in five functions, that is five entries, each with its own line.
+- A missed weakness is worse than a doubtful one, but it must be visible in the code shown. No advice in general, nothing about versions of libraries, nothing in tests.
+- Take the line where the weakness is: the dangerous call, the route without a check, the setting, the secret.
+- Name the most specific CWE number that fits. A record of somebody else that can be fetched by its number is CWE-639, a function without any check of rights CWE-862, a route without a login CWE-306.
+
+Answer with one JSON object and nothing else. An empty list is fine if there is nothing:
+{"flaws": [{"file": "<path as shown>", "line": <number>, "cwe": <number>, "title": "<a few words>", "input": "<who does what>", "why": "<one or two sentences>", "fix": "<one sentence>", "severity": "low" | "medium" | "high" | "critical", "certainty": <0 to 100>}]}

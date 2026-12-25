@@ -1,0 +1,3145 @@
+{
+ "secret": "0123456789abcdef0123456789abcdef0123456789abcdef",
+ "urls": [
+  [
+   "https://github.com/acme/demo-app",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo-app",
+     "canonicalUrl": "https://github.com/acme/demo-app",
+     "cloneUrl": "https://github.com/acme/demo-app.git"
+    }
+   }
+  ],
+  [
+   "acme/demo-app",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo-app",
+     "canonicalUrl": "https://github.com/acme/demo-app",
+     "cloneUrl": "https://github.com/acme/demo-app.git"
+    }
+   }
+  ],
+  [
+   "acme/demo-app.git",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo-app",
+     "canonicalUrl": "https://github.com/acme/demo-app",
+     "cloneUrl": "https://github.com/acme/demo-app.git"
+    }
+   }
+  ],
+  [
+   "acme/demo.GIT",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   " acme/demo \n",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "",
+   {
+    "error": "Please enter a public GitHub repository URL (e.g. https://github.com/owner/repo)."
+   }
+  ],
+  [
+   "   ",
+   {
+    "error": "Please enter a public GitHub repository URL (e.g. https://github.com/owner/repo)."
+   }
+  ],
+  [
+   "http://github.com/acme/demo",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://169.254.169.254/latest/meta-data",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "file:///etc/passwd",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://user:pass@github.com/acme/demo",
+   {
+    "error": "Credentials and custom ports are not allowed in repository URLs."
+   }
+  ],
+  [
+   "https://user@github.com/a/b",
+   {
+    "error": "Credentials and custom ports are not allowed in repository URLs."
+   }
+  ],
+  [
+   "https://github.com:443/acme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com:8443/acme/demo",
+   {
+    "error": "Credentials and custom ports are not allowed in repository URLs."
+   }
+  ],
+  [
+   "https://github.com/acme/..",
+   {
+    "error": "Repository URL must include both owner and repository name."
+   }
+  ],
+  [
+   "acme/..",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "acme/.",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "https://GitHub.com/acme/demo/",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com//acme//demo//tree/main",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com/acme",
+   {
+    "error": "Repository URL must include both owner and repository name."
+   }
+  ],
+  [
+   "https://github.com/",
+   {
+    "error": "Repository URL must include both owner and repository name."
+   }
+  ],
+  [
+   "https://github.com/acme/demo?x=1#y",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com/acme/demo.git/",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com.evil.example/acme/demo",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://www.github.com/acme/demo",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://github.com/a%20b/c",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "https://github.com/acme/de%6do",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "https://github.com/-acme/demo",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "https://github.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+   {
+    "ok": {
+     "owner": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "repo": "x",
+     "canonicalUrl": "https://github.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+     "cloneUrl": "https://github.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x.git"
+    }
+   }
+  ],
+  [
+   "https://github.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   {
+    "ok": {
+     "owner": "a",
+     "repo": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "canonicalUrl": "https://github.com/a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "cloneUrl": "https://github.com/a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.git"
+    }
+   }
+  ],
+  [
+   "a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "https://github.com/acme/.git",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "acme/.git",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "git@github.com:acme/demo.git",
+   {
+    "error": "Invalid repository URL. Use https://github.com/owner/repo."
+   }
+  ],
+  [
+   "ssh://git@github.com/acme/demo",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https:\\\\github.com\\acme\\demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https:github.com/acme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "HTTPS://github.com/acme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com/acme/d\u00e9",
+   {
+    "error": "Invalid GitHub owner or repository name."
+   }
+  ],
+  [
+   "a/b/c",
+   {
+    "error": "Invalid repository URL. Use https://github.com/owner/repo."
+   }
+  ],
+  [
+   "javascript:alert(1)",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://github.com/a/../b/c",
+   {
+    "ok": {
+     "owner": "b",
+     "repo": "c",
+     "canonicalUrl": "https://github.com/b/c",
+     "cloneUrl": "https://github.com/b/c.git"
+    }
+   }
+  ],
+  [
+   "https://\u24d6ithub.com/acme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://github.com./acme/demo",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://[::1]/a/b",
+   {
+    "error": "Only public https://github.com/<owner>/<repo> repositories are supported."
+   }
+  ],
+  [
+   "https://github.com/acme/demo.git.git",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo.git",
+     "canonicalUrl": "https://github.com/acme/demo.git",
+     "cloneUrl": "https://github.com/acme/demo.git.git"
+    }
+   }
+  ],
+  [
+   "\ufeffacme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "https://git\thub.com/acme/demo",
+   {
+    "ok": {
+     "owner": "acme",
+     "repo": "demo",
+     "canonicalUrl": "https://github.com/acme/demo",
+     "cloneUrl": "https://github.com/acme/demo.git"
+    }
+   }
+  ],
+  [
+   "a_b/c",
+   {
+    "error": "Invalid repository URL. Use https://github.com/owner/repo."
+   }
+  ],
+  [
+   "https://github.com/acme/%2e%2e",
+   {
+    "error": "Repository URL must include both owner and repository name."
+   }
+  ]
+ ],
+ "refs": [
+  [
+   "main",
+   {
+    "ok": "main"
+   }
+  ],
+  [
+   " v1.2.3 ",
+   {
+    "ok": "v1.2.3"
+   }
+  ],
+  [
+   "feature/x",
+   {
+    "ok": "feature/x"
+   }
+  ],
+  [
+   "--output=/tmp/x",
+   {
+    "error": "Invalid Git ref \"--output=/tmp/x\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "-cprotocol.ext.allow=always",
+   {
+    "error": "Invalid Git ref \"-cprotocol.ext.allow=always\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "a..b",
+   {
+    "error": "Invalid Git ref \"a..b\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "   ",
+   {
+    "error": "Invalid Git ref \"   \". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "",
+   {
+    "error": "Invalid Git ref \"\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "a b",
+   {
+    "error": "Invalid Git ref \"a b\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "a:b",
+   {
+    "ok": "a:b"
+   }
+  ],
+  [
+   ":a",
+   {
+    "error": "Invalid Git ref \":a\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "HEAD~1",
+   {
+    "ok": "HEAD~1"
+   }
+  ],
+  [
+   "HEAD^{tree}",
+   {
+    "ok": "HEAD^{tree}"
+   }
+  ],
+  [
+   "@{u}",
+   {
+    "ok": "@{u}"
+   }
+  ],
+  [
+   "x@{1}",
+   {
+    "ok": "x@{1}"
+   }
+  ],
+  [
+   ".hidden",
+   {
+    "ok": ".hidden"
+   }
+  ],
+  [
+   "/abs",
+   {
+    "ok": "/abs"
+   }
+  ],
+  [
+   "a\nb",
+   {
+    "error": "Invalid Git ref \"a\nb\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   {
+    "ok": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  ],
+  [
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   {
+    "error": "Invalid Git ref \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "\u00e9",
+   {
+    "error": "Invalid Git ref \"\u00e9\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "main;ls",
+   {
+    "error": "Invalid Git ref \"main;ls\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "$(id)",
+   {
+    "error": "Invalid Git ref \"$(id)\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "a\\b",
+   {
+    "error": "Invalid Git ref \"a\\b\". Pass a branch, tag, or commit SHA."
+   }
+  ],
+  [
+   "refs/heads/main",
+   {
+    "ok": "refs/heads/main"
+   }
+  ],
+  [
+   "main\n",
+   {
+    "ok": "main"
+   }
+  ]
+ ],
+ "mails": [
+  {
+   "local": "alice",
+   "domain": "example.com",
+   "normal": [
+    "alice",
+    "example.com"
+   ],
+   "hash": "254c792761c7d93bd2fce8abe42f1573"
+  },
+  {
+   "local": "Alice+tag",
+   "domain": "Example.com",
+   "normal": [
+    "alice",
+    "example.com"
+   ],
+   "hash": "254c792761c7d93bd2fce8abe42f1573"
+  },
+  {
+   "local": "b.o.b",
+   "domain": "gmail.com",
+   "normal": [
+    "bob",
+    "gmail.com"
+   ],
+   "hash": "de3589876468ab88dfe19521a3b0cecf"
+  },
+  {
+   "local": "B.o.b+x+y",
+   "domain": "GoogleMail.com",
+   "normal": [
+    "bob",
+    "googlemail.com"
+   ],
+   "hash": "5f2362bacecb30960b46f0cca0cecfec"
+  },
+  {
+   "local": "+x",
+   "domain": "gmail.com",
+   "normal": [
+    "",
+    "gmail.com"
+   ],
+   "hash": "a7b19ac115db131061443e807e87f9e8"
+  },
+  {
+   "local": "a.b",
+   "domain": "example.com",
+   "normal": [
+    "a.b",
+    "example.com"
+   ],
+   "hash": "bf8e0246db3ed1261ae0669180cb8c21"
+  },
+  {
+   "local": "",
+   "domain": "",
+   "normal": [
+    "",
+    ""
+   ],
+   "hash": "5a95a46a95ffd9c957fa9baa13ab227d"
+  },
+  {
+   "local": " a",
+   "domain": "gmail.com ",
+   "normal": [
+    "a",
+    "gmail.com"
+   ],
+   "hash": "40876245df8e2993b7d7931092f43cab"
+  },
+  {
+   "local": "...",
+   "domain": "gmail.com",
+   "normal": [
+    "",
+    "gmail.com"
+   ],
+   "hash": "a7b19ac115db131061443e807e87f9e8"
+  },
+  {
+   "local": "\u0130",
+   "domain": "example.com",
+   "normal": [
+    "i\u0307",
+    "example.com"
+   ],
+   "hash": "aa49c96e671f81580ff99f03f7ea99d6"
+  },
+  {
+   "local": "\u03a3",
+   "domain": "example.com",
+   "normal": [
+    "\u03c3",
+    "example.com"
+   ],
+   "hash": "b4c45f69901c03301503541d63b4d202"
+  }
+ ],
+ "tokens": {
+  "ip": "e2e2668f7370ab78584d7ee7e86b6c4e",
+  "signed": "abc123.26c4dad7d2829f6ce4b9d38e",
+  "access": "3c469e9d6c5875d37a43f353d4f88e61fcf812c66eee3457465a40b0da4153e0"
+ },
+ "cookies": [
+  [
+   null,
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "abc123.26c4dad7d2829f6ce4b9d38e",
+   "abc123"
+  ],
+  [
+   "abc123",
+   null
+  ],
+  [
+   ".x",
+   null
+  ],
+  [
+   "abc123.",
+   null
+  ],
+  [
+   "abc124.26c4dad7d2829f6ce4b9d38e",
+   null
+  ],
+  [
+   "abc123.26c4dad7d2829f6ce4b9d38ex",
+   null
+  ],
+  [
+   "abc123.26c4dad7d2829f6ce4b9d38",
+   null
+  ],
+  [
+   "ABC123.26C4DAD7D2829F6CE4B9D38E",
+   null
+  ],
+  [
+   "abc123.26c4dad7d2829f6ce4b9d38e.z",
+   null
+  ],
+  [
+   "\u00e9.26c4dad7d2829f6ce4b9d38e",
+   null
+  ]
+ ],
+ "ips": [
+  [
+   "1.2.3.4",
+   "1.2.3.4"
+  ],
+  [
+   " 1.2.3.4 ",
+   "1.2.3.4"
+  ],
+  [
+   "::ffff:198.51.100.7",
+   "198.51.100.7"
+  ],
+  [
+   "::FFFF:198.51.100.7",
+   "198.51.100.7"
+  ],
+  [
+   "2001:db8:abcd:12::1",
+   "2001:0db8:abcd:0012::/64"
+  ],
+  [
+   "2001:db8:abcd:12:ffff:9999::42",
+   "2001:0db8:abcd:0012::/64"
+  ],
+  [
+   "2001:DB8::1",
+   "2001:0db8:0000:0000::/64"
+  ],
+  [
+   "::1",
+   "0000:0000:0000:0000::/64"
+  ],
+  [
+   "::",
+   "0000:0000:0000:0000::/64"
+  ],
+  [
+   "1::",
+   "0001:0000:0000:0000::/64"
+  ],
+  [
+   "fe80::1%eth0",
+   "fe80:0000:0000:0000::/64"
+  ],
+  [
+   "fe80::1%",
+   "fe80::1%"
+  ],
+  [
+   "unknown",
+   "unknown"
+  ],
+  [
+   "",
+   "unknown"
+  ],
+  [
+   "1.2.3",
+   "1.2.3"
+  ],
+  [
+   "01.2.3.4",
+   "01.2.3.4"
+  ],
+  [
+   "256.1.1.1",
+   "256.1.1.1"
+  ],
+  [
+   "1.2.3.4:80",
+   "1.2.3.4:80"
+  ],
+  [
+   "[::1]",
+   "[::1]"
+  ],
+  [
+   "::ffff:c633:6407",
+   "0000:0000:0000:0000::/64"
+  ],
+  [
+   "::1.2.3.4",
+   "0000:0000:0000:0000::/64"
+  ],
+  [
+   "2001:db8::1.2.3.4",
+   "2001:0db8:0000:0000::/64"
+  ],
+  [
+   "1:2:3:4:5:6:7:8",
+   "0001:0002:0003:0004::/64"
+  ],
+  [
+   "1:2:3:4:5:6:7::",
+   "0001:0002:0003:0004::/64"
+  ],
+  [
+   "1:2:3:4:5:6:7:8:9",
+   "1:2:3:4:5:6:7:8:9"
+  ],
+  [
+   ":::",
+   ":::"
+  ],
+  [
+   "1:2:3:4:5:6:1.2.3.4",
+   "0001:0002:0003:0004::/64"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "0:0:0:0:0:ffff:1.2.3.4",
+   "0000:0000:0000:0000::/64"
+  ],
+  [
+   "64:ff9b::1.2.3.4",
+   "0064:ff9b:0000:0000::/64"
+  ]
+ ],
+ "forwarded": [
+  {
+   "header": null,
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": null,
+   "hops": 1,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": null,
+   "hops": 2,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": null,
+   "hops": 5,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "",
+   "hops": 1,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "",
+   "hops": 2,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "",
+   "hops": 5,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": " ",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": " ",
+   "hops": 1,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": " ",
+   "hops": 2,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": " ",
+   "hops": 5,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "1.1.1.1",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "1.1.1.1",
+   "hops": 1,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "1.1.1.1",
+   "hops": 2,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "1.1.1.1",
+   "hops": 5,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "1.1.1.1, 2.2.2.2",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "1.1.1.1, 2.2.2.2",
+   "hops": 1,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": "1.1.1.1, 2.2.2.2",
+   "hops": 2,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "1.1.1.1, 2.2.2.2",
+   "hops": 5,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "1.1.1.1,2.2.2.2 , 3.3.3.3",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "1.1.1.1,2.2.2.2 , 3.3.3.3",
+   "hops": 1,
+   "ip": "3.3.3.3"
+  },
+  {
+   "header": "1.1.1.1,2.2.2.2 , 3.3.3.3",
+   "hops": 2,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": "1.1.1.1,2.2.2.2 , 3.3.3.3",
+   "hops": 5,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": ",,",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": ",,",
+   "hops": 1,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": ",,",
+   "hops": 2,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": ",,",
+   "hops": 5,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": ", 2.2.2.2,",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": ", 2.2.2.2,",
+   "hops": 1,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": ", 2.2.2.2,",
+   "hops": 2,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": ", 2.2.2.2,",
+   "hops": 5,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": [
+    "1.1.1.1",
+    "2.2.2.2"
+   ],
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": [
+    "1.1.1.1",
+    "2.2.2.2"
+   ],
+   "hops": 1,
+   "ip": "2.2.2.2"
+  },
+  {
+   "header": [
+    "1.1.1.1",
+    "2.2.2.2"
+   ],
+   "hops": 2,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": [
+    "1.1.1.1",
+    "2.2.2.2"
+   ],
+   "hops": 5,
+   "ip": "1.1.1.1"
+  },
+  {
+   "header": "a, b c",
+   "hops": 0,
+   "ip": "9.9.9.9"
+  },
+  {
+   "header": "a, b c",
+   "hops": 1,
+   "ip": "b c"
+  },
+  {
+   "header": "a, b c",
+   "hops": 2,
+   "ip": "a"
+  },
+  {
+   "header": "a, b c",
+   "hops": 5,
+   "ip": "a"
+  }
+ ],
+ "config": [
+  {
+   "env": {},
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production"
+   },
+   "result": {
+    "error": "COOKIE_SECRET must be set to a non-placeholder secret of at least 32 characters in production."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production",
+    "COOKIE_SECRET": "too-short"
+   },
+   "result": {
+    "error": "COOKIE_SECRET must be set to a non-placeholder secret of at least 32 characters in production."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production",
+    "COOKIE_SECRET": "replace-with-32-byte-random-hex-000000"
+   },
+   "result": {
+    "error": "COOKIE_SECRET must be set to a non-placeholder secret of at least 32 characters in production."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production",
+    "COOKIE_SECRET": "0123456789abcdef0123456789abcdef0123456789abcdef"
+   },
+   "result": {
+    "ok": {
+     "isProduction": true,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72,
+     "cookieSecret": "0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production",
+    "COOKIE_SECRET": "  0123456789abcdef0123456789abcdef0123456789abcdef  ",
+    "ADMIN_API_KEY": "short"
+   },
+   "result": {
+    "error": "ADMIN_API_KEY must be a non-placeholder secret of at least 24 characters in production."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "production",
+    "COOKIE_SECRET": "0123456789abcdef0123456789abcdef0123456789abcdef",
+    "ADMIN_API_KEY": "admin-token-0123456789abcdef0123456789"
+   },
+   "result": {
+    "ok": {
+     "isProduction": true,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72,
+     "cookieSecret": "0123456789abcdef0123456789abcdef0123456789abcdef",
+     "adminApiKey": "admin-token-0123456789abcdef0123456789"
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "Production"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_ENV": "test",
+    "ADMIN_API_KEY": "short"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72,
+     "adminApiKey": "short"
+    }
+   }
+  },
+  {
+   "env": {
+    "ADMIN_API_KEY": "changeme"
+   },
+   "result": {
+    "error": "ADMIN_API_KEY must be a non-placeholder secret of at least 24 characters in production."
+   }
+  },
+  {
+   "env": {
+    "ADMIN_API_KEY": "  "
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "COOKIE_SECRET": "x"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72,
+     "cookieSecret": "x"
+    }
+   }
+  },
+  {
+   "env": {
+    "COOKIE_SECRET": "Your-Secret"
+   },
+   "result": {
+    "error": "COOKIE_SECRET appears to be an example placeholder; set a real secret."
+   }
+  },
+  {
+   "env": {
+    "COOKIE_SECRET": " "
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_PROVIDER": "unsupported-cli"
+   },
+   "result": {
+    "error": "Invalid WAYSAFE_PROVIDER \"unsupported-cli\"."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE_PROVIDER": "unsupported-cli"
+   },
+   "result": {
+    "error": "Invalid WAYSAFE_JUDGE_PROVIDER \"unsupported-cli\"."
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE_PROVIDER": ""
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_PROVIDER": "anthropic",
+    "ANTHROPIC_API_KEY": "a",
+    "OPENAI_API_KEY": "o"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "anthropic",
+     "model": "gpt-4.1-mini",
+     "apiKey": "a",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_PROVIDER": "gemini",
+    "GEMINI_API_KEY": "g"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "gemini",
+     "model": "gpt-4.1-mini",
+     "apiKey": "g",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_PROVIDER": "openai-compatible",
+    "OPENAI_API_KEY": "o",
+    "WAYSAFE_BASE_URL": "http://127.0.0.1:1/v1",
+    "ALLOW_INSECURE_HTTP": "true"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai-compatible",
+     "model": "gpt-4.1-mini",
+     "baseUrl": "http://127.0.0.1:1/v1",
+     "apiKey": "o",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": true,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_PROVIDER": "anthropic-compatible",
+    "ANTHROPIC_API_KEY": "a",
+    "WAYSAFE_API_KEY": "v"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "anthropic-compatible",
+     "model": "gpt-4.1-mini",
+     "apiKey": "v",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_API_KEY": "v",
+    "WAYSAFE_JUDGE_PROVIDER": "anthropic",
+    "ANTHROPIC_API_KEY": "a"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "apiKey": "v",
+     "judgeEnabled": true,
+     "judgeProvider": "anthropic",
+     "judgeModel": "gpt-4.1-mini",
+     "judgeApiKey": "a",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE_PROVIDER": "gemini",
+    "WAYSAFE_JUDGE_API_KEY": "j",
+    "GEMINI_API_KEY": "g",
+    "WAYSAFE_JUDGE_MODEL": "m",
+    "WAYSAFE_JUDGE_BASE_URL": "https://j.example"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeProvider": "gemini",
+     "judgeModel": "m",
+     "judgeBaseUrl": "https://j.example",
+     "judgeApiKey": "j",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE_PROVIDER": "openai",
+    "OPENAI_API_KEY": "o"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "apiKey": "o",
+     "judgeEnabled": true,
+     "judgeProvider": "openai",
+     "judgeModel": "gpt-4.1-mini",
+     "judgeApiKey": "o",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE": "false"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": false,
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE": "false",
+    "WAYSAFE_JUDGE_MODEL": "m"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": false,
+     "judgeModel": "m",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_JUDGE": "FALSE"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "WAYSAFE_MODEL": "a",
+    "OPENAI_MODEL": "b"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "a",
+     "judgeEnabled": true,
+     "judgeModel": "a",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "OPENAI_MODEL": "b"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "b",
+     "judgeEnabled": true,
+     "judgeModel": "b",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "ALLOW_INSECURE_HTTP": "TRUE"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PUBLIC_BASE_URL": "https://x.example/"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "publicBaseUrl": "https://x.example",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PUBLIC_BASE_URL": "https://x.example//"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "publicBaseUrl": "https://x.example/",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PUBLIC_BASE_URL": ""
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "HOST": "127.0.0.1",
+    "PORT": "8080"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "127.0.0.1",
+     "port": 8080,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "0"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "-1"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "80x"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 80,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "x"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": " 81"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 81,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "1e3"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 1,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PORT": "8.9"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 8,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRUST_PROXY_HOPS": "0"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 0,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRUST_PROXY_HOPS": "-1"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRUST_PROXY_HOPS": ""
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRUST_PROXY_HOPS": "2"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 2,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRUST_PROXY_HOPS": "x"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "MAX_REPO_KB": "1",
+    "MAX_CLONE_MB": "2",
+    "MAX_MANIFEST_FILES": "3",
+    "MAX_FILE_BYTES": "4",
+    "MAX_CONCURRENT_SCANS": "5",
+    "MAX_QUEUED_SCANS": "6",
+    "MAX_DAILY_TRIAL_SCANS": "7",
+    "MAX_WAITLIST_ENTRIES": "8",
+    "TRIAL_MAX_TURNS": "9",
+    "TRIAL_MAX_TOOL_CALLS": "10",
+    "TRIAL_MAX_WALL_MINUTES": "11",
+    "TRIAL_MAX_JUDGED_FINDINGS": "12",
+    "REPORT_TTL_HOURS": "13"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 1,
+     "maxCloneBytes": 2097152,
+     "maxManifestFiles": 3,
+     "maxFileBytes": 4,
+     "maxConcurrentScans": 5,
+     "maxQueuedScans": 6,
+     "maxDailyTrialScans": 7,
+     "maxWaitlistEntries": 8,
+     "trialMaxTurns": 9,
+     "trialMaxToolCalls": 10,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 11,
+     "trialMaxJudgedFindings": 12,
+     "reportTtlHours": 13
+    }
+   }
+  },
+  {
+   "env": {
+    "TRIAL_MAX_TOTAL_TOKENS": "1001"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 1001,
+     "trialResearcherMaxTokens": 650,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRIAL_MAX_TOTAL_TOKENS": "1000",
+    "TRIAL_RESEARCHER_MAX_TOKENS": "2000"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 1000,
+     "trialResearcherMaxTokens": 1000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "TRIAL_RESEARCHER_MAX_TOKENS": "5"
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "python3",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 5,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72
+    }
+   }
+  },
+  {
+   "env": {
+    "PYTHON_COMMAND": "py3",
+    "SEMGREP_CONFIG": "/rules/x.yml",
+    "GITHUB_TOKEN": "t",
+    "TURNSTILE_SITE_KEY": " s ",
+    "TURNSTILE_SECRET_KEY": " k "
+   },
+   "result": {
+    "ok": {
+     "isProduction": false,
+     "host": "0.0.0.0",
+     "port": 3000,
+     "dataDir": "/data/x",
+     "trustProxyHops": 1,
+     "provider": "openai",
+     "model": "gpt-4.1-mini",
+     "judgeEnabled": true,
+     "judgeModel": "gpt-4.1-mini",
+     "pythonCommand": "py3",
+     "semgrepConfig": "/rules/x.yml",
+     "allowInsecureHttp": false,
+     "maxRepoKb": 25000,
+     "maxCloneBytes": 52428800,
+     "maxManifestFiles": 150,
+     "maxFileBytes": 524288,
+     "maxConcurrentScans": 2,
+     "maxQueuedScans": 10,
+     "maxDailyTrialScans": 40,
+     "maxWaitlistEntries": 10000,
+     "trialMaxTurns": 14,
+     "trialMaxToolCalls": 90,
+     "trialMaxTotalTokens": 600000,
+     "trialResearcherMaxTokens": 390000,
+     "trialMaxWallMinutes": 6,
+     "trialMaxJudgedFindings": 5,
+     "reportTtlHours": 72,
+     "githubToken": "t",
+     "turnstileSiteKey": "s",
+     "turnstileSecretKey": "k"
+    }
+   }
+  }
+ ],
+ "preflights": [
+  {
+   "status": 200,
+   "body": {
+    "private": false,
+    "size": 120,
+    "default_branch": "dev",
+    "description": "d"
+   },
+   "token": "tok",
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0",
+     "authorization": "Bearer tok"
+    }
+   },
+   "result": {
+    "ok": {
+     "owner": "Acme",
+     "repo": "Demo",
+     "defaultBranch": "dev",
+     "sizeKb": 120,
+     "isPrivate": false,
+     "description": "d"
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "size": 25000
+   },
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "ok": {
+     "owner": "Acme",
+     "repo": "Demo",
+     "defaultBranch": "main",
+     "sizeKb": 25000,
+     "isPrivate": false
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "size": 25001
+   },
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "Repository is 24.4 MB, which exceeds the free trial limit of 24.4 MB. Try a smaller repository or package.",
+    "visible": true
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "size": "9",
+    "default_branch": 5,
+    "description": null
+   },
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "ok": {
+     "owner": "Acme",
+     "repo": "Demo",
+     "defaultBranch": "main",
+     "sizeKb": 0,
+     "isPrivate": false
+    }
+   }
+  },
+  {
+   "status": 200,
+   "body": {
+    "private": true,
+    "size": 1
+   },
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "Private repositories are not supported in the free trial.",
+    "visible": true
+   }
+  },
+  {
+   "status": 200,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "ok": {
+     "owner": "Acme",
+     "repo": "Demo",
+     "defaultBranch": "main",
+     "sizeKb": 0,
+     "isPrivate": false
+    }
+   }
+  },
+  {
+   "status": 404,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "Repository Acme/Demo was not found or is private. Only public GitHub repositories are supported in the free trial.",
+    "visible": true
+   }
+  },
+  {
+   "status": 403,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "GitHub API rate limit reached while verifying the repository. Please retry shortly.",
+    "visible": true
+   }
+  },
+  {
+   "status": 429,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "GitHub API returned HTTP 429 while verifying the repository.",
+    "visible": true
+   }
+  },
+  {
+   "status": 500,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "GitHub API returned HTTP 500 while verifying the repository.",
+    "visible": true
+   }
+  },
+  {
+   "status": 301,
+   "body": {},
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "GitHub API returned HTTP 301 while verifying the repository.",
+    "visible": true
+   }
+  },
+  {
+   "status": "down",
+   "body": null,
+   "token": null,
+   "sent": {
+    "url": "https://api.github.com/repos/Acme/Demo",
+    "headers": {
+     "accept": "application/vnd.github+json",
+     "user-agent": "waysafe/0.2.0"
+    }
+   },
+   "result": {
+    "error": "Could not verify repository with GitHub right now. Please try again shortly.",
+    "visible": true
+   }
+  }
+ ],
+ "limiter": [
+  [
+   "a",
+   0,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "a",
+   1,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "a",
+   2,
+   {
+    "allowed": false,
+    "retryAfterSeconds": 1
+   }
+  ],
+  [
+   "a",
+   999,
+   {
+    "allowed": false,
+    "retryAfterSeconds": 1
+   }
+  ],
+  [
+   "a",
+   1000,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "b",
+   1001,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "c",
+   1002,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "d",
+   1003,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "a",
+   1004,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "a",
+   1005,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "b",
+   1006,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "b",
+   1007,
+   {
+    "allowed": true
+   }
+  ],
+  [
+   "b",
+   1008,
+   {
+    "allowed": false,
+    "retryAfterSeconds": 1
+   }
+  ]
+ ],
+ "streams": [
+  [
+   "take",
+   "a",
+   1,
+   true
+  ],
+  [
+   "take",
+   "a",
+   2,
+   true
+  ],
+  [
+   "take",
+   "a",
+   3,
+   false
+  ],
+  [
+   "take",
+   "b",
+   4,
+   true
+  ],
+  [
+   "take",
+   "c",
+   5,
+   false
+  ],
+  [
+   "drop",
+   1,
+   null,
+   2
+  ],
+  [
+   "take",
+   "c",
+   6,
+   true
+  ],
+  [
+   "drop",
+   1,
+   null,
+   3
+  ],
+  [
+   "take",
+   "a",
+   7,
+   false
+  ],
+  [
+   "drop",
+   2,
+   null,
+   2
+  ],
+  [
+   "take",
+   "a",
+   8,
+   true
+  ]
+ ],
+ "scrubs": [
+  [
+   "at /tmp/waysafe-clone-AbC123/repo/src/a.js:1",
+   null,
+   "at https://github.com/a/b"
+  ],
+  [
+   "'/tmp/x/waysafe-clone-1/repo'",
+   null,
+   "'https://github.com/a/b'"
+  ],
+  [
+   "C:\\Users\\x\\waysafe-clone-9\\repo\\a",
+   null,
+   "https://github.com/a/b"
+  ],
+  [
+   "/srv/t/repo and /srv/t/repo/x",
+   "/srv/t/repo",
+   "https://github.com/a/b and https://github.com/a/b/x"
+  ],
+  [
+   "D:\\t\\repo D:/t/repo",
+   "D:\\t\\repo",
+   "https://github.com/a/b https://github.com/a/b"
+  ],
+  [
+   "`/tmp/waysafe-clone-a`)",
+   null,
+   "`https://github.com/a/b`)"
+  ],
+  [
+   "no path here",
+   "/tmp/none",
+   "no path here"
+  ],
+  [
+   "a/b/waysafe-clone-x y",
+   null,
+   "ahttps://github.com/a/b y"
+  ],
+  [
+   "waysafe-clone-x",
+   null,
+   "waysafe-clone-x"
+  ],
+  [
+   "x\"/tmp/waysafe-clone-q/r\"y",
+   null,
+   "x\"https://github.com/a/b\"y"
+  ]
+ ]
+}

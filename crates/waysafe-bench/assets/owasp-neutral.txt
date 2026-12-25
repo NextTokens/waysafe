@@ -1,0 +1,4 @@
+Perform a focused, read-only security audit of the route handlers in `{path}`.
+Read `{path}` and trace any imported modules in `helpers/` to verify actual runtime behavior.
+Submit a finding via `findings:submit` only if a handler in `{path}` contains a genuine security vulnerability, citing exact line numbers, verbatim snippets, and the primary CWE ID. If the handler is safe, submit zero findings.
+Do not report boilerplate or mock fixture issues inside `helpers/` itself.

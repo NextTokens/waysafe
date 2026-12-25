@@ -1,0 +1,447 @@
+//! `waysafe research`: a model looks for vulnerabilities, and everything it submits goes
+//! through the same evidence check as a scanner's findings.
+
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::Duration;
+
+use tokio::time::Instant;
+use waysafe_core::finding::deduplicate;
+use waysafe_core::report::{ReportPaths, write_reports, write_sarif, write_transcript};
+use waysafe_core::types::*;
+use waysafe_core::util::text::cmp_utf16;
+use waysafe_core::util::time;
+use waysafe_core::{Error, Result, paths};
+
+use crate::audit::audit;
+use crate::model::Provider;
+use crate::model::agent_loop::{self, Conversation, MAX_OUTPUT_CHARS, Settings, WRAPPED_UP};
+use crate::model::endpoint::{self, Endpoint, EndpointOptions, Environment, Reasoning};
+use crate::model::profile::{Limits, PROMPT_VERSION, Profile, RESEARCHER};
+use crate::model::tools::Toolbox;
+use crate::model::verifier::{self, verify};
+use crate::pipeline::{self, Assessment, assess, check_evidence, drift, gaps, new_run_id, take_inventory};
+use crate::ranking::map;
+use crate::ranking::project::Project;
+use crate::review::{self, ReviewOptions, Reviewed, Reviewer, compare, review};
+use crate::scanners::{JavaScript, Python};
+use crate::{ScanOptions, environment, history};
+
+const DEFAULT_PROMPT: &str = "Analyze this authorized source inventory for high-confidence vulnerability candidates. Inspect broadly, use the static scanner adapters where relevant, verify important paths directly in source, and submit only evidence-backed candidates.";
+
+/// For one question, which must not fail because the reviews took all the time.
+const COMPARISON_TIME: Duration = Duration::from_secs(180);
+
+/// It does not ask for a finding: a wrong one costs the reader more than none.
+pub const WRAP_UP: &str = "[A limit of this run is near, so the inspection ends here. Only findings_submit still works. Submit now each flaw that you verified in code you have read, with exact lines and quotes, and that you have not submitted yet. Do not submit guesses. If there is nothing to submit, finish with a short summary, and say which relevant parts you did not get to see.]";
+
+#[derive(Debug, Clone)]
+pub struct ResearchOptions {
+    /// `redact_tool_outputs` also redacts the transcript.
+    pub scan: ScanOptions,
+    pub endpoint: EndpointOptions,
+    pub model: String,
+    pub agent: Option<String>,
+    pub prompt: Option<String>,
+    pub limits: Limits,
+    /// Normally `WRAP_UP`.
+    pub wrap_up: Option<&'static str>,
+    /// Gives the researcher a map of the most likely places for these CWE numbers, or for
+    /// every kind of weakness if there are none.
+    pub map: Option<Vec<u32>>,
+    /// Reviews file by file instead of letting the model find its own way with tools.
+    pub review: Option<ReviewOptions>,
+    pub judge: Option<JudgeOptions>,
+    /// For researcher and judge together.
+    pub shared_max_total_tokens: Option<u64>,
+    pub total_wall_time: Option<Duration>,
+}
+
+/// The variable with the key for the judge, if it is not the researcher's.
+pub const JUDGE_KEY: &str = "WAYSAFE_JUDGE_API_KEY";
+
+/// What is not set is the same as for the researcher.
+#[derive(Debug, Clone, Default)]
+pub struct JudgeOptions {
+    pub provider: Option<endpoint::ProviderName>,
+    pub model: Option<String>,
+    pub base_url: Option<String>,
+    pub api_key: Option<String>,
+    /// Only for a service of its own.
+    pub reasoning: Option<Reasoning>,
+    pub limits: Limits,
+    pub max_findings: Option<usize>,
+}
+
+impl ResearchOptions {
+    /// Where the judge's requests go, if not to the researcher's service. The researcher's
+    /// own key is never sent there.
+    pub fn judge_endpoint(&self) -> Option<EndpointOptions> {
+        let judge = self.judge.as_ref()?;
+        let provider = judge.provider.filter(|p| *p != self.endpoint.provider);
+        let base_url = judge.base_url.as_ref().filter(|url| self.endpoint.base_url.as_ref() != Some(url));
+        (provider.is_some() || base_url.is_some()).then(|| EndpointOptions {
+            provider: judge.provider.unwrap_or(self.endpoint.provider),
+            api_key: judge.api_key.clone(),
+            base_url: judge.base_url.clone(),
+            allow_insecure_http: self.endpoint.allow_insecure_http,
+            reasoning: judge.reasoning,
+        })
+    }
+
+    /// The addresses that the source goes to: the researcher's and the judge's.
+    pub fn endpoints(&self, env: Environment) -> Result<(Endpoint, Option<Endpoint>)> {
+        let researcher = endpoint::resolve(&self.endpoint, env)?;
+        let judge = match (&self.judge, self.judge_endpoint()) {
+            (None, _) => None,
+            (_, Some(options)) => Some(endpoint::resolve(&options, env)?),
+            _ => Some(researcher.clone()),
+        };
+        Ok((researcher, judge))
+    }
+}
+
+pub struct Providers {
+    pub researcher: Box<dyn Provider>,
+    pub judge: Option<Box<dyn Provider>>,
+}
+
+impl Providers {
+    /// Also checks the judge's key, before the researcher has used any tokens.
+    pub fn connect(options: &ResearchOptions, env: Environment) -> Result<Self> {
+        let judge = options.judge_endpoint().map(|o| endpoint::connect(&o, env)).transpose()?;
+        Ok(Self {
+            researcher: Box::new(endpoint::connect(&options.endpoint, env)?),
+            judge: judge.map(|j| Box::new(j) as Box<dyn Provider>),
+        })
+    }
+}
+
+pub struct ResearchResult {
+    pub report: ScanReport,
+    pub paths: ReportPaths,
+    pub sarif: Option<PathBuf>,
+    pub transcript: PathBuf,
+    pub read_files: Vec<String>,
+}
+
+/// Called with the name of each stage and what it is about to do.
+pub type Progress<'a> = &'a (dyn Fn(&str, &str) + Send + Sync);
+
+pub async fn research(
+    options: &ResearchOptions,
+    providers: &Providers,
+    progress: Progress<'_>,
+) -> Result<ResearchResult> {
+    let started = Instant::now();
+    let started_at = time::now_iso();
+    let run_id = new_run_id("research", &started_at);
+    let mut scan = options.scan.clone();
+    scan.target = paths::validate_target(&scan.target)?;
+    scan.output_dir = paths::validate_output(&scan.target, &scan.output_dir)?;
+    let profile = Profile::load(options.agent.as_deref().unwrap_or(RESEARCHER))?.with_limits(&options.limits);
+
+    progress("inventory", "Building bounded source inventory and SHA-256 manifest.");
+    let (inventory, manifest) = take_inventory(&scan).await?;
+    let environment = environment::capture(&scan).await;
+    let provider_name = options.endpoint.provider.as_str();
+    let count = manifest.files.len();
+    progress(
+        "research",
+        &format!("Running {provider_name}/{} over {count} manifest file(s).", options.model),
+    );
+
+    let scan = Arc::new(scan);
+    let output_dir = Path::new(&scan.output_dir);
+    let mut toolbox = Toolbox::new(inventory.clone(), manifest.clone(), scan.clone(), &profile.id);
+    // It is about submitting, which not every agent can do.
+    let wrap_up = options.wrap_up.filter(|_| profile.capabilities.iter().any(|c| c == "findings:submit"));
+    toolbox.checks_submissions = wrap_up.is_some();
+    let mut prompt = options.prompt.as_deref().unwrap_or(DEFAULT_PROMPT).to_owned();
+    if let Some(cwes) = options.map.clone() {
+        progress("map", "Ranking the source files by how likely they hold the weakness.");
+        let inventory = inventory.clone();
+        let map = tokio::task::spawn_blocking(move || map::draw(&inventory, &cwes)).await;
+        let map = map.map_err(|e| Error::new(format!("An internal task failed: {e}")))?;
+        prompt.extend(map.map(|map| format!("\n\n{map}")));
+    }
+    let model_started = Instant::now();
+    let settings = Settings {
+        profile: &profile,
+        model: &options.model,
+        prompt: &prompt,
+        deadline: model_started + profile.budgets.max_wall_time(),
+        final_instruction: None,
+        wrap_up,
+        max_output_chars: MAX_OUTPUT_CHARS,
+        output_dir: Some(output_dir),
+        parallel: 6,
+    };
+    let project = match &options.review {
+        None => None,
+        Some(review) => {
+            let (inventory, review) = (inventory.clone(), review.clone());
+            let read = move || {
+                let earlier = review.hunt.then(|| history::earlier(&inventory.root, &review.known_flaws));
+                (Project::read(&inventory, &review.cwes), earlier)
+            };
+            let read = tokio::task::spawn_blocking(read).await;
+            Some(read.map_err(|e| Error::new(format!("An internal task failed: {e}")))?)
+        }
+    };
+    let reviewer =
+        options.review.as_ref().zip(project.as_ref()).map(|(review, (project, earlier))| Reviewer {
+            provider: &*providers.researcher,
+            model: &options.model,
+            project,
+            weakness: &review.weakness,
+            deadline: settings.deadline,
+            progress,
+            hunt: earlier.as_deref(),
+        });
+    let (mut talk, submitted) = match (reviewer, &options.review) {
+        (Some(reviewer), Some(options)) => {
+            let done = match &options.earlier {
+                Some(findings) => Reviewed::again(findings.clone()),
+                None if options.audit => audit(reviewer, &inventory, profile.budgets.max_total_tokens).await,
+                None => review(reviewer, options.files, profile.budgets.max_total_tokens).await,
+            };
+            toolbox.ledger().files_read.extend(done.files);
+            (done.talk, done.findings)
+        }
+        _ => {
+            let talk = agent_loop::run(&*providers.researcher, &toolbox, &settings).await;
+            (talk, toolbox.take_submitted())
+        }
+    };
+    let agent_id = if options.review.is_some() { review::AGENT } else { &profile.id };
+
+    let candidates = deduplicate(submitted.clone());
+    let count = candidates.len();
+    progress("adjudication", &format!("Verifying {count} submitted candidate(s) against SHA-256 snapshot."));
+    // A scanner's trace can confirm a flow that the model describes. Without one the
+    // finding is judged on its own evidence.
+    let traces = if candidates.is_empty() {
+        vec![]
+    } else {
+        let (javascript, python) = tokio::join!(JavaScript::run(&manifest), Python::run(&scan, &manifest));
+        [javascript.findings, python.findings].concat()
+    };
+    let (mut findings, mut summary) = check_evidence(&scan, &manifest, candidates, traces).await?;
+
+    // A list of everything needs an order only to choose what the judge checks.
+    let is_list = options.review.as_ref().is_some_and(|r| match &options.judge {
+        None => r.audit,
+        Some(judge) => r.earlier.is_some() && judge.max_findings.is_none(),
+    });
+    if let Some(reviewer) = reviewer.filter(|_| !is_list) {
+        progress("comparison", "Putting the findings in order.");
+        let deadline = Instant::now() + COMPARISON_TIME;
+        let compared = compare(Reviewer { deadline, ..reviewer }, &mut findings).await;
+        talk.turns += compared.turns;
+        talk.total_tokens += compared.total_tokens;
+        talk.messages.extend(compared.messages);
+        if let Some(e) = compared.error {
+            talk.stop_reason = format!("error: {e}");
+            talk.error.get_or_insert(e);
+        }
+    }
+
+    let mut judges = None;
+    if let Some(judge) = &options.judge
+        && findings.iter().any(|f| f.status == FindingStatus::Triaged)
+    {
+        let model = judge.model.as_deref().unwrap_or(&options.model);
+        let name = judge.provider.map_or(provider_name, |p| p.as_str());
+        progress("judge", &format!("Running red-team verifier ({name}/{model}) over triaged candidates."));
+        let provider = providers.judge.as_ref().unwrap_or(&providers.researcher);
+        let limits = verifier::Options {
+            model,
+            limits: judge.limits,
+            max_findings: judge.max_findings,
+            shared_tokens: options.shared_max_total_tokens.map(|all| all.saturating_sub(talk.total_tokens)),
+            total_time: options.total_wall_time.map(|all| all.saturating_sub(started.elapsed())),
+            output_dir: Some(output_dir),
+            concurrency: 3,
+            reviewer: reviewer.map(|r| Reviewer { provider: &**provider, model, ..r }),
+            asks_again: options.wrap_up.is_some(),
+        };
+        let (judged, summary) = verify(&**provider, &toolbox, findings, &limits).await;
+        findings = judged;
+        judges = Some(summary);
+    }
+    summary.post_run_drift = drift(&manifest).await?;
+
+    let coverage = toolbox.ledger().summarize(&manifest);
+    let mut runs: Vec<AgentRunResult> = toolbox.ledger().scanner_results().cloned().collect();
+    let agent = agent_entry(agent_id, &talk, submitted, model_started);
+    if talk.error.is_some() {
+        runs.insert(0, AgentRunResult { findings: vec![], notes: vec![], ..agent.clone() });
+    }
+    let assessment = assess(&runs, &summary, scan.semgrep_config.is_some(), gaps(&inventory));
+    let assessment = add_model_reasons(assessment, &talk, &coverage, &manifest, judges.as_ref());
+
+    let mut changed = summary.changed_files;
+    changed.extend(summary.post_run_drift);
+    let mut seen = std::collections::HashSet::new();
+    changed.retain(|file| seen.insert(file.clone()));
+    let mut read_files: Vec<String> = toolbox.ledger().files_read.iter().cloned().collect();
+    read_files.sort_by(|a, b| cmp_utf16(a, b));
+    drop(toolbox);
+
+    let transcript = Transcript {
+        run_id: run_id.clone(),
+        provider: providers.researcher.name().to_owned(),
+        model: options.model.clone(),
+        agent: agent_id.to_owned(),
+        turns: talk.turns,
+        tool_calls: talk.tool_calls,
+        stop_reason: talk.stop_reason.clone(),
+        messages: talk.messages,
+        redacted: None,
+        extra: Extra::new(),
+    };
+    let report = ScanReport {
+        schema_version: "1.3".to_owned(),
+        run_id,
+        started_at,
+        completed_at: time::now_iso(),
+        target: scan.target.clone(),
+        run_status: assessment.status,
+        run_status_reasons: assessment.reasons,
+        inventory: Arc::unwrap_or_clone(inventory),
+        manifest: pipeline::report_manifest(manifest, changed),
+        environment: Some(environment),
+        agents: vec![agent],
+        findings,
+        limitations: assessment.limitations,
+        model: Some(ModelRunSummary {
+            provider: Some(transcript.provider.clone()),
+            model: Some(transcript.model.clone()),
+            agent: agent_id.to_owned(),
+            turns: talk.turns,
+            tool_calls: talk.tool_calls,
+            stop_reason: talk.stop_reason,
+            total_tokens: Some(talk.total_tokens),
+            coverage: Some(coverage),
+            prompt_version: Some(PROMPT_VERSION.to_owned()),
+            extra: Extra::new(),
+        }),
+        judges,
+        extra: Extra::new(),
+    };
+
+    progress("reporting", "Writing JSON, Markdown, and SARIF reports.");
+    let refused = |e| pipeline::cannot_write(&scan, e);
+    let paths = write_reports(&report, output_dir).map_err(refused)?;
+    let transcript = write_transcript(&transcript, output_dir, scan.redact_tool_outputs).map_err(refused)?;
+    let sarif = scan
+        .sarif
+        .then(|| write_sarif(&report, output_dir, scan.sarif_confirmed_only))
+        .transpose()
+        .map_err(refused)?;
+    Ok(ResearchResult { report, paths, sarif, transcript, read_files })
+}
+
+fn agent_entry(agent: &str, talk: &Conversation, findings: Vec<Finding>, started: Instant) -> AgentRunResult {
+    let mut notes = vec![talk.text()];
+    notes.extend(talk.error.as_ref().map(|e| format!("Model run failed: {e}")));
+    notes.retain(|note| !note.is_empty());
+    AgentRunResult {
+        agent: agent.to_owned(),
+        findings,
+        notes,
+        duration_ms: started.elapsed().as_millis() as u64,
+        available: talk.error.is_none(),
+        coverage: None,
+        extra: Extra::new(),
+    }
+}
+
+/// A run that stopped early, or that did not look at every file, is never complete.
+fn add_model_reasons(
+    Assessment { mut reasons, mut limitations, .. }: Assessment,
+    talk: &Conversation,
+    coverage: &ModelCoverage,
+    manifest: &RunManifest,
+    judges: Option<&JudgeSummary>,
+) -> Assessment {
+    let mut add = |reason: String| {
+        if !reasons.contains(&reason) {
+            reasons.push(reason);
+        }
+    };
+    let stop = talk.stop_reason.as_str();
+    if talk.error.is_some() {
+        add("model run failed".to_owned());
+    }
+    if stop.starts_with("refused") {
+        add("model stopped early due to a provider safety refusal".to_owned());
+        limitations.push(format!("The model declined to continue ({stop}; provider safety guardrail). Its stated reason is preserved in the run notes and transcript. Coverage is incomplete and uninspected areas must not be treated as clear."));
+    }
+    if stop.starts_with("budget_exhausted") || stop.starts_with(WRAPPED_UP) || stop == "max_turns" {
+        add(format!("run stopped early ({stop})"));
+        limitations.push(format!("The model run stopped early ({stop}); uninspected areas may remain and must not be treated as clear."));
+    }
+    if matches!(stop, "max_tokens" | "length") {
+        add(format!("model output was truncated ({stop})"));
+        limitations.push(format!(
+            "The model response hit the per-turn output limit ({stop}); its analysis may be incomplete."
+        ));
+    }
+    let missed = &coverage.uninspected_files;
+    if !missed.is_empty() {
+        add(format!("{} manifest file(s) uninspected", missed.len()));
+        limitations.push(format!(
+            "{} manifest file(s) were not inspected by the model run and are not covered by an invoked scanner; they are not clear: {}{}.",
+            missed.len(),
+            missed[..missed.len().min(10)].join(", "),
+            if missed.len() > 10 { ", …" } else { "" }
+        ));
+    }
+    for (language, count) in manifest.languages() {
+        let is_code_or_data = matches!(
+            language.as_str(),
+            "javascript" | "typescript" | "python" | "config" | "template" | "iac" | "graphql" | "protobuf"
+        );
+        if !is_code_or_data {
+            limitations.push(format!(
+                "{count} {language} file(s) are inventoried but no scanner supports that language yet."
+            ));
+        }
+    }
+    limitations.extend(
+        [
+            "Model-generated candidates are untrusted until the independent evidence gate accepts them.",
+            "The transcript may contain source excerpts and must be protected as sensitive project data.",
+        ]
+        .map(str::to_owned),
+    );
+    if let Some(j) = judges {
+        limitations.push(describe_judge(j));
+    }
+    let status = match (talk.error.is_some(), reasons.is_empty()) {
+        (true, _) => RunStatus::Failed,
+        (_, true) => RunStatus::Complete,
+        _ => RunStatus::Partial,
+    };
+    Assessment { status, reasons, limitations }
+}
+
+fn describe_judge(j: &JudgeSummary) -> String {
+    let who = match (&j.provider, &j.model) {
+        (Some(provider), Some(model)) => format!(" via {provider}/{model}"),
+        _ => String::new(),
+    };
+    let some = |count: u64, text: &str| if count > 0 { format!(", {count} {text}") } else { String::new() };
+    format!(
+        "Adversarial judge verdicts{who} are advisory model opinions and do not change candidate status (judged {}: {} confirmed, {} rejected, {} inconclusive{}{}{}).",
+        j.judged,
+        j.confirmed,
+        j.rejected,
+        j.inconclusive,
+        some(j.skipped.unwrap_or(0), "skipped due to judge cap/budget"),
+        some(j.refusals, "refusal(s)"),
+        some(j.errors, "error(s)")
+    )
+}

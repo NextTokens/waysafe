@@ -1,0 +1,882 @@
+[
+ {
+  "text": "",
+  "length": 0,
+  "codePoints": 0,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": ""
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": ""
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": ""
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": ""
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": ""
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": ""
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "",
+  "upper": "",
+  "json": "\"\"",
+  "jsonLength": 2,
+  "splitLines": [
+   ""
+  ],
+  "utf8": ""
+ },
+ {
+  "text": "plain",
+  "length": 5,
+  "codePoints": 5,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "p"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "pl"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "la"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "pla"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "in"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "n"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "plain",
+  "upper": "PLAIN",
+  "json": "\"plain\"",
+  "jsonLength": 7,
+  "splitLines": [
+   "plain"
+  ],
+  "utf8": "706c61696e"
+ },
+ {
+  "text": "a😀b",
+  "length": 4,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "a"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": {
+     "utf16": [
+      97,
+      55357
+     ]
+    }
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "😀"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "a😀"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": {
+     "utf16": [
+      56832,
+      98
+     ]
+    }
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "b"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "a😀b",
+  "upper": "A😀B",
+  "json": "\"a😀b\"",
+  "jsonLength": 6,
+  "splitLines": [
+   "a😀b"
+  ],
+  "utf8": "61f09f988062"
+ },
+ {
+  "text": "😀😀",
+  "length": 4,
+  "codePoints": 2,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "😀"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": {
+     "utf16": [
+      56832,
+      55357
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": {
+     "utf16": [
+      55357,
+      56832,
+      55357
+     ]
+    }
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "😀"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": {
+     "utf16": [
+      56832
+     ]
+    }
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "😀😀",
+  "upper": "😀😀",
+  "json": "\"😀😀\"",
+  "jsonLength": 6,
+  "splitLines": [
+   "😀😀"
+  ],
+  "utf8": "f09f9880f09f9880"
+ },
+ {
+  "text": "éx",
+  "length": 3,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "e"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "é"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "́x"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "éx"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "́x"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "x"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "éx",
+  "upper": "ÉX",
+  "json": "\"éx\"",
+  "jsonLength": 5,
+  "splitLines": [
+   "éx"
+  ],
+  "utf8": "65cc8178"
+ },
+ {
+  "text": {
+   "utf16": [
+    55357
+   ]
+  },
+  "length": 1,
+  "codePoints": 1,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": ""
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": {
+     "utf16": [
+      55357
+     ]
+    }
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": {
+   "utf16": [
+    55357
+   ]
+  },
+  "upper": {
+   "utf16": [
+    55357
+   ]
+  },
+  "json": "\"\\ud83d\"",
+  "jsonLength": 8,
+  "splitLines": [
+   {
+    "utf16": [
+     55357
+    ]
+   }
+  ],
+  "utf8": "efbfbd"
+ },
+ {
+  "text": {
+   "utf16": [
+    120,
+    56320,
+    121
+   ]
+  },
+  "length": 3,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "x"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": {
+     "utf16": [
+      120,
+      56320
+     ]
+    }
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": {
+     "utf16": [
+      56320,
+      121
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": {
+     "utf16": [
+      120,
+      56320,
+      121
+     ]
+    }
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": {
+     "utf16": [
+      56320,
+      121
+     ]
+    }
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "y"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": {
+   "utf16": [
+    120,
+    56320,
+    121
+   ]
+  },
+  "upper": {
+   "utf16": [
+    88,
+    56320,
+    89
+   ]
+  },
+  "json": "\"x\\udc00y\"",
+  "jsonLength": 10,
+  "splitLines": [
+   {
+    "utf16": [
+     120,
+     56320,
+     121
+    ]
+   }
+  ],
+  "utf8": "78efbfbd79"
+ },
+ {
+  "text": "﻿bom",
+  "length": 4,
+  "codePoints": 4,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "﻿"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "﻿b"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "bo"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "﻿bo"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "om"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "m"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "﻿bom",
+  "upper": "﻿BOM",
+  "json": "\"﻿bom\"",
+  "jsonLength": 6,
+  "splitLines": [
+   "﻿bom"
+  ],
+  "utf8": "efbbbf626f6d"
+ },
+ {
+  "text": "tab\tnl\ncr\rls ps ",
+  "length": 16,
+  "codePoints": 16,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "t"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "ta"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "ab"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "tab"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "s "
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": " "
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "tab\tnl\ncr\rls ps ",
+  "upper": "TAB\tNL\nCR\rLS PS ",
+  "json": "\"tab\\tnl\\ncr\\rls ps \"",
+  "jsonLength": 21,
+  "splitLines": [
+   "tab\tnl",
+   "cr\rls ps "
+  ],
+  "utf8": "746162096e6c0a63720d6c73e280a87073e280a9"
+ },
+ {
+  "text": "\u0000\u0001\u001f",
+  "length": 5,
+  "codePoints": 5,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "\u0000"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "\u0000\u0001"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "\u0001\u001f"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "\u0000\u0001\u001f"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": ""
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": ""
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "\u0000\u0001\u001f",
+  "upper": "\u0000\u0001\u001f",
+  "json": "\"\\u0000\\u0001\\u001f\"",
+  "jsonLength": 22,
+  "splitLines": [
+   "\u0000\u0001\u001f"
+  ],
+  "utf8": "00011f7fc280"
+ },
+ {
+  "text": "\"\\/",
+  "length": 3,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "\""
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "\"\\"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "\\/"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "\"\\/"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "\\/"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "/"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "\"\\/",
+  "upper": "\"\\/",
+  "json": "\"\\\"\\\\/\"",
+  "jsonLength": 7,
+  "splitLines": [
+   "\"\\/"
+  ],
+  "utf8": "225c2f"
+ },
+ {
+  "text": "</script>",
+  "length": 9,
+  "codePoints": 9,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "<"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "</"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "/s"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "</s"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "t>"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": ">"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "</script>",
+  "upper": "</SCRIPT>",
+  "json": "\"</script>\"",
+  "jsonLength": 11,
+  "splitLines": [
+   "</script>"
+  ],
+  "utf8": "3c2f7363726970743e"
+ },
+ {
+  "text": "日本語",
+  "length": 3,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "日"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "日本"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": "本語"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "日本語"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "本語"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "語"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "日本語",
+  "upper": "日本語",
+  "json": "\"日本語\"",
+  "jsonLength": 5,
+  "splitLines": [
+   "日本語"
+  ],
+  "utf8": "e697a5e69cace8aa9e"
+ },
+ {
+  "text": "𝒳𝒴𝒵",
+  "length": 6,
+  "codePoints": 3,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": {
+     "utf16": [
+      55349
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "𝒳"
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": {
+     "utf16": [
+      56499,
+      55349
+     ]
+    }
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": {
+     "utf16": [
+      55349,
+      56499,
+      55349
+     ]
+    }
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": "𝒵"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": {
+     "utf16": [
+      56501
+     ]
+    }
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "𝒳𝒴𝒵",
+  "upper": "𝒳𝒴𝒵",
+  "json": "\"𝒳𝒴𝒵\"",
+  "jsonLength": 8,
+  "splitLines": [
+   "𝒳𝒴𝒵"
+  ],
+  "utf8": "f09d92b3f09d92b4f09d92b5"
+ },
+ {
+  "text": "ﬁ ß İ ı Σς ΑΣ K",
+  "length": 15,
+  "codePoints": 15,
+  "slices": [
+   {
+    "from": 0,
+    "to": 1,
+    "is": "ﬁ"
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "is": "ﬁ "
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "is": " ß"
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "is": "ﬁ ß"
+   },
+   {
+    "from": -2,
+    "to": null,
+    "is": " K"
+   },
+   {
+    "from": -1,
+    "to": null,
+    "is": "K"
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "is": ""
+   }
+  ],
+  "lower": "ﬁ ß i̇ ı σς ας k",
+  "upper": "FI SS İ I ΣΣ ΑΣ K",
+  "json": "\"ﬁ ß İ ı Σς ΑΣ K\"",
+  "jsonLength": 17,
+  "splitLines": [
+   "ﬁ ß İ ı Σς ΑΣ K"
+  ],
+  "utf8": "efac8120c39f20c4b020c4b120cea3cf8220ce91cea3204b"
+ }
+]

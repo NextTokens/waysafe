@@ -1,0 +1,884 @@
+{
+ "commit": "cccccccccccccccccccccccccccccccccccccccc",
+ "groundTruthFiles": [
+  "src/a.js",
+  "a.js",
+  "src/a.go"
+ ],
+ "archives": [
+  {
+   "name": "prefix is removed",
+   "zip": "UEsDBBQAAAAIAAAAIVxDvrfoAwAAAAEAAAA2AAAAcmVwby1jY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjL3NyYy9hLmpzSwQAUEsDBBQAAAAIAAAAIVyuG661BAAAAAIAAAAyAAAAcmVwby1jY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjL2IucHlLSgIAUEsDBBQAAAAIAAAAIVwAAAAAAgAAAAAAAAAuAAAAcmVwby1jY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjLwMAUEsBAhQDFAAAAAgAAAAhXEO+t+gDAAAAAQAAADYAAAAAAAAAAAAAAKSBAAAAAHJlcG8tY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYy9zcmMvYS5qc1BLAQIUAxQAAAAIAAAAIVyuG661BAAAAAIAAAAyAAAAAAAAAAAAAACkgVcAAAByZXBvLWNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MvYi5weVBLAQIUAxQAAAAIAAAAIVwAAAAAAgAAAAAAAAAuAAAAAAAAAAAAAADtQasAAAByZXBvLWNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MvUEsFBgAAAAADAAMAIAEAAPkAAAAAAA==",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "f19960d472ceeee75e5d26c7d3b1294d",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "b.py",
+    "missingGtFiles": [
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.py",
+      "3b64db95cb55c763"
+     ],
+     [
+      "src/a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "f19960d472ceeee75e5d26c7d3b1294d",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "b.py",
+    "missingGtFiles": [
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.py",
+      "3b64db95cb55c763"
+     ],
+     [
+      "src/a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "other prefix stays",
+   "zip": "UEsDBBQAAAAIAAAAIVxDvrfoAwAAAAEAAAAOAAAAcmVwby1tYWluL2EuanNLBABQSwMEFAAAAAgAAAAhXPnvvnEDAAAAAQAAAA4AAAByZXBvLW1haW4vYi5qc0sCAFBLAQIUAxQAAAAIAAAAIVxDvrfoAwAAAAEAAAAOAAAAAAAAAAAAAACkgQAAAAByZXBvLW1haW4vYS5qc1BLAQIUAxQAAAAIAAAAIVz5775xAwAAAAEAAAAOAAAAAAAAAAAAAACkgS8AAAByZXBvLW1haW4vYi5qc1BLBQYAAAAAAgACAHgAAABeAAAAAAA=",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "c5e1a1a01b749edead77715481571213",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "repo-main/a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "repo-main/a.js",
+      "ca978112ca1bbdca"
+     ],
+     [
+      "repo-main/b.js",
+      "3e23e8160039594a"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "c5e1a1a01b749edead77715481571213",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "repo-main/a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "repo-main/a.js",
+      "ca978112ca1bbdca"
+     ],
+     [
+      "repo-main/b.js",
+      "3e23e8160039594a"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "commit alone",
+   "zip": "UEsDBBQAAAAIAAAAIVxDvrfoAwAAAAEAAAAtAAAAY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYy9hLmpzSwQAUEsBAhQDFAAAAAgAAAAhXEO+t+gDAAAAAQAAAC0AAAAAAAAAAAAAAKSBAAAAAGNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MvYS5qc1BLBQYAAAAAAQABAFsAAABOAAAAAAA=",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "ea54575926aef5e84d06d9fa5f89c931",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "ea54575926aef5e84d06d9fa5f89c931",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "mixed roots",
+   "zip": "UEsDBBQAAAAIAAAAIVxDvrfoAwAAAAEAAAAyAAAAcmVwby1jY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjL2EuanNLBABQSwMEFAAAAAgAAAAhXPnvvnEDAAAAAQAAAAQAAABiLmpzSwIAUEsBAhQDFAAAAAgAAAAhXEO+t+gDAAAAAQAAADIAAAAAAAAAAAAAAKSBAAAAAHJlcG8tY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYy9hLmpzUEsBAhQDFAAAAAgAAAAhXPnvvnEDAAAAAQAAAAQAAAAAAAAAAAAAAKSBUwAAAGIuanNQSwUGAAAAAAIAAgCSAAAAeAAAAAAA",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "0fdc0407acd1b166ddf997741ae455c7",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "b.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.js",
+      "3e23e8160039594a"
+     ],
+     [
+      "repo-cccccccccccccccccccccccccccccccccccccccc/a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "0fdc0407acd1b166ddf997741ae455c7",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "b.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.js",
+      "3e23e8160039594a"
+     ],
+     [
+      "repo-cccccccccccccccccccccccccccccccccccccccc/a.js",
+      "ca978112ca1bbdca"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "flat",
+   "zip": "UEsDBBQAAAAIAAAAIVxDvrfoAwAAAAEAAAAEAAAAYS5qc0sEAFBLAwQUAAAACAAAACFc+e++cQMAAAABAAAACAAAAHNyYy9iLmpzSwIAUEsBAhQDFAAAAAgAAAAhXEO+t+gDAAAAAQAAAAQAAAAAAAAAAAAAAKSBAAAAAGEuanNQSwECFAMUAAAACAAAACFc+e++cQMAAAABAAAACAAAAAAAAAAAAAAApIElAAAAc3JjL2IuanNQSwUGAAAAAAIAAgBoAAAATgAAAAAA",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "a7393cbf9a6427ef44be509a0a92478a",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "ca978112ca1bbdca"
+     ],
+     [
+      "src/b.js",
+      "3e23e8160039594a"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "a7393cbf9a6427ef44be509a0a92478a",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "ca978112ca1bbdca"
+     ],
+     [
+      "src/b.js",
+      "3e23e8160039594a"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "unsafe names",
+   "zip": "UEsDBBQAAAAIAAAAIVyDFtyMAwAAAAEAAAAFAAAAb2suanOrAABQSwMEFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAgAAAAuLi91cC5qc6sAAFBLAwQUAAAACAAAACFcgxbcjAMAAAABAAAABwAAAC9hYnMuanOrAABQSwMEFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAkAAABhLy4uL2IuanOrAABQSwMEFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAcAAABhLy9iLmpzqwAAUEsDBBQAAAAIAAAAIVyDFtyMAwAAAAEAAAAGAAAALi9jLmpzqwAAUEsDBBQAAAAIAAAAIVyDFtyMAwAAAAEAAAAHAAAAXHdpbi5qc6sAAFBLAwQUAAAACAAAACFcgxbcjAMAAAABAAAABgAAAGRcZS5qc6sAAFBLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAFAAAAAAAAAAAAAACkgQAAAABvay5qc1BLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAIAAAAAAAAAAAAAACkgSYAAAAuLi91cC5qc1BLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAHAAAAAAAAAAAAAACkgU8AAAAvYWJzLmpzUEsBAhQDFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAkAAAAAAAAAAAAAAKSBdwAAAGEvLi4vYi5qc1BLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAHAAAAAAAAAAAAAACkgaEAAABhLy9iLmpzUEsBAhQDFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAYAAAAAAAAAAAAAAKSByQAAAC4vYy5qc1BLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAHAAAAAAAAAAAAAACkgfAAAABcd2luLmpzUEsBAhQDFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAYAAAAAAAAAAAAAAKSBGAEAAGRcZS5qc1BLBQYAAAAACAAIAKcBAAA/AQAAAAA=",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "ba5442d449862a804c7d670a2b35a6ef",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "d\\e.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "d\\e.js",
+      "2d711642b726b044"
+     ],
+     [
+      "ok.js",
+      "2d711642b726b044"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "ba5442d449862a804c7d670a2b35a6ef",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 2,
+    "largestCodeFile": "d\\e.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "d\\e.js",
+      "2d711642b726b044"
+     ],
+     [
+      "ok.js",
+      "2d711642b726b044"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "links",
+   "zip": "UEsDBBQAAAAIAAAAIVxVyYyWBgAAAAQAAAALAAAAc3JjL3JlYWwuanMrSk3MAQBQSwMEFAAAAAgAAAAhXJJezQ8JAAAABwAAAAoAAABzcmMvb25lLmpzK0pNzNHLKgYAUEsDBBQAAAAIAAAAIVxA6KXwDAAAAAoAAAAGAAAAdHdvLmpzKy5K1s/PS9XLKgYAUEsDBBQAAAAIAAAAIVyNJERgBQAAAAMAAAADAAAAZGlyKy5KBgBQSwMEFAAAAAgAAAAhXKlh2soNAAAACwAAAAgAAAB0aHJlZS5qc0vJLNIvSk3M0csqBgBQSwMEFAAAAAgAAAAhXANrQN8SAAAAEAAAAAYAAABvdXQuanPT09PX09NPLUnWL0gsLi5PAQBQSwMEFAAAAAgAAAAhXG0f+PQMAAAACgAAAAcAAABnb25lLmpzy8svycjMS9fLKgYAUEsDBBQAAAAIAAAAIVy68wehCgAAAAgAAAAIAAAAbG9vcDEuanPLyc8vMNLLKgYAUEsDBBQAAAAIAAAAIVxUXLKzCgAAAAgAAAAIAAAAbG9vcDIuanPLyc8vMNTLKgYAUEsDBBQAAAAIAAAAIVzGrxVTDgAAAAwAAAAGAAAAYWJzLmpz0y8uStYvSk3M0csqBgBQSwMEFAAAAAgAAAAhXBH21bkQAAAADgAAAAgAAABzcGFjZS5qc1MoLkrWL0pNzNHLKlbgAgBQSwMEFAAAAAgAAAAhXG1puuoGAAAABAAAAAUAAABzbGFzaCsuStYHAFBLAwQUAAAACAAAACFciNJ6/A8AAAANAAAACwAAAHZpYXNsYXNoLmpzK85JLM7QL0pNzNHLKgYAUEsBAhQDFAAAAAgAAAAhXFXJjJYGAAAABAAAAAsAAAAAAAAAAAAAAKSBAAAAAHNyYy9yZWFsLmpzUEsBAhQDFAAAAAgAAAAhXJJezQ8JAAAABwAAAAoAAAAAAAAAAAAAAP+hLwAAAHNyYy9vbmUuanNQSwECFAMUAAAACAAAACFcQOil8AwAAAAKAAAABgAAAAAAAAAAAAAA/6FgAAAAdHdvLmpzUEsBAhQDFAAAAAgAAAAhXI0kRGAFAAAAAwAAAAMAAAAAAAAAAAAAAP+hkAAAAGRpclBLAQIUAxQAAAAIAAAAIVypYdrKDQAAAAsAAAAIAAAAAAAAAAAAAAD/obYAAAB0aHJlZS5qc1BLAQIUAxQAAAAIAAAAIVwDa0DfEgAAABAAAAAGAAAAAAAAAAAAAAD/oekAAABvdXQuanNQSwECFAMUAAAACAAAACFcbR/49AwAAAAKAAAABwAAAAAAAAAAAAAA/6EfAQAAZ29uZS5qc1BLAQIUAxQAAAAIAAAAIVy68wehCgAAAAgAAAAIAAAAAAAAAAAAAAD/oVABAABsb29wMS5qc1BLAQIUAxQAAAAIAAAAIVxUXLKzCgAAAAgAAAAIAAAAAAAAAAAAAAD/oYABAABsb29wMi5qc1BLAQIUAxQAAAAIAAAAIVzGrxVTDgAAAAwAAAAGAAAAAAAAAAAAAAD/obABAABhYnMuanNQSwECFAMUAAAACAAAACFcEfbVuRAAAAAOAAAACAAAAAAAAAAAAAAA/6HiAQAAc3BhY2UuanNQSwECFAMUAAAACAAAACFcbWm66gYAAAAEAAAABQAAAAAAAAAAAAAA/6EYAgAAc2xhc2hQSwECFAMUAAAACAAAACFciNJ6/A8AAAANAAAACwAAAAAAAAAAAAAA/6FBAgAAdmlhc2xhc2guanNQSwUGAAAAAA0ADQC3AgAAeQIAAAAA",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "f7af48d6dd36bd7399a8853ee4361dcb",
+    "skippedSymlinks": 7,
+    "nonTestCodeFileCount": 6,
+    "largestCodeFile": "space.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "space.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "src/one.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "src/real.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "three.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "two.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "viaslash.js",
+      "aa33996d60e89311"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "f7af48d6dd36bd7399a8853ee4361dcb",
+    "skippedSymlinks": 7,
+    "nonTestCodeFileCount": 6,
+    "largestCodeFile": "space.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "space.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "src/one.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "src/real.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "three.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "two.js",
+      "aa33996d60e89311"
+     ],
+     [
+      "viaslash.js",
+      "aa33996d60e89311"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "long link chain",
+   "zip": "UEsDBBQAAAAIAAAAIVyxM/wABQAAAAMAAAAEAAAAZi5qc0vNSwEAUEsDBBQAAAAIAAAAIVyCv8RbBgAAAAQAAAAFAAAAbDAuanNL08sqBgBQSwMEFAAAAAgAAAAhXLFdBg4HAAAABQAAAAUAAABsMS5qc8sx0MsqBgBQSwMEFAAAAAgAAAAhXNQ6urYHAAAABQAAAAUAAABsMi5qc8sx1MsqBgBQSwMEFAAAAAgAAAAhXDqVD6QHAAAABQAAAAUAAABsMy5qc8sx0ssqBgBQSwMEFAAAAAgAAAAhXF/ysxwHAAAABQAAAAUAAABsNC5qc8sx1ssqBgBQSwMEFAAAAAgAAAAhXObKZIEHAAAABQAAAAUAAABsNS5qc8sx0csqBgBQSwMEFAAAAAgAAAAhXIOt2DkHAAAABQAAAAUAAABsNi5qc8sx1csqBgBQSwMEFAAAAAgAAAAhXG0CbSsHAAAABQAAAAUAAABsNy5qc8sx08sqBgBQSwMEFAAAAAgAAAAhXAhl0ZMHAAAABQAAAAUAAABsOC5qc8sx18sqBgBQSwMEFAAAAAgAAAAhXF51sssHAAAABQAAAAUAAABsOS5qc8ux0MsqBgBQSwMEFAAAAAgAAAAhXDsSDnMHAAAABQAAAAYAAABsMTAuanPLsdTLKgYAUEsDBBQAAAAIAAAAIVxUz1PGCAAAAAYAAAAGAAAAbDExLmpzyzE00MsqBgBQSwMEFAAAAAgAAAAhXDGo734IAAAABgAAAAYAAABsMTIuanPLMTTUyyoGAFBLAQIUAxQAAAAIAAAAIVyxM/wABQAAAAMAAAAEAAAAAAAAAAAAAACkgQAAAABmLmpzUEsBAhQDFAAAAAgAAAAhXIK/xFsGAAAABAAAAAUAAAAAAAAAAAAAAP+hJwAAAGwwLmpzUEsBAhQDFAAAAAgAAAAhXLFdBg4HAAAABQAAAAUAAAAAAAAAAAAAAP+hUAAAAGwxLmpzUEsBAhQDFAAAAAgAAAAhXNQ6urYHAAAABQAAAAUAAAAAAAAAAAAAAP+hegAAAGwyLmpzUEsBAhQDFAAAAAgAAAAhXDqVD6QHAAAABQAAAAUAAAAAAAAAAAAAAP+hpAAAAGwzLmpzUEsBAhQDFAAAAAgAAAAhXF/ysxwHAAAABQAAAAUAAAAAAAAAAAAAAP+hzgAAAGw0LmpzUEsBAhQDFAAAAAgAAAAhXObKZIEHAAAABQAAAAUAAAAAAAAAAAAAAP+h+AAAAGw1LmpzUEsBAhQDFAAAAAgAAAAhXIOt2DkHAAAABQAAAAUAAAAAAAAAAAAAAP+hIgEAAGw2LmpzUEsBAhQDFAAAAAgAAAAhXG0CbSsHAAAABQAAAAUAAAAAAAAAAAAAAP+hTAEAAGw3LmpzUEsBAhQDFAAAAAgAAAAhXAhl0ZMHAAAABQAAAAUAAAAAAAAAAAAAAP+hdgEAAGw4LmpzUEsBAhQDFAAAAAgAAAAhXF51sssHAAAABQAAAAUAAAAAAAAAAAAAAP+hoAEAAGw5LmpzUEsBAhQDFAAAAAgAAAAhXDsSDnMHAAAABQAAAAYAAAAAAAAAAAAAAP+hygEAAGwxMC5qc1BLAQIUAxQAAAAIAAAAIVxUz1PGCAAAAAYAAAAGAAAAAAAAAAAAAAD/ofUBAABsMTEuanNQSwECFAMUAAAACAAAACFcMajvfggAAAAGAAAABgAAAAAAAAAAAAAA/6EhAgAAbDEyLmpzUEsFBgAAAAAOAA4AzAIAAE0CAAAAAA==",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "eac6f7cefc18f0fb13616a19afe135b6",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 14,
+    "largestCodeFile": "f.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "f.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l0.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l1.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l10.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l11.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l12.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l2.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l3.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l4.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l5.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l6.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l7.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l8.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l9.js",
+      "361e48d0308f20e3"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "eac6f7cefc18f0fb13616a19afe135b6",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 14,
+    "largestCodeFile": "f.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "f.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l0.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l1.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l10.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l11.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l12.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l2.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l3.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l4.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l5.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l6.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l7.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l8.js",
+      "361e48d0308f20e3"
+     ],
+     [
+      "l9.js",
+      "361e48d0308f20e3"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "version file",
+   "zip": "UEsDBBQAAAAIAAAAIVyg1wrfQQAAAEUAAAAXAAAAc3RhZ2luZy92ZXJzaW9uL2Jhc2UuZ28rSEzOTkxPVShLLSrOzM/jKkssUkjPLAmDcBWKS4oy89IVbBWUygz0gFA3N7G4JLVI28DQyNjE1MzcwjIxSYkLAFBLAwQUAAAACAAAACFcLdUGFTgAAABhAAAADwAAAHZlcnNpb24vYmFzZS5nbytITM5OTE9VKEstKs7Mz+MqSyxSSM8sCYNwFYpLijLz0hVsFZTKDPSAUDc3sbgktUg7kUigxAUAUEsDBBQAAAAIAAAAIVzww511PwAAAEMAAAAQAAAAeHZlcnNpb24vYmFzZS5nbytITM5OTE9VKEstKs7Mz+MqSyxSSM8sCYNwFYpLijLz0hVsFZTKDPSAUDc3sbgktUjbwNDI2MTUzNzCUokLAFBLAwQUAAAACAAAACFcoNcK30EAAABFAAAAEwAAAHZlcnNpb24vYmFzZS5nby50eHQrSEzOTkxPVShLLSrOzM/jKkssUkjPLAmDcBWKS4oy89IVbBWUygz0gFA3N7G4JLVI28DQyNjE1MzcwjIxSYkLAFBLAwQUAAAACAAAACFcpDIHpU8AAADJAAAAEgAAAHYyL3ZlcnNpb24vYmFzZS5nbytITM5OTE9VKEstKs7Mz+MqSyxSSM8sCYNwFYpLijLz0hVsFZTKDPSAUDc3sbgktUjbwNDI2MTUzFyJq4AyAywsyTbC0cnZxdUNYpASFwBQSwECFAMUAAAACAAAACFcoNcK30EAAABFAAAAFwAAAAAAAAAAAAAApIEAAAAAc3RhZ2luZy92ZXJzaW9uL2Jhc2UuZ29QSwECFAMUAAAACAAAACFcLdUGFTgAAABhAAAADwAAAAAAAAAAAAAApIF2AAAAdmVyc2lvbi9iYXNlLmdvUEsBAhQDFAAAAAgAAAAhXPDDnXU/AAAAQwAAABAAAAAAAAAAAAAAAKSB2wAAAHh2ZXJzaW9uL2Jhc2UuZ29QSwECFAMUAAAACAAAACFcoNcK30EAAABFAAAAEwAAAAAAAAAAAAAApIFIAQAAdmVyc2lvbi9iYXNlLmdvLnR4dFBLAQIUAxQAAAAIAAAAIVykMgelTwAAAMkAAAASAAAAAAAAAAAAAACkgboBAAB2Mi92ZXJzaW9uL2Jhc2UuZ29QSwUGAAAAAAUABQBBAQAAOQIAAAAA",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "466fb277eecb09e5acf79c8ad105534e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 4,
+    "largestCodeFile": "v2/version/base.go",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "staging/version/base.go",
+      "051552e7d392e4c2"
+     ],
+     [
+      "v2/version/base.go",
+      "9dc03bc944ceb4f4"
+     ],
+     [
+      "version/base.go",
+      "d8db6a99e92f4ccf"
+     ],
+     [
+      "version/base.go.txt",
+      "24541f9f341b23d1"
+     ],
+     [
+      "xversion/base.go",
+      "7fa9b7e6c38ef4b0"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "466fb277eecb09e5acf79c8ad105534e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 4,
+    "largestCodeFile": "v2/version/base.go",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "staging/version/base.go",
+      "051552e7d392e4c2"
+     ],
+     [
+      "v2/version/base.go",
+      "9dc03bc944ceb4f4"
+     ],
+     [
+      "version/base.go",
+      "d8db6a99e92f4ccf"
+     ],
+     [
+      "version/base.go.txt",
+      "24541f9f341b23d1"
+     ],
+     [
+      "xversion/base.go",
+      "7fa9b7e6c38ef4b0"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "hidden tests",
+   "zip": "UEsDBBQAAAAIAAAAIVxF5ZitBgAAAAQAAAAIAAAAc3JjL2EuZ29LTExMBABQSwMEFAAAAAgAAAAhXFdDJbYFAAAACgAAAA0AAABzcmMvYV90ZXN0LmdvKymBAQBQSwMEFAAAAAgAAAAhXIMW3IwDAAAAAQAAAAkAAABzcGVjL3gucmKrAABQSwMEFAAAAAgAAAAhXAOKYqwGAAAAMgAAAA0AAABsYXRlc3QvYmlnLnB5q6ggFQAAUEsDBBQAAAAIAAAAIVxF5ZitBgAAAAQAAAAEAAAAei5weUtMTEwEAFBLAwQUAAAACAAAACFcReWYrQYAAAAEAAAABAAAAGIuUFlLTExMBABQSwMEFAAAAAgAAAAhXCbxzt8GAAAAYwAAAAYAAABkb2MubWSrqKA5AABQSwECFAMUAAAACAAAACFcReWYrQYAAAAEAAAACAAAAAAAAAAAAAAApIEAAAAAc3JjL2EuZ29QSwECFAMUAAAACAAAACFcV0MltgUAAAAKAAAADQAAAAAAAAAAAAAApIEsAAAAc3JjL2FfdGVzdC5nb1BLAQIUAxQAAAAIAAAAIVyDFtyMAwAAAAEAAAAJAAAAAAAAAAAAAACkgVwAAABzcGVjL3gucmJQSwECFAMUAAAACAAAACFcA4pirAYAAAAyAAAADQAAAAAAAAAAAAAApIGGAAAAbGF0ZXN0L2JpZy5weVBLAQIUAxQAAAAIAAAAIVxF5ZitBgAAAAQAAAAEAAAAAAAAAAAAAACkgbcAAAB6LnB5UEsBAhQDFAAAAAgAAAAhXEXlmK0GAAAABAAAAAQAAAAAAAAAAAAAAKSB3wAAAGIuUFlQSwECFAMUAAAACAAAACFcJvHO3wYAAABjAAAABgAAAAAAAAAAAAAApIEHAQAAZG9jLm1kUEsFBgAAAAAHAAcAewEAADEBAAAAAA==",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "7d2047455f4bc6bfb39f086a62b55bb7",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 3,
+    "largestCodeFile": "b.PY",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.PY",
+      "61be55a8e2f6b4e1"
+     ],
+     [
+      "doc.md",
+      "d0621fdd5f0673d6"
+     ],
+     [
+      "latest/big.py",
+      "77cf12060d47183e"
+     ],
+     [
+      "spec/x.rb",
+      "2d711642b726b044"
+     ],
+     [
+      "src/a.go",
+      "61be55a8e2f6b4e1"
+     ],
+     [
+      "src/a_test.go",
+      "1e9e4c97c833392c"
+     ],
+     [
+      "z.py",
+      "61be55a8e2f6b4e1"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "7d2047455f4bc6bfb39f086a62b55bb7",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 3,
+    "largestCodeFile": "b.PY",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "b.PY",
+      "61be55a8e2f6b4e1"
+     ],
+     [
+      "doc.md",
+      "d0621fdd5f0673d6"
+     ],
+     [
+      "src/a.go",
+      "61be55a8e2f6b4e1"
+     ],
+     [
+      "z.py",
+      "61be55a8e2f6b4e1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "order and names",
+   "zip": "UEsDBBQAAAAIAAAAIVy379yDAwAAAAEAAAAEAAAAYi5qczMEAFBLAwQUAAAACAAAACFcDb7VGgMAAAABAAAABAAAAEIuanMzAgBQSwMEFAAACAgAAAAhXJuO0m0DAAAAAQAAAAcAAABhL8OpLmpzMwYAUEsDBBQAAAAIAAAAIVw4G7bzAwAAAAEAAAAGAAAAYS1iLmpzMwEAUEsDBBQAAAAIAAAAIVyuK7GEAwAAAAEAAAAGAAAAYS9iLmpzMwUAUEsDBBQAAAgIAAAAIVwUergdAwAAAAEAAAAHAAAA8J+YgC5qczMDAFBLAwQUAAAICAAAACFcgkq/agMAAAABAAAABgAAAO+9ni5qczMHAFBLAQIUAxQAAAAIAAAAIVy379yDAwAAAAEAAAAEAAAAAAAAAAAAAACkgQAAAABiLmpzUEsBAhQDFAAAAAgAAAAhXA2+1RoDAAAAAQAAAAQAAAAAAAAAAAAAAKSBJQAAAEIuanNQSwECFAMUAAAICAAAACFcm47SbQMAAAABAAAABwAAAAAAAAAAAAAApIFKAAAAYS/DqS5qc1BLAQIUAxQAAAAIAAAAIVw4G7bzAwAAAAEAAAAGAAAAAAAAAAAAAACkgXIAAABhLWIuanNQSwECFAMUAAAACAAAACFcriuxhAMAAAABAAAABgAAAAAAAAAAAAAApIGZAAAAYS9iLmpzUEsBAhQDFAAACAgAAAAhXBR6uB0DAAAAAQAAAAcAAAAAAAAAAAAAAKSBwAAAAPCfmIAuanNQSwECFAMUAAAICAAAACFcgkq/agMAAAABAAAABgAAAAAAAAAAAAAApIHoAAAA772eLmpzUEsFBgAAAAAHAAcAagEAAA8BAAAAAA==",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "97a3b94920ff1656fed7888977a50a89",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 7,
+    "largestCodeFile": "B.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "B.js",
+      "d4735e3a265e16ee"
+     ],
+     [
+      "a-b.js",
+      "4b227777d4dd1fc6"
+     ],
+     [
+      "a/b.js",
+      "ef2d127de37b942b"
+     ],
+     [
+      "a/é.js",
+      "4e07408562bedb8b"
+     ],
+     [
+      "b.js",
+      "6b86b273ff34fce1"
+     ],
+     [
+      "😀.js",
+      "e7f6c011776e8db7"
+     ],
+     [
+      "～.js",
+      "7902699be42c8a8e"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "97a3b94920ff1656fed7888977a50a89",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 7,
+    "largestCodeFile": "B.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "B.js",
+      "d4735e3a265e16ee"
+     ],
+     [
+      "a-b.js",
+      "4b227777d4dd1fc6"
+     ],
+     [
+      "a/b.js",
+      "ef2d127de37b942b"
+     ],
+     [
+      "a/é.js",
+      "4e07408562bedb8b"
+     ],
+     [
+      "b.js",
+      "6b86b273ff34fce1"
+     ],
+     [
+      "😀.js",
+      "e7f6c011776e8db7"
+     ],
+     [
+      "～.js",
+      "7902699be42c8a8e"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "same name twice",
+   "zip": "UEsDBBQAAAAIAAAAIVxX7nGSBwAAAAUAAAAEAAAAYS5qc0vLLCouAQBQSwMEFAAAAAgAAAAhXGkRH7YIAAAABgAAAAQAAABhLmpzK05Nzs9LAQBQSwECFAMUAAAACAAAACFcV+5xkgcAAAAFAAAABAAAAAAAAAAAAAAApIEAAAAAYS5qc1BLAQIUAxQAAAAIAAAAIVxpER+2CAAAAAYAAAAEAAAAAAAAAAAAAACkgSkAAABhLmpzUEsFBgAAAAACAAIAZAAAAFMAAAAAAA==",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "a54ca1e7230fa2f0f8f6db65e7949e46",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "16367aacb67a4a01"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "a54ca1e7230fa2f0f8f6db65e7949e46",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "16367aacb67a4a01"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "empty",
+   "zip": "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "all": {
+    "skipped": "an empty archive would be downloaded again"
+   },
+   "hidden": {
+    "skipped": "an empty archive would be downloaded again"
+   }
+  },
+  {
+   "name": "only a folder",
+   "zip": "UEsDBBQAAAAIAAAAIVwAAAAAAgAAAAAAAAACAAAAeC8DAFBLAQIUAxQAAAAIAAAAIVwAAAAAAgAAAAAAAAACAAAAAAAAAAAAAADtQQAAAAB4L1BLBQYAAAAAAQABADAAAAAiAAAAAAA=",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "d41d8cd98f00b204e9800998ecf8427e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 0,
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": []
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "d41d8cd98f00b204e9800998ecf8427e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 0,
+    "missingGtFiles": [
+     "src/a.js",
+     "a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": []
+   }
+  },
+  {
+   "name": "stored",
+   "zip": "UEsDBBQAAAAAAAAAIVzmyUE76AMAAOgDAAAEAAAAYS5qc3h4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHhQSwECFAMUAAAAAAAAACFc5slBO+gDAADoAwAABAAAAAAAAAAAAAAApIEAAAAAYS5qc1BLBQYAAAAAAQABADIAAAAKBAAAAAA=",
+   "all": {
+    "md5Verified": false,
+    "computedMd5": "efe4f2bf9be8e14aed61a918660a7c7e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "44f8354494a5ba03"
+     ]
+    ]
+   },
+   "hidden": {
+    "md5Verified": false,
+    "computedMd5": "efe4f2bf9be8e14aed61a918660a7c7e",
+    "skippedSymlinks": 0,
+    "nonTestCodeFileCount": 1,
+    "largestCodeFile": "a.js",
+    "missingGtFiles": [
+     "src/a.js",
+     "src/a.go"
+    ],
+    "verifiedWithRightSum": true,
+    "files": [
+     [
+      "a.js",
+      "44f8354494a5ba03"
+     ]
+    ]
+   }
+  }
+ ]
+}

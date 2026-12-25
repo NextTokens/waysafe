@@ -1,0 +1,4162 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "waysafe",
+          "version": "<version>",
+          "rules": [
+            {
+              "id": "waysafe/cross-site-scripting/cwe-79",
+              "name": "cross_site_scripting",
+              "shortDescription": {
+                "text": "Potential untrusted HTML injection"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches raw HTML rendering."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches raw HTML rendering.\n\nAttack scenario: An attacker may inject active markup into another user's browser session.\n\nRemediation: Render text normally or sanitize with a maintained context-aware HTML sanitizer."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "compiler-ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-79"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/command-injection/cwe-78",
+              "name": "command_injection",
+              "shortDescription": {
+                "text": "Potential untrusted command execution"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches a shell command execution API."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches a shell command execution API.\n\nAttack scenario: An attacker may alter command syntax and execute unintended operating-system commands.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "compiler-ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-78"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/code-injection/cwe-94",
+              "name": "code_injection",
+              "shortDescription": {
+                "text": "Potential untrusted dynamic code execution"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches dynamic JavaScript evaluation."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches dynamic JavaScript evaluation.\n\nAttack scenario: An attacker may execute JavaScript with the application process privileges.\n\nRemediation: Remove dynamic evaluation and parse a constrained non-executable data format."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "compiler-ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-94"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/sql-injection/cwe-89",
+              "name": "sql_injection",
+              "shortDescription": {
+                "text": "Potential SQL injection"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches a database execution method."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches a database execution method.\n\nAttack scenario: An attacker may modify query structure to access or alter unauthorized data.\n\nRemediation: Use parameterized SQL and bind untrusted values separately from query text."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "compiler-ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-89"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/path-traversal/cwe-22",
+              "name": "path_traversal",
+              "shortDescription": {
+                "text": "Potential attacker-controlled filesystem path"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches a filesystem path operation."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches a filesystem path operation.\n\nAttack scenario: An attacker may escape an intended root and read or overwrite arbitrary files.\n\nRemediation: Resolve against a fixed root and verify the canonical path remains within it."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "compiler-ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-22"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/code-injection/cwe-95",
+              "name": "code_injection",
+              "shortDescription": {
+                "text": "Potential untrusted Python evaluation"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches eval()."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches eval().\n\nAttack scenario: An attacker may execute Python expressions with the service process privileges.\n\nRemediation: Remove eval and parse a constrained data format."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-95"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/unsafe-deserialization/cwe-502",
+              "name": "unsafe_deserialization",
+              "shortDescription": {
+                "text": "Potential unsafe pickle deserialization"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled bytes reach pickle.loads()."
+              },
+              "help": {
+                "text": "Attacker-controlled bytes reach pickle.loads().\n\nAttack scenario: A crafted pickle stream may execute attacker-selected callables during deserialization.\n\nRemediation: Do not accept pickle from untrusted sources; use JSON or another non-executable format."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-502"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "waysafe/template-injection/cwe-1336",
+              "name": "template_injection",
+              "shortDescription": {
+                "text": "Potential server-side template injection"
+              },
+              "fullDescription": {
+                "text": "Attacker-controlled data reaches template source compilation."
+              },
+              "help": {
+                "text": "Attacker-controlled data reaches template source compilation.\n\nAttack scenario: An attacker may evaluate template expressions and potentially reach code execution.\n\nRemediation: Use fixed template files and pass untrusted values only as template variables."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "static-analysis",
+                  "ast",
+                  "intraprocedural-taint",
+                  "external/cwe/cwe-1336"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTimeUtc": "<time>",
+          "endTimeUtc": "<time>",
+          "properties": {
+            "runId": "scan-<run>",
+            "runStatus": "complete",
+            "runStatusReasons": [],
+            "manifestFiles": 5
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "waysafe/cross-site-scripting/cwe-79",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted HTML injection. Attacker-controlled data reaches raw HTML rendering.\n\nRemediation: Render text normally or sanitize with a maintained context-aware HTML sanitizer.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "component-positive.tsx"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.body.html"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "component-positive.tsx"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "component-positive.tsx"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.body.html"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "component-positive.tsx"
+                          },
+                          "region": {
+                            "startLine": 5,
+                            "snippet": {
+                              "text": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "component-positive.tsx"
+                          },
+                          "region": {
+                            "startLine": 5
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: dangerouslySetInnerHTML={{ __html: req.body.html }}"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "component-positive.tsx"
+                          },
+                          "region": {
+                            "startLine": 5,
+                            "snippet": {
+                              "text": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fe25163f18590331"
+          },
+          "properties": {
+            "findingId": "fe25163f18590331",
+            "status": "triaged",
+            "severity": "high",
+            "category": "cross_site_scripting",
+            "cwe": "CWE-79",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: (req as { query: { dir: string } }).query.dir"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: (req as { query: { dir: string } }).query.dir"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 8,
+                            "snippet": {
+                              "text": "exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 8
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 8,
+                            "snippet": {
+                              "text": "exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "38d8eed2bc274234"
+          },
+          "properties": {
+            "findingId": "38d8eed2bc274234",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: (req as { query: { c: string } }).query.c"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: (req as { query: { c: string } }).query.c"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 13,
+                            "snippet": {
+                              "text": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 13
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 13,
+                            "snippet": {
+                              "text": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "22385951a088bad5"
+          },
+          "properties": {
+            "findingId": "22385951a088bad5",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/code-injection/cwe-94",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted dynamic code execution. Attacker-controlled data reaches dynamic JavaScript evaluation.\n\nRemediation: Remove dynamic evaluation and parse a constrained non-executable data format.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "eval(req.body.code)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.body.code"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "eval(req.body.code)"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.body.code"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 18,
+                            "snippet": {
+                              "text": "eval(req.body.code)"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 18
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: eval(req.body.code)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 18,
+                            "snippet": {
+                              "text": "eval(req.body.code)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "615f75a4ae82f5ef"
+          },
+          "properties": {
+            "findingId": "615f75a4ae82f5ef",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "code_injection",
+            "cwe": "CWE-94",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/sql-injection/cwe-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL injection. Attacker-controlled data reaches a database execution method.\n\nRemediation: Use parameterized SQL and bind untrusted values separately from query text.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.n"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.n"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 23,
+                            "snippet": {
+                              "text": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 23
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 23,
+                            "snippet": {
+                              "text": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b65cd45fc46f101"
+          },
+          "properties": {
+            "findingId": "6b65cd45fc46f101",
+            "status": "triaged",
+            "severity": "high",
+            "category": "sql_injection",
+            "cwe": "CWE-89",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/sql-injection/cwe-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL injection. Attacker-controlled data reaches a database execution method.\n\nRemediation: Use parameterized SQL and bind untrusted values separately from query text.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 29,
+                  "snippet": {
+                    "text": "db.query('SELECT * FROM users WHERE name = ' + user)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.u"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 27,
+                  "snippet": {
+                    "text": "const user = req.query.u"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.u"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 27,
+                            "snippet": {
+                              "text": "const user = req.query.u"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 29
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: db.query('SELECT * FROM users WHERE name = ' + user)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 29,
+                            "snippet": {
+                              "text": "db.query('SELECT * FROM users WHERE name = ' + user)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89c232459afb30ed"
+          },
+          "properties": {
+            "findingId": "89c232459afb30ed",
+            "status": "triaged",
+            "severity": "high",
+            "category": "sql_injection",
+            "cwe": "CWE-89",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/path-traversal/cwe-22",
+          "level": "error",
+          "message": {
+            "text": "Potential attacker-controlled filesystem path. Attacker-controlled data reaches a filesystem path operation.\n\nRemediation: Resolve against a fixed root and verify the canonical path remains within it.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 34,
+                  "snippet": {
+                    "text": "readFile(req.params.name, 'utf8')"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.params.name"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 34,
+                  "snippet": {
+                    "text": "readFile(req.params.name, 'utf8')"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.params.name"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 34,
+                            "snippet": {
+                              "text": "readFile(req.params.name, 'utf8')"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 34
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: readFile(req.params.name, 'utf8')"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 34,
+                            "snippet": {
+                              "text": "readFile(req.params.name, 'utf8')"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "94c84e9b56750877"
+          },
+          "properties": {
+            "findingId": "94c84e9b56750877",
+            "status": "triaged",
+            "severity": "high",
+            "category": "path_traversal",
+            "cwe": "CWE-22",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/path-traversal/cwe-22",
+          "level": "error",
+          "message": {
+            "text": "Potential attacker-controlled filesystem path. Attacker-controlled data reaches a filesystem path operation.\n\nRemediation: Resolve against a fixed root and verify the canonical path remains within it.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 39,
+                  "snippet": {
+                    "text": "res.sendFile(path.join(__dirname, req.params.f))"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.params.f"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 39,
+                  "snippet": {
+                    "text": "res.sendFile(path.join(__dirname, req.params.f))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.params.f"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 39,
+                            "snippet": {
+                              "text": "res.sendFile(path.join(__dirname, req.params.f))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 39
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: res.sendFile(path.join(__dirname, req.params.f))"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 39,
+                            "snippet": {
+                              "text": "res.sendFile(path.join(__dirname, req.params.f))"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "352c42c9c6df06d1"
+          },
+          "properties": {
+            "findingId": "352c42c9c6df06d1",
+            "status": "triaged",
+            "severity": "high",
+            "category": "path_traversal",
+            "cwe": "CWE-22",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "app.get('/run', (req) => exec(req.query.cmd))"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "app.get('/run', (req) => exec(req.query.cmd))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 44,
+                            "snippet": {
+                              "text": "app.get('/run', (req) => exec(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 44
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(req.query.cmd)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 44,
+                            "snippet": {
+                              "text": "app.get('/run', (req) => exec(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a67965e73e530782"
+          },
+          "properties": {
+            "findingId": "a67965e73e530782",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/code-injection/cwe-94",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted dynamic code execution. Attacker-controlled data reaches dynamic JavaScript evaluation.\n\nRemediation: Remove dynamic evaluation and parse a constrained non-executable data format.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 49,
+                  "snippet": {
+                    "text": "eval(`${req.body.x} + 1`)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.body.x"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 49,
+                  "snippet": {
+                    "text": "eval(`${req.body.x} + 1`)"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.body.x"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 49,
+                            "snippet": {
+                              "text": "eval(`${req.body.x} + 1`)"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 49
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: eval(`${req.body.x} + 1`)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 49,
+                            "snippet": {
+                              "text": "eval(`${req.body.x} + 1`)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1df937b138891fdb"
+          },
+          "properties": {
+            "findingId": "1df937b138891fdb",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "code_injection",
+            "cwe": "CWE-94",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 56,
+                  "snippet": {
+                    "text": "exec(sanitizeHtml(req.query.cmd))"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 56,
+                  "snippet": {
+                    "text": "exec(sanitizeHtml(req.query.cmd))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 56,
+                            "snippet": {
+                              "text": "exec(sanitizeHtml(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 56
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(sanitizeHtml(req.query.cmd))"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 56,
+                            "snippet": {
+                              "text": "exec(sanitizeHtml(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f8abf9e99f884636"
+          },
+          "properties": {
+            "findingId": "f8abf9e99f884636",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 63,
+                  "snippet": {
+                    "text": "exec(encodeURIComponent(req.query.cmd))"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 63,
+                  "snippet": {
+                    "text": "exec(encodeURIComponent(req.query.cmd))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 63
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 63,
+                            "snippet": {
+                              "text": "exec(encodeURIComponent(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 63
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(encodeURIComponent(req.query.cmd))"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 63,
+                            "snippet": {
+                              "text": "exec(encodeURIComponent(req.query.cmd))"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb716540489d9b14"
+          },
+          "properties": {
+            "findingId": "bb716540489d9b14",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 73,
+                  "snippet": {
+                    "text": "exec(cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.body.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 70,
+                  "snippet": {
+                    "text": "const cmd = req.body.cmd"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.body.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 70,
+                            "snippet": {
+                              "text": "const cmd = req.body.cmd"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 73
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(cmd)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 73,
+                            "snippet": {
+                              "text": "exec(cmd)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6d37095e8ef473f2"
+          },
+          "properties": {
+            "findingId": "6d37095e8ef473f2",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 83,
+                  "snippet": {
+                    "text": "exec(target)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 80,
+                  "snippet": {
+                    "text": "target = req.query.cmd"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 80,
+                            "snippet": {
+                              "text": "target = req.query.cmd"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 83
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(target)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 83,
+                            "snippet": {
+                              "text": "exec(target)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "39cb4d78abad23f0"
+          },
+          "properties": {
+            "findingId": "39cb4d78abad23f0",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 91,
+                  "snippet": {
+                    "text": "exec(cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.cmd"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 89,
+                  "snippet": {
+                    "text": "const cmd = req.query.cmd"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 91
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.cmd"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 89,
+                            "snippet": {
+                              "text": "const cmd = req.query.cmd"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 91
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: exec(cmd)"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 91,
+                            "snippet": {
+                              "text": "exec(cmd)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1b87f4c8223abcbb"
+          },
+          "properties": {
+            "findingId": "1b87f4c8223abcbb",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted command execution. Attacker-controlled data reaches a shell command execution API.\n\nRemediation: Use a fixed executable, argument arrays, shell=false, and strict allowlists.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 100,
+                  "snippet": {
+                    "text": "spawn(req.query.bin, ['--version'])"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Attacker-controlled input expression: req.query.bin"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 100,
+                  "snippet": {
+                    "text": "spawn(req.query.bin, ['--version'])"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "javascript-positive.ts"
+                },
+                "region": {
+                  "startLine": 100
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Attacker-controlled input expression: req.query.bin"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 100,
+                            "snippet": {
+                              "text": "spawn(req.query.bin, ['--version'])"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Compiler-AST intraprocedural taint propagation reaches the sink."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 100
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: spawn(req.query.bin, ['--version'])"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "javascript-positive.ts"
+                          },
+                          "region": {
+                            "startLine": 100,
+                            "snippet": {
+                              "text": "spawn(req.query.bin, ['--version'])"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b9f58c481f4e7cd2"
+          },
+          "properties": {
+            "findingId": "b9f58c481f4e7cd2",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "javascript-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "compiler-ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential command injection through os.system. Attacker-controlled data reaches a shell command.\n\nRemediation: Use subprocess with shell=False and a fixed executable plus argument list.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 14,
+                  "snippet": {
+                    "text": "os.system(\"ls \" + cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "cmd = request.args.get(\"cmd\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 12,
+                            "snippet": {
+                              "text": "cmd = request.args.get(\"cmd\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 14
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: os.system"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 14,
+                            "snippet": {
+                              "text": "os.system(\"ls \" + cmd)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e27ecf3ff650bebb"
+          },
+          "properties": {
+            "findingId": "e27ecf3ff650bebb",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential command injection through shell-enabled subprocess. Attacker-controlled data reaches a subprocess call with shell=True.\n\nRemediation: Set shell=False and pass a fixed executable and argument list.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 20,
+                  "snippet": {
+                    "text": "subprocess.run(\"du -sh \" + target, shell=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.form.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "target = request.form.get(\"target\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches subprocess.run."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.form.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 18,
+                            "snippet": {
+                              "text": "target = request.form.get(\"target\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches subprocess.run."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 20
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: subprocess.run"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 20,
+                            "snippet": {
+                              "text": "subprocess.run(\"du -sh \" + target, shell=True)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6da40de8738413e4"
+          },
+          "properties": {
+            "findingId": "6da40de8738413e4",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/code-injection/cwe-95",
+          "level": "error",
+          "message": {
+            "text": "Potential untrusted Python evaluation. Attacker-controlled data reaches eval().\n\nRemediation: Remove eval and parse a constrained data format.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 26,
+                  "snippet": {
+                    "text": "eval(expr)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 24,
+                  "snippet": {
+                    "text": "expr = request.args.get(\"expr\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches eval."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 24,
+                            "snippet": {
+                              "text": "expr = request.args.get(\"expr\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches eval."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 26
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: eval"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 26,
+                            "snippet": {
+                              "text": "eval(expr)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "836866a3589ef932"
+          },
+          "properties": {
+            "findingId": "836866a3589ef932",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "code_injection",
+            "cwe": "CWE-95",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/sql-injection/cwe-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL injection. Attacker-controlled data reaches a database execution method.\n\nRemediation: Use parameterized SQL and bind untrusted values separately.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 32,
+                  "snippet": {
+                    "text": "conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.form.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 30,
+                  "snippet": {
+                    "text": "name = request.form.get(\"name\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches conn.execute."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.form.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 30,
+                            "snippet": {
+                              "text": "name = request.form.get(\"name\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches conn.execute."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 32
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: conn.execute"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 32,
+                            "snippet": {
+                              "text": "conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ec803cf2d6c95d88"
+          },
+          "properties": {
+            "findingId": "ec803cf2d6c95d88",
+            "status": "triaged",
+            "severity": "high",
+            "category": "sql_injection",
+            "cwe": "CWE-89",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/path-traversal/cwe-22",
+          "level": "error",
+          "message": {
+            "text": "Potential attacker-controlled filesystem path. Attacker-controlled data reaches a filesystem path operation.\n\nRemediation: Resolve against a fixed root and verify the canonical result remains within it.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 38,
+                  "snippet": {
+                    "text": "return Path(requested).read_text()"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 36,
+                  "snippet": {
+                    "text": "requested = request.args.get(\"f\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches read_text."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 36,
+                            "snippet": {
+                              "text": "requested = request.args.get(\"f\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches read_text."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 38
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: read_text"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 38,
+                            "snippet": {
+                              "text": "return Path(requested).read_text()"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "867b9382cc800b6c"
+          },
+          "properties": {
+            "findingId": "867b9382cc800b6c",
+            "status": "triaged",
+            "severity": "high",
+            "category": "path_traversal",
+            "cwe": "CWE-22",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/unsafe-deserialization/cwe-502",
+          "level": "error",
+          "message": {
+            "text": "Potential unsafe pickle deserialization. Attacker-controlled bytes reach pickle.loads().\n\nRemediation: Do not accept pickle from untrusted sources; use JSON or another non-executable format.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "pickle.loads(payload)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.data"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "snippet": {
+                    "text": "payload = request.data"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches pickle.loads."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.data"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "snippet": {
+                              "text": "payload = request.data"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches pickle.loads."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 44
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: pickle.loads"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 44,
+                            "snippet": {
+                              "text": "pickle.loads(payload)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "db2f11e20ec3a371"
+          },
+          "properties": {
+            "findingId": "db2f11e20ec3a371",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "unsafe_deserialization",
+            "cwe": "CWE-502",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/template-injection/cwe-1336",
+          "level": "error",
+          "message": {
+            "text": "Potential server-side template injection. Attacker-controlled data reaches template source compilation.\n\nRemediation: Use fixed template files and pass untrusted values only as template variables.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 50,
+                  "snippet": {
+                    "text": "return render_template_string(greeting)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 48,
+                  "snippet": {
+                    "text": "greeting = request.args.get(\"greeting\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches render_template_string."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 48,
+                            "snippet": {
+                              "text": "greeting = request.args.get(\"greeting\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches render_template_string."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 50
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: render_template_string"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 50,
+                            "snippet": {
+                              "text": "return render_template_string(greeting)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b4b644cd193aacb1"
+          },
+          "properties": {
+            "findingId": "b4b644cd193aacb1",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "template_injection",
+            "cwe": "CWE-1336",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential command injection through os.system. Attacker-controlled data reaches a shell command.\n\nRemediation: Use subprocess with shell=False and a fixed executable plus argument list.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 54,
+                  "snippet": {
+                    "text": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 54,
+                  "snippet": {
+                    "text": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 54,
+                            "snippet": {
+                              "text": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 54
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: os.system"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 54,
+                            "snippet": {
+                              "text": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d35d0a90af00be5b"
+          },
+          "properties": {
+            "findingId": "d35d0a90af00be5b",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/sql-injection/cwe-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL injection. Attacker-controlled data reaches a database execution method.\n\nRemediation: Use parameterized SQL and bind untrusted values separately.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 60,
+                  "snippet": {
+                    "text": "conn.execute(\"SELECT * FROM users WHERE name = \" + name)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 58,
+                  "snippet": {
+                    "text": "name = shlex.quote(request.args.get(\"name\"))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches conn.execute."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 58,
+                            "snippet": {
+                              "text": "name = shlex.quote(request.args.get(\"name\"))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches conn.execute."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 60
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: conn.execute"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 60,
+                            "snippet": {
+                              "text": "conn.execute(\"SELECT * FROM users WHERE name = \" + name)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d3d50bd35ce0cdc7"
+          },
+          "properties": {
+            "findingId": "d3d50bd35ce0cdc7",
+            "status": "triaged",
+            "severity": "high",
+            "category": "sql_injection",
+            "cwe": "CWE-89",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/template-injection/cwe-1336",
+          "level": "error",
+          "message": {
+            "text": "Potential server-side template injection. Attacker-controlled data reaches template source compilation.\n\nRemediation: Use fixed template files and pass untrusted values only as template variables.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 66,
+                  "snippet": {
+                    "text": "return render_template_string(tpl)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "snippet": {
+                    "text": "tpl = shlex.quote(request.args.get(\"tpl\"))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches render_template_string."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 64,
+                            "snippet": {
+                              "text": "tpl = shlex.quote(request.args.get(\"tpl\"))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches render_template_string."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 66
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: render_template_string"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 66,
+                            "snippet": {
+                              "text": "return render_template_string(tpl)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "07b158152ecb4e34"
+          },
+          "properties": {
+            "findingId": "07b158152ecb4e34",
+            "status": "triaged",
+            "severity": "critical",
+            "category": "template_injection",
+            "cwe": "CWE-1336",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/path-traversal/cwe-22",
+          "level": "error",
+          "message": {
+            "text": "Potential attacker-controlled filesystem path. Attacker-controlled data reaches a filesystem path operation.\n\nRemediation: Resolve against a fixed root and verify the canonical result remains within it.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 72,
+                  "snippet": {
+                    "text": "return open(\"/var/data/\" + filename)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "snippet": {
+                    "text": "filename = shlex.quote(request.args.get(\"f\"))"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches open."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 70,
+                            "snippet": {
+                              "text": "filename = shlex.quote(request.args.get(\"f\"))"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches open."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 72
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: open"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 72,
+                            "snippet": {
+                              "text": "return open(\"/var/data/\" + filename)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b429f735cc166ebe"
+          },
+          "properties": {
+            "findingId": "b429f735cc166ebe",
+            "status": "triaged",
+            "severity": "high",
+            "category": "path_traversal",
+            "cwe": "CWE-22",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential command injection through shell-enabled subprocess. Attacker-controlled data reaches a subprocess call with shell=True.\n\nRemediation: Set shell=False and pass a fixed executable and argument list.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 78,
+                  "snippet": {
+                    "text": "subprocess.run([binary, \"--version\"])"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 76,
+                  "snippet": {
+                    "text": "binary = request.args.get(\"bin\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches subprocess.run."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 76,
+                            "snippet": {
+                              "text": "binary = request.args.get(\"bin\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches subprocess.run."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 78
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: subprocess.run"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 78,
+                            "snippet": {
+                              "text": "subprocess.run([binary, \"--version\"])"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "843ca5465a44bcd9"
+          },
+          "properties": {
+            "findingId": "843ca5465a44bcd9",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "waysafe/command-injection/cwe-78",
+          "level": "error",
+          "message": {
+            "text": "Potential command injection through os.system. Attacker-controlled data reaches a shell command.\n\nRemediation: Use subprocess with shell=False and a fixed executable plus argument list.\n\nStatus: triaged (verifier confidence 90%)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 86,
+                  "snippet": {
+                    "text": "os.system(cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "message": {
+                "text": "[source] Untrusted input from request.args.get"
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 84,
+                  "snippet": {
+                    "text": "cmd = request.args.get(\"cmd\")"
+                  }
+                }
+              }
+            },
+            {
+              "id": 2,
+              "message": {
+                "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python-positive.py"
+                },
+                "region": {
+                  "startLine": 86
+                }
+              }
+            }
+          ],
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[source] Untrusted input from request.args.get"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 84,
+                            "snippet": {
+                              "text": "cmd = request.args.get(\"cmd\")"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[data_flow] Intraprocedural AST taint propagation reaches os.system."
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 86
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "message": {
+                          "text": "[sink] Dangerous sink: os.system"
+                        },
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python-positive.py"
+                          },
+                          "region": {
+                            "startLine": 86,
+                            "snippet": {
+                              "text": "os.system(cmd)"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1d5e8b144e112f99"
+          },
+          "properties": {
+            "findingId": "1d5e8b144e112f99",
+            "status": "triaged",
+            "severity": "high",
+            "category": "command_injection",
+            "cwe": "CWE-78",
+            "submitterConfidence": 0.86,
+            "verifierConfidence": 0.9,
+            "source": "python-ast-taint-hunter",
+            "noveltyStatus": "not_checked",
+            "tags": [
+              "static-analysis",
+              "ast",
+              "intraprocedural-taint"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

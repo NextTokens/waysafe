@@ -1,0 +1,68 @@
+[
+ {
+  "name": "repository without a commit",
+  "target": "repo",
+  "python": "echo Python 3.11.2",
+  "semgrep": null,
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/python-probe",
+   "pythonVersion": "3.11.2"
+  }
+ },
+ {
+  "name": "repository",
+  "target": "repo",
+  "python": "echo Python 3.11.2",
+  "semgrep": "echo 1.99.0",
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/python-probe",
+   "pythonVersion": "3.11.2",
+   "semgrepVersion": "1.99.0",
+   "gitCommit": "c3387819e1133ab11ab88e84f9f417574e3facb1"
+  }
+ },
+ {
+  "name": "version on stderr",
+  "target": "tree",
+  "python": "echo Python 2.7.18+ >&2",
+  "semgrep": "echo semgrep v2.0.1-beta >&2",
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/python-probe",
+   "pythonVersion": "2.7.18+",
+   "semgrepVersion": "2.0.1"
+  }
+ },
+ {
+  "name": "probe fails",
+  "target": "tree",
+  "python": "echo Python 3.1; exit 1",
+  "semgrep": "echo 1.2; exit 0",
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/python-probe"
+  }
+ },
+ {
+  "name": "other text",
+  "target": "tree",
+  "python": "echo Pythonic",
+  "semgrep": "echo 1.2.3; exit 4",
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/python-probe"
+  }
+ },
+ {
+  "name": "program missing",
+  "target": "tree",
+  "python": null,
+  "semgrep": null,
+  "result": {
+   "capturedAt": "<time>",
+   "pythonCommand": "<root:work>/missing"
+  }
+ }
+]

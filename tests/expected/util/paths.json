@@ -1,0 +1,243 @@
+{
+ "one": [
+  {
+   "path": "",
+   "extname": "",
+   "basename": "",
+   "dirname": ".",
+   "normalize": ".",
+   "isAbsolute": false,
+   "resolved": "/base/dir"
+  },
+  {
+   "path": "/",
+   "extname": "",
+   "basename": "",
+   "dirname": "/",
+   "normalize": "/",
+   "isAbsolute": true,
+   "resolved": "/"
+  },
+  {
+   "path": ".",
+   "extname": "",
+   "basename": ".",
+   "dirname": ".",
+   "normalize": ".",
+   "isAbsolute": false,
+   "resolved": "/base/dir"
+  },
+  {
+   "path": "..",
+   "extname": "",
+   "basename": "..",
+   "dirname": ".",
+   "normalize": "..",
+   "isAbsolute": false,
+   "resolved": "/base"
+  },
+  {
+   "path": "a",
+   "extname": "",
+   "basename": "a",
+   "dirname": ".",
+   "normalize": "a",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a"
+  },
+  {
+   "path": "a/",
+   "extname": "",
+   "basename": "a",
+   "dirname": ".",
+   "normalize": "a/",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a"
+  },
+  {
+   "path": "/a/b/../c",
+   "extname": "",
+   "basename": "c",
+   "dirname": "/a/b/..",
+   "normalize": "/a/c",
+   "isAbsolute": true,
+   "resolved": "/a/c"
+  },
+  {
+   "path": "/a//b",
+   "extname": "",
+   "basename": "b",
+   "dirname": "/a/",
+   "normalize": "/a/b",
+   "isAbsolute": true,
+   "resolved": "/a/b"
+  },
+  {
+   "path": "./a",
+   "extname": "",
+   "basename": "a",
+   "dirname": ".",
+   "normalize": "a",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a"
+  },
+  {
+   "path": "a/./b",
+   "extname": "",
+   "basename": "b",
+   "dirname": "a/.",
+   "normalize": "a/b",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a/b"
+  },
+  {
+   "path": ".htaccess",
+   "extname": "",
+   "basename": ".htaccess",
+   "dirname": ".",
+   "normalize": ".htaccess",
+   "isAbsolute": false,
+   "resolved": "/base/dir/.htaccess"
+  },
+  {
+   "path": "a.",
+   "extname": ".",
+   "basename": "a.",
+   "dirname": ".",
+   "normalize": "a.",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a."
+  },
+  {
+   "path": "a.b.",
+   "extname": ".",
+   "basename": "a.b.",
+   "dirname": ".",
+   "normalize": "a.b.",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a.b."
+  },
+  {
+   "path": "..a",
+   "extname": ".a",
+   "basename": "..a",
+   "dirname": ".",
+   "normalize": "..a",
+   "isAbsolute": false,
+   "resolved": "/base/dir/..a"
+  },
+  {
+   "path": "a.tar.gz",
+   "extname": ".gz",
+   "basename": "a.tar.gz",
+   "dirname": ".",
+   "normalize": "a.tar.gz",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a.tar.gz"
+  },
+  {
+   "path": ".a.b",
+   "extname": ".b",
+   "basename": ".a.b",
+   "dirname": ".",
+   "normalize": ".a.b",
+   "isAbsolute": false,
+   "resolved": "/base/dir/.a.b"
+  },
+  {
+   "path": "a/.b",
+   "extname": "",
+   "basename": ".b",
+   "dirname": "a",
+   "normalize": "a/.b",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a/.b"
+  },
+  {
+   "path": "/a/b.TS",
+   "extname": ".TS",
+   "basename": "b.TS",
+   "dirname": "/a",
+   "normalize": "/a/b.TS",
+   "isAbsolute": true,
+   "resolved": "/a/b.TS"
+  },
+  {
+   "path": "Dockerfile",
+   "extname": "",
+   "basename": "Dockerfile",
+   "dirname": ".",
+   "normalize": "Dockerfile",
+   "isAbsolute": false,
+   "resolved": "/base/dir/Dockerfile"
+  },
+  {
+   "path": "a\\b.js",
+   "extname": ".js",
+   "basename": "a\\b.js",
+   "dirname": ".",
+   "normalize": "a\\b.js",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a\\b.js"
+  },
+  {
+   "path": " a.js ",
+   "extname": ".js ",
+   "basename": " a.js ",
+   "dirname": ".",
+   "normalize": " a.js ",
+   "isAbsolute": false,
+   "resolved": "/base/dir/ a.js "
+  },
+  {
+   "path": "a.js/",
+   "extname": ".js",
+   "basename": "a.js",
+   "dirname": ".",
+   "normalize": "a.js/",
+   "isAbsolute": false,
+   "resolved": "/base/dir/a.js"
+  },
+  {
+   "path": "日本.ts",
+   "extname": ".ts",
+   "basename": "日本.ts",
+   "dirname": ".",
+   "normalize": "日本.ts",
+   "isAbsolute": false,
+   "resolved": "/base/dir/日本.ts"
+  }
+ ],
+ "relative": [
+  [
+   "/a/b",
+   "/a/b/c.ts",
+   "c.ts"
+  ],
+  [
+   "/a/b",
+   "/a/c",
+   "../c"
+  ],
+  [
+   "/a/b",
+   "/a/b",
+   ""
+  ],
+  [
+   "/a/b/",
+   "/a/b/../b/c",
+   "c"
+  ],
+  [
+   "/",
+   "/a",
+   "a"
+  ],
+  [
+   "/a",
+   "/ab",
+   "../ab"
+  ]
+ ]
+}

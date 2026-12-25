@@ -1,0 +1,672 @@
+[
+ {
+  "path": "",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Invalid relative path: "
+  }
+ },
+ {
+  "path": ".",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: ."
+  }
+ },
+ {
+  "path": "/",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /"
+  }
+ },
+ {
+  "path": "a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a"
+  }
+ },
+ {
+  "path": "/tmp/a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /tmp/a"
+  }
+ },
+ {
+  "path": "./a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a"
+  }
+ },
+ {
+  "path": "../a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: ../a"
+  }
+ },
+ {
+  "path": "a/../b",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: a/../b"
+  }
+ },
+ {
+  "path": "a\u0000b",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": "null byte in path refused: a\u0000b",
+  "child": {
+   "error": "Invalid relative path: a\u0000b"
+  }
+ },
+ {
+  "path": "\\\\server\\share",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: \\\\server\\share",
+  "child": {
+   "error": "Relative path escapes containment root: \\\\server\\share"
+  }
+ },
+ {
+  "path": "//server/share",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: //server/share",
+  "child": {
+   "error": "Relative path escapes containment root: //server/share"
+  }
+ },
+ {
+  "path": "//server",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: //server",
+  "child": {
+   "error": "Relative path escapes containment root: //server"
+  }
+ },
+ {
+  "path": "/\\server\\share",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: /\\server\\share",
+  "child": {
+   "error": "Relative path escapes containment root: /\\server\\share"
+  }
+ },
+ {
+  "path": "\\/server/share",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: \\/server/share",
+  "child": {
+   "error": "Relative path escapes containment root: \\/server/share"
+  }
+ },
+ {
+  "path": "http://a/b",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/http:/a/b"
+  }
+ },
+ {
+  "path": "https://a//b",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: https://a//b",
+  "child": {
+   "error": "remote share path refused before filesystem access: https://a//b"
+  }
+ },
+ {
+  "path": "file:///etc/x",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: file:///etc/x",
+  "child": {
+   "error": "remote share path refused before filesystem access: file:///etc/x"
+  }
+ },
+ {
+  "path": "smb://host/share",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/smb:/host/share"
+  }
+ },
+ {
+  "path": "a//b",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: a//b",
+  "child": {
+   "error": "remote share path refused before filesystem access: a//b"
+  }
+ },
+ {
+  "path": "a://b",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: a://b"
+  }
+ },
+ {
+  "path": "x//y/z",
+  "remote": true,
+  "device": false,
+  "windows": false,
+  "violation": "remote share path refused before filesystem access: x//y/z",
+  "child": {
+   "error": "remote share path refused before filesystem access: x//y/z"
+  }
+ },
+ {
+  "path": "\\\\?\\C:\\a",
+  "remote": true,
+  "device": false,
+  "windows": true,
+  "violation": "remote share path refused before filesystem access: \\\\?\\C:\\a",
+  "child": {
+   "error": "Relative path escapes containment root: \\\\?\\C:\\a"
+  }
+ },
+ {
+  "path": "\\\\.\\COM1",
+  "remote": true,
+  "device": false,
+  "windows": true,
+  "violation": "remote share path refused before filesystem access: \\\\.\\COM1",
+  "child": {
+   "error": "Relative path escapes containment root: \\\\.\\COM1"
+  }
+ },
+ {
+  "path": "\\??\\C:\\a",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: \\??\\C:\\a",
+  "child": {
+   "error": "Relative path escapes containment root: \\??\\C:\\a"
+  }
+ },
+ {
+  "path": "/dev/null",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /dev/null"
+  }
+ },
+ {
+  "path": "/dev/zero",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev/zero",
+  "child": {
+   "error": "Relative path escapes containment root: /dev/zero"
+  }
+ },
+ {
+  "path": "/dev/random",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev/random",
+  "child": {
+   "error": "Relative path escapes containment root: /dev/random"
+  }
+ },
+ {
+  "path": "/dev/stdin",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev/stdin",
+  "child": {
+   "error": "Relative path escapes containment root: /dev/stdin"
+  }
+ },
+ {
+  "path": "/dev/tty",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev/tty",
+  "child": {
+   "error": "Relative path escapes containment root: /dev/tty"
+  }
+ },
+ {
+  "path": "/dev",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev",
+  "child": {
+   "error": "Relative path escapes containment root: /dev"
+  }
+ },
+ {
+  "path": "/dev/fd/0",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /dev/fd/0",
+  "child": {
+   "error": "Relative path escapes containment root: /dev/fd/0"
+  }
+ },
+ {
+  "path": "/proc/self/fd/0",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /proc/self/fd/0",
+  "child": {
+   "error": "Relative path escapes containment root: /proc/self/fd/0"
+  }
+ },
+ {
+  "path": "/proc/1/fd",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /proc/1/fd",
+  "child": {
+   "error": "Relative path escapes containment root: /proc/1/fd"
+  }
+ },
+ {
+  "path": "/proc/1/environ",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /proc/1/environ"
+  }
+ },
+ {
+  "path": "/proc/12/fd/3",
+  "remote": false,
+  "device": true,
+  "windows": false,
+  "violation": "special device path refused: /proc/12/fd/3",
+  "child": {
+   "error": "Relative path escapes containment root: /proc/12/fd/3"
+  }
+ },
+ {
+  "path": "/sys/a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /sys/a"
+  }
+ },
+ {
+  "path": "C:\\a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: C:\\a"
+  }
+ },
+ {
+  "path": "C:/a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: C:/a"
+  }
+ },
+ {
+  "path": "c:a",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: c:a"
+  }
+ },
+ {
+  "path": "C:\\CON",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\CON",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\CON"
+  }
+ },
+ {
+  "path": "C:\\a\\NUL.txt",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\a\\NUL.txt",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\a\\NUL.txt"
+  }
+ },
+ {
+  "path": "CON",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/CON"
+  }
+ },
+ {
+  "path": "con",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/con"
+  }
+ },
+ {
+  "path": "a/CON",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a/CON"
+  }
+ },
+ {
+  "path": "aux.js",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/aux.js"
+  }
+ },
+ {
+  "path": "src/aux.js",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/src/aux.js"
+  }
+ },
+ {
+  "path": "src\\aux.js",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: src\\aux.js",
+  "child": {
+   "error": "unsafe Windows path syntax refused: src\\aux.js"
+  }
+ },
+ {
+  "path": "COM1",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/COM1"
+  }
+ },
+ {
+  "path": "com10",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/com10"
+  }
+ },
+ {
+  "path": "LPT9.txt",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/LPT9.txt"
+  }
+ },
+ {
+  "path": "C:\\a.",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\a.",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\a."
+  }
+ },
+ {
+  "path": "C:\\a ",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\a ",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\a "
+  }
+ },
+ {
+  "path": "a.",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a."
+  }
+ },
+ {
+  "path": "a ",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a "
+  }
+ },
+ {
+  "path": "C:\\a:stream",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\a:stream",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\a:stream"
+  }
+ },
+ {
+  "path": "a:stream",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: a:stream"
+  }
+ },
+ {
+  "path": "C:\\PROGRA~1",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\PROGRA~1",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\PROGRA~1"
+  }
+ },
+ {
+  "path": "PROGRA~1",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/PROGRA~1"
+  }
+ },
+ {
+  "path": "a~1",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a~1"
+  }
+ },
+ {
+  "path": "C:\\...\\a",
+  "remote": false,
+  "device": false,
+  "windows": true,
+  "violation": "unsafe Windows path syntax refused: C:\\...\\a",
+  "child": {
+   "error": "Relative path escapes containment root: C:\\...\\a"
+  }
+ },
+ {
+  "path": "...",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/..."
+  }
+ },
+ {
+  "path": "/a/.../b",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "error": "Relative path escapes containment root: /a/.../b"
+  }
+ },
+ {
+  "path": "constructor",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/constructor"
+  }
+ },
+ {
+  "path": "__proto__",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/__proto__"
+  }
+ },
+ {
+  "path": "日本",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/日本"
+  }
+ },
+ {
+  "path": "😀",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/😀"
+  }
+ },
+ {
+  "path": "a\nb",
+  "remote": false,
+  "device": false,
+  "windows": false,
+  "violation": null,
+  "child": {
+   "ok": "/base/root/a\nb"
+  }
+ }
+]

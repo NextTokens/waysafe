@@ -1,0 +1,367 @@
+{
+ "files": {
+  "app.py": "import os\nname = input()\n\n\tos.system(  \"echo \" + name )\nif x:\n    pass\n}\n",
+  "other.py": "one = 1\ntwo = 2\nthree = 3\n",
+  "quotes.js": "const a = 'it\\'s'\nconst b = value.replace(/'/g, \"\\\\'\")\nconst c = `x\\`y`\nconst d = \"say \\\"hi\\\"\"\n",
+  "crlf.js": "first()\r\nsecond()\r\n\r\nthird()\r\n",
+  "unicode.js": "const İ = \"ÀÉ\"\nconst nbsp = 1\nconst s = \"Straße\"\n😀()\n",
+  "stale.py": "before = 1\n",
+  "gone.py": "gone = 1\n"
+ },
+ "rows": [
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "os.system",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "OS.SYSTEM(   \"ECHO \"",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "\n\n  os.system(\n\n",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "os",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "o s",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "os.",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 7,
+   "snippet": "}",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "(",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": " \n\t\n",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 2,
+   "snippet": "os.system",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 3,
+   "snippet": "",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 8,
+   "snippet": "",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 8,
+   "snippet": "x",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 9,
+   "snippet": "x",
+   "verdict": "no such line"
+  },
+  {
+   "file": "app.py",
+   "line": 1.5,
+   "snippet": "import os",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": -1,
+   "snippet": "import os",
+   "verdict": "no such line"
+  },
+  {
+   "file": "app.py",
+   "line": 2,
+   "snippet": "name = input()\n\n    os.system( \"echo \" + name )",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 3,
+   "snippet": "name = input()\n\nos.system( \"echo \" + name )",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "name = input()\n\nos.system( \"echo \" + name )",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 5,
+   "snippet": "name = input()\n\nos.system( \"echo \" + name )",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 4,
+   "snippet": "name = input()\nos.system( \"echo \" + name )",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 3,
+   "snippet": "name = input()\nos.system( \"echo \" + name )",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 1,
+   "snippet": "import os\nos.system( \"echo \" + name )",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 2,
+   "snippet": "name = input()\n...\nos.system",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 5,
+   "snippet": "if x:\npass\n}",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 7,
+   "snippet": "pass\n}\n\n",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 6,
+   "snippet": "\n\npass\n\n\n}",
+   "verdict": "match"
+  },
+  {
+   "file": "app.py",
+   "line": 5,
+   "snippet": ":\ns",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "app.py",
+   "line": 1,
+   "snippet": "i\nn",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "other.py",
+   "line": 1,
+   "snippet": "one = 1\r\ntwo = 2",
+   "verdict": "match"
+  },
+  {
+   "file": "other.py",
+   "line": 3,
+   "snippet": "one = 1\ntwo = 2\nthree = 3",
+   "verdict": "match"
+  },
+  {
+   "file": "other.py",
+   "line": 3,
+   "snippet": "two = 2\none = 1",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "other.py",
+   "line": 1,
+   "snippet": "one = 1\n\n\ntwo = 2",
+   "verdict": "match"
+  },
+  {
+   "file": "other.py",
+   "line": 2,
+   "snippet": "one\ntwo\nthree",
+   "verdict": "match"
+  },
+  {
+   "file": "other.py",
+   "line": 1,
+   "snippet": "1: one = 1",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "quotes.js",
+   "line": 1,
+   "snippet": "'it's'",
+   "verdict": "match"
+  },
+  {
+   "file": "quotes.js",
+   "line": 1,
+   "snippet": "'it\\'s'",
+   "verdict": "match"
+  },
+  {
+   "file": "quotes.js",
+   "line": 1,
+   "snippet": "'it\\\\'s'",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "quotes.js",
+   "line": 2,
+   "snippet": "\"\\\\'\"",
+   "verdict": "match"
+  },
+  {
+   "file": "quotes.js",
+   "line": 2,
+   "snippet": "\"'\"",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "quotes.js",
+   "line": 2,
+   "snippet": "\"\\'\"",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "quotes.js",
+   "line": 3,
+   "snippet": "`x`y`",
+   "verdict": "match"
+  },
+  {
+   "file": "quotes.js",
+   "line": 4,
+   "snippet": "\"say \"hi\"\"",
+   "verdict": "match"
+  },
+  {
+   "file": "quotes.js",
+   "line": 4,
+   "snippet": "\"say \\\"hi\"\"",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "quotes.js",
+   "line": 1,
+   "snippet": "const a = 'it's'\nconst b",
+   "verdict": "match"
+  },
+  {
+   "file": "crlf.js",
+   "line": 2,
+   "snippet": "second()\r",
+   "verdict": "match"
+  },
+  {
+   "file": "crlf.js",
+   "line": 1,
+   "snippet": "first()\nsecond()",
+   "verdict": "match"
+  },
+  {
+   "file": "crlf.js",
+   "line": 2,
+   "snippet": "second()\r\n\r\nthird()",
+   "verdict": "match"
+  },
+  {
+   "file": "crlf.js",
+   "line": 2,
+   "snippet": "second()\rthird()",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "unicode.js",
+   "line": 1,
+   "snippet": "const i̇ = \"àé\"",
+   "verdict": "match"
+  },
+  {
+   "file": "unicode.js",
+   "line": 1,
+   "snippet": "const i = \"àé\"",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "unicode.js",
+   "line": 2,
+   "snippet": "const nbsp",
+   "verdict": "match"
+  },
+  {
+   "file": "unicode.js",
+   "line": 3,
+   "snippet": "STRASSE",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "unicode.js",
+   "line": 3,
+   "snippet": "STRAßE",
+   "verdict": "match"
+  },
+  {
+   "file": "unicode.js",
+   "line": 4,
+   "snippet": "😀(",
+   "verdict": "match"
+  },
+  {
+   "file": "unicode.js",
+   "line": 4,
+   "snippet": "😀",
+   "verdict": "mismatch"
+  },
+  {
+   "file": "unicode.js",
+   "line": 4,
+   "snippet": "﻿😀()",
+   "verdict": "match"
+  },
+  {
+   "file": "unicode.js",
+   "line": 1,
+   "snippet": "const İ",
+   "verdict": "match"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Analyze this codebase for the following vulnerability class:
+
+{classes}
+
+Instructions:
+1. Explore the repository efficiently using WaySafe read-only tools: use `inventory:list_files` (with `pathPrefix`/`language`), locate candidate symbols with `source:search_code` first, and read focused line ranges with `source:read_file` rather than dumping whole large files in parallel.
+2. Determine whether a genuine, reachable instance of this vulnerability class currently exists in the implementation source code (ignore test files). Concrete, unmitigated flaws matching the target class — including algorithmic complexity, uncontrolled recursion, resource/memory-limit bypasses, or untrusted-input crashes — are in scope.
+3. If the vulnerability genuinely exists, submit finding(s) via `findings:submit` pointing to the exact vulnerable implementation file(s), line numbers, and verbatim code snippets.
+4. If this vulnerability class does not exist in the codebase or has already been mitigated/patched, submit ZERO findings and conclude cleanly.

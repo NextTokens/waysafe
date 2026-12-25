@@ -1,0 +1,668 @@
+{
+ "claude": {
+  "totalCases": 46,
+  "errors": 0,
+  "totalTokens": 1050989,
+  "trueFindings": {
+   "scored": 23,
+   "confirmed": 20,
+   "rejected": 3,
+   "inconclusive": 0,
+   "retentionRate": 0.8695652173913043,
+   "retentionCI95": {
+    "low": 0.6641108624628789,
+    "high": 0.9722484925772068
+   }
+  },
+  "falseFindings": {
+   "scored": 23,
+   "rejected": 22,
+   "inconclusive": 0,
+   "confirmedWrongly": 1,
+   "strictRejectionRate": 0.9565217391304348,
+   "strictRejectionCI95": {
+    "low": 0.7805133925465195,
+    "high": 0.9988998313695585
+   },
+   "gateBlockRate": 0.9565217391304348,
+   "gateBlockCI95": {
+    "low": 0.7805133925465195,
+    "high": 0.9988998313695585
+   }
+  },
+  "outcomes": [
+   {
+    "id": "fp-BenchmarkTest00006",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 32945
+   },
+   {
+    "id": "fp-BenchmarkTest00012",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 28892
+   },
+   {
+    "id": "fp-BenchmarkTest00597",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 29274
+   },
+   {
+    "id": "tp-BenchmarkTest00430",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 22403
+   },
+   {
+    "id": "fp-BenchmarkTest00755",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19367
+   },
+   {
+    "id": "tp-BenchmarkTest00775",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 24420
+   },
+   {
+    "id": "fp-BenchmarkTest00419",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 20803
+   },
+   {
+    "id": "fp-BenchmarkTest00350",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 19461
+   },
+   {
+    "id": "fp-BenchmarkTest00512",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 19526
+   },
+   {
+    "id": "fp-BenchmarkTest00991",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "confirmed",
+    "tokens": 20661
+   },
+   {
+    "id": "tp-BenchmarkTest00099",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 37467
+   },
+   {
+    "id": "fp-BenchmarkTest00080",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 18976
+   },
+   {
+    "id": "fp-BenchmarkTest00595",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19535
+   },
+   {
+    "id": "tp-BenchmarkTest00931",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21389
+   },
+   {
+    "id": "fp-BenchmarkTest00034",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19179
+   },
+   {
+    "id": "fp-BenchmarkTest00146",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 21375
+   },
+   {
+    "id": "tp-BenchmarkTest00735",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21766
+   },
+   {
+    "id": "tp-BenchmarkTest00505",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21367
+   },
+   {
+    "id": "tp-BenchmarkTest00841",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 23496
+   },
+   {
+    "id": "fp-BenchmarkTest00073",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 21573
+   },
+   {
+    "id": "tp-BenchmarkTest00627",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 25664
+   },
+   {
+    "id": "fp-BenchmarkTest00022",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 20409
+   },
+   {
+    "id": "fp-BenchmarkTest00007",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 22964
+   },
+   {
+    "id": "tp-BenchmarkTest00854",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21908
+   },
+   {
+    "id": "fp-BenchmarkTest00498",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 20710
+   },
+   {
+    "id": "fp-BenchmarkTest00653",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19646
+   },
+   {
+    "id": "tp-BenchmarkTest00165",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 22473
+   },
+   {
+    "id": "tp-BenchmarkTest00153",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "rejected",
+    "tokens": 22104
+   },
+   {
+    "id": "fp-BenchmarkTest00070",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 19739
+   },
+   {
+    "id": "tp-BenchmarkTest01187",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "rejected",
+    "tokens": 20400
+   },
+   {
+    "id": "tp-BenchmarkTest00737",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 22716
+   },
+   {
+    "id": "tp-BenchmarkTest00270",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 20401
+   },
+   {
+    "id": "tp-BenchmarkTest00503",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 20638
+   },
+   {
+    "id": "fp-BenchmarkTest00036",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19313
+   },
+   {
+    "id": "tp-BenchmarkTest00930",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21651
+   },
+   {
+    "id": "tp-BenchmarkTest00820",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 21096
+   },
+   {
+    "id": "tp-BenchmarkTest00432",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 23425
+   },
+   {
+    "id": "tp-BenchmarkTest00068",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 20926
+   },
+   {
+    "id": "fp-BenchmarkTest00348",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 48631
+   },
+   {
+    "id": "fp-BenchmarkTest00079",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 19370
+   },
+   {
+    "id": "tp-BenchmarkTest00172",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 23943
+   },
+   {
+    "id": "tp-BenchmarkTest00323",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "rejected",
+    "tokens": 21001
+   },
+   {
+    "id": "fp-BenchmarkTest00075",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 20039
+   },
+   {
+    "id": "fp-BenchmarkTest00061",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 21291
+   },
+   {
+    "id": "tp-BenchmarkTest00455",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 22910
+   },
+   {
+    "id": "tp-BenchmarkTest00925",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 23746
+   }
+  ]
+ },
+ "gemini": {
+  "totalCases": 46,
+  "errors": 0,
+  "totalTokens": 2688785,
+  "trueFindings": {
+   "scored": 23,
+   "confirmed": 22,
+   "rejected": 0,
+   "inconclusive": 1,
+   "retentionRate": 0.9565217391304348,
+   "retentionCI95": {
+    "low": 0.7805133925465195,
+    "high": 0.9988998313695585
+   }
+  },
+  "falseFindings": {
+   "scored": 23,
+   "rejected": 23,
+   "inconclusive": 0,
+   "confirmedWrongly": 0,
+   "strictRejectionRate": 1,
+   "strictRejectionCI95": {
+    "low": 0.8518148710847755,
+    "high": 1
+   },
+   "gateBlockRate": 1,
+   "gateBlockCI95": {
+    "low": 0.8518148710847755,
+    "high": 1
+   }
+  },
+  "outcomes": [
+   {
+    "id": "fp-BenchmarkTest00006",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 99640
+   },
+   {
+    "id": "fp-BenchmarkTest00012",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 51868
+   },
+   {
+    "id": "fp-BenchmarkTest00597",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 52037
+   },
+   {
+    "id": "tp-BenchmarkTest00430",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 48509
+   },
+   {
+    "id": "fp-BenchmarkTest00755",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 53120
+   },
+   {
+    "id": "tp-BenchmarkTest00775",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 55981
+   },
+   {
+    "id": "fp-BenchmarkTest00419",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 62521
+   },
+   {
+    "id": "fp-BenchmarkTest00350",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 55406
+   },
+   {
+    "id": "fp-BenchmarkTest00512",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 23889
+   },
+   {
+    "id": "fp-BenchmarkTest00991",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 50329
+   },
+   {
+    "id": "tp-BenchmarkTest00099",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 76283
+   },
+   {
+    "id": "fp-BenchmarkTest00080",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 41876
+   },
+   {
+    "id": "fp-BenchmarkTest00595",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 52313
+   },
+   {
+    "id": "tp-BenchmarkTest00931",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 75168
+   },
+   {
+    "id": "fp-BenchmarkTest00034",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 55152
+   },
+   {
+    "id": "fp-BenchmarkTest00146",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 54784
+   },
+   {
+    "id": "tp-BenchmarkTest00735",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 91491
+   },
+   {
+    "id": "tp-BenchmarkTest00505",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 57087
+   },
+   {
+    "id": "tp-BenchmarkTest00841",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 72240
+   },
+   {
+    "id": "fp-BenchmarkTest00073",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 58464
+   },
+   {
+    "id": "tp-BenchmarkTest00627",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 50693
+   },
+   {
+    "id": "fp-BenchmarkTest00022",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 57069
+   },
+   {
+    "id": "fp-BenchmarkTest00007",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 50550
+   },
+   {
+    "id": "tp-BenchmarkTest00854",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 74601
+   },
+   {
+    "id": "fp-BenchmarkTest00498",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 33742
+   },
+   {
+    "id": "fp-BenchmarkTest00653",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 22446
+   },
+   {
+    "id": "tp-BenchmarkTest00165",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 74668
+   },
+   {
+    "id": "tp-BenchmarkTest00153",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 57330
+   },
+   {
+    "id": "fp-BenchmarkTest00070",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "constant_or_dead_branch",
+    "judgeVerdict": "rejected",
+    "tokens": 35366
+   },
+   {
+    "id": "tp-BenchmarkTest01187",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 55244
+   },
+   {
+    "id": "tp-BenchmarkTest00737",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 58065
+   },
+   {
+    "id": "tp-BenchmarkTest00270",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 72923
+   },
+   {
+    "id": "tp-BenchmarkTest00503",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 75682
+   },
+   {
+    "id": "fp-BenchmarkTest00036",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 54964
+   },
+   {
+    "id": "tp-BenchmarkTest00930",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 75978
+   },
+   {
+    "id": "tp-BenchmarkTest00820",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "inconclusive",
+    "tokens": 0
+   },
+   {
+    "id": "tp-BenchmarkTest00432",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 76870
+   },
+   {
+    "id": "tp-BenchmarkTest00068",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 45875
+   },
+   {
+    "id": "fp-BenchmarkTest00348",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 42972
+   },
+   {
+    "id": "fp-BenchmarkTest00079",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 57288
+   },
+   {
+    "id": "tp-BenchmarkTest00172",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 74195
+   },
+   {
+    "id": "tp-BenchmarkTest00323",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 56282
+   },
+   {
+    "id": "fp-BenchmarkTest00075",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 77531
+   },
+   {
+    "id": "fp-BenchmarkTest00061",
+    "groundTruthVulnerable": false,
+    "safeDifficulty": "sanitized_or_safe_api",
+    "judgeVerdict": "rejected",
+    "tokens": 66213
+   },
+   {
+    "id": "tp-BenchmarkTest00455",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 78169
+   },
+   {
+    "id": "tp-BenchmarkTest00925",
+    "groundTruthVulnerable": true,
+    "judgeVerdict": "confirmed",
+    "tokens": 75911
+   }
+  ]
+ }
+}

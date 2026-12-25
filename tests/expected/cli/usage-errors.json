@@ -1,0 +1,363 @@
+[
+ {
+  "args": [
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown command 'nope'\n"
+ },
+ {
+  "args": [
+   "scna"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown command 'scna'\n(Did you mean scan?)\n"
+ },
+ {
+  "args": [
+   "Scan"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown command 'Scan'\n(Did you mean scan?)\n"
+ },
+ {
+  "args": [
+   "-x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '-x'\n"
+ },
+ {
+  "args": [
+   "--nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--nope'\n"
+ },
+ {
+  "args": [
+   "--verson"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--verson'\n(Did you mean --version?)\n"
+ },
+ {
+  "args": [
+   "case"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "Usage: waysafe case [options] [command]\n\nManage the research case review queue.\n\nOptions:\n  -h, --help                 display help for command\n\nCommands:\n  create [options]           Open a research case from a retained finding in a\n                             scan report.\n  list [options]             List research cases in the review queue.\n  show [options] <caseId>    Print one research case.\n  update [options] <caseId>  Advance a case in the review queue, attach a\n                             reproducer, or add a note.\n  help [command]             display help for command\n"
+ },
+ {
+  "args": [
+   "case",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown command 'nope'\n"
+ },
+ {
+  "args": [
+   "case",
+   "lst"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown command 'lst'\n(Did you mean list?)\n"
+ },
+ {
+  "args": [
+   "scan"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: missing required argument 'target'\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "extra"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'scan'. Expected 1 argument but got 2.\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--bogus"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--bogus'\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--sariff"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--sariff'\n(Did you mean --sarif?)\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-z"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '-z'\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--max-file-mb"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: option '--max-file-mb <number>' argument missing\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--output"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: option '-o, --output <directory>' argument missing\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "-o"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: option '-o, --output <directory>' argument missing\n"
+ },
+ {
+  "args": [
+   "scan",
+   "--output",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: missing required argument 'target'\n"
+ },
+ {
+  "args": [
+   "--output",
+   "x",
+   "scan",
+   "app"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--output'\n"
+ },
+ {
+  "args": [
+   "scan",
+   "app",
+   "--sarif=yes"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--sarif=yes'\n"
+ },
+ {
+  "args": [
+   "research"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--model <name>' not specified\n"
+ },
+ {
+  "args": [
+   "research",
+   "app"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--model <name>' not specified\n"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: option '--model <name>' argument missing\n"
+ },
+ {
+  "args": [
+   "research",
+   "--model",
+   "m"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: missing required argument 'target'\n"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--modle",
+   "m"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--model <name>' not specified\n"
+ },
+ {
+  "args": [
+   "case",
+   "create"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--report <path>' not specified\n"
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "r"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--finding <id>' not specified\n"
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--finding",
+   "f"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--report <path>' not specified\n"
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "extra",
+   "--report",
+   "r",
+   "--finding",
+   "f"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'create'. Expected 0 arguments but got 1.\n"
+ },
+ {
+  "args": [
+   "case",
+   "list",
+   "extra"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'list'. Expected 0 arguments but got 1.\n"
+ },
+ {
+  "args": [
+   "case",
+   "show"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: missing required argument 'caseId'\n"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "a",
+   "b"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'show'. Expected 1 argument but got 2.\n"
+ },
+ {
+  "args": [
+   "case",
+   "update"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--status <status>' not specified\n"
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "a"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: required option '--status <status>' not specified\n"
+ },
+ {
+  "args": [
+   "reproduce"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: missing required argument 'caseId'\n"
+ },
+ {
+  "args": [
+   "reproduce",
+   "a",
+   "b"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'reproduce'. Expected 1 argument but got 2.\n"
+ },
+ {
+  "args": [
+   "agents",
+   "extra"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: too many arguments for 'agents'. Expected 0 arguments but got 1.\n"
+ },
+ {
+  "args": [
+   "agents",
+   "--x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "stderr": "error: unknown option '--x'\n"
+ }
+]

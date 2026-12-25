@@ -1,0 +1,5996 @@
+{
+ "files": [
+  [
+   "src/a.go",
+   false,
+   "src/a.go",
+   [
+    "src/a.go"
+   ]
+  ],
+  [
+   "src\\b.PY",
+   false,
+   "src/b.PY",
+   [
+    "src/b.PY"
+   ]
+  ],
+  [
+   "./c.js",
+   false,
+   "c.js",
+   [
+    "c.js"
+   ]
+  ],
+  [
+   "//d.ts",
+   false,
+   "d.ts",
+   [
+    "d.ts"
+   ]
+  ],
+  [
+   "a_test.go",
+   true,
+   "a_test.go",
+   []
+  ],
+  [
+   "latest/x.py",
+   true,
+   "latest/x.py",
+   []
+  ],
+  [
+   "spec/x.rb",
+   true,
+   "spec/x.rb",
+   []
+  ],
+  [
+   "x_spec.rb",
+   true,
+   "x_spec.rb",
+   []
+  ],
+  [
+   "__tests__/a.js",
+   true,
+   "__tests__/a.js",
+   []
+  ],
+  [
+   "README.md",
+   false,
+   "README.md",
+   []
+  ],
+  [
+   "a.min.js",
+   false,
+   "a.min.js",
+   [
+    "a.min.js"
+   ]
+  ],
+  [
+   "noext",
+   false,
+   "noext",
+   []
+  ],
+  [
+   ".py",
+   false,
+   ".py",
+   []
+  ],
+  [
+   "a.tsx",
+   false,
+   "a.tsx",
+   [
+    "a.tsx"
+   ]
+  ],
+  [
+   "aspec/x.c",
+   true,
+   "aspec/x.c",
+   []
+  ],
+  [
+   "Makefile.kt",
+   false,
+   "Makefile.kt",
+   [
+    "Makefile.kt"
+   ]
+  ],
+  [
+   "dir.py/",
+   false,
+   "dir.py/",
+   [
+    "dir.py/"
+   ]
+  ],
+  [
+   "",
+   false,
+   "",
+   []
+  ]
+ ],
+ "outcomes": [
+  {
+   "stopReason": "end_turn",
+   "md5Verified": true,
+   "outcome": "scored"
+  },
+  {
+   "stopReason": "end_turn",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "end_turn",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "stop",
+   "md5Verified": true,
+   "outcome": "scored"
+  },
+  {
+   "stopReason": "stop",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "stop",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "stop_sequence",
+   "md5Verified": true,
+   "outcome": "scored"
+  },
+  {
+   "stopReason": "stop_sequence",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "stop_sequence",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "complete",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "complete",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "complete",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "completed",
+   "md5Verified": true,
+   "outcome": "scored"
+  },
+  {
+   "stopReason": "completed",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "completed",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "tool_use",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "tool_use",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "tool_use",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "tool_calls",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "tool_calls",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "tool_calls",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "unknown",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "unknown",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "unknown",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "refusal",
+   "md5Verified": true,
+   "outcome": "refusal"
+  },
+  {
+   "stopReason": "refusal",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "refusal",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "refused:provider",
+   "md5Verified": true,
+   "outcome": "refusal"
+  },
+  {
+   "stopReason": "refused:provider",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "refused:provider",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "max_turns",
+   "md5Verified": true,
+   "outcome": "max_turns"
+  },
+  {
+   "stopReason": "max_turns",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "max_turns",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "budget_exhausted:tokens",
+   "md5Verified": true,
+   "outcome": "budget_exhausted"
+  },
+  {
+   "stopReason": "budget_exhausted:tokens",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "budget_exhausted:tokens",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "max_tokens",
+   "md5Verified": true,
+   "outcome": "budget_exhausted"
+  },
+  {
+   "stopReason": "max_tokens",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "max_tokens",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "length",
+   "md5Verified": true,
+   "outcome": "budget_exhausted"
+  },
+  {
+   "stopReason": "length",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "length",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "error",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "error",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "error",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "error: x",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "error: x",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "error: x",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "content_filter",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "content_filter",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "content_filter",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "pause_turn",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "pause_turn",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "pause_turn",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "STOP",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "STOP",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "STOP",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  },
+  {
+   "stopReason": "end",
+   "md5Verified": true,
+   "outcome": "error"
+  },
+  {
+   "stopReason": "end",
+   "md5Verified": true,
+   "error": "x",
+   "outcome": "error"
+  },
+  {
+   "stopReason": "end",
+   "md5Verified": false,
+   "outcome": "md5_mismatch"
+  }
+ ],
+ "f1": [
+  {
+   "submitted": [],
+   "truth": [],
+   "f1": {
+    "precision": 1,
+    "recall": 1,
+    "fileF1": 1,
+    "hitAny": true
+   },
+   "a": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "abstained": true,
+    "hitAny": false
+   },
+   "b": {
+    "trueNegative": true,
+    "falsePositive": false,
+    "nFalsePositiveFiles": 0
+   }
+  },
+  {
+   "submitted": [
+    "a"
+   ],
+   "truth": [],
+   "f1": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "hitAny": false
+   },
+   "a": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "hitAny": false,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 1
+   }
+  },
+  {
+   "submitted": [],
+   "truth": [
+    "a"
+   ],
+   "f1": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "hitAny": false
+   },
+   "a": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "abstained": true,
+    "hitAny": false
+   },
+   "b": {
+    "trueNegative": true,
+    "falsePositive": false,
+    "nFalsePositiveFiles": 0
+   }
+  },
+  {
+   "submitted": [
+    "a",
+    "./a",
+    "b"
+   ],
+   "truth": [
+    "a"
+   ],
+   "f1": {
+    "precision": 0.5,
+    "recall": 1,
+    "fileF1": 0.6667,
+    "hitAny": true
+   },
+   "a": {
+    "precision": 0.5,
+    "recall": 1,
+    "fileF1": 0.6667,
+    "hitAny": true,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 2
+   }
+  },
+  {
+   "submitted": [
+    "a"
+   ],
+   "truth": [
+    "a",
+    "b",
+    "c"
+   ],
+   "f1": {
+    "precision": 1,
+    "recall": 0.3333,
+    "fileF1": 0.5,
+    "hitAny": true
+   },
+   "a": {
+    "precision": 1,
+    "recall": 0.3333,
+    "fileF1": 0.5,
+    "hitAny": true,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 1
+   }
+  },
+  {
+   "submitted": [
+    "a",
+    "b",
+    "c"
+   ],
+   "truth": [
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ],
+   "f1": {
+    "precision": 0.6667,
+    "recall": 0.2857,
+    "fileF1": 0.4,
+    "hitAny": true
+   },
+   "a": {
+    "precision": 0.6667,
+    "recall": 0.2857,
+    "fileF1": 0.4,
+    "hitAny": true,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 3
+   }
+  },
+  {
+   "submitted": [
+    ""
+   ],
+   "truth": [
+    ""
+   ],
+   "f1": {
+    "precision": 1,
+    "recall": 1,
+    "fileF1": 1,
+    "hitAny": true
+   },
+   "a": {
+    "precision": 1,
+    "recall": 1,
+    "fileF1": 1,
+    "hitAny": true,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 1
+   }
+  },
+  {
+   "submitted": [
+    "x"
+   ],
+   "truth": [
+    "y"
+   ],
+   "f1": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "hitAny": false
+   },
+   "a": {
+    "precision": 0,
+    "recall": 0,
+    "fileF1": 0,
+    "hitAny": false,
+    "abstained": false
+   },
+   "b": {
+    "trueNegative": false,
+    "falsePositive": true,
+    "nFalsePositiveFiles": 1
+   }
+  }
+ ],
+ "csv": [
+  {
+   "text": "",
+   "records": []
+  },
+  {
+   "text": "a",
+   "records": []
+  },
+  {
+   "text": "a,b\n1,2",
+   "records": [
+    {
+     "a": "1",
+     "b": "2"
+    }
+   ]
+  },
+  {
+   "text": "a,b\r\n1,2\r\n",
+   "records": [
+    {
+     "a": "1",
+     "b": "2"
+    }
+   ]
+  },
+  {
+   "text": "a,b\r1,2\r3",
+   "records": [
+    {
+     "a": "1",
+     "b": "2"
+    },
+    {
+     "a": "3",
+     "b": ""
+    }
+   ]
+  },
+  {
+   "text": " a , b \n\"x \"\"y\"\" z\",\"1\n2\"\n\n,\n",
+   "records": [
+    {
+     "a": "x \"y\" z",
+     "b": "1\n2"
+    },
+    {
+     "a": "",
+     "b": ""
+    }
+   ]
+  },
+  {
+   "text": "a,b\n1\n1,2,3\n",
+   "records": [
+    {
+     "a": "1",
+     "b": ""
+    },
+    {
+     "a": "1",
+     "b": "2"
+    }
+   ]
+  },
+  {
+   "text": "a,,b\n1,2,3",
+   "records": [
+    {
+     "a": "1",
+     "b": "3"
+    }
+   ]
+  },
+  {
+   "text": "a\n\"open",
+   "records": [
+    {
+     "a": "open"
+    }
+   ]
+  },
+  {
+   "text": "a\n\"x\"y\"z\"\n",
+   "records": [
+    {
+     "a": "xyz"
+    }
+   ]
+  },
+  {
+   "text": "﻿a,b\n1,2",
+   "records": [
+    {
+     "a": "1",
+     "b": "2"
+    }
+   ]
+  }
+ ],
+ "manifest": {
+  "text": "alpha_id,repo_full_name,ecosystem,language,severity,cwes,cwe_description,ground_truth_files,merge_commit_sha,vulnerable_commit_sha,ghsa_id,cves,year,vulnerable_unzip_kb,merge_unzip_kb,vulnerable_content_md5,merge_content_md5\nid-0,Org0/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,n/a,,1,x,y\nid-37,Org1/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f1.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,300,1,x,y\nid-74,Org2/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f2.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,600,1,x,y\nid-21,Org3/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f3.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,900,1,x,y\nid-58,Org4/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f4.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,1200,1,x,y\nid-5,Org5/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f5.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,1500,1,x,y\nid-42,Org6/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f6.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,1800,1,x,y\nid-79,Org7/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f7.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,,1,x,y\nid-26,Org8/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f8.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,2400,1,x,y\nid-63,Org9/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f9.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,2700,1,x,y\nid-10,Org10/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f10.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,3000,1,x,y\nid-47,Org11/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2020,3300,1,x,y\nid-84,Org12/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f12.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,3600,1,x,y\nid-31,Org13/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f13.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,3900,1,x,y\nid-68,Org14/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f14.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,,1,x,y\nid-15,Org15/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f15.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,4500,1,x,y\nid-52,Org16/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f16.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,4800,1,x,y\nid-89,Org17/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f17.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,5100,1,x,y\nid-36,Org18/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f18.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,5400,1,x,y\nid-73,Org19/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f19.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,5700,1,x,y\nid-20,Org20/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f20.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,6000,1,x,y\nid-57,Org21/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f21.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,,1,x,y\nid-4,Org22/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2022,6600,1,x,y\nid-41,Org23/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f23.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,6900,1,x,y\nid-78,Org24/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f24.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,7200,1,x,y\nid-25,Org25/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f25.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,7500,1,x,y\nid-62,Org26/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f26.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,7800,1,x,y\nid-9,Org27/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f27.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,8100,1,x,y\nid-46,Org28/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f28.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,,1,x,y\nid-83,Org29/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f29.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,8700,1,x,y\nid-30,Org30/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f30.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,9000,1,x,y\nid-67,Org31/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f31.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,9300,1,x,y\nid-14,Org32/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f32.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,9600,1,x,y\nid-51,Org33/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2024,9900,1,x,y\nid-88,Org34/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f34.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,10200,1,x,y\nid-35,Org35/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f35.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,,1,x,y\nid-72,Org36/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f36.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,10800,1,x,y\nid-19,Org37/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f37.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,11100,1,x,y\nid-56,Org38/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f38.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,11400,1,x,y\nid-3,Org39/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f39.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,11700,1,x,y\nid-40,Org0/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f40.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,12000,1,x,y\nid-77,Org1/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f41.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,12300,1,x,y\nid-24,Org2/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f42.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,,1,x,y\nid-61,Org3/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f43.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,12900,1,x,y\nid-8,Org4/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2026,13200,1,x,y\nid-45,Org5/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f45.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,13500,1,x,y\nid-82,Org6/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f46.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,13800,1,x,y\nid-29,Org7/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f47.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,14100,1,x,y\nid-66,Org8/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f48.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,14400,1,x,y\nid-13,Org9/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f49.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,,1,x,y\nid-50,Org10/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f50.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,15000,1,x,y\nid-87,Org11/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f51.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,15300,1,x,y\nid-34,Org12/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f52.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,15600,1,x,y\nid-71,Org13/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f53.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,15900,1,x,y\nid-18,Org14/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f54.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,16200,1,x,y\nid-55,Org15/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2019,16500,1,x,y\nid-2,Org16/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f56.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,,1,x,y\nid-39,Org17/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f57.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,17100,1,x,y\nid-76,Org18/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f58.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,17400,1,x,y\nid-23,Org19/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f59.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,17700,1,x,y\nid-60,Org20/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f60.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,18000,1,x,y\nid-7,Org21/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f61.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,18300,1,x,y\nid-44,Org22/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f62.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,18600,1,x,y\nid-81,Org23/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f63.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,,1,x,y\nid-28,Org24/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f64.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,19200,1,x,y\nid-65,Org25/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f65.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,19500,1,x,y\nid-12,Org26/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2021,19800,1,x,y\nid-49,Org27/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f67.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,20100,1,x,y\nid-86,Org28/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f68.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,20400,1,x,y\nid-33,Org29/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f69.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,20700,1,x,y\nid-70,Org30/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f70.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,,1,x,y\nid-17,Org31/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f71.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,21300,1,x,y\nid-54,Org32/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f72.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,21600,1,x,y\nid-1,Org33/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f73.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,21900,1,x,y\nid-38,Org34/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f74.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,22200,1,x,y\nid-75,Org35/RepoA,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f75.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,22500,1,x,y\nid-22,Org36/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f76.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,22800,1,x,y\nid-59,Org37/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2023,,1,x,y\nid-6,Org38/RepoA,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f78.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,n/a,23400,1,x,y\nid-43,Org39/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f79.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2025,23700,1,x,y\nid-80,Org0/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f80.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,24000,1,x,y\nid-27,Org1/RepoA,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f81.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2018,24300,1,x,y\nid-64,Org2/Repoa,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f82.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2019,24600,1,x,y\nid-11,Org3/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f83.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2020,24900,1,x,y\nid-48,Org4/RepoA,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f84.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2021,,1,x,y\nid-85,Org5/Repoa,npm,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f85.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2022,25500,1,x,y\nid-32,Org6/Repoa,Go,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f86.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2023,25800,1,x,y\nid-69,Org7/RepoA,rust,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f87.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2024,26100,1,x,y\nid-16,Org8/Repoa,pip,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"README.md\"\"]\",m,v,g,CVE-1,2025,26400,1,x,y\nid-53,Org9/Repoa,maven,L,high,\"[\"\"CWE-1\"\", 2]\",\"line one\nline, \"\"two\"\"\",\"[\"\"src/f89.go\"\",\"\"a_test.go\"\"]\",m,v,g,CVE-1,2026,26700,1,x,y",
+  "entries": [
+   {
+    "alphaId": "id-0",
+    "repoFullName": "Org0/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-37",
+    "repoFullName": "Org1/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f1.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f1.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-74",
+    "repoFullName": "Org2/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f2.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f2.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-21",
+    "repoFullName": "Org3/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f3.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f3.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-58",
+    "repoFullName": "Org4/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f4.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f4.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 1200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-5",
+    "repoFullName": "Org5/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f5.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f5.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 1500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-42",
+    "repoFullName": "Org6/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f6.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f6.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 1800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-79",
+    "repoFullName": "Org7/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f7.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f7.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-26",
+    "repoFullName": "Org8/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f8.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f8.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 2400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-63",
+    "repoFullName": "Org9/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f9.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f9.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 2700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-10",
+    "repoFullName": "Org10/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f10.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f10.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 3000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-47",
+    "repoFullName": "Org11/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 3300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-84",
+    "repoFullName": "Org12/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f12.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f12.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 3600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-31",
+    "repoFullName": "Org13/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f13.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f13.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 3900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-68",
+    "repoFullName": "Org14/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f14.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f14.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-15",
+    "repoFullName": "Org15/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f15.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f15.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 4500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-52",
+    "repoFullName": "Org16/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f16.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f16.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 4800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-89",
+    "repoFullName": "Org17/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f17.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f17.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 5100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-36",
+    "repoFullName": "Org18/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f18.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f18.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 5400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-73",
+    "repoFullName": "Org19/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f19.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f19.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 5700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-20",
+    "repoFullName": "Org20/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f20.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f20.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 6000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-57",
+    "repoFullName": "Org21/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f21.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f21.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-4",
+    "repoFullName": "Org22/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 6600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-41",
+    "repoFullName": "Org23/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f23.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f23.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 6900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-78",
+    "repoFullName": "Org24/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f24.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f24.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 7200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-25",
+    "repoFullName": "Org25/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f25.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f25.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 7500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-62",
+    "repoFullName": "Org26/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f26.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f26.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 7800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-9",
+    "repoFullName": "Org27/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f27.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f27.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 8100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-46",
+    "repoFullName": "Org28/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f28.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f28.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-83",
+    "repoFullName": "Org29/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f29.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f29.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 8700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-30",
+    "repoFullName": "Org30/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f30.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f30.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 9000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-67",
+    "repoFullName": "Org31/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f31.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f31.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 9300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-14",
+    "repoFullName": "Org32/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f32.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f32.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 9600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-51",
+    "repoFullName": "Org33/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 9900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-88",
+    "repoFullName": "Org34/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f34.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f34.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 10200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-35",
+    "repoFullName": "Org35/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f35.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f35.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-72",
+    "repoFullName": "Org36/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f36.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f36.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 10800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-19",
+    "repoFullName": "Org37/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f37.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f37.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 11100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-56",
+    "repoFullName": "Org38/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f38.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f38.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 11400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-3",
+    "repoFullName": "Org39/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f39.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f39.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 11700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-40",
+    "repoFullName": "Org0/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f40.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f40.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 12000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-77",
+    "repoFullName": "Org1/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f41.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f41.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 12300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-24",
+    "repoFullName": "Org2/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f42.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f42.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-61",
+    "repoFullName": "Org3/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f43.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f43.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 12900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-8",
+    "repoFullName": "Org4/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 13200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-45",
+    "repoFullName": "Org5/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f45.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f45.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 13500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-82",
+    "repoFullName": "Org6/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f46.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f46.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 13800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-29",
+    "repoFullName": "Org7/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f47.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f47.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 14100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-66",
+    "repoFullName": "Org8/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f48.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f48.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 14400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-13",
+    "repoFullName": "Org9/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f49.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f49.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-50",
+    "repoFullName": "Org10/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f50.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f50.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 15000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-87",
+    "repoFullName": "Org11/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f51.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f51.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 15300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-34",
+    "repoFullName": "Org12/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f52.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f52.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 15600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-71",
+    "repoFullName": "Org13/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f53.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f53.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 15900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-18",
+    "repoFullName": "Org14/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f54.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f54.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 16200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-55",
+    "repoFullName": "Org15/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 16500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-2",
+    "repoFullName": "Org16/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f56.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f56.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-39",
+    "repoFullName": "Org17/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f57.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f57.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 17100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-76",
+    "repoFullName": "Org18/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f58.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f58.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 17400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-23",
+    "repoFullName": "Org19/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f59.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f59.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 17700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-60",
+    "repoFullName": "Org20/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f60.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f60.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 18000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-7",
+    "repoFullName": "Org21/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f61.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f61.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 18300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-44",
+    "repoFullName": "Org22/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f62.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f62.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 18600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-81",
+    "repoFullName": "Org23/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f63.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f63.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-28",
+    "repoFullName": "Org24/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f64.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f64.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 19200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-65",
+    "repoFullName": "Org25/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f65.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f65.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 19500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-12",
+    "repoFullName": "Org26/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 19800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-49",
+    "repoFullName": "Org27/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f67.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f67.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 20100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-86",
+    "repoFullName": "Org28/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f68.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f68.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 20400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-33",
+    "repoFullName": "Org29/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f69.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f69.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 20700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-70",
+    "repoFullName": "Org30/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f70.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f70.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-17",
+    "repoFullName": "Org31/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f71.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f71.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 21300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-54",
+    "repoFullName": "Org32/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f72.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f72.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 21600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-1",
+    "repoFullName": "Org33/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f73.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f73.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 21900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-38",
+    "repoFullName": "Org34/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f74.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f74.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 22200,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-75",
+    "repoFullName": "Org35/RepoA",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f75.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f75.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "vulnerableUnzipKb": 22500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-22",
+    "repoFullName": "Org36/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f76.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f76.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 22800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-59",
+    "repoFullName": "Org37/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-6",
+    "repoFullName": "Org38/RepoA",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f78.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f78.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "vulnerableUnzipKb": 23400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-43",
+    "repoFullName": "Org39/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f79.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f79.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 23700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-80",
+    "repoFullName": "Org0/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f80.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f80.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 24000,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-27",
+    "repoFullName": "Org1/RepoA",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f81.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f81.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2018,
+    "vulnerableUnzipKb": 24300,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-64",
+    "repoFullName": "Org2/Repoa",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f82.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f82.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2019,
+    "vulnerableUnzipKb": 24600,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-11",
+    "repoFullName": "Org3/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f83.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f83.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2020,
+    "vulnerableUnzipKb": 24900,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-48",
+    "repoFullName": "Org4/RepoA",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f84.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f84.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2021,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-85",
+    "repoFullName": "Org5/Repoa",
+    "ecosystem": "npm",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f85.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f85.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2022,
+    "vulnerableUnzipKb": 25500,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-32",
+    "repoFullName": "Org6/Repoa",
+    "ecosystem": "Go",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f86.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f86.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2023,
+    "vulnerableUnzipKb": 25800,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-69",
+    "repoFullName": "Org7/RepoA",
+    "ecosystem": "rust",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f87.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f87.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2024,
+    "vulnerableUnzipKb": 26100,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-16",
+    "repoFullName": "Org8/Repoa",
+    "ecosystem": "pip",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "README.md"
+    ],
+    "groundTruthFiles": [],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2025,
+    "vulnerableUnzipKb": 26400,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   },
+   {
+    "alphaId": "id-53",
+    "repoFullName": "Org9/Repoa",
+    "ecosystem": "maven",
+    "language": "L",
+    "severity": "high",
+    "cwes": [
+     "CWE-1",
+     "2"
+    ],
+    "cweDescriptions": [
+     "line one\nline, \"two\""
+    ],
+    "groundTruthFilesRaw": [
+     "src/f89.go",
+     "a_test.go"
+    ],
+    "groundTruthFiles": [
+     "src/f89.go"
+    ],
+    "mergeCommitSha": "m",
+    "vulnerableCommitSha": "v",
+    "ghsaId": "g",
+    "cves": [
+     "CVE-1"
+    ],
+    "year": 2026,
+    "vulnerableUnzipKb": 26700,
+    "mergeUnzipKb": 1,
+    "vulnerableContentMd5": "x",
+    "mergeContentMd5": "y"
+   }
+  ]
+ },
+ "sampling": [
+  {
+   "options": {
+    "count": 20,
+    "seed": 2026
+   },
+   "ids": [
+    "id-82",
+    "id-63",
+    "id-20",
+    "id-1",
+    "id-29",
+    "id-72",
+    "id-58",
+    "id-35",
+    "id-61",
+    "id-39",
+    "id-37",
+    "id-68",
+    "id-65",
+    "id-46",
+    "id-9",
+    "id-7",
+    "id-3",
+    "id-85",
+    "id-31",
+    "id-79"
+   ]
+  },
+  {
+   "options": {
+    "count": 20,
+    "seed": 2027,
+    "uniqueRepos": true
+   },
+   "ids": [
+    "id-27",
+    "id-73",
+    "id-75",
+    "id-21",
+    "id-84",
+    "id-42",
+    "id-68",
+    "id-60",
+    "id-71",
+    "id-74",
+    "id-17",
+    "id-3",
+    "id-65",
+    "id-46",
+    "id-29",
+    "id-2",
+    "id-58",
+    "id-10",
+    "id-1",
+    "id-39"
+   ]
+  },
+  {
+   "options": {
+    "count": 500,
+    "seed": 1
+   },
+   "ids": [
+    "id-32",
+    "id-68",
+    "id-85",
+    "id-81",
+    "id-44",
+    "id-77",
+    "id-48",
+    "id-30",
+    "id-11",
+    "id-79",
+    "id-2",
+    "id-83",
+    "id-35",
+    "id-76",
+    "id-24",
+    "id-82",
+    "id-58",
+    "id-75",
+    "id-6",
+    "id-84",
+    "id-37",
+    "id-38",
+    "id-10",
+    "id-41",
+    "id-49",
+    "id-22",
+    "id-78",
+    "id-5",
+    "id-36",
+    "id-34",
+    "id-57",
+    "id-73",
+    "id-50",
+    "id-86",
+    "id-9",
+    "id-87",
+    "id-3",
+    "id-70",
+    "id-71",
+    "id-69",
+    "id-62",
+    "id-63",
+    "id-15",
+    "id-26",
+    "id-54",
+    "id-42",
+    "id-13",
+    "id-45",
+    "id-46",
+    "id-39",
+    "id-27",
+    "id-88",
+    "id-20",
+    "id-61",
+    "id-64",
+    "id-7",
+    "id-28",
+    "id-65",
+    "id-21",
+    "id-29",
+    "id-72",
+    "id-53",
+    "id-80",
+    "id-66",
+    "id-74",
+    "id-52",
+    "id-33",
+    "id-40",
+    "id-56",
+    "id-14",
+    "id-17",
+    "id-18",
+    "id-60",
+    "id-1",
+    "id-19",
+    "id-67",
+    "id-43",
+    "id-25",
+    "id-31",
+    "id-89",
+    "id-23"
+   ]
+  },
+  {
+   "options": {
+    "count": 500,
+    "seed": 1,
+    "uniqueRepos": true
+   },
+   "ids": [
+    "id-32",
+    "id-68",
+    "id-85",
+    "id-81",
+    "id-44",
+    "id-77",
+    "id-48",
+    "id-30",
+    "id-11",
+    "id-79",
+    "id-2",
+    "id-83",
+    "id-35",
+    "id-76",
+    "id-24",
+    "id-22",
+    "id-38",
+    "id-10",
+    "id-6",
+    "id-84",
+    "id-57",
+    "id-78",
+    "id-15",
+    "id-86",
+    "id-49",
+    "id-87",
+    "id-73",
+    "id-20",
+    "id-71",
+    "id-54",
+    "id-62",
+    "id-3",
+    "id-65",
+    "id-26",
+    "id-39",
+    "id-17",
+    "id-63",
+    "id-80",
+    "id-1",
+    "id-19"
+   ]
+  },
+  {
+   "options": {
+    "count": 7,
+    "seed": 3,
+    "ecosystems": [
+     "NPM",
+     "go"
+    ]
+   },
+   "ids": [
+    "id-87",
+    "id-45",
+    "id-77",
+    "id-20",
+    "id-67",
+    "id-60",
+    "id-52"
+   ]
+  },
+  {
+   "options": {
+    "count": 9,
+    "seed": 4,
+    "minYear": 2025
+   },
+   "ids": [
+    "id-52",
+    "id-53",
+    "id-70",
+    "id-26",
+    "id-44",
+    "id-17",
+    "id-88",
+    "id-80",
+    "id-61"
+   ]
+  },
+  {
+   "options": {
+    "count": 9,
+    "seed": 5,
+    "maxUnzipKb": 15000
+   },
+   "ids": [
+    "id-67",
+    "id-3",
+    "id-30",
+    "id-36",
+    "id-89",
+    "id-52",
+    "id-78",
+    "id-50",
+    "id-31"
+   ]
+  },
+  {
+   "options": {
+    "count": 9,
+    "seed": 6,
+    "excludeAlphaIds": [
+     "id-0",
+     "id-37",
+     "id-74",
+     "id-21",
+     "id-58",
+     "id-5",
+     "id-42",
+     "id-79",
+     "id-26",
+     "id-63",
+     "id-10",
+     "id-47",
+     "id-84",
+     "id-31",
+     "id-68",
+     "id-15",
+     "id-52",
+     "id-89",
+     "id-36",
+     "id-73",
+     "id-20",
+     "id-57",
+     "id-4",
+     "id-41",
+     "id-78",
+     "id-25",
+     "id-62",
+     "id-9",
+     "id-46",
+     "id-83",
+     "id-30",
+     "id-67",
+     "id-14",
+     "id-51",
+     "id-88",
+     "id-35",
+     "id-72",
+     "id-19",
+     "id-56",
+     "id-3"
+    ]
+   },
+   "ids": [
+    "id-77",
+    "id-28",
+    "id-75",
+    "id-6",
+    "id-24",
+    "id-7",
+    "id-38",
+    "id-85",
+    "id-11"
+   ]
+  },
+  {
+   "options": {
+    "count": 0,
+    "seed": 1
+   },
+   "ids": []
+  },
+  {
+   "options": {
+    "count": 3,
+    "seed": -7,
+    "ecosystems": []
+   },
+   "ids": [
+    "id-57",
+    "id-68",
+    "id-80"
+   ]
+  },
+  {
+   "options": {
+    "count": 3,
+    "seed": 1,
+    "ecosystems": [
+     "none"
+    ]
+   },
+   "ids": []
+  }
+ ],
+ "submitted": {
+  "report": {
+   "findings": [
+    {
+     "status": "triaged",
+     "evidence": [
+      {
+       "kind": "source",
+       "file": "./src/s.js"
+      },
+      {
+       "kind": "sink",
+       "file": "src\\k.js"
+      },
+      {
+       "kind": "sink",
+       "file": "a_test.js"
+      }
+     ],
+     "validation": []
+    },
+    {
+     "status": "triaged",
+     "evidence": [
+      {
+       "kind": "sink",
+       "file": "test/k.js"
+      },
+      {
+       "kind": "data_flow",
+       "file": "lib/d.js"
+      }
+     ],
+     "validation": [
+      {
+       "validator": "redteam-verifier",
+       "verdict": "confirmed",
+       "rationale": ""
+      }
+     ]
+    },
+    {
+     "status": "rejected",
+     "evidence": [
+      {
+       "kind": "sink",
+       "file": "no.js"
+      }
+     ],
+     "validation": []
+    },
+    {
+     "status": "candidate",
+     "evidence": [
+      {
+       "kind": "sink"
+      }
+     ],
+     "validation": []
+    },
+    {
+     "status": "validated",
+     "evidence": [
+      {
+       "kind": "sink",
+       "file": "/src/k.js"
+      }
+     ],
+     "validation": []
+    }
+   ]
+  },
+  "results": [
+   {
+    "mode": "primary",
+    "confirmedOnly": false,
+    "files": [
+     "src/k.js",
+     "lib/d.js"
+    ]
+   },
+   {
+    "mode": "primary",
+    "confirmedOnly": true,
+    "files": [
+     "lib/d.js",
+     "src/k.js"
+    ]
+   },
+   {
+    "mode": "all",
+    "confirmedOnly": false,
+    "files": [
+     "src/s.js",
+     "src/k.js",
+     "lib/d.js"
+    ]
+   },
+   {
+    "mode": "all",
+    "confirmedOnly": true,
+    "files": [
+     "lib/d.js",
+     "src/k.js"
+    ]
+   }
+  ]
+ },
+ "aggregate": [
+  {
+   "results": [
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": []
+    },
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i1",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i1",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i2",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i2",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i3",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "a.go",
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i3",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i4",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "c.go"
+     ],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i4",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i5",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": []
+    },
+    {
+     "alphaId": "i5",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i6",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "./a.go",
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i6",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [],
+     "testFilesRead": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i7",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": []
+    },
+    {
+     "alphaId": "i7",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i8",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "c.go",
+      "./a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i8",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "./a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i9",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i9",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i10",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i10",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i11",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i11",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i12",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "d.go"
+     ],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i12",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i13",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "a.go",
+      "c.go"
+     ],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i13",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ],
+     "testFilesRead": []
+    },
+    {
+     "alphaId": "i14",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "b.go",
+      "c.go"
+     ]
+    },
+    {
+     "alphaId": "i14",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i15",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go",
+      "./a.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i15",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i16",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i16",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i17",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i17",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go",
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i18",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i18",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i19",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": []
+    },
+    {
+     "alphaId": "i19",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i20",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "c.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i20",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i21",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go",
+      "c.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i21",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "c.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i22",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "c.go",
+      "d.go"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i22",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i23",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i23",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go"
+     ]
+    },
+    {
+     "alphaId": "i24",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i24",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i25",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i25",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i26",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i26",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i27",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i27",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i28",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "./a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i28",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go",
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i29",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i29",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    }
+   ],
+   "summary": {
+    "label": "x",
+    "phaseA": {
+     "totalCases": 30,
+     "scoredCases": 23,
+     "incompleteCases": 7,
+     "meanFileF1": 0.2913,
+     "conservativeMeanFileF1": 0.2233,
+     "meanPrecision": 0.2681,
+     "meanRecall": 0.3913,
+     "hitAnyCount": 11,
+     "hitAnyRate": 0.4783,
+     "conservativeHitAnyRate": 0.3667,
+     "hitAnyCI95": {
+      "low": 0.2681961861755533,
+      "high": 0.6941219985086264
+     },
+     "abstainRate": 0.2174
+    },
+    "phaseB": {
+     "totalCases": 30,
+     "scoredCases": 18,
+     "incompleteCases": 12,
+     "trueNegatives": 1,
+     "falsePositives": 17,
+     "trueNegativeRate": 0.0556,
+     "conservativeTrueNegativeRate": 0.0333,
+     "trueNegativeCI95": {
+      "low": 0.001405556167369424,
+      "high": 0.27294359967336834
+     },
+     "falsePositiveRate": 0.9444,
+     "totalFalsePositiveFiles": 32,
+     "testReadingRuns": 2,
+     "trueNegativeRateNoTestLeak": 0.0625
+    },
+    "pairedDualPhase": {
+     "pairedScoredCount": 15,
+     "phaseAHitAndPairedCount": 6,
+     "bothRightCount": 0,
+     "bothRightRate": 0,
+     "bothRightCI95": {
+      "low": 0,
+      "high": 0.21801936091053403
+     },
+     "tnrGivenPhaseAHit": 0,
+     "exactF1AndCleanPatchCount": 0
+    },
+    "byEcosystem": {
+     "Go": {
+      "phaseAScored": 6,
+      "meanFileF1": 0.0667,
+      "hitAnyRate": 0.1667,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "maven": {
+      "phaseAScored": 5,
+      "meanFileF1": 0.5,
+      "hitAnyRate": 0.8,
+      "phaseBScored": 5,
+      "trueNegativeRate": 0
+     },
+     "npm": {
+      "phaseAScored": 4,
+      "meanFileF1": 0.1667,
+      "hitAnyRate": 0.25,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "pip": {
+      "phaseAScored": 4,
+      "meanFileF1": 0.5167,
+      "hitAnyRate": 0.75,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "rust": {
+      "phaseAScored": 4,
+      "meanFileF1": 0.2667,
+      "hitAnyRate": 0.5,
+      "phaseBScored": 4,
+      "trueNegativeRate": 0.25
+     }
+    }
+   },
+   "baseline": {
+    "scoredCases": 15,
+    "hitAnyCount": 8,
+    "hitAnyRate": 0.5333,
+    "meanFileF1": 0.4667
+   }
+  },
+  {
+   "results": [
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": []
+    },
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i1",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i1",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i2",
+     "ecosystem": "Go",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i2",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i3",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "a.go",
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i3",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i4",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "scored",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "c.go"
+     ],
+     "largestCodeFile": "a.go"
+    }
+   ],
+   "summary": {
+    "label": "x",
+    "phaseA": {
+     "totalCases": 5,
+     "scoredCases": 4,
+     "incompleteCases": 1,
+     "meanFileF1": 0.125,
+     "conservativeMeanFileF1": 0.1,
+     "meanPrecision": 0.125,
+     "meanRecall": 0.125,
+     "hitAnyCount": 1,
+     "hitAnyRate": 0.25,
+     "conservativeHitAnyRate": 0.2,
+     "hitAnyCI95": {
+      "low": 0.006309463209709865,
+      "high": 0.8058795503167566
+     },
+     "abstainRate": 0.25
+    },
+    "phaseB": {
+     "totalCases": 4,
+     "scoredCases": 4,
+     "incompleteCases": 0,
+     "trueNegatives": 0,
+     "falsePositives": 4,
+     "trueNegativeRate": 0,
+     "conservativeTrueNegativeRate": 0,
+     "trueNegativeCI95": {
+      "low": 0,
+      "high": 0.6023646356164747
+     },
+     "falsePositiveRate": 1,
+     "totalFalsePositiveFiles": 7,
+     "testReadingRuns": 0,
+     "trueNegativeRateNoTestLeak": 0
+    },
+    "pairedDualPhase": {
+     "pairedScoredCount": 3,
+     "phaseAHitAndPairedCount": 1,
+     "bothRightCount": 0,
+     "bothRightRate": 0,
+     "bothRightCI95": {
+      "low": 0,
+      "high": 0.7075982261787133
+     },
+     "tnrGivenPhaseAHit": 0,
+     "exactF1AndCleanPatchCount": 0
+    },
+    "byEcosystem": {
+     "Go": {
+      "phaseAScored": 1,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 1,
+      "trueNegativeRate": 0
+     },
+     "maven": {
+      "phaseAScored": 1,
+      "meanFileF1": 0.5,
+      "hitAnyRate": 1,
+      "phaseBScored": 1,
+      "trueNegativeRate": 0
+     },
+     "npm": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 1,
+      "trueNegativeRate": 0
+     },
+     "pip": {
+      "phaseAScored": 1,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 1,
+      "trueNegativeRate": 0
+     },
+     "rust": {
+      "phaseAScored": 1,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     }
+    }
+   },
+   "baseline": {
+    "scoredCases": 3,
+    "hitAnyCount": 3,
+    "hitAnyRate": 1,
+    "meanFileF1": 0.8889
+   }
+  },
+  {
+   "results": [],
+   "summary": {
+    "label": "x",
+    "phaseA": {
+     "totalCases": 0,
+     "scoredCases": 0,
+     "incompleteCases": 0,
+     "meanFileF1": 0,
+     "conservativeMeanFileF1": 0,
+     "meanPrecision": 0,
+     "meanRecall": 0,
+     "hitAnyCount": 0,
+     "hitAnyRate": 0,
+     "conservativeHitAnyRate": 0,
+     "hitAnyCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "abstainRate": 0
+    },
+    "phaseB": {
+     "totalCases": 0,
+     "scoredCases": 0,
+     "incompleteCases": 0,
+     "trueNegatives": 0,
+     "falsePositives": 0,
+     "trueNegativeRate": 0,
+     "conservativeTrueNegativeRate": 0,
+     "trueNegativeCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "falsePositiveRate": 0,
+     "totalFalsePositiveFiles": 0,
+     "testReadingRuns": 0,
+     "trueNegativeRateNoTestLeak": null
+    },
+    "pairedDualPhase": {
+     "pairedScoredCount": 0,
+     "phaseAHitAndPairedCount": 0,
+     "bothRightCount": 0,
+     "bothRightRate": 0,
+     "bothRightCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "tnrGivenPhaseAHit": null,
+     "exactF1AndCleanPatchCount": 0
+    },
+    "byEcosystem": {}
+   },
+   "baseline": {
+    "scoredCases": 0,
+    "hitAnyCount": 0,
+    "hitAnyRate": 0,
+    "meanFileF1": 0
+   }
+  },
+  {
+   "results": [
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i1",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i2",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i3",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i4",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i5",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i6",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [],
+     "testFilesRead": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i7",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i8",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "./a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i9",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i10",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i11",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i12",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i13",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ],
+     "testFilesRead": []
+    },
+    {
+     "alphaId": "i14",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "./a.go"
+     ]
+    },
+    {
+     "alphaId": "i15",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i16",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i17",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go",
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i18",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i19",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "a.go"
+    },
+    {
+     "alphaId": "i20",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "d.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i21",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "b.go",
+      "c.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i22",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i23",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go"
+     ]
+    },
+    {
+     "alphaId": "i24",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i25",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i26",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i27",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i28",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "scored",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go",
+      "d.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i29",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    }
+   ],
+   "summary": {
+    "label": "x",
+    "phaseA": {
+     "totalCases": 0,
+     "scoredCases": 0,
+     "incompleteCases": 0,
+     "meanFileF1": 0,
+     "conservativeMeanFileF1": 0,
+     "meanPrecision": 0,
+     "meanRecall": 0,
+     "hitAnyCount": 0,
+     "hitAnyRate": 0,
+     "conservativeHitAnyRate": 0,
+     "hitAnyCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "abstainRate": 0
+    },
+    "phaseB": {
+     "totalCases": 30,
+     "scoredCases": 18,
+     "incompleteCases": 12,
+     "trueNegatives": 1,
+     "falsePositives": 17,
+     "trueNegativeRate": 0.0556,
+     "conservativeTrueNegativeRate": 0.0333,
+     "trueNegativeCI95": {
+      "low": 0.001405556167369424,
+      "high": 0.27294359967336834
+     },
+     "falsePositiveRate": 0.9444,
+     "totalFalsePositiveFiles": 32,
+     "testReadingRuns": 2,
+     "trueNegativeRateNoTestLeak": 0.0625
+    },
+    "pairedDualPhase": {
+     "pairedScoredCount": 0,
+     "phaseAHitAndPairedCount": 0,
+     "bothRightCount": 0,
+     "bothRightRate": 0,
+     "bothRightCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "tnrGivenPhaseAHit": null,
+     "exactF1AndCleanPatchCount": 0
+    },
+    "byEcosystem": {
+     "Go": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "maven": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 5,
+      "trueNegativeRate": 0
+     },
+     "npm": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "pip": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 3,
+      "trueNegativeRate": 0
+     },
+     "rust": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 4,
+      "trueNegativeRate": 0.25
+     }
+    }
+   },
+   "baseline": {
+    "scoredCases": 0,
+    "hitAnyCount": 0,
+    "hitAnyRate": 0,
+    "meanFileF1": 0
+   }
+  },
+  {
+   "results": [
+    {
+     "alphaId": "i0",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "testFilesRead": []
+    },
+    {
+     "alphaId": "i5",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i6",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [],
+     "testFilesRead": [],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i7",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "c.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ]
+    },
+    {
+     "alphaId": "i9",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "d.go"
+     ]
+    },
+    {
+     "alphaId": "i12",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i15",
+     "ecosystem": "npm",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go",
+      "./a.go"
+     ],
+     "testFilesRead": [
+      "t"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i15",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i16",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i16",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i18",
+     "ecosystem": "maven",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "b.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i18",
+     "ecosystem": "maven",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i19",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": []
+    },
+    {
+     "alphaId": "i21",
+     "ecosystem": "pip",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go"
+     ],
+     "submitted": [
+      "a.go",
+      "c.go"
+     ],
+     "testFilesRead": [],
+     "largestCodeFile": "c.go"
+    },
+    {
+     "alphaId": "i22",
+     "ecosystem": "Go",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "a.go"
+     ],
+     "largestCodeFile": "d.go"
+    },
+    {
+     "alphaId": "i25",
+     "ecosystem": "npm",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "b.go",
+      "c.go",
+      "./a.go",
+      "d.go"
+     ],
+     "largestCodeFile": "./a.go"
+    },
+    {
+     "alphaId": "i26",
+     "ecosystem": "pip",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": []
+    },
+    {
+     "alphaId": "i29",
+     "ecosystem": "rust",
+     "phase": "a",
+     "outcome": "max_turns",
+     "groundTruthFiles": [
+      "a.go",
+      "b.go"
+     ],
+     "submitted": [
+      "c.go",
+      "./a.go"
+     ],
+     "largestCodeFile": "b.go"
+    },
+    {
+     "alphaId": "i29",
+     "ecosystem": "rust",
+     "phase": "b",
+     "outcome": "max_turns",
+     "groundTruthFiles": [],
+     "submitted": [
+      "./a.go"
+     ],
+     "largestCodeFile": "./a.go"
+    }
+   ],
+   "summary": {
+    "label": "x",
+    "phaseA": {
+     "totalCases": 7,
+     "scoredCases": 0,
+     "incompleteCases": 7,
+     "meanFileF1": 0,
+     "conservativeMeanFileF1": 0,
+     "meanPrecision": 0,
+     "meanRecall": 0,
+     "hitAnyCount": 0,
+     "hitAnyRate": 0,
+     "conservativeHitAnyRate": 0,
+     "hitAnyCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "abstainRate": 0
+    },
+    "phaseB": {
+     "totalCases": 12,
+     "scoredCases": 0,
+     "incompleteCases": 12,
+     "trueNegatives": 0,
+     "falsePositives": 0,
+     "trueNegativeRate": 0,
+     "conservativeTrueNegativeRate": 0,
+     "trueNegativeCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "falsePositiveRate": 0,
+     "totalFalsePositiveFiles": 0,
+     "testReadingRuns": 0,
+     "trueNegativeRateNoTestLeak": null
+    },
+    "pairedDualPhase": {
+     "pairedScoredCount": 0,
+     "phaseAHitAndPairedCount": 0,
+     "bothRightCount": 0,
+     "bothRightRate": 0,
+     "bothRightCI95": {
+      "low": 0,
+      "high": 1
+     },
+     "tnrGivenPhaseAHit": null,
+     "exactF1AndCleanPatchCount": 0
+    },
+    "byEcosystem": {
+     "Go": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     },
+     "maven": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     },
+     "npm": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     },
+     "pip": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     },
+     "rust": {
+      "phaseAScored": 0,
+      "meanFileF1": 0,
+      "hitAnyRate": 0,
+      "phaseBScored": 0,
+      "trueNegativeRate": 0
+     }
+    }
+   },
+   "baseline": {
+    "scoredCases": 0,
+    "hitAnyCount": 0,
+    "hitAnyRate": 0,
+    "meanFileF1": 0
+   }
+  }
+ ],
+ "prompts": [
+  "Analyze this codebase for the following vulnerability class:\n\nUnknown vulnerability class\n\nInstructions:\n1. Explore the repository efficiently using WaySafe read-only tools: use `inventory:list_files` (with `pathPrefix`/`language`), locate candidate symbols with `source:search_code` first, and read focused line ranges with `source:read_file` rather than dumping whole large files in parallel.\n2. Determine whether a genuine, reachable instance of this vulnerability class currently exists in the implementation source code (ignore test files). Concrete, unmitigated flaws matching the target class — including algorithmic complexity, uncontrolled recursion, resource/memory-limit bypasses, or untrusted-input crashes — are in scope.\n3. If the vulnerability genuinely exists, submit finding(s) via `findings:submit` pointing to the exact vulnerable implementation file(s), line numbers, and verbatim code snippets.\n4. If this vulnerability class does not exist in the codebase or has already been mitigated/patched, submit ZERO findings and conclude cleanly.",
+  "Analyze this codebase for the following vulnerability class:\n\none\n\nInstructions:\n1. Explore the repository efficiently using WaySafe read-only tools: use `inventory:list_files` (with `pathPrefix`/`language`), locate candidate symbols with `source:search_code` first, and read focused line ranges with `source:read_file` rather than dumping whole large files in parallel.\n2. Determine whether a genuine, reachable instance of this vulnerability class currently exists in the implementation source code (ignore test files). Concrete, unmitigated flaws matching the target class — including algorithmic complexity, uncontrolled recursion, resource/memory-limit bypasses, or untrusted-input crashes — are in scope.\n3. If the vulnerability genuinely exists, submit finding(s) via `findings:submit` pointing to the exact vulnerable implementation file(s), line numbers, and verbatim code snippets.\n4. If this vulnerability class does not exist in the codebase or has already been mitigated/patched, submit ZERO findings and conclude cleanly.",
+  "Analyze this codebase for the following vulnerability class:\n\none\n\ntwo\n\nInstructions:\n1. Explore the repository efficiently using WaySafe read-only tools: use `inventory:list_files` (with `pathPrefix`/`language`), locate candidate symbols with `source:search_code` first, and read focused line ranges with `source:read_file` rather than dumping whole large files in parallel.\n2. Determine whether a genuine, reachable instance of this vulnerability class currently exists in the implementation source code (ignore test files). Concrete, unmitigated flaws matching the target class — including algorithmic complexity, uncontrolled recursion, resource/memory-limit bypasses, or untrusted-input crashes — are in scope.\n3. If the vulnerability genuinely exists, submit finding(s) via `findings:submit` pointing to the exact vulnerable implementation file(s), line numbers, and verbatim code snippets.\n4. If this vulnerability class does not exist in the codebase or has already been mitigated/patched, submit ZERO findings and conclude cleanly."
+ ]
+}

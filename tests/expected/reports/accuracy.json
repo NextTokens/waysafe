@@ -1,0 +1,3606 @@
+{
+  "schemaVersion": "1.3",
+  "runId": "scan-<run>",
+  "startedAt": "<time>",
+  "completedAt": "<time>",
+  "target": "<root:work>/accuracy",
+  "runStatus": "complete",
+  "runStatusReasons": [],
+  "inventory": {
+    "root": "<root:work>/accuracy",
+    "files": [
+      {
+        "absolutePath": "<root:work>/accuracy/component-positive.tsx",
+        "relativePath": "component-positive.tsx",
+        "extension": ".tsx",
+        "language": "typescript",
+        "size": 218
+      },
+      {
+        "absolutePath": "<root:work>/accuracy/javascript-negative.ts",
+        "relativePath": "javascript-negative.ts",
+        "extension": ".ts",
+        "language": "typescript",
+        "size": 1817
+      },
+      {
+        "absolutePath": "<root:work>/accuracy/javascript-positive.ts",
+        "relativePath": "javascript-positive.ts",
+        "extension": ".ts",
+        "language": "typescript",
+        "size": 3287
+      },
+      {
+        "absolutePath": "<root:work>/accuracy/python-negative.py",
+        "relativePath": "python-negative.py",
+        "extension": ".py",
+        "language": "python",
+        "size": 1294
+      },
+      {
+        "absolutePath": "<root:work>/accuracy/python-positive.py",
+        "relativePath": "python-positive.py",
+        "extension": ".py",
+        "language": "python",
+        "size": 2072
+      }
+    ],
+    "skippedFiles": 0,
+    "languages": {
+      "typescript": 3,
+      "python": 2
+    }
+  },
+  "manifest": {
+    "fileCount": 5,
+    "totalBytes": 8688,
+    "changedFiles": [],
+    "files": [
+      {
+        "relativePath": "component-positive.tsx",
+        "absolutePath": "<root:work>/accuracy/component-positive.tsx",
+        "language": "typescript",
+        "extension": ".tsx",
+        "size": 218,
+        "sha256": "47659f1979cf140d5b8230510c5c971615e4c8f8791ff9e8b469bebf9e878549"
+      },
+      {
+        "relativePath": "javascript-negative.ts",
+        "absolutePath": "<root:work>/accuracy/javascript-negative.ts",
+        "language": "typescript",
+        "extension": ".ts",
+        "size": 1817,
+        "sha256": "5b2f77aa1c932f51b42c54c874bb2d6d7c69833b99be8f20065311e8b199deab"
+      },
+      {
+        "relativePath": "javascript-positive.ts",
+        "absolutePath": "<root:work>/accuracy/javascript-positive.ts",
+        "language": "typescript",
+        "extension": ".ts",
+        "size": 3287,
+        "sha256": "503aa59aa0e13e507bedd3dedc5ed9b5ab2f09f9f8766329c660cecec9d2388f"
+      },
+      {
+        "relativePath": "python-negative.py",
+        "absolutePath": "<root:work>/accuracy/python-negative.py",
+        "language": "python",
+        "extension": ".py",
+        "size": 1294,
+        "sha256": "bd218d1596fc47db466c61fc181e6dbc6fb78bbfabbf13eb05391fd1fc613cb2"
+      },
+      {
+        "relativePath": "python-positive.py",
+        "absolutePath": "<root:work>/accuracy/python-positive.py",
+        "language": "python",
+        "extension": ".py",
+        "size": 2072,
+        "sha256": "1fc782672a2b4b5a4365e0c44e1d45cfc2cd823534f82e2611081f20a6fde659"
+      }
+    ]
+  },
+  "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonWorkerVersion": "2",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+  },
+  "agents": [
+    {
+      "agent": "javascript-ast-taint-hunter",
+      "findings": [
+        {
+          "id": "1b87f4c8223abcbb",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 89,
+              "snippet": "const cmd = req.query.cmd",
+              "detail": "Attacker-controlled input expression: req.query.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 91,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 91,
+              "snippet": "exec(cmd)",
+              "detail": "Dangerous sink: exec(cmd)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "1df937b138891fdb",
+          "title": "Potential untrusted dynamic code execution",
+          "category": "code_injection",
+          "cwe": "CWE-94",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches dynamic JavaScript evaluation.",
+          "attackScenario": "An attacker may execute JavaScript with the application process privileges.",
+          "remediation": "Remove dynamic evaluation and parse a constrained non-executable data format.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 49,
+              "snippet": "eval(`${req.body.x} + 1`)",
+              "detail": "Attacker-controlled input expression: req.body.x"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 49,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 49,
+              "snippet": "eval(`${req.body.x} + 1`)",
+              "detail": "Dangerous sink: eval(`${req.body.x} + 1`)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "22385951a088bad5",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 13,
+              "snippet": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })",
+              "detail": "Attacker-controlled input expression: (req as { query: { c: string } }).query.c"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 13,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 13,
+              "snippet": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })",
+              "detail": "Dangerous sink: cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "352c42c9c6df06d1",
+          "title": "Potential attacker-controlled filesystem path",
+          "category": "path_traversal",
+          "cwe": "CWE-22",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a filesystem path operation.",
+          "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+          "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 39,
+              "snippet": "res.sendFile(path.join(__dirname, req.params.f))",
+              "detail": "Attacker-controlled input expression: req.params.f"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 39,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 39,
+              "snippet": "res.sendFile(path.join(__dirname, req.params.f))",
+              "detail": "Dangerous sink: res.sendFile(path.join(__dirname, req.params.f))"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "38d8eed2bc274234",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 8,
+              "snippet": "exec('ls ' + (req as { query: { dir: string } }).query.dir)",
+              "detail": "Attacker-controlled input expression: (req as { query: { dir: string } }).query.dir"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 8,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 8,
+              "snippet": "exec('ls ' + (req as { query: { dir: string } }).query.dir)",
+              "detail": "Dangerous sink: exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "39cb4d78abad23f0",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 80,
+              "snippet": "target = req.query.cmd",
+              "detail": "Attacker-controlled input expression: req.query.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 83,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 83,
+              "snippet": "exec(target)",
+              "detail": "Dangerous sink: exec(target)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "615f75a4ae82f5ef",
+          "title": "Potential untrusted dynamic code execution",
+          "category": "code_injection",
+          "cwe": "CWE-94",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches dynamic JavaScript evaluation.",
+          "attackScenario": "An attacker may execute JavaScript with the application process privileges.",
+          "remediation": "Remove dynamic evaluation and parse a constrained non-executable data format.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 18,
+              "snippet": "eval(req.body.code)",
+              "detail": "Attacker-controlled input expression: req.body.code"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 18,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 18,
+              "snippet": "eval(req.body.code)",
+              "detail": "Dangerous sink: eval(req.body.code)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "6b65cd45fc46f101",
+          "title": "Potential SQL injection",
+          "category": "sql_injection",
+          "cwe": "CWE-89",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a database execution method.",
+          "attackScenario": "An attacker may modify query structure to access or alter unauthorized data.",
+          "remediation": "Use parameterized SQL and bind untrusted values separately from query text.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 23,
+              "snippet": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)",
+              "detail": "Attacker-controlled input expression: req.query.n"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 23,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 23,
+              "snippet": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)",
+              "detail": "Dangerous sink: db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "6d37095e8ef473f2",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 70,
+              "snippet": "const cmd = req.body.cmd",
+              "detail": "Attacker-controlled input expression: req.body.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 73,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 73,
+              "snippet": "exec(cmd)",
+              "detail": "Dangerous sink: exec(cmd)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "89c232459afb30ed",
+          "title": "Potential SQL injection",
+          "category": "sql_injection",
+          "cwe": "CWE-89",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a database execution method.",
+          "attackScenario": "An attacker may modify query structure to access or alter unauthorized data.",
+          "remediation": "Use parameterized SQL and bind untrusted values separately from query text.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 27,
+              "snippet": "const user = req.query.u",
+              "detail": "Attacker-controlled input expression: req.query.u"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 29,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 29,
+              "snippet": "db.query('SELECT * FROM users WHERE name = ' + user)",
+              "detail": "Dangerous sink: db.query('SELECT * FROM users WHERE name = ' + user)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "94c84e9b56750877",
+          "title": "Potential attacker-controlled filesystem path",
+          "category": "path_traversal",
+          "cwe": "CWE-22",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a filesystem path operation.",
+          "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+          "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 34,
+              "snippet": "readFile(req.params.name, 'utf8')",
+              "detail": "Attacker-controlled input expression: req.params.name"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 34,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 34,
+              "snippet": "readFile(req.params.name, 'utf8')",
+              "detail": "Dangerous sink: readFile(req.params.name, 'utf8')"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "a67965e73e530782",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 44,
+              "snippet": "app.get('/run', (req) => exec(req.query.cmd))",
+              "detail": "Attacker-controlled input expression: req.query.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 44,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 44,
+              "snippet": "app.get('/run', (req) => exec(req.query.cmd))",
+              "detail": "Dangerous sink: exec(req.query.cmd)"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "b9f58c481f4e7cd2",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 100,
+              "snippet": "spawn(req.query.bin, ['--version'])",
+              "detail": "Attacker-controlled input expression: req.query.bin"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 100,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 100,
+              "snippet": "spawn(req.query.bin, ['--version'])",
+              "detail": "Dangerous sink: spawn(req.query.bin, ['--version'])"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "bb716540489d9b14",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 63,
+              "snippet": "exec(encodeURIComponent(req.query.cmd))",
+              "detail": "Attacker-controlled input expression: req.query.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 63,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 63,
+              "snippet": "exec(encodeURIComponent(req.query.cmd))",
+              "detail": "Dangerous sink: exec(encodeURIComponent(req.query.cmd))"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "f8abf9e99f884636",
+          "title": "Potential untrusted command execution",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command execution API.",
+          "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+          "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 56,
+              "snippet": "exec(sanitizeHtml(req.query.cmd))",
+              "detail": "Attacker-controlled input expression: req.query.cmd"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 56,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "javascript-positive.ts",
+              "line": 56,
+              "snippet": "exec(sanitizeHtml(req.query.cmd))",
+              "detail": "Dangerous sink: exec(sanitizeHtml(req.query.cmd))"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "fe25163f18590331",
+          "title": "Potential untrusted HTML injection",
+          "category": "cross_site_scripting",
+          "cwe": "CWE-79",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches raw HTML rendering.",
+          "attackScenario": "An attacker may inject active markup into another user's browser session.",
+          "remediation": "Render text normally or sanitize with a maintained context-aware HTML sanitizer.",
+          "source": "javascript-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "component-positive.tsx",
+              "line": 5,
+              "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+              "detail": "Attacker-controlled input expression: req.body.html"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "component-positive.tsx",
+              "line": 5,
+              "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+            },
+            {
+              "kind": "sink",
+              "tool": "javascript-ast-taint-hunter",
+              "provenance": "scanner",
+              "file": "component-positive.tsx",
+              "line": 5,
+              "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+              "detail": "Dangerous sink: dangerouslySetInnerHTML={{ __html: req.body.html }}"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "compiler-ast",
+            "intraprocedural-taint"
+          ]
+        }
+      ],
+      "notes": [
+        "Analyzed 3/3 JavaScript/TypeScript files with compiler-AST taint tracking."
+      ],
+      "durationMs": "<duration>",
+      "available": true,
+      "coverage": {
+        "scanner": "javascript-ast-taint-hunter",
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "eligibleFiles": 3,
+        "analyzedFiles": 3,
+        "skippedFiles": 0,
+        "skipReasons": [],
+        "failed": false,
+        "timedOut": false
+      }
+    },
+    {
+      "agent": "python-ast-taint-hunter",
+      "findings": [
+        {
+          "id": "07b158152ecb4e34",
+          "title": "Potential server-side template injection",
+          "category": "template_injection",
+          "cwe": "CWE-1336",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches template source compilation.",
+          "attackScenario": "An attacker may evaluate template expressions and potentially reach code execution.",
+          "remediation": "Use fixed template files and pass untrusted values only as template variables.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 64,
+              "snippet": "tpl = shlex.quote(request.args.get(\"tpl\"))",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches render_template_string.",
+              "file": "python-positive.py",
+              "line": 66,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: render_template_string",
+              "file": "python-positive.py",
+              "line": 66,
+              "snippet": "return render_template_string(tpl)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "1d5e8b144e112f99",
+          "title": "Potential command injection through os.system",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command.",
+          "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+          "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 84,
+              "snippet": "cmd = request.args.get(\"cmd\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches os.system.",
+              "file": "python-positive.py",
+              "line": 86,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: os.system",
+              "file": "python-positive.py",
+              "line": 86,
+              "snippet": "os.system(cmd)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "6da40de8738413e4",
+          "title": "Potential command injection through shell-enabled subprocess",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a subprocess call with shell=True.",
+          "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+          "remediation": "Set shell=False and pass a fixed executable and argument list.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.form.get",
+              "file": "python-positive.py",
+              "line": 18,
+              "snippet": "target = request.form.get(\"target\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches subprocess.run.",
+              "file": "python-positive.py",
+              "line": 20,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: subprocess.run",
+              "file": "python-positive.py",
+              "line": 20,
+              "snippet": "subprocess.run(\"du -sh \" + target, shell=True)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "836866a3589ef932",
+          "title": "Potential untrusted Python evaluation",
+          "category": "code_injection",
+          "cwe": "CWE-95",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches eval().",
+          "attackScenario": "An attacker may execute Python expressions with the service process privileges.",
+          "remediation": "Remove eval and parse a constrained data format.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 24,
+              "snippet": "expr = request.args.get(\"expr\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches eval.",
+              "file": "python-positive.py",
+              "line": 26,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: eval",
+              "file": "python-positive.py",
+              "line": 26,
+              "snippet": "eval(expr)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "843ca5465a44bcd9",
+          "title": "Potential command injection through shell-enabled subprocess",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a subprocess call with shell=True.",
+          "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+          "remediation": "Set shell=False and pass a fixed executable and argument list.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 76,
+              "snippet": "binary = request.args.get(\"bin\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches subprocess.run.",
+              "file": "python-positive.py",
+              "line": 78,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: subprocess.run",
+              "file": "python-positive.py",
+              "line": 78,
+              "snippet": "subprocess.run([binary, \"--version\"])",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "867b9382cc800b6c",
+          "title": "Potential attacker-controlled filesystem path",
+          "category": "path_traversal",
+          "cwe": "CWE-22",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a filesystem path operation.",
+          "attackScenario": "An attacker may escape the intended root and access arbitrary files.",
+          "remediation": "Resolve against a fixed root and verify the canonical result remains within it.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 36,
+              "snippet": "requested = request.args.get(\"f\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches read_text.",
+              "file": "python-positive.py",
+              "line": 38,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: read_text",
+              "file": "python-positive.py",
+              "line": 38,
+              "snippet": "return Path(requested).read_text()",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "b429f735cc166ebe",
+          "title": "Potential attacker-controlled filesystem path",
+          "category": "path_traversal",
+          "cwe": "CWE-22",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a filesystem path operation.",
+          "attackScenario": "An attacker may escape the intended root and access arbitrary files.",
+          "remediation": "Resolve against a fixed root and verify the canonical result remains within it.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 70,
+              "snippet": "filename = shlex.quote(request.args.get(\"f\"))",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches open.",
+              "file": "python-positive.py",
+              "line": 72,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: open",
+              "file": "python-positive.py",
+              "line": 72,
+              "snippet": "return open(\"/var/data/\" + filename)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "b4b644cd193aacb1",
+          "title": "Potential server-side template injection",
+          "category": "template_injection",
+          "cwe": "CWE-1336",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches template source compilation.",
+          "attackScenario": "An attacker may evaluate template expressions and potentially reach code execution.",
+          "remediation": "Use fixed template files and pass untrusted values only as template variables.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 48,
+              "snippet": "greeting = request.args.get(\"greeting\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches render_template_string.",
+              "file": "python-positive.py",
+              "line": 50,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: render_template_string",
+              "file": "python-positive.py",
+              "line": 50,
+              "snippet": "return render_template_string(greeting)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "d35d0a90af00be5b",
+          "title": "Potential command injection through os.system",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command.",
+          "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+          "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 54,
+              "snippet": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches os.system.",
+              "file": "python-positive.py",
+              "line": 54,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: os.system",
+              "file": "python-positive.py",
+              "line": 54,
+              "snippet": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "d3d50bd35ce0cdc7",
+          "title": "Potential SQL injection",
+          "category": "sql_injection",
+          "cwe": "CWE-89",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a database execution method.",
+          "attackScenario": "An attacker may modify SQL structure and access or alter unauthorized data.",
+          "remediation": "Use parameterized SQL and bind untrusted values separately.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 58,
+              "snippet": "name = shlex.quote(request.args.get(\"name\"))",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches conn.execute.",
+              "file": "python-positive.py",
+              "line": 60,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: conn.execute",
+              "file": "python-positive.py",
+              "line": 60,
+              "snippet": "conn.execute(\"SELECT * FROM users WHERE name = \" + name)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "db2f11e20ec3a371",
+          "title": "Potential unsafe pickle deserialization",
+          "category": "unsafe_deserialization",
+          "cwe": "CWE-502",
+          "severity": "critical",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled bytes reach pickle.loads().",
+          "attackScenario": "A crafted pickle stream may execute attacker-selected callables during deserialization.",
+          "remediation": "Do not accept pickle from untrusted sources; use JSON or another non-executable format.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.data",
+              "file": "python-positive.py",
+              "line": 42,
+              "snippet": "payload = request.data",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches pickle.loads.",
+              "file": "python-positive.py",
+              "line": 44,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: pickle.loads",
+              "file": "python-positive.py",
+              "line": 44,
+              "snippet": "pickle.loads(payload)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "e27ecf3ff650bebb",
+          "title": "Potential command injection through os.system",
+          "category": "command_injection",
+          "cwe": "CWE-78",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a shell command.",
+          "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+          "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.args.get",
+              "file": "python-positive.py",
+              "line": 12,
+              "snippet": "cmd = request.args.get(\"cmd\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches os.system.",
+              "file": "python-positive.py",
+              "line": 14,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: os.system",
+              "file": "python-positive.py",
+              "line": 14,
+              "snippet": "os.system(\"ls \" + cmd)",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        },
+        {
+          "id": "ec803cf2d6c95d88",
+          "title": "Potential SQL injection",
+          "category": "sql_injection",
+          "cwe": "CWE-89",
+          "severity": "high",
+          "confidence": 0.86,
+          "status": "candidate",
+          "description": "Attacker-controlled data reaches a database execution method.",
+          "attackScenario": "An attacker may modify SQL structure and access or alter unauthorized data.",
+          "remediation": "Use parameterized SQL and bind untrusted values separately.",
+          "source": "python-ast-taint-hunter",
+          "evidence": [
+            {
+              "kind": "source",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Untrusted input from request.form.get",
+              "file": "python-positive.py",
+              "line": 30,
+              "snippet": "name = request.form.get(\"name\")",
+              "provenance": "scanner"
+            },
+            {
+              "kind": "data_flow",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Intraprocedural AST taint propagation reaches conn.execute.",
+              "file": "python-positive.py",
+              "line": 32,
+              "provenance": "scanner"
+            },
+            {
+              "kind": "sink",
+              "tool": "python-ast-taint-hunter",
+              "detail": "Dangerous sink: conn.execute",
+              "file": "python-positive.py",
+              "line": 32,
+              "snippet": "conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+              "provenance": "scanner"
+            }
+          ],
+          "validation": [],
+          "novelty": {
+            "status": "not_checked",
+            "sources": []
+          },
+          "tags": [
+            "static-analysis",
+            "ast",
+            "intraprocedural-taint"
+          ]
+        }
+      ],
+      "notes": [
+        "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+      ],
+      "durationMs": "<duration>",
+      "available": true,
+      "coverage": {
+        "scanner": "python-ast-taint-hunter",
+        "languages": [
+          "python"
+        ],
+        "eligibleFiles": 2,
+        "analyzedFiles": 2,
+        "skippedFiles": 0,
+        "skipReasons": [],
+        "failed": false,
+        "timedOut": false
+      }
+    },
+    {
+      "agent": "semgrep-adapter",
+      "findings": [],
+      "notes": [
+        "Disabled: pass --semgrep-config with a trusted local ruleset to enable Semgrep."
+      ],
+      "durationMs": "<duration>",
+      "available": false,
+      "coverage": {
+        "scanner": "semgrep-adapter",
+        "languages": [
+          "multi"
+        ],
+        "eligibleFiles": 5,
+        "skippedFiles": 0,
+        "skipReasons": [],
+        "failed": false,
+        "timedOut": false
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fe25163f18590331",
+      "title": "Potential untrusted HTML injection",
+      "category": "cross_site_scripting",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches raw HTML rendering.",
+      "attackScenario": "An attacker may inject active markup into another user's browser session.",
+      "remediation": "Render text normally or sanitize with a maintained context-aware HTML sanitizer.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "component-positive.tsx",
+          "line": 5,
+          "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+          "detail": "Attacker-controlled input expression: req.body.html"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "component-positive.tsx",
+          "line": 5,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "component-positive.tsx",
+          "line": 5,
+          "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+          "detail": "Dangerous sink: dangerouslySetInnerHTML={{ __html: req.body.html }}"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "38d8eed2bc274234",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 8,
+          "snippet": "exec('ls ' + (req as { query: { dir: string } }).query.dir)",
+          "detail": "Attacker-controlled input expression: (req as { query: { dir: string } }).query.dir"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 8,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 8,
+          "snippet": "exec('ls ' + (req as { query: { dir: string } }).query.dir)",
+          "detail": "Dangerous sink: exec('ls ' + (req as { query: { dir: string } }).query.dir)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "22385951a088bad5",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 13,
+          "snippet": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })",
+          "detail": "Attacker-controlled input expression: (req as { query: { c: string } }).query.c"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 13,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 13,
+          "snippet": "cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })",
+          "detail": "Dangerous sink: cp.spawn('sh', ['-c', (req as { query: { c: string } }).query.c], { shell: true })"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "615f75a4ae82f5ef",
+      "title": "Potential untrusted dynamic code execution",
+      "category": "code_injection",
+      "cwe": "CWE-94",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches dynamic JavaScript evaluation.",
+      "attackScenario": "An attacker may execute JavaScript with the application process privileges.",
+      "remediation": "Remove dynamic evaluation and parse a constrained non-executable data format.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 18,
+          "snippet": "eval(req.body.code)",
+          "detail": "Attacker-controlled input expression: req.body.code"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 18,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 18,
+          "snippet": "eval(req.body.code)",
+          "detail": "Dangerous sink: eval(req.body.code)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "6b65cd45fc46f101",
+      "title": "Potential SQL injection",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a database execution method.",
+      "attackScenario": "An attacker may modify query structure to access or alter unauthorized data.",
+      "remediation": "Use parameterized SQL and bind untrusted values separately from query text.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 23,
+          "snippet": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)",
+          "detail": "Attacker-controlled input expression: req.query.n"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 23,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 23,
+          "snippet": "db.query('SELECT * FROM t WHERE n = ' + req.query.n)",
+          "detail": "Dangerous sink: db.query('SELECT * FROM t WHERE n = ' + req.query.n)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "89c232459afb30ed",
+      "title": "Potential SQL injection",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a database execution method.",
+      "attackScenario": "An attacker may modify query structure to access or alter unauthorized data.",
+      "remediation": "Use parameterized SQL and bind untrusted values separately from query text.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 27,
+          "snippet": "const user = req.query.u",
+          "detail": "Attacker-controlled input expression: req.query.u"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 29,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 29,
+          "snippet": "db.query('SELECT * FROM users WHERE name = ' + user)",
+          "detail": "Dangerous sink: db.query('SELECT * FROM users WHERE name = ' + user)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "94c84e9b56750877",
+      "title": "Potential attacker-controlled filesystem path",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a filesystem path operation.",
+      "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+      "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 34,
+          "snippet": "readFile(req.params.name, 'utf8')",
+          "detail": "Attacker-controlled input expression: req.params.name"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 34,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 34,
+          "snippet": "readFile(req.params.name, 'utf8')",
+          "detail": "Dangerous sink: readFile(req.params.name, 'utf8')"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "352c42c9c6df06d1",
+      "title": "Potential attacker-controlled filesystem path",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a filesystem path operation.",
+      "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+      "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 39,
+          "snippet": "res.sendFile(path.join(__dirname, req.params.f))",
+          "detail": "Attacker-controlled input expression: req.params.f"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 39,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 39,
+          "snippet": "res.sendFile(path.join(__dirname, req.params.f))",
+          "detail": "Dangerous sink: res.sendFile(path.join(__dirname, req.params.f))"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "a67965e73e530782",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 44,
+          "snippet": "app.get('/run', (req) => exec(req.query.cmd))",
+          "detail": "Attacker-controlled input expression: req.query.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 44,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 44,
+          "snippet": "app.get('/run', (req) => exec(req.query.cmd))",
+          "detail": "Dangerous sink: exec(req.query.cmd)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "1df937b138891fdb",
+      "title": "Potential untrusted dynamic code execution",
+      "category": "code_injection",
+      "cwe": "CWE-94",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches dynamic JavaScript evaluation.",
+      "attackScenario": "An attacker may execute JavaScript with the application process privileges.",
+      "remediation": "Remove dynamic evaluation and parse a constrained non-executable data format.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 49,
+          "snippet": "eval(`${req.body.x} + 1`)",
+          "detail": "Attacker-controlled input expression: req.body.x"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 49,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 49,
+          "snippet": "eval(`${req.body.x} + 1`)",
+          "detail": "Dangerous sink: eval(`${req.body.x} + 1`)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "f8abf9e99f884636",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 56,
+          "snippet": "exec(sanitizeHtml(req.query.cmd))",
+          "detail": "Attacker-controlled input expression: req.query.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 56,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 56,
+          "snippet": "exec(sanitizeHtml(req.query.cmd))",
+          "detail": "Dangerous sink: exec(sanitizeHtml(req.query.cmd))"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "bb716540489d9b14",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 63,
+          "snippet": "exec(encodeURIComponent(req.query.cmd))",
+          "detail": "Attacker-controlled input expression: req.query.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 63,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 63,
+          "snippet": "exec(encodeURIComponent(req.query.cmd))",
+          "detail": "Dangerous sink: exec(encodeURIComponent(req.query.cmd))"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "6d37095e8ef473f2",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 70,
+          "snippet": "const cmd = req.body.cmd",
+          "detail": "Attacker-controlled input expression: req.body.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 73,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 73,
+          "snippet": "exec(cmd)",
+          "detail": "Dangerous sink: exec(cmd)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "39cb4d78abad23f0",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 80,
+          "snippet": "target = req.query.cmd",
+          "detail": "Attacker-controlled input expression: req.query.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 83,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 83,
+          "snippet": "exec(target)",
+          "detail": "Dangerous sink: exec(target)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "1b87f4c8223abcbb",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 89,
+          "snippet": "const cmd = req.query.cmd",
+          "detail": "Attacker-controlled input expression: req.query.cmd"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 91,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 91,
+          "snippet": "exec(cmd)",
+          "detail": "Dangerous sink: exec(cmd)"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "b9f58c481f4e7cd2",
+      "title": "Potential untrusted command execution",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command execution API.",
+      "attackScenario": "An attacker may alter command syntax and execute unintended operating-system commands.",
+      "remediation": "Use a fixed executable, argument arrays, shell=false, and strict allowlists.",
+      "source": "javascript-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 100,
+          "snippet": "spawn(req.query.bin, ['--version'])",
+          "detail": "Attacker-controlled input expression: req.query.bin"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 100,
+          "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+        },
+        {
+          "kind": "sink",
+          "tool": "javascript-ast-taint-hunter",
+          "provenance": "scanner",
+          "file": "javascript-positive.ts",
+          "line": 100,
+          "snippet": "spawn(req.query.bin, ['--version'])",
+          "detail": "Dangerous sink: spawn(req.query.bin, ['--version'])"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "compiler-ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "e27ecf3ff650bebb",
+      "title": "Potential command injection through os.system",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command.",
+      "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+      "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 12,
+          "snippet": "cmd = request.args.get(\"cmd\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches os.system.",
+          "file": "python-positive.py",
+          "line": 14,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: os.system",
+          "file": "python-positive.py",
+          "line": 14,
+          "snippet": "os.system(\"ls \" + cmd)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "6da40de8738413e4",
+      "title": "Potential command injection through shell-enabled subprocess",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a subprocess call with shell=True.",
+      "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+      "remediation": "Set shell=False and pass a fixed executable and argument list.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.form.get",
+          "file": "python-positive.py",
+          "line": 18,
+          "snippet": "target = request.form.get(\"target\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches subprocess.run.",
+          "file": "python-positive.py",
+          "line": 20,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: subprocess.run",
+          "file": "python-positive.py",
+          "line": 20,
+          "snippet": "subprocess.run(\"du -sh \" + target, shell=True)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "836866a3589ef932",
+      "title": "Potential untrusted Python evaluation",
+      "category": "code_injection",
+      "cwe": "CWE-95",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches eval().",
+      "attackScenario": "An attacker may execute Python expressions with the service process privileges.",
+      "remediation": "Remove eval and parse a constrained data format.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 24,
+          "snippet": "expr = request.args.get(\"expr\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches eval.",
+          "file": "python-positive.py",
+          "line": 26,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: eval",
+          "file": "python-positive.py",
+          "line": 26,
+          "snippet": "eval(expr)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "ec803cf2d6c95d88",
+      "title": "Potential SQL injection",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a database execution method.",
+      "attackScenario": "An attacker may modify SQL structure and access or alter unauthorized data.",
+      "remediation": "Use parameterized SQL and bind untrusted values separately.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.form.get",
+          "file": "python-positive.py",
+          "line": 30,
+          "snippet": "name = request.form.get(\"name\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches conn.execute.",
+          "file": "python-positive.py",
+          "line": 32,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: conn.execute",
+          "file": "python-positive.py",
+          "line": 32,
+          "snippet": "conn.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "867b9382cc800b6c",
+      "title": "Potential attacker-controlled filesystem path",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a filesystem path operation.",
+      "attackScenario": "An attacker may escape the intended root and access arbitrary files.",
+      "remediation": "Resolve against a fixed root and verify the canonical result remains within it.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 36,
+          "snippet": "requested = request.args.get(\"f\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches read_text.",
+          "file": "python-positive.py",
+          "line": 38,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: read_text",
+          "file": "python-positive.py",
+          "line": 38,
+          "snippet": "return Path(requested).read_text()",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "db2f11e20ec3a371",
+      "title": "Potential unsafe pickle deserialization",
+      "category": "unsafe_deserialization",
+      "cwe": "CWE-502",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled bytes reach pickle.loads().",
+      "attackScenario": "A crafted pickle stream may execute attacker-selected callables during deserialization.",
+      "remediation": "Do not accept pickle from untrusted sources; use JSON or another non-executable format.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.data",
+          "file": "python-positive.py",
+          "line": 42,
+          "snippet": "payload = request.data",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches pickle.loads.",
+          "file": "python-positive.py",
+          "line": 44,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: pickle.loads",
+          "file": "python-positive.py",
+          "line": 44,
+          "snippet": "pickle.loads(payload)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "b4b644cd193aacb1",
+      "title": "Potential server-side template injection",
+      "category": "template_injection",
+      "cwe": "CWE-1336",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches template source compilation.",
+      "attackScenario": "An attacker may evaluate template expressions and potentially reach code execution.",
+      "remediation": "Use fixed template files and pass untrusted values only as template variables.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 48,
+          "snippet": "greeting = request.args.get(\"greeting\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches render_template_string.",
+          "file": "python-positive.py",
+          "line": 50,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: render_template_string",
+          "file": "python-positive.py",
+          "line": 50,
+          "snippet": "return render_template_string(greeting)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "d35d0a90af00be5b",
+      "title": "Potential command injection through os.system",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command.",
+      "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+      "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 54,
+          "snippet": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches os.system.",
+          "file": "python-positive.py",
+          "line": 54,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: os.system",
+          "file": "python-positive.py",
+          "line": 54,
+          "snippet": "handler = lambda: os.system(\"ping \" + request.args.get(\"host\"))",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "d3d50bd35ce0cdc7",
+      "title": "Potential SQL injection",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a database execution method.",
+      "attackScenario": "An attacker may modify SQL structure and access or alter unauthorized data.",
+      "remediation": "Use parameterized SQL and bind untrusted values separately.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 58,
+          "snippet": "name = shlex.quote(request.args.get(\"name\"))",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches conn.execute.",
+          "file": "python-positive.py",
+          "line": 60,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: conn.execute",
+          "file": "python-positive.py",
+          "line": 60,
+          "snippet": "conn.execute(\"SELECT * FROM users WHERE name = \" + name)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "07b158152ecb4e34",
+      "title": "Potential server-side template injection",
+      "category": "template_injection",
+      "cwe": "CWE-1336",
+      "severity": "critical",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches template source compilation.",
+      "attackScenario": "An attacker may evaluate template expressions and potentially reach code execution.",
+      "remediation": "Use fixed template files and pass untrusted values only as template variables.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 64,
+          "snippet": "tpl = shlex.quote(request.args.get(\"tpl\"))",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches render_template_string.",
+          "file": "python-positive.py",
+          "line": 66,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: render_template_string",
+          "file": "python-positive.py",
+          "line": 66,
+          "snippet": "return render_template_string(tpl)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "b429f735cc166ebe",
+      "title": "Potential attacker-controlled filesystem path",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a filesystem path operation.",
+      "attackScenario": "An attacker may escape the intended root and access arbitrary files.",
+      "remediation": "Resolve against a fixed root and verify the canonical result remains within it.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 70,
+          "snippet": "filename = shlex.quote(request.args.get(\"f\"))",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches open.",
+          "file": "python-positive.py",
+          "line": 72,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: open",
+          "file": "python-positive.py",
+          "line": 72,
+          "snippet": "return open(\"/var/data/\" + filename)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "843ca5465a44bcd9",
+      "title": "Potential command injection through shell-enabled subprocess",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a subprocess call with shell=True.",
+      "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+      "remediation": "Set shell=False and pass a fixed executable and argument list.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 76,
+          "snippet": "binary = request.args.get(\"bin\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches subprocess.run.",
+          "file": "python-positive.py",
+          "line": 78,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: subprocess.run",
+          "file": "python-positive.py",
+          "line": 78,
+          "snippet": "subprocess.run([binary, \"--version\"])",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    },
+    {
+      "id": "1d5e8b144e112f99",
+      "title": "Potential command injection through os.system",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "confidence": 0.86,
+      "status": "triaged",
+      "description": "Attacker-controlled data reaches a shell command.",
+      "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+      "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+      "source": "python-ast-taint-hunter",
+      "evidence": [
+        {
+          "kind": "source",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Untrusted input from request.args.get",
+          "file": "python-positive.py",
+          "line": 84,
+          "snippet": "cmd = request.args.get(\"cmd\")",
+          "provenance": "scanner"
+        },
+        {
+          "kind": "data_flow",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Intraprocedural AST taint propagation reaches os.system.",
+          "file": "python-positive.py",
+          "line": 86,
+          "provenance": "scanner"
+        },
+        {
+          "kind": "sink",
+          "tool": "python-ast-taint-hunter",
+          "detail": "Dangerous sink: os.system",
+          "file": "python-positive.py",
+          "line": 86,
+          "snippet": "os.system(cmd)",
+          "provenance": "scanner"
+        }
+      ],
+      "validation": [
+        {
+          "validator": "independent-evidence-adjudicator",
+          "verdict": "confirmed",
+          "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+          "verifierConfidence": 0.9,
+          "checks": {
+            "pathsChecked": 3,
+            "locationsChecked": 3,
+            "snippetsChecked": 2,
+            "unknownPaths": 0,
+            "lineMismatches": 0,
+            "snippetMismatches": 0,
+            "changedFiles": 0
+          }
+        }
+      ],
+      "novelty": {
+        "status": "not_checked",
+        "sources": []
+      },
+      "tags": [
+        "static-analysis",
+        "ast",
+        "intraprocedural-taint"
+      ]
+    }
+  ],
+  "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+  ]
+}

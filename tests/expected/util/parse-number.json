@@ -1,0 +1,224 @@
+[
+ {
+  "text": "",
+  "number": 0,
+  "leadingWhole": "NaN",
+  "integer": true
+ },
+ {
+  "text": " ",
+  "number": 0,
+  "leadingWhole": "NaN",
+  "integer": true
+ },
+ {
+  "text": "5",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": " 5 ",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": "+5",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": "-5",
+  "number": -5,
+  "leadingWhole": -5,
+  "integer": true
+ },
+ {
+  "text": "5.7",
+  "number": 5.7,
+  "leadingWhole": 5,
+  "integer": false
+ },
+ {
+  "text": ".5",
+  "number": 0.5,
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "5.",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": "1e3",
+  "number": 1000,
+  "leadingWhole": 1,
+  "integer": true
+ },
+ {
+  "text": "1E3",
+  "number": 1000,
+  "leadingWhole": 1,
+  "integer": true
+ },
+ {
+  "text": "0x10",
+  "number": 16,
+  "leadingWhole": 0,
+  "integer": true
+ },
+ {
+  "text": "0X1f",
+  "number": 31,
+  "leadingWhole": 0,
+  "integer": true
+ },
+ {
+  "text": "0b11",
+  "number": 3,
+  "leadingWhole": 0,
+  "integer": true
+ },
+ {
+  "text": "0o17",
+  "number": 15,
+  "leadingWhole": 0,
+  "integer": true
+ },
+ {
+  "text": "010",
+  "number": 10,
+  "leadingWhole": 10,
+  "integer": true
+ },
+ {
+  "text": "12abc",
+  "number": "NaN",
+  "leadingWhole": 12,
+  "integer": false
+ },
+ {
+  "text": "abc",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "1_000",
+  "number": "NaN",
+  "leadingWhole": 1,
+  "integer": false
+ },
+ {
+  "text": "1,000",
+  "number": "NaN",
+  "leadingWhole": 1,
+  "integer": false
+ },
+ {
+  "text": "Infinity",
+  "number": "Infinity",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "-Infinity",
+  "number": "-Infinity",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "infinity",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "NaN",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "--5",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "5 5",
+  "number": "NaN",
+  "leadingWhole": 5,
+  "integer": false
+ },
+ {
+  "text": " 5",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": "﻿5",
+  "number": 5,
+  "leadingWhole": 5,
+  "integer": true
+ },
+ {
+  "text": "９",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "1e999",
+  "number": "Infinity",
+  "leadingWhole": 1,
+  "integer": false
+ },
+ {
+  "text": "9007199254740993",
+  "number": 9007199254740992,
+  "leadingWhole": 9007199254740992,
+  "integer": true
+ },
+ {
+  "text": "-0",
+  "number": "-0",
+  "leadingWhole": "-0",
+  "integer": true
+ },
+ {
+  "text": "1e",
+  "number": "NaN",
+  "leadingWhole": 1,
+  "integer": false
+ },
+ {
+  "text": "0x",
+  "number": "NaN",
+  "leadingWhole": 0,
+  "integer": false
+ },
+ {
+  "text": "null",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "true",
+  "number": "NaN",
+  "leadingWhole": "NaN",
+  "integer": false
+ },
+ {
+  "text": "5n",
+  "number": "NaN",
+  "leadingWhole": 5,
+  "integer": false
+ }
+]

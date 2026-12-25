@@ -1,0 +1,42 @@
+# The control page
+
+```bash
+target/release/waysafe ui
+```
+
+A page opens in your browser. If it does not, copy the link from the terminal. The link holds a key, so do not pass it on. To close WaySafe, press Ctrl-C in the terminal.
+
+## What you can do
+
+- **Check a project.** Choose a folder and how thorough to be. The quick scan needs no AI and costs nothing. With AI, parts of the source code are sent to the model service that you choose.
+- **Look for flaws that nobody has reported.** A choice under *Check a project*. For each file the AI gets two questions instead of one: where can input from outside go wrong, and which place did the existing protection forget? What the project has fixed before is a hint, from its change log and, if you want, from GitHub. This takes about twice the tokens. It is new and has not been measured yet.
+- **Follow up findings.** The main findings of a check with AI go into the *Findings log* by themselves; from other results you add them. There you say what you think of each (real, proven, reported, fixed, known, not a flaw), keep notes, and get a draft of a report for the makers of the project. WaySafe sends nothing by itself.
+- **See what is public already.** Optional, for each finding in the log: GitHub is asked for the published flaws of the project, and similar ones are shown. Only the name of the project is sent. That nothing is similar does not prove that a finding is new.
+- **Run a test.** WaySafe reviews projects whose flaws are known and counts how many it finds. Before you start you see about how many tokens it takes, what that costs if you have entered prices, and how long. You can set a limit of tokens.
+- **Stop and go on.** A stopped test keeps what it has finished and goes on from there, also after WaySafe was closed. A check of a project begins again.
+- **Results.** Click on a project to see what was found, where, and what the judge says. Choose two or more tests to compare them: the page says whether a difference is clear or could be chance.
+- **Save to share.** One HTML file with the whole result, which opens in any browser and can be printed as PDF. It holds no folders of your computer. Findings may be real flaws that nobody has published yet, so share it with care.
+
+## Models and tests
+
+Under *Models and tests* you add model services with their address and key, and the folders of tests.
+
+- Keys stay on this computer, in `keys.env`, which only you can read. They are never shown again. A key can also come from the environment or from a file named under `keyFiles` in the settings. Those come first, and a key that is there has to be changed there.
+- A Claude key is for one workspace or for the whole organization (*Scope* in the Claude Console). One for the whole organization also needs the ID of a workspace, from platform.claude.com/settings/workspaces. Enter it with the service, or put it where the keys are, as `ANTHROPIC_WORKSPACE_ID`.
+- Mark a service as **only for work by hand** if its terms forbid scripts, as some subscriptions do. It is then not offered for tests.
+- **Reasoning** says how much the models of a service think before they answer. Many services take the highest level if you say nothing. *Low* is the cheapest and fastest.
+- An address without encryption is only accepted on this computer.
+- Tests can be [VLoc Bench](https://github.com/cisco-foundation-ai/vulnerability-localization-benchmark), [OWASP BenchmarkPython](https://github.com/OWASP-Benchmark/BenchmarkPython), [RealVuln](https://github.com/kolega-ai/Real-Vuln-Benchmark), or your own in the form of VLoc Bench (`data/manifest.csv`).
+- A test with RealVuln gives a score and the place that WaySafe would have in its public ranking ([more](BENCHMARK_REALVULN.md)). It begins with a trial on a few projects. Nothing is handed in.
+
+## Where things are
+
+Everything is in `~/.local/share/waysafe` (another place: `--data`). `settings.json` holds the settings, `log.json` the findings log, `runs/` the results, `removed/` what you have removed from the list, and `programs/` the versions that tests were started with.
+
+A test in `settings.json` can name the model that it is meant for, which is then chosen by itself: `"reviewer": { "connection": "claude-api", "model": "claude-haiku-5-5" }`.
+
+`settings.json` can also name a program that a service on this computer needs. It is started with the first request and ended with WaySafe:
+
+```json
+"helper": { "command": ["/usr/bin/my-model-server", "--port", "8000"], "folder": "/home/me" }
+```

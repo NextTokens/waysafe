@@ -1,0 +1,296 @@
+[
+ {
+  "id": "inventory:list_files",
+  "description": "List bounded source files in the authorized target inventory. Returns the true total match count and a nextCursor when more results exist; pass cursor to fetch the next page.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "language": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pathPrefix": {
+     "type": "string",
+     "maxLength": 300
+    },
+    "limit": {
+     "default": 100,
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 500
+    },
+    "cursor": {
+     "type": "string",
+     "pattern": "^\\d+$"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "source:read_file",
+  "description": "Read parts of inventoried source files (200 lines of each unless you ask for more, at most 400 lines or 24000 characters). Give all the places you want to see at once in `ranges` instead of making one call for each, or a single one with `path`, `startLine` and `endLine`. Prefer the lines of one function, or narrow ranges around search hits, to whole large files.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 500
+    },
+    "startLine": {
+     "default": 1,
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "endLine": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9007199254740991
+    },
+    "ranges": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       },
+       "startLine": {
+        "default": 1,
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "endLine": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "path"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "source:search_code",
+  "description": "Search inventoried source files, for literal text or with `regex` for patterns, line by line. Give several alternatives at once in `queries` instead of making one call for each. `contextLines` shows the lines around each match, which often saves a read. When there are more matches than fit, `moreMatches` says in which files.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "queries": {
+     "type": "array",
+     "maxItems": 10,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     }
+    },
+    "regex": {
+     "default": false,
+     "type": "boolean"
+    },
+    "contextLines": {
+     "default": 0,
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 5
+    },
+    "language": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pathPrefix": {
+     "type": "string",
+     "maxLength": 300
+    },
+    "caseSensitive": {
+     "default": false,
+     "type": "boolean"
+    },
+    "maxResults": {
+     "default": 30,
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "scan:javascript-ast-taint-hunter",
+  "description": "Run the javascript-ast-taint-hunter static vulnerability scanner.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "scan:python-ast-taint-hunter",
+  "description": "Run the python-ast-taint-hunter static vulnerability scanner.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "scan:semgrep-adapter",
+  "description": "Run the semgrep-adapter static vulnerability scanner.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  }
+ },
+ {
+  "id": "findings:submit",
+  "description": "Submit one evidence-backed vulnerability candidate for independent adjudication. Quotes and line numbers are compared with the files at once. If the answer says that something does not match, correct it and submit again.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "category": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 100
+    },
+    "cwe": {
+     "type": "string",
+     "maxLength": 30
+    },
+    "severity": {
+     "type": "string",
+     "enum": [
+      "critical",
+      "high",
+      "medium",
+      "low",
+      "info"
+     ]
+    },
+    "confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "description": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "attackScenario": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "remediation": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8000
+    },
+    "evidence": {
+     "minItems": 1,
+     "maxItems": 30,
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "source",
+         "sink",
+         "data_flow",
+         "tool_output",
+         "reproduction",
+         "novelty"
+        ]
+       },
+       "tool": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+       },
+       "detail": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+       },
+       "file": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+       },
+       "line": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "snippet": {
+        "type": "string",
+        "maxLength": 4000,
+        "description": "Verbatim single-line or contiguous multi-line excerpt from the file containing `line` (no `...` ellipsis)."
+       }
+      },
+      "required": [
+       "kind",
+       "detail"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "tags": {
+     "default": [],
+     "maxItems": 30,
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+     }
+    }
+   },
+   "required": [
+    "title",
+    "category",
+    "severity",
+    "confidence",
+    "description",
+    "attackScenario",
+    "remediation",
+    "evidence"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

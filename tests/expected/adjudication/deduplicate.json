@@ -1,0 +1,2673 @@
+[
+ {
+  "name": "empty",
+  "input": [],
+  "sinks": [],
+  "output": [],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "locale order",
+  "input": [
+   {
+    "id": "id0",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "B.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id2",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id3",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "á.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id4",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "z/a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id5",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "Z.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id6",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "_x.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id7",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "10.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id8",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "9.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id9",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a-b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id10",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "ab.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id11",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id12",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "日本.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id13",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "é.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id14",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "e.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "b.js",
+    "line": 1
+   },
+   {
+    "file": "B.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "á.js",
+    "line": 1
+   },
+   {
+    "file": "z/a.js",
+    "line": 1
+   },
+   {
+    "file": "Z.js",
+    "line": 1
+   },
+   {
+    "file": "_x.js",
+    "line": 1
+   },
+   {
+    "file": "10.js",
+    "line": 1
+   },
+   {
+    "file": "9.js",
+    "line": 1
+   },
+   {
+    "file": "a-b.js",
+    "line": 1
+   },
+   {
+    "file": "ab.js",
+    "line": 1
+   },
+   {
+    "file": "a b.js",
+    "line": 1
+   },
+   {
+    "file": "日本.js",
+    "line": 1
+   },
+   {
+    "file": "é.js",
+    "line": 1
+   },
+   {
+    "file": "e.js",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "id6",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "_x.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id7",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "10.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id8",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "9.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id11",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id9",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a-b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id2",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id3",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "á.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id10",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "ab.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id0",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "B.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id14",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "e.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id13",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "é.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id5",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "Z.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id4",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "z/a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id12",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "日本.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "line order",
+  "input": [
+   {
+    "id": "id0",
+    "title": "T",
+    "category": "c0",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 100
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id1",
+    "title": "T",
+    "category": "c1",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 9
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id2",
+    "title": "T",
+    "category": "c2",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 10
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id3",
+    "title": "T",
+    "category": "c3",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id4",
+    "title": "T",
+    "category": "c4",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 100
+   },
+   {
+    "file": "a.js",
+    "line": 9
+   },
+   {
+    "file": "a.js",
+    "line": 10
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 0
+   }
+  ],
+  "output": [
+   {
+    "id": "id4",
+    "title": "T",
+    "category": "c4",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id3",
+    "title": "T",
+    "category": "c3",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id1",
+    "title": "T",
+    "category": "c1",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 9
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id2",
+    "title": "T",
+    "category": "c2",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 10
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "id0",
+    "title": "T",
+    "category": "c0",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 100
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "id order",
+  "input": [
+   {
+    "id": "b",
+    "title": "T",
+    "category": "b",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "A",
+    "title": "T",
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "a",
+    "title": "T",
+    "category": "a",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "0f",
+    "title": "T",
+    "category": "0f",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "B",
+    "title": "T",
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "0f",
+    "title": "T",
+    "category": "0f",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "a",
+    "title": "T",
+    "category": "a",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "A",
+    "title": "T",
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "b",
+    "title": "T",
+    "category": "b",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "B",
+    "title": "T",
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "no location first",
+  "input": [
+   {
+    "id": "x",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "y",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "z",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   null,
+   null
+  ],
+  "output": [
+   {
+    "id": "y",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "z",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "x",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "merge",
+  "input": [
+   {
+    "id": "same",
+    "title": "second",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.4,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "two",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "b",
+     "a"
+    ]
+   },
+   {
+    "id": "same",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.9,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "one",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "c",
+     "a"
+    ]
+   },
+   {
+    "id": "same",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.2,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "two",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     },
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 5
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "same",
+    "title": "second",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.9,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "two,one",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     },
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 5
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "b",
+     "a",
+     "c"
+    ]
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "merge, whatever the order of the keys",
+  "input": [
+   {
+    "id": "s",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "d",
+      "file": "a",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "s",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "tool": "t",
+      "kind": "sink",
+      "detail": "d",
+      "file": "a",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a",
+    "line": 1
+   },
+   {
+    "file": "a",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "s",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "d",
+      "file": "a",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "merge from different places",
+  "input": [
+   {
+    "id": "same",
+    "title": "b",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "same",
+    "title": "a",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "b.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "same",
+    "title": "a",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "b.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "links",
+  "input": [
+   {
+    "id": "c",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "a",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "b",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "d",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 2
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "e",
+    "title": "T",
+    "category": "other",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "f",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "g",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 2
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   null,
+   null
+  ],
+  "output": [
+   {
+    "id": "f",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "g",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "a",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "b",
+     "c"
+    ]
+   },
+   {
+    "id": "b",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "a",
+     "c"
+    ]
+   },
+   {
+    "id": "c",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "id": "e",
+    "title": "T",
+    "category": "other",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "d",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 2
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "reversedGivesSameIds": true
+ },
+ {
+  "name": "links replace earlier ones",
+  "input": [
+   {
+    "id": "a",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "old"
+    ]
+   },
+   {
+    "id": "b",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "z",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "z.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "kept"
+    ]
+   }
+  ],
+  "sinks": [
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "a.js",
+    "line": 1
+   },
+   {
+    "file": "z.js",
+    "line": 1
+   }
+  ],
+  "output": [
+   {
+    "id": "a",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "b"
+    ]
+   },
+   {
+    "id": "b",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "a.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "a"
+    ]
+   },
+   {
+    "id": "z",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "z.js",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "relatedFindings": [
+     "kept"
+    ]
+   }
+  ],
+  "reversedGivesSameIds": true
+ }
+]

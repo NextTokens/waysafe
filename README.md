@@ -1,0 +1,104 @@
+# WaySafe
+
+WaySafe looks for vulnerabilities in source code that you are allowed to analyse, and reports only what it can back with evidence. It is one program, written in Rust.
+
+A finding is a **candidate** until its evidence was checked: every file, line and snippet it cites must match a SHA-256 snapshot taken at the start. Nothing is called validated before a reproducer has shown the effect twice, and nothing is called a zero-day by a scanner or a model.
+
+## Install
+
+```bash
+cargo build --release --locked      # target/release/waysafe
+```
+
+Rust 1.99 is installed by `rustup` from `rust-toolchain.toml`. `python3` (on Windows `py`) is needed only to scan Python files; without it such a run is reported as partial.
+
+WaySafe runs on Linux and Windows. macOS is not tested.
+
+## The control page
+
+```bash
+cargo build --release --locked && target/release/waysafe ui
+```
+
+Opens a page in your browser where you check projects, run tests, follow them, and compare or share the results. It is only reachable on this computer. See [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md).
+
+## Scan without a model
+
+```bash
+waysafe scan /path/to/source --output ./reports --sarif
+```
+
+JavaScript, TypeScript and Python are supported. `--semgrep-config rules.yml` adds a local Semgrep ruleset, and `--known-findings known.json` marks what you know already. The run status is `complete`, `partial` or `failed`, and the report says why, so an incomplete scan never looks complete.
+
+## Where to look first
+
+```bash
+waysafe map /path/to/source --cwe CWE-22
+```
+
+Orders files and functions by how likely they hold this kind of weakness, in all main languages, without a model. It is a starting point for a review, not a finding. How good it is: [docs/RANKING.md](docs/RANKING.md).
+
+## Research with a model
+
+```bash
+export OPENAI_API_KEY=...
+waysafe research /path/to/source --provider openai --model <model> --judge --sarif
+```
+
+| Provider | Key |
+|---|---|
+| `openai`, `openai-compatible` (OpenRouter, vLLM, Ollama, …) | `OPENAI_API_KEY` |
+| `anthropic`, `anthropic-compatible` | `ANTHROPIC_API_KEY`, and `ANTHROPIC_WORKSPACE_ID` if the key is for a whole organization |
+| `gemini` | `GEMINI_API_KEY` |
+
+**Excerpts of your source code are sent to that service.** The destination is printed before anything is sent, and proxy variables are ignored. A model on this computer needs no key: `--provider openai-compatible --base-url http://localhost:8000/v1 --allow-insecure-http-base-url`.
+
+WaySafe sets no limit for the length of an answer, because one that is cut off costs the same and says nothing. What a model thinks before it answers is paid for as well, and is often most of the price: `--reasoning low` (or `medium`, `high`) sets how much. Without it the service decides.
+
+With `--review 15` WaySafe does the searching itself: it puts all files in order ([docs/RANKING.md](docs/RANKING.md)), lets the model choose 15 of the most likely ones, and asks about each one in a new conversation, with the code it needs. The model needs no tools, so a smaller one can be enough. All findings are then compared, and `--judge` checks the first ones. `--cwe CWE-22,CWE-89` says what to look for.
+
+```bash
+waysafe research /path/to/source --provider anthropic --model <model> --review 15 --cwe CWE-22 --judge
+```
+
+To look for flaws that nobody has reported yet, add `--hunt`. Each file then gets two questions: one follows the values from outside, the other starts from the protection that is there and looks for the place it does not reach. The lines about security in the project's change log go along as a hint, because many new flaws are an old one in another place. `waysafe known owner/name -o known.json` asks GitHub for the published ones, and `--earlier-flaws known.json` adds them.
+
+```bash
+waysafe research /path/to/source --provider anthropic --model <model> --review 15 --hunt --judge
+```
+
+Without `--review`, the model can list, read and search files, run the scanners, and submit findings. It cannot change files, run commands, or decide a finding's status. `--judge` lets a second model try to refute each finding; its opinion is advice. `--redact-transcript` keeps source out of the saved transcript.
+
+## Cases and reproduction
+
+```bash
+waysafe case create --report ./reports/<run>.json --finding <id> --hypothesis "..."
+waysafe case update <case> --status approved --reproducer-command "node repro.js" --expected-effect "..."
+waysafe reproduce <case> --environment docker --image node:22-slim
+```
+
+The reproducer runs twice, each time in a new copy of the snapshot, and must write `observation.json` with `{"effectObserved": true, "observed": "..."}`. `--environment local-sandbox` runs it **with your own rights**; use Docker for anything you do not trust.
+
+## Hosted service
+
+`waysafe serve` lets anyone have one public GitHub repository checked. All settings are in [.env.example](.env.example).
+
+```bash
+docker build -t waysafe .
+docker run --read-only --tmpfs /tmp -v waysafe:/data -p 3000:3000 --env-file .env -e WAYSAFE_CREATE_STATE=true waysafe
+```
+
+Set `WAYSAFE_CREATE_STATE=true` for the first start only. Without it the service refuses to start if its state is missing, so a lost volume does not go unnoticed. Run one instance per volume.
+
+## Benchmarks
+
+`waysafe-bench` runs OWASP BenchmarkPython, Cisco VLoc Bench and RealVuln, and scores saved runs again without a model (`waysafe-bench replay`). Results: [OWASP](docs/BENCHMARK_OWASP.md), [VLoc](docs/BENCHMARK_VLOC.md), [new vulnerabilities](docs/BENCHMARK_FRESH.md), [RealVuln](docs/BENCHMARK_REALVULN.md).
+
+## More
+
+- [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md): using WaySafe in the browser
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built
+- [STATUS.md](STATUS.md): what works and what comes next
+- [SECURITY.md](SECURITY.md): how to report a flaw in WaySafe
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

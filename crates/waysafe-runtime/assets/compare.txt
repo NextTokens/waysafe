@@ -1,0 +1,15 @@
+Weakness in question:
+{weakness}
+
+These reports are about one project. Nobody has checked them yet, and a thorough review finds something plausible in every project. Some are plainly wrong, many are minor, theoretical, or known and accepted. Compare them.
+
+{reports}
+For each report ask:
+- Who can supply the input? A stranger over the network, or in a file that people normally open, counts most. Someone who already controls the configuration, the build, the machine or the calling code counts little.
+- What does that person gain that the project promises to prevent? Reading or changing what belongs to others, running code, or stopping a service for everyone count. Slowness, a leak in a rare error path, a wrong message or an inconsistent format count little.
+- Is it squarely the weakness in question, in the project's own shipped code, in its normal use? Test tools, build scripts and examples count little.
+
+If this project published one security advisory for exactly this weakness, which report would most likely be its subject? Put all reports in order, the most likely first.
+
+Answer with one JSON object and nothing else:
+{"order": [{"report": <number>, "why": "<one sentence>"}]}

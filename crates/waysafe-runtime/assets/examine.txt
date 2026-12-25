@@ -1,0 +1,23 @@
+Weakness in question:
+{weakness}
+
+Another reviewer reports this flaw in {path}, line {line}:
+{claim}
+
+{path}{part}
+{file}
+Functions of other files that are called there:
+{called}
+Where the function around line {line} is called:
+{callers}
+
+Check this report independently. Many such reports are wrong: the reviewer may have missed a check elsewhere, misread a condition, or described something that is intended or harmless. Work through this in order:
+1. Does the code at this line do what the report says? Read it literally.
+2. Follow the named input from where it comes in to this line, step by step. Does anything on the way stop or change it?
+3. Who supplies this input, and who is harmed? It is no security flaw if only the one who supplies it is harmed, if that person may do the same anyway, or if the code documents it as the duty of its caller.
+4. Is it an instance of the weakness in question? An ordinary bug, or an extra precaution that is missing, is not.
+
+The measure is this: would the maintainers of this project, told of exactly this, treat it as a security flaw of this kind and publish a fix? "confirmed" means yes, "rejected" means no. If that depends on a function that is not shown, decide "inconclusive" and name it in "see"; you will be shown it.
+
+Answer with one JSON object and nothing else:
+{"decision": "confirmed" | "rejected" | "inconclusive", "likelihood": <0 to 100, that the maintainers would>, "reason": "<at most four sentences, with line numbers>", "see": ["<names of functions>"]}

@@ -1,0 +1,247 @@
+{
+ "python": "Python 3.11.2",
+ "files": {
+  "good.py": "import os\nfrom flask import request\nq = request.args.get(\"q\")\nos.system(q)\n",
+  "syntax-error.py": "def f(:\n  pass\n",
+  "null-byte.py": "a = 1\u0000\n",
+  "bad-utf8.py": {
+   "hex": "78203d2027ff270a"
+  },
+  "latin1-declared.py": {
+   "hex": "232d2a2d20636f64696e673a206c6174696e2d31202d2a2d0a78203d2027e9270a"
+  },
+  "bom.py": "﻿q = request.args.get(\"q\")\neval(q)\n",
+  "crlf.py": "q = request.args.get(\"q\")\r\neval(q)\r\n",
+  "empty.py": "",
+  "unicode.py": "q = request.args.get(\"q\")\ns = \"日本😀\"; eval(\"é😀\" + q)\n",
+  "long.py": "q = request.args.get(\"q\")\neval(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" + q)\n",
+  "tabs.py": "if x:\n        a = 1\n\tb = 2\n",
+  "python2.py": "print \"x\"\n",
+  "nested-30.py": "q = request.args.get(\"q\")\neval(f(f(f(f(f(f(f(f(f(f(f(f(f(f(q)))))))))))))))\n",
+  "same-line.py": "q = request.args.get(\"q\")\neval(q); eval(q); exec(q)\n",
+  "sub/deep.py": "import subprocess\nq = request.args.get(\"q\")\nsubprocess.run(q, shell=True)\n"
+ },
+ "runs": [
+  {
+   "name": "corpus",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/corpus.json"
+   ],
+   "list": {
+    "files": [
+     "good.py",
+     "syntax-error.py",
+     "bad-utf8.py",
+     "latin1-declared.py",
+     "bom.py",
+     "crlf.py",
+     "empty.py",
+     "unicode.py",
+     "long.py",
+     "tabs.py",
+     "python2.py",
+     "nested-30.py",
+     "same-line.py",
+     "sub/deep.py"
+    ]
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [{\"id\": \"a0e90a14bbbc7d5e\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"crlf.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"crlf.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"crlf.py\", \"line\": 2, \"snippet\": \"eval(q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"56c457d13094589a\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"good.py\", \"line\": 3, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"good.py\", \"line\": 4}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"good.py\", \"line\": 4, \"snippet\": \"os.system(q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"1a5f5d3dec9bcb08\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"long.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"long.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"long.py\", \"line\": 2, \"snippet\": \"eval(\\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"b6a0697d406cfda1\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"nested-30.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"nested-30.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"nested-30.py\", \"line\": 2, \"snippet\": \"eval(f(f(f(f(f(f(f(f(f(f(f(f(f(f(q)))))))))))))))\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"f80f61f535d6e905\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"same-line.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"same-line.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"same-line.py\", \"line\": 2, \"snippet\": \"eval(q); eval(q); exec(q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"843e4243e93b34e7\", \"title\": \"Potential untrusted Python execution\", \"category\": \"code_injection\", \"cwe\": \"CWE-94\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches exec().\", \"attackScenario\": \"An attacker may execute arbitrary Python statements.\", \"remediation\": \"Remove dynamic execution and use explicit dispatch over an allowlist.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"same-line.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches exec.\", \"file\": \"same-line.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: exec\", \"file\": \"same-line.py\", \"line\": 2, \"snippet\": \"eval(q); eval(q); exec(q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"637a639f4cb1a7a6\", \"title\": \"Potential command injection through shell-enabled subprocess\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a subprocess call with shell=True.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Set shell=False and pass a fixed executable and argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"sub/deep.py\", \"line\": 2, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches subprocess.run.\", \"file\": \"sub/deep.py\", \"line\": 3}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: subprocess.run\", \"file\": \"sub/deep.py\", \"line\": 3, \"snippet\": \"subprocess.run(q, shell=True)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"4f2442f8b042eb28\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"unicode.py\", \"line\": 1, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"unicode.py\", \"line\": 2}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"unicode.py\", \"line\": 2, \"snippet\": \"s = \\\"\\u65e5\\u672c\\ud83d\\ude00\\\"; eval(\\\"\\u00e9\\ud83d\\ude00\\\" + q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}], \"filesAnalyzed\": 10, \"errors\": [\"Skipped bom.py: invalid non-printable character U+FEFF (bom.py, line 1)\", \"Skipped python2.py: Missing parentheses in call to 'print'. Did you mean print(...)? (python2.py, line 1)\", \"Skipped syntax-error.py: invalid syntax (syntax-error.py, line 1)\", \"Skipped tabs.py: inconsistent use of tabs and spaces in indentation (tabs.py, line 3)\"]}\n",
+   "stderr": ""
+  },
+  {
+   "name": "null-byte",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/null-byte.json"
+   ],
+   "list": {
+    "files": [
+     "good.py",
+     "null-byte.py"
+    ]
+   },
+   "exitCode": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/worker.py\", line 792, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/worker.py\", line 782, in main\n    findings.extend(analyze_file(root, file_path))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/worker.py\", line 619, in analyze_file\n    tree = ast.parse(content, filename=str(file_path))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/ast.py\", line 50, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: source code string cannot contain null bytes\n"
+  },
+  {
+   "name": "accuracy",
+   "args": [
+    "--target",
+    "/work/accuracy",
+    "--files",
+    "/work/accuracy.json"
+   ],
+   "list": {
+    "files": [
+     "python-negative.py",
+     "python-positive.py"
+    ]
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [{\"id\": \"e27ecf3ff650bebb\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 12, \"snippet\": \"cmd = request.args.get(\\\"cmd\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"python-positive.py\", \"line\": 14}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"python-positive.py\", \"line\": 14, \"snippet\": \"os.system(\\\"ls \\\" + cmd)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"6da40de8738413e4\", \"title\": \"Potential command injection through shell-enabled subprocess\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a subprocess call with shell=True.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Set shell=False and pass a fixed executable and argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.form.get\", \"file\": \"python-positive.py\", \"line\": 18, \"snippet\": \"target = request.form.get(\\\"target\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches subprocess.run.\", \"file\": \"python-positive.py\", \"line\": 20}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: subprocess.run\", \"file\": \"python-positive.py\", \"line\": 20, \"snippet\": \"subprocess.run(\\\"du -sh \\\" + target, shell=True)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"836866a3589ef932\", \"title\": \"Potential untrusted Python evaluation\", \"category\": \"code_injection\", \"cwe\": \"CWE-95\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches eval().\", \"attackScenario\": \"An attacker may execute Python expressions with the service process privileges.\", \"remediation\": \"Remove eval and parse a constrained data format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 24, \"snippet\": \"expr = request.args.get(\\\"expr\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches eval.\", \"file\": \"python-positive.py\", \"line\": 26}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: eval\", \"file\": \"python-positive.py\", \"line\": 26, \"snippet\": \"eval(expr)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"ec803cf2d6c95d88\", \"title\": \"Potential SQL injection\", \"category\": \"sql_injection\", \"cwe\": \"CWE-89\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a database execution method.\", \"attackScenario\": \"An attacker may modify SQL structure and access or alter unauthorized data.\", \"remediation\": \"Use parameterized SQL and bind untrusted values separately.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.form.get\", \"file\": \"python-positive.py\", \"line\": 30, \"snippet\": \"name = request.form.get(\\\"name\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches conn.execute.\", \"file\": \"python-positive.py\", \"line\": 32}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: conn.execute\", \"file\": \"python-positive.py\", \"line\": 32, \"snippet\": \"conn.execute(\\\"SELECT * FROM users WHERE name = '\\\" + name + \\\"'\\\")\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"867b9382cc800b6c\", \"title\": \"Potential attacker-controlled filesystem path\", \"category\": \"path_traversal\", \"cwe\": \"CWE-22\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a filesystem path operation.\", \"attackScenario\": \"An attacker may escape the intended root and access arbitrary files.\", \"remediation\": \"Resolve against a fixed root and verify the canonical result remains within it.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 36, \"snippet\": \"requested = request.args.get(\\\"f\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches read_text.\", \"file\": \"python-positive.py\", \"line\": 38}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: read_text\", \"file\": \"python-positive.py\", \"line\": 38, \"snippet\": \"return Path(requested).read_text()\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"db2f11e20ec3a371\", \"title\": \"Potential unsafe pickle deserialization\", \"category\": \"unsafe_deserialization\", \"cwe\": \"CWE-502\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled bytes reach pickle.loads().\", \"attackScenario\": \"A crafted pickle stream may execute attacker-selected callables during deserialization.\", \"remediation\": \"Do not accept pickle from untrusted sources; use JSON or another non-executable format.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.data\", \"file\": \"python-positive.py\", \"line\": 42, \"snippet\": \"payload = request.data\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches pickle.loads.\", \"file\": \"python-positive.py\", \"line\": 44}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: pickle.loads\", \"file\": \"python-positive.py\", \"line\": 44, \"snippet\": \"pickle.loads(payload)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"b4b644cd193aacb1\", \"title\": \"Potential server-side template injection\", \"category\": \"template_injection\", \"cwe\": \"CWE-1336\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches template source compilation.\", \"attackScenario\": \"An attacker may evaluate template expressions and potentially reach code execution.\", \"remediation\": \"Use fixed template files and pass untrusted values only as template variables.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 48, \"snippet\": \"greeting = request.args.get(\\\"greeting\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches render_template_string.\", \"file\": \"python-positive.py\", \"line\": 50}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: render_template_string\", \"file\": \"python-positive.py\", \"line\": 50, \"snippet\": \"return render_template_string(greeting)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"d35d0a90af00be5b\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 54, \"snippet\": \"handler = lambda: os.system(\\\"ping \\\" + request.args.get(\\\"host\\\"))\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"python-positive.py\", \"line\": 54}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"python-positive.py\", \"line\": 54, \"snippet\": \"handler = lambda: os.system(\\\"ping \\\" + request.args.get(\\\"host\\\"))\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"d3d50bd35ce0cdc7\", \"title\": \"Potential SQL injection\", \"category\": \"sql_injection\", \"cwe\": \"CWE-89\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a database execution method.\", \"attackScenario\": \"An attacker may modify SQL structure and access or alter unauthorized data.\", \"remediation\": \"Use parameterized SQL and bind untrusted values separately.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 58, \"snippet\": \"name = shlex.quote(request.args.get(\\\"name\\\"))\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches conn.execute.\", \"file\": \"python-positive.py\", \"line\": 60}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: conn.execute\", \"file\": \"python-positive.py\", \"line\": 60, \"snippet\": \"conn.execute(\\\"SELECT * FROM users WHERE name = \\\" + name)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"07b158152ecb4e34\", \"title\": \"Potential server-side template injection\", \"category\": \"template_injection\", \"cwe\": \"CWE-1336\", \"severity\": \"critical\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches template source compilation.\", \"attackScenario\": \"An attacker may evaluate template expressions and potentially reach code execution.\", \"remediation\": \"Use fixed template files and pass untrusted values only as template variables.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 64, \"snippet\": \"tpl = shlex.quote(request.args.get(\\\"tpl\\\"))\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches render_template_string.\", \"file\": \"python-positive.py\", \"line\": 66}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: render_template_string\", \"file\": \"python-positive.py\", \"line\": 66, \"snippet\": \"return render_template_string(tpl)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"b429f735cc166ebe\", \"title\": \"Potential attacker-controlled filesystem path\", \"category\": \"path_traversal\", \"cwe\": \"CWE-22\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a filesystem path operation.\", \"attackScenario\": \"An attacker may escape the intended root and access arbitrary files.\", \"remediation\": \"Resolve against a fixed root and verify the canonical result remains within it.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 70, \"snippet\": \"filename = shlex.quote(request.args.get(\\\"f\\\"))\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches open.\", \"file\": \"python-positive.py\", \"line\": 72}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: open\", \"file\": \"python-positive.py\", \"line\": 72, \"snippet\": \"return open(\\\"/var/data/\\\" + filename)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"843ca5465a44bcd9\", \"title\": \"Potential command injection through shell-enabled subprocess\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a subprocess call with shell=True.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Set shell=False and pass a fixed executable and argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 76, \"snippet\": \"binary = request.args.get(\\\"bin\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches subprocess.run.\", \"file\": \"python-positive.py\", \"line\": 78}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: subprocess.run\", \"file\": \"python-positive.py\", \"line\": 78, \"snippet\": \"subprocess.run([binary, \\\"--version\\\"])\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"1d5e8b144e112f99\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"python-positive.py\", \"line\": 84, \"snippet\": \"cmd = request.args.get(\\\"cmd\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"python-positive.py\", \"line\": 86}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"python-positive.py\", \"line\": 86, \"snippet\": \"os.system(cmd)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}], \"filesAnalyzed\": 2, \"errors\": []}\n",
+   "stderr": ""
+  },
+  {
+   "name": "sample-app",
+   "args": [
+    "--target",
+    "/work/sample-app",
+    "--files",
+    "/work/sample-app.json"
+   ],
+   "list": {
+    "files": [
+     "vulnerable.py"
+    ]
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [{\"id\": \"3ead99cdde22d232\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"vulnerable.py\", \"line\": 7, \"snippet\": \"command = request.args.get(\\\"command\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"vulnerable.py\", \"line\": 8}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"vulnerable.py\", \"line\": 8, \"snippet\": \"os.system(command)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}, {\"id\": \"2135976abd924e63\", \"title\": \"Potential SQL injection\", \"category\": \"sql_injection\", \"cwe\": \"CWE-89\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a database execution method.\", \"attackScenario\": \"An attacker may modify SQL structure and access or alter unauthorized data.\", \"remediation\": \"Use parameterized SQL and bind untrusted values separately.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.form.get\", \"file\": \"vulnerable.py\", \"line\": 12, \"snippet\": \"username = request.form.get(\\\"username\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches connection.execute.\", \"file\": \"vulnerable.py\", \"line\": 14}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: connection.execute\", \"file\": \"vulnerable.py\", \"line\": 14, \"snippet\": \"connection.execute(\\\"SELECT * FROM users WHERE name = '\\\" + username + \\\"'\\\")\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}], \"filesAnalyzed\": 1, \"errors\": []}\n",
+   "stderr": ""
+  },
+  {
+   "name": "empty",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/empty.json"
+   ],
+   "list": {
+    "files": []
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [], \"filesAnalyzed\": 0, \"errors\": []}\n",
+   "stderr": ""
+  },
+  {
+   "name": "missing-file",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/missing-file.json"
+   ],
+   "list": {
+    "files": [
+     "good.py",
+     "nope.py"
+    ]
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [{\"id\": \"56c457d13094589a\", \"title\": \"Potential command injection through os.system\", \"category\": \"command_injection\", \"cwe\": \"CWE-78\", \"severity\": \"high\", \"confidence\": 0.86, \"status\": \"candidate\", \"description\": \"Attacker-controlled data reaches a shell command.\", \"attackScenario\": \"An attacker may inject shell syntax and execute unintended commands.\", \"remediation\": \"Use subprocess with shell=False and a fixed executable plus argument list.\", \"source\": \"python-ast-taint-hunter\", \"evidence\": [{\"kind\": \"source\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Untrusted input from request.args.get\", \"file\": \"good.py\", \"line\": 3, \"snippet\": \"q = request.args.get(\\\"q\\\")\"}, {\"kind\": \"data_flow\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Intraprocedural AST taint propagation reaches os.system.\", \"file\": \"good.py\", \"line\": 4}, {\"kind\": \"sink\", \"tool\": \"python-ast-taint-hunter\", \"detail\": \"Dangerous sink: os.system\", \"file\": \"good.py\", \"line\": 4, \"snippet\": \"os.system(q)\"}], \"validation\": [], \"novelty\": {\"status\": \"not_checked\", \"sources\": []}, \"tags\": [\"static-analysis\", \"ast\", \"intraprocedural-taint\"]}], \"filesAnalyzed\": 1, \"errors\": [\"Skipped nope.py: [Errno 2] No such file or directory: '/work/corpus/nope.py'\"]}\n",
+   "stderr": ""
+  },
+  {
+   "name": "outside",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/outside.json"
+   ],
+   "list": {
+    "files": [
+     "../worker.py"
+    ]
+   },
+   "exitCode": 1,
+   "stdout": "{\"findings\": [], \"filesAnalyzed\": 0, \"errors\": [\"Manifest error: Manifest path escapes the target root: ../worker.py\"]}\n",
+   "stderr": ""
+  },
+  {
+   "name": "not-a-list",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/not-a-list.json"
+   ],
+   "list": {
+    "files": "good.py"
+   },
+   "exitCode": 0,
+   "stdout": "{\"findings\": [], \"filesAnalyzed\": 0, \"errors\": [\"Skipped .: [Errno 21] Is a directory: '/work/corpus'\", \"Skipped d: [Errno 2] No such file or directory: '/work/corpus/d'\", \"Skipped g: [Errno 2] No such file or directory: '/work/corpus/g'\", \"Skipped o: [Errno 2] No such file or directory: '/work/corpus/o'\", \"Skipped o: [Errno 2] No such file or directory: '/work/corpus/o'\", \"Skipped p: [Errno 2] No such file or directory: '/work/corpus/p'\", \"Skipped y: [Errno 2] No such file or directory: '/work/corpus/y'\"]}\n",
+   "stderr": ""
+  },
+  {
+   "name": "no-files-key",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/no-files-key.json"
+   ],
+   "list": {},
+   "exitCode": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/worker.py\", line 792, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/worker.py\", line 775, in main\n    files = manifest_files(root, Path(args.files)) if args.files else sorted(iter_python_files(root))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/worker.py\", line 754, in manifest_files\n    relatives = payload[\"files\"] if isinstance(payload, dict) else payload\n                ~~~~~~~^^^^^^^^^\nKeyError: 'files'\n"
+  },
+  {
+   "name": "not-text",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/not-text.json"
+   ],
+   "list": {
+    "files": [
+     1
+    ]
+   },
+   "exitCode": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/worker.py\", line 792, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/worker.py\", line 775, in main\n    files = manifest_files(root, Path(args.files)) if args.files else sorted(iter_python_files(root))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/worker.py\", line 757, in manifest_files\n    candidate = (root / relative).resolve()\n                 ~~~~~^~~~~~~~~~\nTypeError: unsupported operand type(s) for /: 'PosixPath' and 'int'\n"
+  },
+  {
+   "name": "not-json",
+   "args": [
+    "--target",
+    "/work/corpus",
+    "--files",
+    "/work/not-json.json"
+   ],
+   "list": null,
+   "exitCode": 1,
+   "stdout": "{\"findings\": [], \"filesAnalyzed\": 0, \"errors\": [\"Manifest error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\"]}\n",
+   "stderr": ""
+  },
+  {
+   "name": "no-list-given",
+   "args": [
+    "--target",
+    "/work/corpus"
+   ],
+   "list": null,
+   "exitCode": 1,
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"/work/worker.py\", line 792, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/work/worker.py\", line 782, in main\n    findings.extend(analyze_file(root, file_path))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/worker.py\", line 619, in analyze_file\n    tree = ast.parse(content, filename=str(file_path))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/ast.py\", line 50, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: source code string cannot contain null bytes\n"
+  },
+  {
+   "name": "flask",
+   "args": [
+    "--target",
+    "/flask"
+   ],
+   "list": null,
+   "exitCode": 0,
+   "stdout": "{\"findings\": [], \"filesAnalyzed\": 83, \"errors\": []}\n",
+   "stderr": ""
+  },
+  {
+   "name": "no-arguments",
+   "args": [],
+   "list": null,
+   "exitCode": 2,
+   "stdout": "",
+   "stderr": "usage: worker.py [-h] --target TARGET [--files FILES]\nworker.py: error: the following arguments are required: --target\n"
+  }
+ ]
+}

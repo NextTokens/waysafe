@@ -1,0 +1,39 @@
+{
+ "partly": {
+  "ok": {
+   "root": "<root:work>/unreadable",
+   "createdAt": "<time>",
+   "files": [
+    {
+     "relativePath": "one.js",
+     "absolutePath": "<root:work>/unreadable/one.js",
+     "language": "javascript",
+     "extension": ".js",
+     "size": 1,
+     "sha256": ""
+    },
+    {
+     "relativePath": "two.js",
+     "absolutePath": "<root:work>/unreadable/two.js",
+     "language": "javascript",
+     "extension": ".js",
+     "size": 1,
+     "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    }
+   ]
+  }
+ },
+ "fully": {
+  "error": "Run manifest could not hash any file: <detail>"
+ },
+ "none": {
+  "ok": {
+   "root": "<root:work>/none",
+   "createdAt": "<time>",
+   "files": []
+  }
+ },
+ "folder": {
+  "error": "<detail>"
+ }
+}

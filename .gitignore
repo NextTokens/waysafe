@@ -1,0 +1,9 @@
+/.work/
+/target/
+/reports/
+/.waysafe-data/
+.env
+.env.*
+!.env.example
+*.log
+CLAUDE.local.md

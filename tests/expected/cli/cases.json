@@ -1,0 +1,1957 @@
+[
+ {
+  "args": [
+   "case",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "The review queue is empty.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "list",
+   "-o",
+   "nowhere"
+  ],
+  "code": 0,
+  "stdout": "The review queue is empty.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "missing.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Cannot read <root:work>/cases/missing.json: No such file or directory (os error 2)"
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "old.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Report does not contain findings and a manifest; use a report of schema 1.2 or later."
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "broken.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Cannot read <root:work>/cases/broken.json: Not valid JSON: EOF while parsing an object at line 1 column 1"
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "list.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Report does not contain findings and a manifest; use a report of schema 1.2 or later."
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "null.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Report does not contain findings and a manifest; use a report of schema 1.2 or later."
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "report.json",
+   "--finding",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Finding nope is not present in the report."
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "report.json",
+   "--finding",
+   "rejected-one"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Rejected findings cannot enter the review queue."
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "report.json",
+   "--finding",
+   "fe85cb56131c38e9"
+  ],
+  "code": 0,
+  "stdout": "Case: case-<time>-06037d36<random>\nStatus: queued\nHypothesis: Potential attacker-controlled filesystem path: An attacker may escape an intended root and read or overwrite arbitrary files.\nCase file: <root:work>/cases/reports/cases/case-<time>-06037d36<random>.json\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "report.json",
+   "--finding",
+   "3ead99cdde22d232",
+   "--hypothesis",
+   "H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "--entry-point",
+   "E",
+   "--trust-boundary",
+   "B",
+   "--call-path",
+   "C",
+   "--invariant",
+   "I"
+  ],
+  "code": 0,
+  "stdout": "Case: case-<time>-c47cbc3f<random>\nStatus: queued\nHypothesis: H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\nCase file: <root:work>/cases/reports/cases/case-<time>-c47cbc3f<random>.json\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "create",
+   "--report",
+   "report.json",
+   "--finding",
+   "narrow",
+   "--hypothesis",
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ud83d\ude00 tail"
+  ],
+  "code": 0,
+  "stdout": "Case: case-<time>-5eda958e<random>\nStatus: queued\nHypothesis: \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ud83d\ude00 tail\nCase file: <root:work>/cases/reports/cases/case-<time>-5eda958e<random>.json\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "case-<time>-06037d36<random>  queued     fe85cb56131c38e9  Potential attacker-controlled filesystem path: An attacker may escape an intende\ncase-<time>-c47cbc3f<random>  queued     3ead99cdde22d232  H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\ncase-<time>-5eda958e<random>  queued     narrow  \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ufffd\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "<case 0>"
+  ],
+  "code": 0,
+  "stderr": "",
+  "json": {
+   "schemaVersion": "1.0",
+   "id": "case-<time>-06037d36<random>",
+   "createdAt": "<time>",
+   "updatedAt": "<time>",
+   "origin": {
+    "runId": "scan-<run>",
+    "reportPath": "<root:work>/cases/report.json",
+    "findingId": "fe85cb56131c38e9",
+    "agent": "javascript-ast-taint-hunter"
+   },
+   "target": "<root:work>/cases/app",
+   "status": "queued",
+   "hypothesis": "Potential attacker-controlled filesystem path: An attacker may escape an intended root and read or overwrite arbitrary files.",
+   "finding": {
+    "id": "fe85cb56131c38e9",
+    "title": "Potential attacker-controlled filesystem path",
+    "category": "path_traversal",
+    "cwe": "CWE-22",
+    "severity": "high",
+    "confidence": 0.86,
+    "status": "triaged",
+    "description": "Attacker-controlled data reaches a filesystem path operation.",
+    "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+    "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+    "source": "javascript-ast-taint-hunter",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 2,
+      "snippet": "const mode = process.argv[2] ?? 'ok'",
+      "detail": "Attacker-controlled input expression: process.argv[2]"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 7,
+      "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+     },
+     {
+      "kind": "sink",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 7,
+      "snippet": "fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))",
+      "detail": "Dangerous sink: fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "static-analysis",
+     "compiler-ast",
+     "intraprocedural-taint"
+    ]
+   },
+   "manifest": {
+    "root": "<root:work>/cases/app",
+    "createdAt": "<time>",
+    "files": [
+     {
+      "relativePath": "repro.js",
+      "absolutePath": "<root:work>/cases/app/repro.js",
+      "language": "javascript",
+      "extension": ".js",
+      "size": 346,
+      "sha256": "2caa66546204f79f1367788ce268c4d2f691eeaf57a2be2463f32114afa44b40"
+     },
+     {
+      "relativePath": "vulnerable.py",
+      "absolutePath": "<root:work>/cases/app/vulnerable.py",
+      "language": "python",
+      "extension": ".py",
+      "size": 386,
+      "sha256": "04d991beb7ec166c3d3e63d594fd2297414c3e631242e65ce4cdf37db3f2c85f"
+     },
+     {
+      "relativePath": "vulnerable.ts",
+      "absolutePath": "<root:work>/cases/app/vulnerable.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "size": 431,
+      "sha256": "9b450d26b164b83239c00f1558093b79247cf1be94a69483a2a89796a6821869"
+     }
+    ]
+   },
+   "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+   },
+   "attempts": [],
+   "notes": [
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Case opened from run scan-<run> (finding fe85cb56131c38e9, status triaged)."
+    }
+   ]
+  }
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "<case 1>"
+  ],
+  "code": 0,
+  "stderr": "",
+  "json": {
+   "schemaVersion": "1.0",
+   "id": "case-<time>-c47cbc3f<random>",
+   "createdAt": "<time>",
+   "updatedAt": "<time>",
+   "origin": {
+    "runId": "scan-<run>",
+    "reportPath": "<root:work>/cases/report.json",
+    "findingId": "3ead99cdde22d232",
+    "agent": "python-ast-taint-hunter"
+   },
+   "target": "<root:work>/cases/app",
+   "status": "queued",
+   "hypothesis": "H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "entryPoint": "E",
+   "trustBoundary": "B",
+   "callPath": "C",
+   "invariant": "I",
+   "finding": {
+    "id": "3ead99cdde22d232",
+    "title": "Potential command injection through os.system",
+    "category": "command_injection",
+    "cwe": "CWE-78",
+    "severity": "high",
+    "confidence": 0.86,
+    "status": "triaged",
+    "description": "Attacker-controlled data reaches a shell command.",
+    "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+    "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+    "source": "python-ast-taint-hunter",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Untrusted input from request.args.get",
+      "file": "vulnerable.py",
+      "line": 7,
+      "snippet": "command = request.args.get(\"command\")",
+      "provenance": "scanner"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Intraprocedural AST taint propagation reaches os.system.",
+      "file": "vulnerable.py",
+      "line": 8,
+      "provenance": "scanner"
+     },
+     {
+      "kind": "sink",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Dangerous sink: os.system",
+      "file": "vulnerable.py",
+      "line": 8,
+      "snippet": "os.system(command)",
+      "provenance": "scanner"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "static-analysis",
+     "ast",
+     "intraprocedural-taint"
+    ]
+   },
+   "manifest": {
+    "root": "<root:work>/cases/app",
+    "createdAt": "<time>",
+    "files": [
+     {
+      "relativePath": "repro.js",
+      "absolutePath": "<root:work>/cases/app/repro.js",
+      "language": "javascript",
+      "extension": ".js",
+      "size": 346,
+      "sha256": "2caa66546204f79f1367788ce268c4d2f691eeaf57a2be2463f32114afa44b40"
+     },
+     {
+      "relativePath": "vulnerable.py",
+      "absolutePath": "<root:work>/cases/app/vulnerable.py",
+      "language": "python",
+      "extension": ".py",
+      "size": 386,
+      "sha256": "04d991beb7ec166c3d3e63d594fd2297414c3e631242e65ce4cdf37db3f2c85f"
+     },
+     {
+      "relativePath": "vulnerable.ts",
+      "absolutePath": "<root:work>/cases/app/vulnerable.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "size": 431,
+      "sha256": "9b450d26b164b83239c00f1558093b79247cf1be94a69483a2a89796a6821869"
+     }
+    ]
+   },
+   "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+   },
+   "attempts": [],
+   "notes": [
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Case opened from run scan-<run> (finding 3ead99cdde22d232, status triaged)."
+    }
+   ]
+  }
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "<case 2>"
+  ],
+  "code": 0,
+  "stderr": "",
+  "json": {
+   "schemaVersion": "1.0",
+   "id": "case-<time>-5eda958e<random>",
+   "createdAt": "<time>",
+   "updatedAt": "<time>",
+   "origin": {
+    "runId": "scan-<run>",
+    "reportPath": "<root:work>/cases/report.json",
+    "findingId": "narrow",
+    "agent": "javascript-ast-taint-hunter"
+   },
+   "target": "<root:work>/cases/app",
+   "status": "queued",
+   "hypothesis": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ud83d\ude00 tail",
+   "finding": {
+    "id": "narrow",
+    "title": "Potential attacker-controlled filesystem path",
+    "category": "path_traversal",
+    "cwe": "CWE-22",
+    "severity": "high",
+    "confidence": 0.86,
+    "status": "triaged",
+    "description": "Attacker-controlled data reaches a filesystem path operation.",
+    "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+    "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+    "source": "javascript-ast-taint-hunter",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "d"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "static-analysis",
+     "compiler-ast",
+     "intraprocedural-taint"
+    ]
+   },
+   "manifest": {
+    "root": "<root:work>/cases/app",
+    "createdAt": "<time>",
+    "files": [
+     {
+      "relativePath": "repro.js",
+      "absolutePath": "<root:work>/cases/app/repro.js",
+      "language": "javascript",
+      "extension": ".js",
+      "size": 346,
+      "sha256": "2caa66546204f79f1367788ce268c4d2f691eeaf57a2be2463f32114afa44b40"
+     },
+     {
+      "relativePath": "vulnerable.py",
+      "absolutePath": "<root:work>/cases/app/vulnerable.py",
+      "language": "python",
+      "extension": ".py",
+      "size": 386,
+      "sha256": "04d991beb7ec166c3d3e63d594fd2297414c3e631242e65ce4cdf37db3f2c85f"
+     },
+     {
+      "relativePath": "vulnerable.ts",
+      "absolutePath": "<root:work>/cases/app/vulnerable.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "size": 431,
+      "sha256": "9b450d26b164b83239c00f1558093b79247cf1be94a69483a2a89796a6821869"
+     }
+    ]
+   },
+   "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+   },
+   "attempts": [],
+   "notes": [
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Case opened from run scan-<run> (finding narrow, status triaged)."
+    }
+   ]
+  }
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Case not found or unreadable: nope"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "../report"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: ../report"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "a/b"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: a/b"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   ""
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: "
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   ".hidden"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: .hidden"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "a..b"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: a..b"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case ID: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "odd"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Case not found or unreadable: odd"
+ },
+ {
+  "args": [
+   "case",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "case-<time>-06037d36<random>  queued     fe85cb56131c38e9  Potential attacker-controlled filesystem path: An attacker may escape an intende\ncase-<time>-c47cbc3f<random>  queued     3ead99cdde22d232  H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\ncase-<time>-5eda958e<random>  queued     narrow  \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ufffd\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>"
+  ],
+  "code": 1,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\n",
+  "thrown": "Only approved cases can be reproduced (current status: queued)."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "validated"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case transition: queued -> validated"
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "nonsense"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case transition: queued -> nonsense"
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "nope",
+   "--status",
+   "approved"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Case not found or unreadable: nope"
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "queued",
+   "--note",
+   "a note without a status"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now queued.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--note",
+   "go"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>"
+  ],
+  "code": 1,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\n",
+  "thrown": "The case has no reproducer; attach one with: case update <id> --reproducer-command \"<cmd>\" --expected-effect \"<effect>\"."
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>",
+   "--environment",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--environment must be local-sandbox or docker."
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>",
+   "--timeout-seconds",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--timeout-seconds must be a positive number."
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>",
+   "--timeout-seconds",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--timeout-seconds must be a positive number."
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>",
+   "--environment",
+   "nope",
+   "--timeout-seconds",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--environment must be local-sandbox or docker."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--expected-effect is required when setting a reproducer."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "   ",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--reproducer-command must specify an executable."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "\"\"",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command must not be empty."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "'unclosed",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Unterminated ' quote in --reproducer-command."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "a \"b",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Unterminated \" quote in --reproducer-command."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node a;b",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node a;b\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node a && b",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node a && b\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node a | b",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node a | b\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node $(x)",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node $(x)\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node `x`",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node `x`\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node a > b",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command contains compound shell syntax, which single-executable approval refuses: \"node a > b\". Place multiple steps in a local script file instead."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "curl x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer executable \"curl\" is not allowed (network utilities and shell interpreters are blocked). Invoke the target runtime directly on a local script."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "/usr/bin/CURL.exe x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer executable \"/usr/bin/CURL.exe\" is not allowed (network utilities and shell interpreters are blocked). Invoke the target runtime directly on a local script."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "bash x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer executable \"bash\" is not allowed (network utilities and shell interpreters are blocked). Invoke the target runtime directly on a local script."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "C:\\bin\\cmd.exe /c x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer executable \"C:\\bin\\cmd.exe\" is not allowed (network utilities and shell interpreters are blocked). Invoke the target runtime directly on a local script."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "//server/share/x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command references a network path: \"//server/share/x\". Reproducers must execute from the local pinned snapshot."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "https://h/x",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node //server/share",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Reproducer command references a network path: \"node //server/share\". Reproducers must execute from the local pinned snapshot."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node  a\tb\u00a0c",
+   "--expected-effect",
+   "e",
+   "--note",
+   "token check"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "tokens": "node  a\tb\u00a0c",
+  "reproducer": {
+   "command": "node",
+   "args": [
+    "a",
+    "b",
+    "c"
+   ],
+   "expectedEffect": "e"
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node \"a b\" 'c d'",
+   "--expected-effect",
+   "e",
+   "--note",
+   "token check"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "tokens": "node \"a b\" 'c d'",
+  "reproducer": {
+   "command": "node",
+   "args": [
+    "a b",
+    "c d"
+   ],
+   "expectedEffect": "e"
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node a\"b c\"d",
+   "--expected-effect",
+   "e",
+   "--note",
+   "token check"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "tokens": "node a\"b c\"d",
+  "reproducer": {
+   "command": "node",
+   "args": [
+    "ab cd"
+   ],
+   "expectedEffect": "e"
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node \"a\\\"b\" 'c\\d' e\\f \"g\\h\"",
+   "--expected-effect",
+   "e",
+   "--note",
+   "token check"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "tokens": "node \"a\\\"b\" 'c\\d' e\\f \"g\\h\"",
+  "reproducer": {
+   "command": "node",
+   "args": [
+    "a\"b",
+    "c\\d",
+    "e\\f",
+    "gh"
+   ],
+   "expectedEffect": "e"
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node \"\" ''",
+   "--expected-effect",
+   "e",
+   "--note",
+   "token check"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "tokens": "node \"\" ''",
+  "reproducer": {
+   "command": "node",
+   "args": [
+    "",
+    ""
+   ],
+   "expectedEffect": "e"
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js",
+   "--expected-effect",
+   "effect shown"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>",
+   "--timeout-seconds",
+   "30"
+  ],
+  "code": 0,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-06037d36<random>\nStatus: validated\nFinding: fe85cb56131c38e9 -> validated\nAdvanced: yes\nReproduced and independently validated; finding advanced to validated (verifier confidence 0.90).\nAttempts: 2\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "<case 0>"
+  ],
+  "code": 0,
+  "stderr": "",
+  "json": {
+   "schemaVersion": "1.0",
+   "id": "case-<time>-06037d36<random>",
+   "createdAt": "<time>",
+   "updatedAt": "<time>",
+   "origin": {
+    "runId": "scan-<run>",
+    "reportPath": "<root:work>/cases/report.json",
+    "findingId": "fe85cb56131c38e9",
+    "agent": "javascript-ast-taint-hunter"
+   },
+   "target": "<root:work>/cases/app",
+   "status": "validated",
+   "hypothesis": "Potential attacker-controlled filesystem path: An attacker may escape an intended root and read or overwrite arbitrary files.",
+   "finding": {
+    "id": "fe85cb56131c38e9",
+    "title": "Potential attacker-controlled filesystem path",
+    "category": "path_traversal",
+    "cwe": "CWE-22",
+    "severity": "high",
+    "confidence": 0.86,
+    "status": "validated",
+    "description": "Attacker-controlled data reaches a filesystem path operation.",
+    "attackScenario": "An attacker may escape an intended root and read or overwrite arbitrary files.",
+    "remediation": "Resolve against a fixed root and verify the canonical path remains within it.",
+    "source": "javascript-ast-taint-hunter",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 2,
+      "snippet": "const mode = process.argv[2] ?? 'ok'",
+      "detail": "Attacker-controlled input expression: process.argv[2]"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 7,
+      "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+     },
+     {
+      "kind": "sink",
+      "tool": "javascript-ast-taint-hunter",
+      "provenance": "scanner",
+      "file": "repro.js",
+      "line": 7,
+      "snippet": "fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))",
+      "detail": "Dangerous sink: fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "reproduction-worker",
+      "detail": "Minimal reproducer \"node repro.js\" demonstrated the expected effect twice in fresh local-sandbox environments, each time exiting 0 and writing a harness-validated observation asserting the effect. Observed (primary attempt): \"the effect ok\". Expected effect: effect shown. Primary at <time>, replay at <time>.",
+      "provenance": "reproduction-worker",
+      "file": "repro.js",
+      "line": 7,
+      "snippet": "fs.writeFileSync('observation.json', JSON.stringify({ effectObserved: mode !== 'no-effect', observed: 'the effect ' + mode, preconditions: 'none' }))"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     },
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 4 cited path(s), 4 line(s), and 3 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 4,
+       "locationsChecked": 4,
+       "snippetsChecked": 3,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "static-analysis",
+     "compiler-ast",
+     "intraprocedural-taint"
+    ]
+   },
+   "manifest": {
+    "root": "<root:work>/cases/app",
+    "createdAt": "<time>",
+    "files": [
+     {
+      "relativePath": "repro.js",
+      "absolutePath": "<root:work>/cases/app/repro.js",
+      "language": "javascript",
+      "extension": ".js",
+      "size": 346,
+      "sha256": "2caa66546204f79f1367788ce268c4d2f691eeaf57a2be2463f32114afa44b40"
+     },
+     {
+      "relativePath": "vulnerable.py",
+      "absolutePath": "<root:work>/cases/app/vulnerable.py",
+      "language": "python",
+      "extension": ".py",
+      "size": 386,
+      "sha256": "04d991beb7ec166c3d3e63d594fd2297414c3e631242e65ce4cdf37db3f2c85f"
+     },
+     {
+      "relativePath": "vulnerable.ts",
+      "absolutePath": "<root:work>/cases/app/vulnerable.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "size": 431,
+      "sha256": "9b450d26b164b83239c00f1558093b79247cf1be94a69483a2a89796a6821869"
+     }
+    ]
+   },
+   "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+   },
+   "reproducer": {
+    "command": "node",
+    "args": [
+     "repro.js"
+    ],
+    "expectedEffect": "effect shown"
+   },
+   "attempts": [
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "primary",
+     "command": "node repro.js",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode ok\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": true,
+      "observed": "the effect ok",
+      "preconditions": "none"
+     }
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "replay",
+     "command": "node repro.js",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode ok\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": true,
+      "observed": "the effect ok",
+      "preconditions": "none"
+     }
+    }
+   ],
+   "notes": [
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Case opened from run scan-<run> (finding fe85cb56131c38e9, status triaged)."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "a note without a status"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "go"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"https://h/x \"."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "token check"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "token check"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "token check"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "token check"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "token check"
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"node repro.js\"."
+    },
+    {
+     "at": "<time>",
+     "actor": "reproduction-worker",
+     "note": "Reproduced in two fresh local-sandbox environments with independently validated observations."
+    }
+   ]
+  }
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 0>"
+  ],
+  "code": 1,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\n",
+  "thrown": "Only approved cases can be reproduced (current status: validated)."
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "closed"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-06037d36<random> is now closed.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 0>",
+   "--status",
+   "queued"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Invalid case transition: closed -> queued"
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 1>",
+   "--status",
+   "queued",
+   "--reproducer-command",
+   "node repro.js exit",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Note: the case still needs status \"approved\" before it can be reproduced.\nCase case-<time>-c47cbc3f<random> is now queued.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 1>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js exit",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-c47cbc3f<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 1>"
+  ],
+  "code": 0,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-c47cbc3f<random>\nStatus: failed\nFinding: 3ead99cdde22d232 -> triaged\nAdvanced: no\nReproducer did not validly demonstrate the effect in both attempts (primary: exit 3; replay: exit 3). The finding remains triaged.\nAttempts: 2\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 1>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js silent",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-c47cbc3f<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 1>"
+  ],
+  "code": 0,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-c47cbc3f<random>\nStatus: failed\nFinding: 3ead99cdde22d232 -> triaged\nAdvanced: no\nReproducer did not validly demonstrate the effect in both attempts (primary: No valid observation.json was written (<detail>). Reproducers must write { \"effectObserved\": true, \"observed\": \"...\" } to observation.json in their working directory.; replay: No valid observation.json was written (<detail>). Reproducers must write { \"effectObserved\": true, \"observed\": \"...\" } to observation.json in their working directory.). The finding remains triaged.\nAttempts: 4\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 1>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js no-effect",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-c47cbc3f<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 1>"
+  ],
+  "code": 0,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-c47cbc3f<random>\nStatus: failed\nFinding: 3ead99cdde22d232 -> triaged\nAdvanced: no\nReproducer did not validly demonstrate the effect in both attempts (primary: observation states the effect was not observed; replay: observation states the effect was not observed). The finding remains triaged.\nAttempts: 6\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "show",
+   "<case 1>"
+  ],
+  "code": 0,
+  "stderr": "",
+  "json": {
+   "schemaVersion": "1.0",
+   "id": "case-<time>-c47cbc3f<random>",
+   "createdAt": "<time>",
+   "updatedAt": "<time>",
+   "origin": {
+    "runId": "scan-<run>",
+    "reportPath": "<root:work>/cases/report.json",
+    "findingId": "3ead99cdde22d232",
+    "agent": "python-ast-taint-hunter"
+   },
+   "target": "<root:work>/cases/app",
+   "status": "failed",
+   "hypothesis": "H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "entryPoint": "E",
+   "trustBoundary": "B",
+   "callPath": "C",
+   "invariant": "I",
+   "finding": {
+    "id": "3ead99cdde22d232",
+    "title": "Potential command injection through os.system",
+    "category": "command_injection",
+    "cwe": "CWE-78",
+    "severity": "high",
+    "confidence": 0.86,
+    "status": "triaged",
+    "description": "Attacker-controlled data reaches a shell command.",
+    "attackScenario": "An attacker may inject shell syntax and execute unintended commands.",
+    "remediation": "Use subprocess with shell=False and a fixed executable plus argument list.",
+    "source": "python-ast-taint-hunter",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Untrusted input from request.args.get",
+      "file": "vulnerable.py",
+      "line": 7,
+      "snippet": "command = request.args.get(\"command\")",
+      "provenance": "scanner"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Intraprocedural AST taint propagation reaches os.system.",
+      "file": "vulnerable.py",
+      "line": 8,
+      "provenance": "scanner"
+     },
+     {
+      "kind": "sink",
+      "tool": "python-ast-taint-hunter",
+      "detail": "Dangerous sink: os.system",
+      "file": "vulnerable.py",
+      "line": 8,
+      "snippet": "os.system(command)",
+      "provenance": "scanner"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [
+     "static-analysis",
+     "ast",
+     "intraprocedural-taint"
+    ]
+   },
+   "manifest": {
+    "root": "<root:work>/cases/app",
+    "createdAt": "<time>",
+    "files": [
+     {
+      "relativePath": "repro.js",
+      "absolutePath": "<root:work>/cases/app/repro.js",
+      "language": "javascript",
+      "extension": ".js",
+      "size": 346,
+      "sha256": "2caa66546204f79f1367788ce268c4d2f691eeaf57a2be2463f32114afa44b40"
+     },
+     {
+      "relativePath": "vulnerable.py",
+      "absolutePath": "<root:work>/cases/app/vulnerable.py",
+      "language": "python",
+      "extension": ".py",
+      "size": 386,
+      "sha256": "04d991beb7ec166c3d3e63d594fd2297414c3e631242e65ce4cdf37db3f2c85f"
+     },
+     {
+      "relativePath": "vulnerable.ts",
+      "absolutePath": "<root:work>/cases/app/vulnerable.ts",
+      "language": "typescript",
+      "extension": ".ts",
+      "size": 431,
+      "sha256": "9b450d26b164b83239c00f1558093b79247cf1be94a69483a2a89796a6821869"
+     }
+    ]
+   },
+   "environment": {
+    "capturedAt": "<time>",
+    "platform": "linux x64",
+    "waysafeVersion": "0.3.0",
+    "pythonCommand": "python3",
+    "pythonVersion": "3.11.2"
+   },
+   "attempts": [
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "primary",
+     "command": "node repro.js exit",
+     "exitCode": 3,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode exit\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": true,
+      "observed": "the effect exit",
+      "preconditions": "none"
+     }
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "replay",
+     "command": "node repro.js exit",
+     "exitCode": 3,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode exit\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": true,
+      "observed": "the effect exit",
+      "preconditions": "none"
+     }
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "primary",
+     "command": "node repro.js silent",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode silent\n",
+     "stderrTail": "to stderr\n",
+     "observationError": "No valid observation.json was written (<detail>). Reproducers must write { \"effectObserved\": true, \"observed\": \"...\" } to observation.json in their working directory."
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "replay",
+     "command": "node repro.js silent",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode silent\n",
+     "stderrTail": "to stderr\n",
+     "observationError": "No valid observation.json was written (<detail>). Reproducers must write { \"effectObserved\": true, \"observed\": \"...\" } to observation.json in their working directory."
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "primary",
+     "command": "node repro.js no-effect",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode no-effect\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": false,
+      "observed": "the effect no-effect",
+      "preconditions": "none"
+     }
+    },
+    {
+     "at": "<time>",
+     "environment": "local-sandbox",
+     "role": "replay",
+     "command": "node repro.js no-effect",
+     "exitCode": 0,
+     "timedOut": false,
+     "durationMs": "<duration>",
+     "stdoutTail": "mode no-effect\n",
+     "stderrTail": "to stderr\n",
+     "observation": {
+      "effectObserved": false,
+      "observed": "the effect no-effect",
+      "preconditions": "none"
+     }
+    }
+   ],
+   "notes": [
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Case opened from run scan-<run> (finding 3ead99cdde22d232, status triaged)."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"node repro.js exit\"."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"node repro.js exit\"."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Status queued -> approved."
+    },
+    {
+     "at": "<time>",
+     "actor": "reproduction-worker",
+     "note": "Reproduction did not demonstrate the expected effect with a valid observation in both fresh environments."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"node repro.js silent\"."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Status failed -> approved."
+    },
+    {
+     "at": "<time>",
+     "actor": "reproduction-worker",
+     "note": "Reproduction did not demonstrate the expected effect with a valid observation in both fresh environments."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Reproducer set to \"node repro.js no-effect\"."
+    },
+    {
+     "at": "<time>",
+     "actor": "analyst",
+     "note": "Status failed -> approved."
+    },
+    {
+     "at": "<time>",
+     "actor": "reproduction-worker",
+     "note": "Reproduction did not demonstrate the expected effect with a valid observation in both fresh environments."
+    }
+   ],
+   "reproducer": {
+    "command": "node",
+    "args": [
+     "repro.js",
+     "no-effect"
+    ],
+    "expectedEffect": "e"
+   }
+  }
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 2>",
+   "--status",
+   "approved",
+   "--reproducer-command",
+   "node repro.js",
+   "--expected-effect",
+   "e"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-5eda958e<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 2>"
+  ],
+  "code": 0,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\nCase: case-<time>-5eda958e<random>\nStatus: failed\nFinding: narrow -> rejected\nAdvanced: no\nThe adjudicator did not validate the finding (No dangerous sink or data-flow evidence was supplied.).\nAttempts: 2\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "case",
+   "update",
+   "<case 1>",
+   "--status",
+   "approved"
+  ],
+  "code": 0,
+  "stdout": "Case case-<time>-c47cbc3f<random> is now approved.\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "reproduce",
+   "<case 1>"
+  ],
+  "code": 1,
+  "stdout": "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust.\n",
+  "thrown": "Source drifted from the pinned manifest; refusing to reproduce: vulnerable.py. Re-open the case against a fresh run."
+ },
+ {
+  "args": [
+   "case",
+   "list"
+  ],
+  "code": 0,
+  "stdout": "case-<time>-06037d36<random>  closed     fe85cb56131c38e9  Potential attacker-controlled filesystem path: An attacker may escape an intende\ncase-<time>-c47cbc3f<random>  approved   3ead99cdde22d232  H hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\ncase-<time>-5eda958e<random>  failed     narrow  \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00x\ufffd\n",
+  "stderr": ""
+ }
+]

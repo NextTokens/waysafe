@@ -1,0 +1,33 @@
+[package]
+name = "waysafe-runtime"
+description = "Runs scanners, models and reproductions for WaySafe."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+futures-util.workspace = true
+httpdate.workspace = true
+process-wrap.workspace = true
+regex.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+indexmap.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+url.workspace = true
+uuid.workspace = true
+waysafe-core.workspace = true
+waysafe-js.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

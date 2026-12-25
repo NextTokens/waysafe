@@ -1,0 +1,809 @@
+[
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out0"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out0/research-<run>.json\nMarkdown report: <root:work>/research/out0/research-<run>.md\nTranscript: <root:work>/research/out0/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out1",
+   "--redact-transcript",
+   "--sarif"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out1/research-<run>.json\nMarkdown report: <root:work>/research/out1/research-<run>.md\nSARIF report: <root:work>/research/out1/research-<run>.sarif\nTranscript: <root:work>/research/out1/research-<run>.transcript.json (redacted)\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.sarif",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out2",
+   "--sarif",
+   "--confirmed-only",
+   "--judge"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nJudge: openai-compatible/m (1 confirmed, 0 rejected, 0 inconclusive)\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out2/research-<run>.json\nMarkdown report: <root:work>/research/out2/research-<run>.md\nSARIF report: <root:work>/research/out2/research-<run>.sarif\nTranscript: <root:work>/research/out2/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 3,
+    "system": "You are WaySafe's built-in red-team veri"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.sarif",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out3",
+   "--confirmed-only"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out3/research-<run>.json\nMarkdown report: <root:work>/research/out3/research-<run>.md\nTranscript: <root:work>/research/out3/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out4",
+   "--judge-model",
+   "j"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nJudge: openai-compatible/j (1 confirmed, 0 rejected, 0 inconclusive)\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out4/research-<run>.json\nMarkdown report: <root:work>/research/out4/research-<run>.md\nTranscript: <root:work>/research/out4/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "j",
+    "tools": 3,
+    "system": "You are WaySafe's built-in red-team veri"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out5",
+   "--judge-provider",
+   "openai-compatible"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nAdversarial judge will send source excerpts to <root:endpoint> (http://, provider \"openai-compatible\", model \"m\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nJudge: openai-compatible/m (1 confirmed, 0 rejected, 0 inconclusive)\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out5/research-<run>.json\nMarkdown report: <root:work>/research/out5/research-<run>.md\nTranscript: <root:work>/research/out5/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 3,
+    "system": "You are WaySafe's built-in red-team veri"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out6",
+   "--judge-provider",
+   "openai",
+   "--judge-base-url",
+   "http://<root:endpoint>/judge/"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nAdversarial judge will send source excerpts to <root:endpoint> (http://, provider \"openai\", model \"m\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nJudge: openai-compatible/m (1 confirmed, 0 rejected, 0 inconclusive)\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out6/research-<run>.json\nMarkdown report: <root:work>/research/out6/research-<run>.md\nTranscript: <root:work>/research/out6/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {
+   "OPENAI_API_KEY": "env-openai"
+  },
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer env-openai",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer env-openai",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/judge/chat/completions",
+    "authorization": "Bearer env-openai",
+    "model": "m",
+    "tools": 3,
+    "system": "You are WaySafe's built-in red-team veri"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out7",
+   "--judge-base-url",
+   "http://<root:endpoint>/judge"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out7/research-<run>.json\nMarkdown report: <root:work>/research/out7/research-<run>.md\nTranscript: <root:work>/research/out7/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out8",
+   "--judge",
+   "--judge-base-url",
+   "http://<root:endpoint>/judge"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nAdversarial judge will send source excerpts to <root:endpoint> (http://, provider \"openai-compatible\", model \"m\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nJudge: openai-compatible/m (1 confirmed, 0 rejected, 0 inconclusive)\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out8/research-<run>.json\nMarkdown report: <root:work>/research/out8/research-<run>.md\nTranscript: <root:work>/research/out8/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/judge/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 3,
+    "system": "You are WaySafe's built-in red-team veri"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out9",
+   "--judge-model",
+   ""
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out9/research-<run>.json\nMarkdown report: <root:work>/research/out9/research-<run>.md\nTranscript: <root:work>/research/out9/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out10",
+   "--provider",
+   "openai"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out10/research-<run>.json\nMarkdown report: <root:work>/research/out10/research-<run>.md\nTranscript: <root:work>/research/out10/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {
+   "OPENAI_API_KEY": "env-openai"
+  },
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer env-openai",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer env-openai",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out11",
+   "--provider",
+   "openai"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "An OpenAI-compatible API key is required.",
+  "env": {},
+  "requests": [],
+  "files": []
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out12",
+   "--provider",
+   "anthropic-compatible",
+   "--max-turns",
+   "1"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"anthropic-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: anthropic/m\nTurns/tool calls: 1/0\nStop reason: unknown\nCandidates submitted: 0\nJSON report: <root:work>/research/out12/research-<run>.json\nMarkdown report: <root:work>/research/out12/research-<run>.md\nTranscript: <root:work>/research/out12/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/v1/messages",
+    "authorization": null,
+    "model": "m",
+    "tools": 7,
+    "system": [
+     {
+      "type": "text",
+      "text": "Analyze this authorized source inventory for high-confidence vulnerability candidates. Inspect broadly, use the static scanner adapters where relevant, verify important paths directly in source, and submit only evidence-backed candidates."
+     }
+    ]
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out13",
+   "--max-turns",
+   "1"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (run stopped early (max_turns); 2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 1/1\nStop reason: max_turns\nCandidates submitted: 1\nJSON report: <root:work>/research/out13/research-<run>.json\nMarkdown report: <root:work>/research/out13/research-<run>.md\nTranscript: <root:work>/research/out13/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out14",
+   "--max-turns",
+   "1.5"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security reviewe"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ],
+  "thrown": "--max-turns must be a whole number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out15",
+   "--max-tool-calls",
+   "1"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (run stopped early (wrapped_up:tool_calls); 2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: wrapped_up:tool_calls\nCandidates submitted: 1\nJSON report: <root:work>/research/out15/research-<run>.json\nMarkdown report: <root:work>/research/out15/research-<run>.md\nTranscript: <root:work>/research/out15/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out16",
+   "--max-total-tokens",
+   "14"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (run stopped early (budget_exhausted:tokens); 2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 1/1\nStop reason: budget_exhausted:tokens\nCandidates submitted: 1\nJSON report: <root:work>/research/out16/research-<run>.json\nMarkdown report: <root:work>/research/out16/research-<run>.md\nTranscript: <root:work>/research/out16/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out17",
+   "--prompt",
+   "Look here",
+   "--max-wall-minutes",
+   "0.5"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out17/research-<run>.json\nMarkdown report: <root:work>/research/out17/research-<run>.md\nTranscript: <root:work>/research/out17/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out18",
+   "--prompt",
+   ""
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 1\nJSON report: <root:work>/research/out18/research-<run>.json\nMarkdown report: <root:work>/research/out18/research-<run>.md\nTranscript: <root:work>/research/out18/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "out19",
+   "--known-findings",
+   "known.json",
+   "--max-file-mb",
+   "0.0001"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 source file(s) left out (too large, or not a regular file with a safe name))\nProvider/model: openai-compatible/m\nTurns/tool calls: 2/1\nStop reason: stop\nCandidates submitted: 0\nJSON report: <root:work>/research/out19/research-<run>.json\nMarkdown report: <root:work>/research/out19/research-<run>.md\nTranscript: <root:work>/research/out19/research-<run>.transcript.json\n",
+  "stderr": "",
+  "env": {},
+  "requests": [
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   },
+   {
+    "url": "/v1/chat/completions",
+    "authorization": "Bearer local-no-key",
+    "model": "m",
+    "tools": 7,
+    "system": "You are WaySafe's defensive security rev"
+   }
+  ],
+  "files": [
+   "research-<run>.json",
+   "research-<run>.md",
+   "research-<run>.transcript.json"
+  ]
+ }
+]

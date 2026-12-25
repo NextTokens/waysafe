@@ -1,0 +1,8447 @@
+[
+ {
+  "kind": "anthropic",
+  "name": "plain",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "conversation",
+  "request": {
+   "model": "models/abc",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "one"
+      },
+      {
+       "type": "text",
+       "text": "two"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "thinking"
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "source_read_file",
+       "input": {
+        "path": "a",
+        "n": 1.5,
+        "deep": {
+         "z": null,
+         "a": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "type": "text",
+       "text": "more"
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "x",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "data"
+      },
+      {
+       "type": "text",
+       "text": "note"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "bad",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c9",
+       "content": "who",
+       "isError": false
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": []
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": []
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "end"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "source_read_file",
+     "description": "Read \"it\"",
+     "inputSchema": {
+      "$schema": "s",
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string",
+        "default": "x"
+       },
+       "default": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "propertyNames": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "a"
+      ]
+     }
+    }
+   ]
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"models/abc\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"one\"},{\"type\":\"text\",\"text\":\"two\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"thinking\"},{\"type\":\"tool_use\",\"id\":\"c1\",\"name\":\"source_read_file\",\"input\":{\"path\":\"a\",\"n\":1.5,\"deep\":{\"z\":null,\"a\":[1]}}},{\"type\":\"text\",\"text\":\"more\"},{\"type\":\"tool_use\",\"id\":\"c2\",\"name\":\"x\",\"input\":{}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"c1\",\"content\":\"data\"},{\"type\":\"text\",\"text\":\"note\"},{\"type\":\"tool_result\",\"tool_use_id\":\"c2\",\"content\":\"bad\",\"is_error\":true},{\"type\":\"tool_result\",\"tool_use_id\":\"c9\",\"content\":\"who\"}]},{\"role\":\"assistant\",\"content\":[]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"\"}]},{\"role\":\"user\",\"content\":[]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"end\"}]}],\"tools\":[{\"name\":\"source_read_file\",\"description\":\"Read \\\"it\\\"\",\"input_schema\":{\"$schema\":\"s\",\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"string\",\"default\":\"x\"},\"default\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"propertyNames\":{\"type\":\"string\"}}}},\"additionalProperties\":false,\"required\":[\"a\"]}}],\"tool_choice\":{\"type\":\"auto\"}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "odd model name",
+  "request": {
+   "model": "a/b c?\u00e9'(x)!*~#%",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"a/b c?\u00e9'(x)!*~#%\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {}
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "content": null
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "content": [],
+    "stop_reason": null
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "t"
+     },
+     {
+      "type": "redacted_thinking"
+     },
+     {
+      "type": "text",
+      "text": ""
+     },
+     {
+      "type": "text",
+      "text": 5
+     },
+     {
+      "type": "text"
+     },
+     {
+      "type": "tool_use",
+      "id": "t1",
+      "name": "n",
+      "input": {
+       "b": 1,
+       "a": [
+        true,
+        null
+       ]
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "t2",
+      "name": "n",
+      "input": [
+       1
+      ]
+     },
+     {
+      "type": "tool_use",
+      "id": "t3",
+      "name": "n"
+     },
+     {
+      "type": "tool_use",
+      "id": "t4",
+      "name": "n",
+      "input": "x"
+     },
+     {
+      "type": "tool_use",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "tool_use",
+      "id": "t5",
+      "name": 3,
+      "input": {}
+     },
+     {
+      "type": "text",
+      "text": "after"
+     }
+    ],
+    "stop_reason": "tool_use",
+    "usage": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     },
+     {
+      "type": "tool_call",
+      "id": "t1",
+      "name": "n",
+      "input": {
+       "b": 1,
+       "a": [
+        true,
+        null
+       ]
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "t2",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "tool_call",
+      "id": "t3",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "tool_call",
+      "id": "t4",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "text",
+      "text": "after"
+     }
+    ],
+    "stopReason": "tool_use",
+    "usage": {}
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "content": [
+     {
+      "type": "text",
+      "text": "no"
+     }
+    ],
+    "stop_reason": "refusal",
+    "usage": {
+     "input_tokens": 1
+    }
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "no"
+     }
+    ],
+    "stopReason": "refusal",
+    "usage": {
+     "inputTokens": 1
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "reply 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "content": [],
+    "stop_reason": "max_tokens",
+    "usage": {
+     "output_tokens": 0,
+     "cache_read_input_tokens": 9
+    }
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "max_tokens",
+    "usage": {
+     "outputTokens": 0
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 400,
+    "body": "no 400",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (400): no 400"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 401,
+    "body": "no 401",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (401): no 401"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 403,
+    "body": "no 403",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (403): no 403"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 404,
+    "body": "no 404",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (404): no 404"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 422,
+    "body": "no 422",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (422): no 422"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 413,
+    "body": "no 413",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (413): no 413"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 6",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 408,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 7",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 409,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 8",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 9",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 10",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 504,
+    "body": "last",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "Anthropic request failed (504): last"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 11",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 599,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 400,
+    "body": "then bad",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "error": "Anthropic request failed (400): then bad"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 12",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 13",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 14",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "socket closed"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 15",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "status": 500,
+    "body": "end",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "Anthropic request failed (500): end"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 16",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 17",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 18",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "2.5"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   2500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 19",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "60"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   60000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 20",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "-1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   -1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 21",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": ""
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 22",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": " 3 "
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   3000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 23",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0x2"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   2000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 24",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "abc"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 25",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Infinity"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 26",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 27",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Fri, 31 Dec 2100 23:59:59 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   120000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 28",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "not json",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "not valid JSON: \"not json\""
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 29",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 30",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 204,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "anthropic",
+  "name": "transport 31",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 301,
+    "body": "moved",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/messages",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-api-key": "key",
+     "anthropic-version": "2023-06-01"
+    },
+    "body": "{\"model\":\"m/1 x\",\"max_tokens\":128000,\"system\":\"You are \u00e9.\",\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Anthropic request failed (301): moved"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "plain",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "conversation",
+  "request": {
+   "model": "models/abc",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "one"
+      },
+      {
+       "type": "text",
+       "text": "two"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "thinking"
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "source_read_file",
+       "input": {
+        "path": "a",
+        "n": 1.5,
+        "deep": {
+         "z": null,
+         "a": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "type": "text",
+       "text": "more"
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "x",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "data"
+      },
+      {
+       "type": "text",
+       "text": "note"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "bad",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c9",
+       "content": "who",
+       "isError": false
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": []
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": []
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "end"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "source_read_file",
+     "description": "Read \"it\"",
+     "inputSchema": {
+      "$schema": "s",
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string",
+        "default": "x"
+       },
+       "default": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "propertyNames": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "a"
+      ]
+     }
+    }
+   ]
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"models/abc\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"one\\ntwo\"},{\"role\":\"assistant\",\"content\":\"thinking\\nmore\",\"tool_calls\":[{\"id\":\"c1\",\"type\":\"function\",\"function\":{\"name\":\"source_read_file\",\"arguments\":\"{\\\"path\\\":\\\"a\\\",\\\"n\\\":1.5,\\\"deep\\\":{\\\"z\\\":null,\\\"a\\\":[1]}}\"}},{\"id\":\"c2\",\"type\":\"function\",\"function\":{\"name\":\"x\",\"arguments\":\"{}\"}}]},{\"role\":\"user\",\"content\":\"note\"},{\"role\":\"tool\",\"tool_call_id\":\"c1\",\"content\":\"data\"},{\"role\":\"tool\",\"tool_call_id\":\"c2\",\"content\":\"bad\"},{\"role\":\"tool\",\"tool_call_id\":\"c9\",\"content\":\"who\"},{\"role\":\"assistant\",\"content\":null},{\"role\":\"assistant\",\"content\":null},{\"role\":\"user\",\"content\":\"end\"}],\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"source_read_file\",\"description\":\"Read \\\"it\\\"\",\"parameters\":{\"$schema\":\"s\",\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"string\",\"default\":\"x\"},\"default\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"propertyNames\":{\"type\":\"string\"}}}},\"additionalProperties\":false,\"required\":[\"a\"]},\"strict\":false}}],\"tool_choice\":\"auto\",\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "odd model name",
+  "request": {
+   "model": "a/b c?\u00e9'(x)!*~#%",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"a/b c?\u00e9'(x)!*~#%\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {}
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": []
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {}
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {
+      "message": null
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {
+      "finish_reason": null,
+      "message": {
+       "content": null
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "unknown"
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {
+      "finish_reason": "length",
+      "message": {
+       "content": ""
+      }
+     },
+     {
+      "message": {
+       "content": "second"
+      }
+     }
+    ],
+    "usage": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "length",
+    "usage": {}
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 6",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "message": {
+       "content": "text",
+       "tool_calls": [
+        {
+         "id": "a",
+         "function": {
+          "name": "n",
+          "arguments": "{\"b\":1,\"a\":{\"x\":1.0}}"
+         }
+        },
+        {
+         "id": "b",
+         "function": {
+          "name": "n",
+          "arguments": ""
+         }
+        },
+        {
+         "id": "c",
+         "function": {
+          "name": "n",
+          "arguments": "[1]"
+         }
+        },
+        {
+         "id": "d",
+         "function": {
+          "name": "n",
+          "arguments": "null"
+         }
+        },
+        {
+         "id": "e",
+         "function": {
+          "name": "n",
+          "arguments": "{bad"
+         }
+        },
+        {
+         "id": "f",
+         "type": "function",
+         "index": 5,
+         "function": {
+          "name": "n",
+          "arguments": " {} "
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "usage": {
+     "completion_tokens": 2
+    }
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "text"
+     },
+     {
+      "type": "tool_call",
+      "id": "a",
+      "name": "n",
+      "input": {
+       "b": 1,
+       "a": {
+        "x": 1
+       }
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "b",
+      "name": "n",
+      "input": {
+       "__invalid_json_arguments": ""
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "c",
+      "name": "n",
+      "input": {
+       "__invalid_json_arguments": "[1]"
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "d",
+      "name": "n",
+      "input": {
+       "__invalid_json_arguments": "null"
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "e",
+      "name": "n",
+      "input": {
+       "__invalid_json_arguments": "{bad"
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "f",
+      "name": "n",
+      "input": {}
+     }
+    ],
+    "stopReason": "tool_calls",
+    "usage": {
+     "outputTokens": 2
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "reply 7",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "choices": [
+     {
+      "finish_reason": "content_filter",
+      "message": {
+       "content": null,
+       "tool_calls": null
+      }
+     }
+    ],
+    "usage": {
+     "prompt_tokens": 7
+    }
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "content_filter",
+    "usage": {
+     "inputTokens": 7
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 400,
+    "body": "no 400",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (400): no 400"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 401,
+    "body": "no 401",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (401): no 401"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 403,
+    "body": "no 403",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (403): no 403"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 404,
+    "body": "no 404",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (404): no 404"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 422,
+    "body": "no 422",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (422): no 422"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 413,
+    "body": "no 413",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (413): no 413"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 6",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 408,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 7",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 409,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 8",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 9",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 10",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 504,
+    "body": "last",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "OpenAI-compatible request failed (504): last"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 11",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 599,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 400,
+    "body": "then bad",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "error": "OpenAI-compatible request failed (400): then bad"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 12",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 13",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 14",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "socket closed"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 15",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "status": 500,
+    "body": "end",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "OpenAI-compatible request failed (500): end"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 16",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 17",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 18",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "2.5"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   2500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 19",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "60"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   60000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 20",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "-1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   -1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 21",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": ""
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 22",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": " 3 "
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   3000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 23",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0x2"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   2000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 24",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "abc"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 25",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Infinity"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 26",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 27",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Fri, 31 Dec 2100 23:59:59 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   },
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [
+   120000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "stop",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 28",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "not json",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "not valid JSON: \"not json\""
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 29",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 30",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 204,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "openai",
+  "name": "transport 31",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 301,
+    "body": "moved",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1/chat/completions",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "authorization": "Bearer key"
+    },
+    "body": "{\"model\":\"m/1 x\",\"messages\":[{\"role\":\"system\",\"content\":\"You are \u00e9.\"},{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"stream_options\":{\"include_usage\":true}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "OpenAI-compatible request failed (301): moved"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "plain",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "conversation",
+  "request": {
+   "model": "models/abc",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "one"
+      },
+      {
+       "type": "text",
+       "text": "two"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "thinking"
+      },
+      {
+       "type": "tool_call",
+       "id": "c1",
+       "name": "source_read_file",
+       "input": {
+        "path": "a",
+        "n": 1.5,
+        "deep": {
+         "z": null,
+         "a": [
+          1
+         ]
+        }
+       }
+      },
+      {
+       "type": "text",
+       "text": "more"
+      },
+      {
+       "type": "tool_call",
+       "id": "c2",
+       "name": "x",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "toolCallId": "c1",
+       "content": "data"
+      },
+      {
+       "type": "text",
+       "text": "note"
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c2",
+       "content": "bad",
+       "isError": true
+      },
+      {
+       "type": "tool_result",
+       "toolCallId": "c9",
+       "content": "who",
+       "isError": false
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": []
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": []
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "end"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "name": "source_read_file",
+     "description": "Read \"it\"",
+     "inputSchema": {
+      "$schema": "s",
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "string",
+        "default": "x"
+       },
+       "default": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "propertyNames": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "a"
+      ]
+     }
+    }
+   ]
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/abc:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"one\"},{\"text\":\"two\"}]},{\"role\":\"model\",\"parts\":[{\"text\":\"thinking\"},{\"functionCall\":{\"name\":\"source_read_file\",\"args\":{\"path\":\"a\",\"n\":1.5,\"deep\":{\"z\":null,\"a\":[1]}}}},{\"text\":\"more\"},{\"functionCall\":{\"name\":\"x\",\"args\":{}}}]},{\"role\":\"user\",\"parts\":[{\"functionResponse\":{\"name\":\"source_read_file\",\"response\":{\"output\":\"data\"}}},{\"text\":\"note\"},{\"functionResponse\":{\"name\":\"x\",\"response\":{\"error\":\"bad\"}}},{\"functionResponse\":{\"name\":\"tool\",\"response\":{\"output\":\"who\"}}}]},{\"role\":\"model\",\"parts\":[]},{\"role\":\"model\",\"parts\":[{\"text\":\"\"}]},{\"role\":\"user\",\"parts\":[]},{\"role\":\"user\",\"parts\":[{\"text\":\"end\"}]}],\"tools\":[{\"functionDeclarations\":[{\"name\":\"source_read_file\",\"description\":\"Read \\\"it\\\"\",\"parameters\":{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"string\"}},\"required\":[\"a\"]}}]}],\"toolConfig\":{\"functionCallingConfig\":{\"mode\":\"AUTO\"}}}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "odd model name",
+  "request": {
+   "model": "a/b c?\u00e9'(x)!*~#%",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/a%2Fb%20c%3F%C3%A9'(x)!*~%23%25:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {}
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": []
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {}
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "promptFeedback": {
+     "blockReason": "SAFETY"
+    },
+    "usageMetadata": {
+     "promptTokenCount": 4
+    }
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Gemini blocked the prompt (SAFETY)."
+     }
+    ],
+    "stopReason": "refusal",
+    "usage": {
+     "inputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "promptFeedback": {},
+    "candidates": [
+     {
+      "finishReason": "MAX_TOKENS",
+      "content": {
+       "parts": [
+        {
+         "text": "cut"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "cut"
+     }
+    ],
+    "stopReason": "max_tokens"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "SAFETY",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 6",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "RECITATION",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 7",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "PROHIBITED_CONTENT",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 8",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "BLOCKLIST",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 9",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "SPII",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 10",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "IMAGE_SAFETY",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "refusal"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 11",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "OTHER",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 12",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "MALFORMED_FUNCTION_CALL",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 13",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "LANGUAGE",
+      "content": {
+       "parts": [
+        {
+         "text": "x"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "x"
+     }
+    ],
+    "stopReason": "end_turn"
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "reply 14",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "candidates": [
+     {
+      "finishReason": "SAFETY",
+      "content": {
+       "parts": [
+        {
+         "thought": true,
+         "text": "secret"
+        },
+        {
+         "text": ""
+        },
+        {
+         "text": "a",
+         "functionCall": {
+          "name": "lost"
+         }
+        },
+        {
+         "functionCall": {
+          "name": "n",
+          "args": {
+           "q": 1
+          }
+         }
+        },
+        {
+         "functionCall": {
+          "id": " ",
+          "name": "n",
+          "args": [
+           1
+          ]
+         }
+        },
+        {
+         "functionCall": {
+          "id": "given",
+          "name": "n"
+         }
+        },
+        {
+         "functionCall": {
+          "name": "n",
+          "args": "x"
+         }
+        },
+        {
+         "functionCall": {
+          "args": {}
+         }
+        },
+        {
+         "inlineData": {}
+        }
+       ]
+      }
+     }
+    ],
+    "usageMetadata": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "a"
+     },
+     {
+      "type": "tool_call",
+      "id": "gemini-call-1",
+      "name": "n",
+      "input": {
+       "q": 1
+      }
+     },
+     {
+      "type": "tool_call",
+      "id": "gemini-call-2",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "tool_call",
+      "id": "given",
+      "name": "n",
+      "input": {}
+     },
+     {
+      "type": "tool_call",
+      "id": "gemini-call-3",
+      "name": "n",
+      "input": {}
+     }
+    ],
+    "stopReason": "tool_use",
+    "usage": {}
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 0",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 400,
+    "body": "no 400",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (400): no 400"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 1",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 401,
+    "body": "no 401",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (401): no 401"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 2",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 403,
+    "body": "no 403",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (403): no 403"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 3",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 404,
+    "body": "no 404",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (404): no 404"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 4",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 422,
+    "body": "no 422",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (422): no 422"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 5",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 413,
+    "body": "no 413",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (413): no 413"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 6",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 408,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 7",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 409,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 8",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 9",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 10",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 502,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 504,
+    "body": "last",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "Gemini request failed (504): last"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 11",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 599,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "status": 400,
+    "body": "then bad",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "error": "Gemini request failed (400): then bad"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 12",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 13",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 14",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "network": "socket closed"
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "socket closed"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 15",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 500,
+    "body": "busy",
+    "headers": {}
+   },
+   {
+    "network": "socket closed"
+   },
+   {
+    "status": 500,
+    "body": "end",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500,
+   1000
+  ],
+  "result": {
+   "error": "Gemini request failed (500): end"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 16",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 17",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 18",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "2.5"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   2500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 19",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "60"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   60000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 20",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "-1"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   -1000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 21",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": ""
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 22",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": " 3 "
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   3000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 23",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "0x2"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   2000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 24",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "abc"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 25",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Infinity"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   500
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 26",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   0
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 27",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 429,
+    "body": "slow",
+    "headers": {
+     "retry-after": "Fri, 31 Dec 2100 23:59:59 GMT"
+    }
+   },
+   "ok"
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   },
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [
+   120000
+  ],
+  "result": {
+   "ok": {
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ],
+    "stopReason": "end_turn",
+    "usage": {
+     "inputTokens": 3,
+     "outputTokens": 4
+    }
+   }
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 28",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "not json",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "not valid JSON: \"not json\""
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 29",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 200,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 30",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 204,
+    "body": "",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Unexpected end of JSON input"
+  }
+ },
+ {
+  "kind": "gemini",
+  "name": "transport 31",
+  "request": {
+   "model": "m/1 x",
+   "systemPrompt": "You are \u00e9.",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Hello"
+      }
+     ]
+    }
+   ],
+   "tools": []
+  },
+  "script": [
+   {
+    "status": 301,
+    "body": "moved",
+    "headers": {}
+   }
+  ],
+  "sent": [
+   {
+    "url": "https://h.example/v1beta//models/m%2F1%20x:generateContent",
+    "method": "POST",
+    "headers": {
+     "content-type": "application/json",
+     "x-goog-api-key": "key"
+    },
+    "body": "{\"systemInstruction\":{\"parts\":[{\"text\":\"You are \u00e9.\"}]},\"contents\":[{\"role\":\"user\",\"parts\":[{\"text\":\"Hello\"}]}]}"
+   }
+  ],
+  "delays": [],
+  "result": {
+   "error": "Gemini request failed (301): moved"
+  }
+ }
+]

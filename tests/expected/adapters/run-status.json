@@ -1,0 +1,740 @@
+[
+ {
+  "name": "complete",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "semgrep-adapter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "complete",
+   "runStatusReasons": [],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "python down",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "python-ast-taint-hunter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "python down without coverage",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": false
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "python-ast-taint-hunter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "available without coverage",
+  "agents": [
+   {
+    "agent": "x",
+    "available": true
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "complete",
+   "runStatusReasons": [],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "all down",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "semgrep-adapter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "failed",
+   "runStatusReasons": [
+    "javascript-ast-taint-hunter failed",
+    "python-ast-taint-hunter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "all down but semgrep",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "semgrep-adapter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {
+   "semgrepConfig": "r"
+  },
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "javascript-ast-taint-hunter failed",
+    "python-ast-taint-hunter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day."
+   ]
+  }
+ },
+ {
+  "name": "semgrep down",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "semgrep-adapter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {
+   "semgrepConfig": "r"
+  },
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "semgrep-adapter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day."
+   ]
+  }
+ },
+ {
+  "name": "no agents",
+  "agents": [],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "complete",
+   "runStatusReasons": [],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "skipped, timed out, failed",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 3,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": true,
+     "timedOut": true,
+     "skippedFiles": 1,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "semgrep-adapter",
+    "available": true,
+    "coverage": {
+     "failed": true,
+     "timedOut": false,
+     "skippedFiles": 1,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {
+   "semgrepConfig": "r"
+  },
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "javascript-ast-taint-hunter left 3 eligible file(s) unanalyzed",
+    "python-ast-taint-hunter timed out",
+    "semgrep-adapter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day."
+   ]
+  }
+ },
+ {
+  "name": "same reason twice",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": false,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   },
+   {
+    "agent": "python-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "javascript-ast-taint-hunter failed"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "changed files",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "a",
+    "b"
+   ],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "2 file(s) changed after the manifest was created"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Files changed during the run and could not be verified against the snapshot: a, b. Re-run the scan on a stable tree.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "drift",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "a",
+    "b"
+   ],
+   "postRunDrift": [
+    "b",
+    "c"
+   ],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "2 file(s) changed during the run (post-run drift check)",
+    "3 file(s) changed after the manifest was created"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Files changed during the run and could not be verified against the snapshot: a, b, c. Re-run the scan on a stable tree.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "ten changed",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "10 file(s) changed during the run (post-run drift check)",
+    "10 file(s) changed after the manifest was created"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Files changed during the run and could not be verified against the snapshot: f0, f1, f2, f3, f4, f5, f6, f7, f8, f9. Re-run the scan on a stable tree.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "eleven changed",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10"
+   ],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "11 file(s) changed during the run (post-run drift check)",
+    "11 file(s) changed after the manifest was created"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Files changed during the run and could not be verified against the snapshot: f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, …. Re-run the scan on a stable tree.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "baseline",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0,
+   "baselineError": "why"
+  },
+  "options": {},
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "known-findings baseline could not be loaded"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "why",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "fabricated",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 0,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 2,
+   "unverifiable": 1
+  },
+  "options": {},
+  "result": {
+   "runStatus": "complete",
+   "runStatusReasons": [],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "2 candidate(s) were rejected because their cited evidence does not match the scanned snapshot.",
+    "Semgrep was disabled because no trusted local ruleset was supplied."
+   ]
+  }
+ },
+ {
+  "name": "everything",
+  "agents": [
+   {
+    "agent": "javascript-ast-taint-hunter",
+    "available": true,
+    "coverage": {
+     "failed": false,
+     "timedOut": false,
+     "skippedFiles": 1,
+     "eligibleFiles": 2
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "a"
+   ],
+   "postRunDrift": [
+    "a"
+   ],
+   "rejectedFabricated": 1,
+   "unverifiable": 0,
+   "baselineError": "why"
+  },
+  "options": {
+   "semgrepConfig": "r"
+  },
+  "result": {
+   "runStatus": "partial",
+   "runStatusReasons": [
+    "javascript-ast-taint-hunter left 1 eligible file(s) unanalyzed",
+    "1 file(s) changed during the run (post-run drift check)",
+    "1 file(s) changed after the manifest was created",
+    "known-findings baseline could not be loaded"
+   ],
+   "limitations": [
+    "Static evidence does not prove exploitability; candidates remain triaged until reproduced in an isolated authorized environment.",
+    "The local known-findings baseline is not a substitute for CVE, vendor advisory, issue tracker, commit-history, and private disclosure research.",
+    "No candidate is automatically labeled a zero-day.",
+    "Files changed during the run and could not be verified against the snapshot: a. Re-run the scan on a stable tree.",
+    "why",
+    "1 candidate(s) were rejected because their cited evidence does not match the scanned snapshot."
+   ]
+  }
+ }
+]

@@ -1,0 +1,706 @@
+[
+ {
+  "name": "clean",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":2,\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 2,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "sorted by id",
+  "script": "cat <<'END'\n{\"findings\":[{\"id\":\"b\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"sink\",\"tool\":\"python-ast-taint-hunter\",\"detail\":\"d\",\"file\":\"a.py\",\"line\":1,\"snippet\":\"s\"}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]},{\"id\":\"A\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"sink\",\"tool\":\"python-ast-taint-hunter\",\"detail\":\"d\",\"file\":\"a.py\",\"line\":1,\"snippet\":\"s\"}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]},{\"id\":\"a\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"sink\",\"tool\":\"python-ast-taint-hunter\",\"detail\":\"d\",\"file\":\"a.py\",\"line\":1,\"snippet\":\"s\"}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]},{\"id\":\"10\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"sink\",\"tool\":\"python-ast-taint-hunter\",\"detail\":\"d\",\"file\":\"a.py\",\"line\":1,\"snippet\":\"s\"}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]},{\"id\":\"9\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"sink\",\"tool\":\"python-ast-taint-hunter\",\"detail\":\"d\",\"file\":\"a.py\",\"line\":1,\"snippet\":\"s\"}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]}],\"filesAnalyzed\":2,\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [
+    {
+     "id": "10",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "python-ast-taint-hunter",
+       "detail": "d",
+       "file": "a.py",
+       "line": 1,
+       "snippet": "s",
+       "provenance": "scanner"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    },
+    {
+     "id": "9",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "python-ast-taint-hunter",
+       "detail": "d",
+       "file": "a.py",
+       "line": 1,
+       "snippet": "s",
+       "provenance": "scanner"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    },
+    {
+     "id": "a",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "python-ast-taint-hunter",
+       "detail": "d",
+       "file": "a.py",
+       "line": 1,
+       "snippet": "s",
+       "provenance": "scanner"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    },
+    {
+     "id": "A",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "python-ast-taint-hunter",
+       "detail": "d",
+       "file": "a.py",
+       "line": 1,
+       "snippet": "s",
+       "provenance": "scanner"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    },
+    {
+     "id": "b",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "python-ast-taint-hunter",
+       "detail": "d",
+       "file": "a.py",
+       "line": 1,
+       "snippet": "s",
+       "provenance": "scanner"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    }
+   ],
+   "notes": [
+    "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 2,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "provenance is overwritten",
+  "script": "cat <<'END'\n{\"findings\":[{\"id\":\"f\",\"title\":\"T\",\"category\":\"command_injection\",\"cwe\":\"CWE-78\",\"severity\":\"critical\",\"confidence\":0.9,\"status\":\"candidate\",\"description\":\"D\",\"attackScenario\":\"A\",\"remediation\":\"R\",\"source\":\"python-ast-taint-hunter\",\"evidence\":[{\"kind\":\"reproduction\",\"tool\":\"t\",\"detail\":\"d\",\"provenance\":\"reproduction-worker\"},{\"kind\":\"sink\",\"tool\":\"t\",\"detail\":\"d\",\"provenance\":\"model\",\"file\":\"a.py\",\"line\":1}],\"validation\":[],\"novelty\":{\"status\":\"not_checked\",\"sources\":[]},\"tags\":[\"python\"]}],\"filesAnalyzed\":2,\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [
+    {
+     "id": "f",
+     "title": "T",
+     "category": "command_injection",
+     "cwe": "CWE-78",
+     "severity": "critical",
+     "confidence": 0.9,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "python-ast-taint-hunter",
+     "evidence": [
+      {
+       "kind": "reproduction",
+       "tool": "t",
+       "detail": "d",
+       "provenance": "scanner"
+      },
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "d",
+       "provenance": "scanner",
+       "file": "a.py",
+       "line": 1
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [
+      "python"
+     ]
+    }
+   ],
+   "notes": [
+    "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 2,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "one file skipped",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":1,\"errors\":[\"Skipped b.py: bad\",\"more\"]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Analyzed 1/2 Python files with AST-based intraprocedural taint tracking.",
+    "Skipped b.py: bad",
+    "more"
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 1,
+    "skippedFiles": 1,
+    "skipReasons": [
+     "Skipped b.py: bad",
+     "more"
+    ],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "more files than asked",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":5,\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Analyzed 5/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 5,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "no errors key",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":2}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 2,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "arguments and file list",
+  "script": "shift; printf '%s\\n' \"$1\" \"$2\" \"$3\" \"$4\" >&2; cat \"$4\" >&2; exit 1",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: --target\n<root:work>/tree\n--files\n<root:tmp>/<tmp-python>/files.json\n{\"files\":[\"a.py\",\"b.py\"]}"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "exit 1 without a message",
+  "script": "exit 1",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker exited 1"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "exit 3 with stdout only",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":2,\"errors\":[\"Manifest error: x\"]}\nEND\nexit 3",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker exited 3"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "exit 2 with a message",
+  "script": "echo '  boom ' >&2; echo second >&2; exit 2",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: boom \nsecond"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "killed by a signal",
+  "script": "kill -9 $$",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker exited null"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "stderr but success",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":2,\"errors\":[]}\nEND\necho warning >&2",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Analyzed 2/2 Python files with AST-based intraprocedural taint tracking."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 2,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "not JSON",
+  "script": "echo nope",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "no output",
+  "script": "true",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "null",
+  "script": "echo null",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "empty object",
+  "script": "cat <<'END'\n{}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker returned a malformed result envelope."
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "findings not a list",
+  "script": "cat <<'END'\n{\"findings\":{},\"filesAnalyzed\":2,\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker returned a malformed result envelope."
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "count not a number",
+  "script": "cat <<'END'\n{\"findings\":[],\"filesAnalyzed\":\"2\",\"errors\":[]}\nEND\n",
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: Python worker returned a malformed result envelope."
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "program missing",
+  "script": null,
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "Python worker unavailable: <detail>"
+   ],
+   "durationMs": "<duration>",
+   "available": false,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 2,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": true,
+    "timedOut": false
+   }
+  }
+ },
+ {
+  "name": "no Python files",
+  "script": null,
+  "result": {
+   "agent": "python-ast-taint-hunter",
+   "findings": [],
+   "notes": [
+    "No Python files were present."
+   ],
+   "durationMs": "<duration>",
+   "available": true,
+   "coverage": {
+    "scanner": "python-ast-taint-hunter",
+    "languages": [
+     "python"
+    ],
+    "eligibleFiles": 0,
+    "analyzedFiles": 0,
+    "skippedFiles": 0,
+    "skipReasons": [],
+    "failed": false,
+    "timedOut": false
+   }
+  }
+ }
+]

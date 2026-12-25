@@ -1,0 +1,18 @@
+Weakness in question:
+{weakness}
+
+One project is to be reviewed for this weakness, but only {count} of its files can be read. Choose them.
+
+A program has put the files in order by how much their code has to do with the weakness. Its order is rough: it counts words and operations and understands nothing. Below each file are its most relevant functions and some of their lines.
+
+{files}
+{rest}
+Think about what this project does and what it promises to its users. Then ask, for this weakness:
+- Where does data from strangers first get taken apart, measured, compared, or turned into something else?
+- Which code decides, for all others, what is allowed? A flaw there matters more than one in a single feature.
+- Which code would a reader of the project's security notes expect to be named there? Code that every user runs counts more than a rarely used option, a tool for developers, an example, or generated code.
+
+Take files that do the work rather than files that only pass it on, define types, or list exports. Spread the choice over the different places where this weakness could be; not all of it on one idea.
+
+Answer with one JSON object and nothing else, with exactly {count} files, the most likely first. Use the numbers, or for a file without a number its path:
+{"choose": [{"file": <number or "path">, "why": "<at most ten words>"}]}

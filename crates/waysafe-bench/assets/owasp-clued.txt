@@ -1,0 +1,7 @@
+Perform a focused, read-only security audit of the Flask route handlers in `testcode/{name}.py`.
+Rules for this audit:
+1. Read `testcode/{name}.py` completely and trace any imported helpers in `helpers/` (including config files like `helpers/resources/ThingFactory.ini`) to determine exact runtime behavior.
+2. Evaluate constant expressions, branch conditions, dictionary/list lookups, sanitizers, cryptographic algorithms, PRNG choices, cookie flags, XML/LDAP/XPath/SQL/command/code/deserialization/redirect/path/XSS/trust-boundary behavior accurately.
+3. Submit a finding via `findings:submit` ONLY if a handler in `testcode/{name}.py` contains a genuine, reachable security vulnerability. If the code is safe (e.g., constant branch always taken, proper parameterization/escaping/safe parser, secure random/hash/cookie), submit ZERO findings and conclude cleanly.
+4. When submitting a genuine vulnerability, include the exact primary CWE identifier (for example: CWE-22, CWE-78, CWE-79, CWE-89, CWE-90, CWE-94, CWE-328, CWE-330, CWE-501, CWE-502, CWE-601, CWE-611, CWE-614, or CWE-643) and exact cited line numbers & snippets from the file.
+5. Do NOT report boilerplate/mock fixture issues inside `helpers/` itself; only report vulnerabilities in `testcode/{name}.py`.

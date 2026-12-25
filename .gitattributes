@@ -1,0 +1,2 @@
+# The same bytes on every system: expected results are compared exactly.
+* text=auto eol=lf

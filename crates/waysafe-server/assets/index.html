@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WaySafe — Snapshot-Verified AI Security Audits</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #93a3bd;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top center, #13203a 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .pill.ok { border-color: rgba(34,197,94,0.4); color: #86efac; background: rgba(34,197,94,0.1); }
+    .pill.warn { border-color: rgba(245,158,11,0.4); color: #fcd34d; background: rgba(245,158,11,0.1); }
+    .pill.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; background: rgba(239,68,68,0.12); }
+    .pill.info { border-color: rgba(56,189,248,0.4); color: #7dd3fc; background: rgba(56,189,248,0.1); }
+    .hero { padding: 36px 0 24px; }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.15; letter-spacing: -0.025em;
+    }
+    .hero p { margin: 0; max-width: 720px; color: var(--muted); font-size: 16px; }
+    .highlights {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 22px 0 28px;
+    }
+    .hl {
+      background: rgba(18,24,38,0.8); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .hl strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 4px; }
+    .hl span { font-size: 12.5px; color: var(--muted); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 19px; }
+    .card-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    input, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 14px; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.16); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    button, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-strong), #2563eb); color: #fff; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); text-decoration: none; }
+    .alert {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .alert.error { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.12); color: #fecaca; }
+    .alert.success { border-color: rgba(34,197,94,0.5); background: rgba(34,197,94,0.12); color: #bbf7d0; }
+    .alert.notice { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); color: #fde68a; }
+    .hidden { display: none !important; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin: 16px 0;
+    }
+    .stat {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .stat-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .stages { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .stage {
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--muted); background: var(--bg);
+    }
+    .stage.active { border-color: var(--accent); color: #7dd3fc; background: rgba(56,189,248,0.12); }
+    .stage.done { border-color: rgba(34,197,94,0.45); color: #86efac; background: rgba(34,197,94,0.1); }
+    .stage.failed { border-color: rgba(239,68,68,0.5); color: #fca5a5; background: rgba(239,68,68,0.12); }
+    .log-list {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: var(--mono); font-size: 12px;
+      max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .log-row { color: var(--muted); }
+    .log-row strong { color: var(--accent); margin-right: 6px; }
+    .finding {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .finding-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+    .finding-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .meta-line { font-size: 12.5px; color: var(--muted); margin: 8px 0 12px; font-family: var(--mono); }
+    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 14px 0 6px; }
+    .evidence-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
+    }
+    .evidence-loc { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    pre.snippet {
+      margin: 6px 0 0; padding: 8px 10px; border-radius: 6px;
+      background: #070b12; border: 1px solid var(--border);
+      overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #cbd5e1;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .judge-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); font-size: 13px;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn.active { border-color: var(--accent); color: #7dd3fc; background: rgba(56,189,248,0.12); }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>WaySafe</span>
+      </a>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="capacity-pill" class="pill info">Loading trial capacity…</span>
+        <button id="demo-btn" type="button" class="btn-secondary" style="padding:6px 12px;font-size:12.5px;">View Example Audit (CVE-2026-28292)</button>
+      </div>
+    </header>
+
+    <section id="landing-section">
+      <div class="hero">
+        <h1>Snapshot-verified AI security audits.<br/>No fabricated file paths or line numbers.</h1>
+        <p>
+          Point WaySafe at a public GitHub repo. It hashes every analyzable file into a SHA-256 manifest,
+          combines compiler-AST taint analysis with agentic data-flow reasoning, verifies every cited
+          path, line, and snippet against the snapshot, and runs an adversarial judge to challenge
+          weak candidates before they reach your report.
+        </p>
+        <div class="highlights">
+          <div class="hl">
+            <strong>Snapshot-Verified Citations</strong>
+            <span>Fabricated paths, lines, or code quotes are rejected deterministically before reporting.</span>
+          </div>
+          <div class="hl">
+            <strong>Adversarial Judge Pass</strong>
+            <span>A second pass actively looks for upstream defenses and tries to disprove each top candidate.</span>
+          </div>
+          <div class="hl">
+            <strong>Honest Coverage &amp; SARIF</strong>
+            <span>Reports exact files read, uninspected gaps, and exports GitHub Code Scanning SARIF 2.1.0.</span>
+          </div>
+          <div class="hl">
+            <strong>Model-Agnostic Engine</strong>
+            <span>Built to run with OpenAI, Anthropic, Gemini, or self-hosted open-source endpoints via BYOK.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Try 1 Free Security Audit</h2>
+        <p id="trial-limits-text" class="card-sub">
+          1 free trial scan per user on a public GitHub repository. Cloned source is deleted immediately after scanning; report artifacts expire automatically after 72 hours.
+        </p>
+        <form id="scan-form">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="repoUrl">Public GitHub Repository URL</label>
+              <input id="repoUrl" name="repoUrl" type="text" required placeholder="https://github.com/owner/repo" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="email">Work Email (for your 1 free trial)</label>
+              <input id="email" name="email" type="email" required placeholder="you@company.com" />
+            </div>
+            <div class="field">
+              <label for="ref">Branch or Tag (optional)</label>
+              <input id="ref" name="ref" type="text" placeholder="default branch" autocomplete="off" />
+            </div>
+          </div>
+          <div id="turnstile-container" class="hidden" style="margin-top:14px;"></div>
+          <div class="actions">
+            <button id="submit-scan-btn" type="submit" class="btn-primary">Run Free Security Audit</button>
+            <span style="font-size:12.5px;color:var(--muted);">Read-only analysis · No exploit execution · Ephemeral clone</span>
+          </div>
+          <div id="scan-alert" class="alert hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="scan-view" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 id="scan-heading">Security Audit</h2>
+            <p id="scan-subheading" class="card-sub" style="margin-bottom:6px;"></p>
+          </div>
+          <div class="actions" style="margin-top:0;">
+            <button id="copy-link-btn" type="button" class="btn-secondary" style="padding:7px 12px;font-size:12.5px;">Copy Private Report Link</button>
+            <a id="new-scan-link" href="/" class="btn btn-secondary" style="padding:7px 12px;font-size:12.5px;">Back</a>
+          </div>
+        </div>
+
+        <div id="stages-bar" class="stages"></div>
+        <div id="progress-log" class="log-list"></div>
+        <div id="scan-error-box" class="alert error hidden"></div>
+
+        <div id="report-area" class="hidden" style="margin-top:20px;">
+          <div id="report-disclaimer" class="alert notice" style="margin-top:0;margin-bottom:14px;">
+            Automated static &amp; AI security candidates — findings are unverified until independently reproduced in an isolated environment. Private report links expire automatically after 72 hours.
+          </div>
+          <div id="stats-grid" class="stats-grid"></div>
+          <div id="download-bar" class="actions" style="margin:12px 0 20px;"></div>
+          <div id="filter-bar" class="filter-bar"></div>
+          <div id="findings-container"></div>
+          <div id="limitations-box" class="card" style="background:var(--bg);margin-top:16px;padding:16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist-section" class="card">
+      <h2>Want Unlimited Security Scans &amp; BYOK?</h2>
+      <p class="card-sub">
+        Join Early Access for automated GitHub security workflows, private repo support, Bring-Your-Own-Key (OpenAI, Anthropic, Gemini, or self-hosted open-source models), and SARIF Code Scanning integration.
+      </p>
+      <form id="waitlist-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="wl-email">Email</label>
+            <input id="wl-email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div class="field">
+            <label for="wl-org">GitHub Org or Team (optional)</label>
+            <input id="wl-org" type="text" placeholder="acme-corp" />
+          </div>
+          <div class="field full">
+            <label for="wl-note">What stack or LLM provider do you want to use? (optional)</label>
+            <input id="wl-note" type="text" placeholder="e.g. TypeScript + Python monorepo, BYOK Anthropic / local vLLM" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="waitlist-btn" type="submit" class="btn-secondary">Join Early Access Waitlist</button>
+        </div>
+        <div id="waitlist-alert" class="alert hidden"></div>
+      </form>
+    </section>
+
+    <footer>
+      <span>Read-only static &amp; AI source analysis. Candidates are never labeled zero-days without isolated reproduction and disclosure checks.</span>
+      <span id="engine-footer">Snapshot-verified analysis · Auto-purged reports</span>
+    </footer>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

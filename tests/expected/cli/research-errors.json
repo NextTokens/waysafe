@@ -1,0 +1,672 @@
+[
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "OpenAI"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   ""
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "constructor"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--judge-provider",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--judge-provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "x",
+   "--judge-provider",
+   "y",
+   "--max-file-mb",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--judge-provider",
+   "y",
+   "--max-file-mb",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--judge-provider must be one of: anthropic, anthropic-compatible, openai, openai-compatible, gemini."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--max-file-mb",
+   "0",
+   "--base-url",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "--max-file-mb must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL is not a valid URL: nope"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "ftp://h/x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL must use http or https: ftp://h/x"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://h.example/x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL uses plain HTTP (http://h.example/x). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "HTTP://H.example:80/x"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL uses plain HTTP (HTTP://H.example:80/x). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "anthropic",
+   "--base-url",
+   "http://127.0.0.1:1"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL uses plain HTTP (http://127.0.0.1:1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--judge",
+   "--judge-base-url",
+   "http://h.example"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nAdversarial judge will send source excerpts to h.example (http://, provider \"openai-compatible\", model \"m\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "stderr": "",
+  "thrown": "An OpenAI-compatible API key is required."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL uses plain HTTP (http://<root:endpoint>/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--judge-provider",
+   "gemini",
+   "--judge-base-url",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "",
+  "thrown": "Provider base URL is not a valid URL: nope"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-turns=0"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-turns=-2"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-turns=abc"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-turns="
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-tool-calls=0"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-tool-calls must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-tool-calls=-2"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-tool-calls must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-tool-calls=abc"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-tool-calls must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-tool-calls="
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-tool-calls must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-total-tokens=0"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-total-tokens must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-total-tokens=-2"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-total-tokens must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-total-tokens=abc"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-total-tokens must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-total-tokens="
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-total-tokens must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-wall-minutes=0"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-wall-minutes must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-wall-minutes=-2"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-wall-minutes must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-wall-minutes=abc"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-wall-minutes must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-wall-minutes="
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-wall-minutes must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--max-turns",
+   "0",
+   "--max-tool-calls",
+   "0"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "openai",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to api.openai.com (https://, provider \"openai\").\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "anthropic",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to api.anthropic.com (https://, provider \"anthropic\").\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "anthropic-compatible",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to api.anthropic.com (https://, provider \"anthropic-compatible\").\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "gemini",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to generativelanguage.googleapis.com (https://, provider \"gemini\").\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "openai-compatible",
+   "--max-turns",
+   "x"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to api.openai.com (https://, provider \"openai-compatible\").\n\n",
+  "thrown": "--max-turns must be a positive number."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "openai",
+   "--base-url",
+   "https://h.example/v1/"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to h.example (https://, provider \"openai\").\n\n",
+  "thrown": "An OpenAI-compatible API key is required."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "anthropic",
+   "--base-url",
+   "https://h.example/v1/"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to h.example (https://, provider \"anthropic\").\n\n",
+  "thrown": "ANTHROPIC_API_KEY is required."
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--provider",
+   "gemini",
+   "--base-url",
+   "https://h.example/v1/"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to h.example (https://, provider \"gemini\").\n\n",
+  "thrown": "GEMINI_API_KEY is required."
+ },
+ {
+  "args": [
+   "research",
+   "missing",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "Target is not an accessible directory: <root:work>/research/missing"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--agent",
+   "nope"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "Unknown model agent profile: nope"
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "--agent",
+   "redteam-verifier",
+   "-o",
+   "out-agent"
+  ],
+  "code": 0,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\nRun: research-<run>\nRun status: partial (2 manifest file(s) uninspected)\nProvider/model: openai-compatible/m\nTurns/tool calls: 1/0\nStop reason: stop\nCandidates submitted: 0\nJSON report: <root:work>/research/out-agent/research-<run>.json\nMarkdown report: <root:work>/research/out-agent/research-<run>.md\nTranscript: <root:work>/research/out-agent/research-<run>.transcript.json\n",
+  "stderr": ""
+ },
+ {
+  "args": [
+   "research",
+   "app",
+   "--model",
+   "m",
+   "--base-url",
+   "http://<root:endpoint>/v1",
+   "--allow-insecure-http-base-url",
+   "-o",
+   "app"
+  ],
+  "code": 1,
+  "stdout": "Model research will send source excerpts and tool output to <root:endpoint> (http://, provider \"openai-compatible\").\nWARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.\n\n",
+  "thrown": "Output directory must not be the scan target itself."
+ }
+]

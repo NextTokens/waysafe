@@ -1,0 +1,10 @@
+# Only what the build needs.
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!LICENSE
+!NOTICE
+!crates
+crates/*/tests
+crates/*/examples

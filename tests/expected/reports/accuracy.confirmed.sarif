@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "waysafe",
+          "version": "<version>",
+          "rules": []
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "startTimeUtc": "<time>",
+          "endTimeUtc": "<time>",
+          "properties": {
+            "runId": "scan-<run>",
+            "runStatus": "complete",
+            "runStatusReasons": [],
+            "manifestFiles": 5,
+            "confirmedOnly": true
+          }
+        }
+      ],
+      "results": []
+    }
+  ]
+}

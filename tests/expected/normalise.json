@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "about": "The only values that may be replaced before a comparison. A key is replaced only when its value has the expected shape, so a wrong format still shows up as a difference.",
+  "keys": {
+    "time": {
+      "names": ["at", "startedAt", "completedAt", "finishedAt", "createdAt", "updatedAt", "expiresAt", "generatedAt", "capturedAt", "checkedAt", "timestamp"],
+      "shape": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "replace": "<time>"
+    },
+    "duration": { "names": ["durationMs"], "shape": "^\\d+$", "replace": "<duration>" }
+  },
+  "patterns": [
+    { "name": "run id", "regex": "\\b(scan|research)-\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}-\\d{3}Z-[0-9a-f]{8}\\b", "replace": "$1-<run>" },
+    { "name": "service scan id", "regex": "\\bscan-\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}-[0-9a-f]{8}\\b", "replace": "scan-<job>" },
+    { "name": "case id", "regex": "\\bcase-\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}-([0-9a-f]{8})[0-9a-f]{4}\\b", "replace": "case-<time>-$1<random>" },
+    { "name": "record id", "regex": "\\b(adjudication|worker)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b", "replace": "$1-<uuid>" },
+    { "name": "time in text", "regex": "\\b\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z\\b", "replace": "<time>" },
+    { "name": "temp folder", "regex": "\\b(waysafe)-(python|clone|repro-[a-z0-9]+|owasp-case|vloc-[A-Za-z0-9_-]+)-[A-Za-z0-9]{6}\\b", "replace": "<tmp-$2>" }
+  ]
+}

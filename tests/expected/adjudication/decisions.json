@@ -1,0 +1,5848 @@
+[
+ {
+  "name": "no findings",
+  "findings": [],
+  "options": {},
+  "result": [],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "no evidence",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "source and sink",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "source and sink without snippets",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 0 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "no manifest",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "withManifest": false
+  },
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "No run manifest was supplied, so cited evidence could not be verified against a snapshot.",
+      "verifierConfidence": 0.4
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "no manifest, unknown path",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "nope",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "withManifest": false
+  },
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "No run manifest was supplied, so cited evidence could not be verified against a snapshot.",
+      "verifierConfidence": 0.4
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "no manifest, reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "withManifest": false
+  },
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "No run manifest was supplied, so cited evidence could not be verified against a snapshot. Advanced via trusted reproduction-worker evidence that independently demonstrated the security effect.",
+      "verifierConfidence": 0.7
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "machine source",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "scanner",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "machine data flow only",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "scanner",
+      "file": "other.py",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 3 cited path(s), 3 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 3,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "corroborated",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "corroborated without snippets",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 1 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.8,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "corroborated line -1",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 3
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "corroborated line +1",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 5
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "not corroborated line +2",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 6
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "not corroborated other file",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "other.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "not corroborated category",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "sql-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "category normalised",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "Command Injection!",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "_command_injection_",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "category empty after normalising",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "日本",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "--",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "cwe equal, category different",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "cwe": " cwe-78"
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "x",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [],
+     "cwe": "CWE-78 "
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "cwe different, category equal",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": [],
+    "cwe": "CWE-1"
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": [],
+     "cwe": "CWE-2"
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "trace without a line",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 1,
+      "snippet": "import os"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "f1",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "model",
+       "file": "app.py"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot; the source-to-sink connection is backed by an independent machine trace.",
+      "verifierConfidence": 0.9,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "trace without a file",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "f1",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "model"
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "sink and flow with snippet",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 1 snippet(s) across sink and data-flow locations against the run manifest snapshot (no separate source entry was tagged; connection remains submitter-claimed pending reproduction).",
+      "verifierConfidence": 0.65,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "sink and flow corroborated",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {
+   "corroborating": [
+    {
+     "id": "trace",
+     "title": "T",
+     "category": "command-injection",
+     "severity": "high",
+     "confidence": 0.8,
+     "status": "candidate",
+     "description": "D",
+     "attackScenario": "A",
+     "remediation": "R",
+     "source": "s",
+     "evidence": [
+      {
+       "kind": "sink",
+       "tool": "t",
+       "detail": "sink detail",
+       "provenance": "scanner",
+       "file": "app.py",
+       "line": 4
+      }
+     ],
+     "validation": [],
+     "novelty": {
+      "status": "not_checked",
+      "sources": []
+     },
+     "tags": []
+    }
+   ]
+  },
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 1 snippet(s) across sink and data-flow locations against the run manifest snapshot (no separate source entry was tagged; connection remains submitter-claimed pending reproduction).",
+      "verifierConfidence": 0.8,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "sink and flow at the same place",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No attacker-controlled source or verified location was supplied.",
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "sink and flow, no snippet",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No attacker-controlled source or verified location was supplied.",
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "source and flow only",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 2,
+      "snippet": "two = 2"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "flow twice, no sink",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 1,
+      "snippet": "one = 1"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "other.py",
+      "line": 2
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No attacker-controlled source or verified location was supplied.",
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "tool output located",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "tool_output",
+      "tool": "t",
+      "detail": "tool_output detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified the matched location against the run manifest snapshot (single-engine result; no independent source-to-sink path was checked).",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 1,
+       "locationsChecked": 1,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "tool output not located",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "tool_output",
+      "tool": "t",
+      "detail": "tool_output detail",
+      "provenance": "model",
+      "file": "app.py"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No attacker-controlled source or verified location was supplied.",
+      "checks": {
+       "pathsChecked": 1,
+       "locationsChecked": 0,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "tool output and source",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "tool_output",
+      "tool": "t",
+      "detail": "tool_output detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified the matched location against the run manifest snapshot (single-engine result; no independent source-to-sink path was checked).",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "narrative",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "Narrative evidence without verifiable file and line locations; retained as a hypothesis only.",
+      "verifierConfidence": 0.4
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "narrative and tool output",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "tool_output",
+      "tool": "t",
+      "detail": "tool_output detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified the matched location against the run manifest snapshot (single-engine result; no independent source-to-sink path was checked).",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 1,
+       "locationsChecked": 1,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "narrative with reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Narrative evidence without verifiable file and line locations; retained as a hypothesis only. Advanced via trusted reproduction-worker evidence that independently demonstrated the security effect.",
+      "verifierConfidence": 0.7
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "stale with reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "stale.py",
+      "line": 1,
+      "snippet": "before = 1"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Evidence could not be verified: 1 cited file(s) changed after the run manifest was created. Advanced via trusted reproduction-worker evidence that independently demonstrated the security effect.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 1,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 1
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "stale.py"
+   ],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 1
+  }
+ },
+ {
+  "name": "triaged with reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "self-asserted reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "reproduction without provenance",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "d"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "reproduction alone",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "fabricated with reproduction",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "nope nope"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "Cited evidence does not match the scanned snapshot (0 line, 1 snippet mismatches); treat as fabricated or stale.",
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 1,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 1,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "unknown path and mismatch",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "a",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 77,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "b",
+      "line": 1
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "Evidence cites 2 path(s) outside the run manifest; the cited source does not belong to the authorized snapshot.",
+      "checks": {
+       "pathsChecked": 1,
+       "locationsChecked": 0,
+       "snippetsChecked": 0,
+       "unknownPaths": 2,
+       "lineMismatches": 1,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 1,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "two changed files",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "stale.py",
+      "line": 1,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "gone.py",
+      "line": 1,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "data_flow",
+      "tool": "t",
+      "detail": "data_flow detail",
+      "provenance": "model",
+      "file": "stale.py",
+      "line": 500
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "Evidence could not be verified: 3 cited file(s) changed after the run manifest was created.",
+      "verifierConfidence": 0.3,
+      "checks": {
+       "pathsChecked": 3,
+       "locationsChecked": 0,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 2
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "stale.py",
+    "gone.py"
+   ],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 1
+  }
+ },
+ {
+  "name": "several findings share the summary",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "stale.py",
+      "line": 1,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "f2",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "gone.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "stale.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "f3",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "x",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   },
+   {
+    "id": "f4",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "Evidence could not be verified: 1 cited file(s) changed after the run manifest was created.",
+      "verifierConfidence": 0.3,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 1,
+       "snippetsChecked": 1,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 1
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   },
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "Evidence could not be verified: 2 cited file(s) changed after the run manifest was created.",
+      "verifierConfidence": 0.3,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 0,
+       "snippetsChecked": 0,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 2
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   },
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "Evidence cites 1 path(s) outside the run manifest; the cited source does not belong to the authorized snapshot.",
+      "checks": {
+       "pathsChecked": 1,
+       "locationsChecked": 1,
+       "snippetsChecked": 1,
+       "unknownPaths": 1,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   },
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [
+    "gone.py",
+    "stale.py"
+   ],
+   "postRunDrift": [],
+   "rejectedFabricated": 1,
+   "unverifiable": 2
+  }
+ },
+ {
+  "name": "earlier validation is kept",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [
+     {
+      "validator": "x",
+      "verdict": "pending",
+      "rationale": "before"
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "x",
+      "verdict": "pending",
+      "rationale": "before"
+     },
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as triaged",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "triaged",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as reproduced",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "reproduced",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: reproduced -> triaged"
+ },
+ {
+  "name": "starts as validated",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "validated",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: validated -> triaged"
+ },
+ {
+  "name": "starts as novelty_checked",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "novelty_checked",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: novelty_checked -> triaged"
+ },
+ {
+  "name": "starts as probable_zero_day",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "probable_zero_day",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: probable_zero_day -> triaged"
+ },
+ {
+  "name": "starts as known",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "known",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: known -> triaged"
+ },
+ {
+  "name": "starts as rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "rejected",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: rejected -> triaged"
+ },
+ {
+  "name": "starts as candidate, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as triaged, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "triaged",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as reproduced, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "reproduced",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as validated, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "validated",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as novelty_checked, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "novelty_checked",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as probable_zero_day, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "probable_zero_day",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as known, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "known",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: known -> rejected"
+ },
+ {
+  "name": "starts as rejected, to be rejected",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "rejected",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "rejected",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "rejected",
+      "rationale": "No dangerous sink or data-flow evidence was supplied."
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as candidate, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "candidate",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "inconclusive",
+      "rationale": "Narrative evidence without verifiable file and line locations; retained as a hypothesis only.",
+      "verifierConfidence": 0.4
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "starts as triaged, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "triaged",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: triaged -> candidate"
+ },
+ {
+  "name": "starts as reproduced, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "reproduced",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: reproduced -> candidate"
+ },
+ {
+  "name": "starts as validated, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "validated",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: validated -> candidate"
+ },
+ {
+  "name": "starts as novelty_checked, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "novelty_checked",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: novelty_checked -> candidate"
+ },
+ {
+  "name": "starts as probable_zero_day, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "probable_zero_day",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: probable_zero_day -> candidate"
+ },
+ {
+  "name": "starts as known, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "known",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: known -> candidate"
+ },
+ {
+  "name": "starts as rejected, to be candidate",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "rejected",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Invalid finding transition: rejected -> candidate"
+ },
+ {
+  "name": "known by id",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "known",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "known",
+     "sources": [
+      "local-known-findings"
+     ],
+     "checkedAt": "<time>",
+     "rationale": "Matched the supplied known-findings baseline."
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known by place",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "known",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "known",
+     "sources": [
+      "local-known-findings"
+     ],
+     "checkedAt": "<time>",
+     "rationale": "Matched the supplied known-findings baseline."
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known place, other line",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "novelty_checked",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "no_match_found",
+     "sources": [
+      "local-known-findings"
+     ],
+     "checkedAt": "<time>",
+     "rationale": "No match was found in the supplied local baseline; broader advisory research remains required."
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known, category compared exactly",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "novelty_checked",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "no_match_found",
+     "sources": [
+      "local-known-findings"
+     ],
+     "checkedAt": "<time>",
+     "rationale": "No match was found in the supplied local baseline; broader advisory research remains required."
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known list empty",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known applies only to validated",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "triaged",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known not a list",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0,
+   "baselineError": "Known-findings file must contain a JSON array: <root:work>/object.json"
+  }
+ },
+ {
+  "name": "known not JSON",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0,
+   "baselineError": "Known-findings baseline could not be loaded (<detail>); novelty remains not_checked."
+  }
+ },
+ {
+  "name": "known missing",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "validated",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0,
+   "baselineError": "Known-findings baseline could not be loaded (<detail>); novelty remains not_checked."
+  }
+ },
+ {
+  "name": "known list with odd items",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "result": [
+   {
+    "status": "novelty_checked",
+    "validation": [
+     {
+      "validator": "independent-evidence-adjudicator",
+      "verdict": "confirmed",
+      "rationale": "Verified 2 cited path(s), 2 line(s), and 2 snippet(s) against the run manifest snapshot: the cited locations are real source text. However, no independent machine trace links this source to this sink — the connection remains submitter-claimed and must be treated as a hypothesis pending reproduction.",
+      "verifierConfidence": 0.7,
+      "checks": {
+       "pathsChecked": 2,
+       "locationsChecked": 2,
+       "snippetsChecked": 2,
+       "unknownPaths": 0,
+       "lineMismatches": 0,
+       "snippetMismatches": 0,
+       "changedFiles": 0
+      }
+     }
+    ],
+    "novelty": {
+     "status": "no_match_found",
+     "sources": [
+      "local-known-findings"
+     ],
+     "checkedAt": "<time>",
+     "rationale": "No match was found in the supplied local baseline; broader advisory research remains required."
+    }
+   }
+  ],
+  "summary": {
+   "changedFiles": [],
+   "postRunDrift": [],
+   "rejectedFabricated": 0,
+   "unverifiable": 0
+  }
+ },
+ {
+  "name": "known list with null",
+  "findings": [
+   {
+    "id": "f1",
+    "title": "T",
+    "category": "command-injection",
+    "severity": "high",
+    "confidence": 0.8,
+    "status": "candidate",
+    "description": "D",
+    "attackScenario": "A",
+    "remediation": "R",
+    "source": "s",
+    "evidence": [
+     {
+      "kind": "source",
+      "tool": "t",
+      "detail": "source detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 2,
+      "snippet": "name = input()"
+     },
+     {
+      "kind": "sink",
+      "tool": "t",
+      "detail": "sink detail",
+      "provenance": "model",
+      "file": "app.py",
+      "line": 4,
+      "snippet": "os.system( \"echo \" + name )"
+     },
+     {
+      "kind": "reproduction",
+      "tool": "t",
+      "detail": "reproduction detail",
+      "provenance": "reproduction-worker"
+     }
+    ],
+    "validation": [],
+    "novelty": {
+     "status": "not_checked",
+     "sources": []
+    },
+    "tags": []
+   }
+  ],
+  "options": {},
+  "error": "Known-findings baseline could not be loaded (<detail>); novelty remains not_checked."
+ }
+]

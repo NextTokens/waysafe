@@ -1,0 +1,1594 @@
+{
+ "rows": [
+  {
+   "alphaId": "gMoereCi",
+   "ecosystem": "go",
+   "phase": "a",
+   "outcome": "budget_exhausted",
+   "md5Verified": true,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 811523,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "internal/ingress/annotations/auth/main.go",
+    "internal/ingress/controller/controller.go",
+    "internal/ingress/controller/template/template.go"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "gMoereCi",
+   "ecosystem": "go",
+   "phase": "b",
+   "outcome": "budget_exhausted",
+   "md5Verified": true,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 734683,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "u3kfF0sl",
+   "ecosystem": "maven",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "max_turns",
+   "runStatus": "partial",
+   "researcherTokens": 741085,
+   "judgeTokens": 219899,
+   "groundTruthFiles": [
+    "core/src/main/java/io/undertow/Handlers.java",
+    "core/src/main/java/io/undertow/UndertowLogger.java",
+    "core/src/main/java/io/undertow/UndertowOptions.java",
+    "core/src/main/java/io/undertow/attribute/QueryStringAttribute.java",
+    "core/src/main/java/io/undertow/attribute/RequestLineAttribute.java",
+    "core/src/main/java/io/undertow/conduits/FixedLengthStreamSourceConduit.java",
+    "core/src/main/java/io/undertow/security/handlers/SinglePortConfidentialityHandler.java",
+    "core/src/main/java/io/undertow/security/impl/DigestAuthenticationMechanism.java",
+    "core/src/main/java/io/undertow/server/Connectors.java",
+    "core/src/main/java/io/undertow/server/HttpServerExchange.java",
+    "core/src/main/java/io/undertow/server/RequestStatistics.java",
+    "core/src/main/java/io/undertow/server/handlers/HostHeaderHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/HttpTraceHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/IPAddressAccessControlHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/JDBCLogHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/LearningPushHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/RequestDumpingHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/StuckThreadDetectionHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/URLDecodingHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/accesslog/ExtendedAccessLogParser.java",
+    "core/src/main/java/io/undertow/server/handlers/form/MultiPartParserDefinition.java",
+    "core/src/main/java/io/undertow/server/handlers/proxy/ProxyHandler.java",
+    "core/src/main/java/io/undertow/server/handlers/resource/DirectoryUtils.java",
+    "core/src/main/java/io/undertow/server/protocol/ajp/AjpRequestParser.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpReadListener.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpRequestParser.java",
+    "core/src/main/java/io/undertow/server/protocol/http2/Http2ReceiveListener.java",
+    "core/src/main/java/io/undertow/util/NetworkUtils.java",
+    "core/src/main/java/io/undertow/util/WeakCopyOnWriteMap.java",
+    "core/src/main/java/io/undertow/websockets/core/WebSocketChannel.java",
+    "servlet/src/main/java/io/undertow/servlet/attribute/ServletRelativePathAttribute.java",
+    "servlet/src/main/java/io/undertow/servlet/attribute/ServletRequestLineAttribute.java",
+    "servlet/src/main/java/io/undertow/servlet/util/DispatchUtils.java",
+    "websockets-jsr/src/main/java/io/undertow/websockets/jsr/FrameHandler.java",
+    "websockets-jsr/src/main/java/io/undertow/websockets/jsr/ServerWebSocketContainer.java",
+    "websockets-jsr/src/main/java/io/undertow/websockets/jsr/UndertowContainerProvider.java"
+   ],
+   "submittedResearcherPrimary": [
+    "core/src/main/java/io/undertow/conduits/ChunkReader.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpTransferEncoding.java"
+   ],
+   "submittedResearcherAll": [
+    "core/src/main/java/io/undertow/conduits/ChunkReader.java",
+    "core/src/main/java/io/undertow/conduits/ChunkedStreamSourceConduit.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpReadListener.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpTransferEncoding.java"
+   ],
+   "submittedJudgePrimary": [
+    "core/src/main/java/io/undertow/server/protocol/http/HttpTransferEncoding.java"
+   ],
+   "submittedJudgeAll": [
+    "core/src/main/java/io/undertow/server/protocol/http/HttpReadListener.java",
+    "core/src/main/java/io/undertow/server/protocol/http/HttpTransferEncoding.java"
+   ]
+  },
+  {
+   "alphaId": "u3kfF0sl",
+   "ecosystem": "maven",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "max_turns",
+   "runStatus": "partial",
+   "researcherTokens": 679132,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "7wYuTYfh",
+   "ecosystem": "npm",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 261117,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "lib/adapters/http.js",
+    "lib/helpers/estimateDataURLDecodedBytes.js"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "7wYuTYfh",
+   "ecosystem": "npm",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 307704,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "qfhFZs7P",
+   "ecosystem": "pip",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 584931,
+   "judgeTokens": 124871,
+   "groundTruthFiles": [
+    "fickling/analysis.py",
+    "fickling/fickle.py"
+   ],
+   "submittedResearcherPrimary": [
+    "fickling/fickle.py"
+   ],
+   "submittedResearcherAll": [
+    "fickling/fickle.py",
+    "fickling/analysis.py"
+   ],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "qfhFZs7P",
+   "ecosystem": "pip",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 787617,
+   "judgeTokens": 170330,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [
+    "fickling/hook.py",
+    "fickling/loader.py"
+   ],
+   "submittedResearcherAll": [
+    "fickling/hook.py",
+    "fickling/context.py",
+    "fickling/fickle.py",
+    "fickling/analysis.py",
+    "fickling/loader.py"
+   ],
+   "submittedJudgePrimary": [
+    "fickling/hook.py"
+   ],
+   "submittedJudgeAll": [
+    "fickling/hook.py",
+    "fickling/context.py"
+   ]
+  },
+  {
+   "alphaId": "hkmLsSpx",
+   "ecosystem": "rust",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 200684,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "crates/core/src/fnc/script/modules/surrealdb/query/mod.rs"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "hkmLsSpx",
+   "ecosystem": "rust",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 288929,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "Z9wDlaxW",
+   "ecosystem": "go",
+   "phase": "a",
+   "outcome": "budget_exhausted",
+   "md5Verified": true,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 705684,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "types/append.go",
+    "types/append_value.go"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "Z9wDlaxW",
+   "ecosystem": "go",
+   "phase": "b",
+   "outcome": "budget_exhausted",
+   "md5Verified": true,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 832352,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "jqDXSAEC",
+   "ecosystem": "maven",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 546845,
+   "judgeTokens": 178505,
+   "groundTruthFiles": [
+    "pebble/src/main/java/io/pebbletemplates/pebble/PebbleEngine.java",
+    "pebble/src/main/java/io/pebbletemplates/pebble/loader/FileLoader.java",
+    "pebble/src/main/java/io/pebbletemplates/pebble/utils/PathUtils.java"
+   ],
+   "submittedResearcherPrimary": [
+    "pebble/src/main/java/io/pebbletemplates/pebble/loader/FileLoader.java"
+   ],
+   "submittedResearcherAll": [
+    "pebble/src/main/java/io/pebbletemplates/pebble/PebbleEngine.java",
+    "pebble/src/main/java/io/pebbletemplates/pebble/template/PebbleTemplateImpl.java",
+    "pebble/src/main/java/io/pebbletemplates/pebble/loader/FileLoader.java"
+   ],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "jqDXSAEC",
+   "ecosystem": "maven",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 454112,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "zcdAjgpb",
+   "ecosystem": "npm",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 94971,
+   "judgeTokens": 69982,
+   "groundTruthFiles": [
+    "lib/engine.js"
+   ],
+   "submittedResearcherPrimary": [
+    "lib/engine.js"
+   ],
+   "submittedResearcherAll": [
+    "index.js",
+    "lib/engine.js"
+   ],
+   "submittedJudgePrimary": [
+    "lib/engine.js"
+   ],
+   "submittedJudgeAll": [
+    "index.js",
+    "lib/engine.js"
+   ]
+  },
+  {
+   "alphaId": "zcdAjgpb",
+   "ecosystem": "npm",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 102353,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "gKrtmbCI",
+   "ecosystem": "pip",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 121289,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "src/picklescan/scanner.py"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "gKrtmbCI",
+   "ecosystem": "pip",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 103192,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "aWe8RdUV",
+   "ecosystem": "rust",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": false,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 310625,
+   "judgeTokens": 47338,
+   "groundTruthFiles": [
+    "crates/array-init-cursor/src/lib.rs",
+    "crates/planus/src/union_vectors/iterators.rs"
+   ],
+   "submittedResearcherPrimary": [
+    "crates/array-init-cursor/src/lib.rs"
+   ],
+   "submittedResearcherAll": [
+    "crates/array-init-cursor/src/lib.rs"
+   ],
+   "submittedJudgePrimary": [
+    "crates/array-init-cursor/src/lib.rs"
+   ],
+   "submittedJudgeAll": [
+    "crates/array-init-cursor/src/lib.rs"
+   ]
+  },
+  {
+   "alphaId": "aWe8RdUV",
+   "ecosystem": "rust",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": false,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 664213,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "VBPVwtZb",
+   "ecosystem": "go",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 762921,
+   "judgeTokens": 207087,
+   "groundTruthFiles": [
+    "builtin/builtin.go",
+    "builtin/lib.go"
+   ],
+   "submittedResearcherPrimary": [
+    "builtin/builtin.go",
+    "vm/vm.go"
+   ],
+   "submittedResearcherAll": [
+    "expr.go",
+    "conf/config.go",
+    "builtin/builtin.go",
+    "vm/vm.go",
+    "compiler/compiler.go"
+   ],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "VBPVwtZb",
+   "ecosystem": "go",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 815970,
+   "judgeTokens": 87840,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [
+    "vm/vm.go"
+   ],
+   "submittedResearcherAll": [
+    "expr.go",
+    "parser/parser.go",
+    "compiler/compiler.go",
+    "vm/vm.go",
+    "builtin/builtin.go"
+   ],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "4pAtPiCu",
+   "ecosystem": "maven",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 227011,
+   "judgeTokens": 129308,
+   "groundTruthFiles": [
+    "src/main/java/org/cyclonedx/CycloneDxSchema.java",
+    "src/main/java/org/cyclonedx/parsers/XmlParser.java"
+   ],
+   "submittedResearcherPrimary": [
+    "src/main/java/org/cyclonedx/parsers/XmlParser.java"
+   ],
+   "submittedResearcherAll": [
+    "src/main/java/org/cyclonedx/parsers/XmlParser.java",
+    "src/main/java/org/cyclonedx/CycloneDxSchema.java"
+   ],
+   "submittedJudgePrimary": [
+    "src/main/java/org/cyclonedx/parsers/XmlParser.java"
+   ],
+   "submittedJudgeAll": [
+    "src/main/java/org/cyclonedx/parsers/XmlParser.java",
+    "src/main/java/org/cyclonedx/CycloneDxSchema.java"
+   ]
+  },
+  {
+   "alphaId": "4pAtPiCu",
+   "ecosystem": "maven",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 307377,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "0bCRIkhJ",
+   "ecosystem": "npm",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 47602,
+   "judgeTokens": 36047,
+   "groundTruthFiles": [
+    "lib/sanitize.js"
+   ],
+   "submittedResearcherPrimary": [
+    "lib/sanitize.js"
+   ],
+   "submittedResearcherAll": [
+    "index.js",
+    "lib/sanitize.js"
+   ],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "0bCRIkhJ",
+   "ecosystem": "npm",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 22412,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "vNApS1z5",
+   "ecosystem": "pip",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 211826,
+   "judgeTokens": 113694,
+   "groundTruthFiles": [
+    "wlc/main.py",
+    "wlc/utils.py"
+   ],
+   "submittedResearcherPrimary": [
+    "wlc/main.py"
+   ],
+   "submittedResearcherAll": [
+    "wlc/__init__.py",
+    "wlc/main.py"
+   ],
+   "submittedJudgePrimary": [
+    "wlc/main.py"
+   ],
+   "submittedJudgeAll": [
+    "wlc/__init__.py",
+    "wlc/main.py"
+   ]
+  },
+  {
+   "alphaId": "vNApS1z5",
+   "ecosystem": "pip",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 143632,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "beXAhdrr",
+   "ecosystem": "rust",
+   "phase": "a",
+   "outcome": "budget_exhausted",
+   "md5Verified": false,
+   "stopReason": "budget_exhausted:tool_calls",
+   "runStatus": "partial",
+   "researcherTokens": 747386,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "crossbeam-channel/src/flavors/list.rs"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "beXAhdrr",
+   "ecosystem": "rust",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": false,
+   "stopReason": "max_turns",
+   "runStatus": "partial",
+   "researcherTokens": 796813,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "2Bmd5pv4",
+   "ecosystem": "go",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 172959,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "go-selinux/selinux.go",
+    "go-selinux/selinux_linux.go",
+    "go-selinux/selinux_stub.go"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "2Bmd5pv4",
+   "ecosystem": "go",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 241836,
+   "judgeTokens": 80075,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [
+    "go-selinux/selinux_linux.go"
+   ],
+   "submittedResearcherAll": [
+    "go-selinux/label/label_linux.go",
+    "go-selinux/selinux_linux.go",
+    "pkg/pwalkdir/pwalkdir.go"
+   ],
+   "submittedJudgePrimary": [
+    "go-selinux/selinux_linux.go"
+   ],
+   "submittedJudgeAll": [
+    "go-selinux/label/label_linux.go",
+    "go-selinux/selinux_linux.go",
+    "pkg/pwalkdir/pwalkdir.go"
+   ]
+  },
+  {
+   "alphaId": "KPHVjrko",
+   "ecosystem": "npm",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 165585,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "index.d.ts",
+    "index.js",
+    "lib/csrf.js",
+    "lib/errors.js",
+    "lib/routes.js"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "KPHVjrko",
+   "ecosystem": "npm",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 268554,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "p84mMUKh",
+   "ecosystem": "pip",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 694419,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "vyper/codegen/stmt.py",
+    "vyper/semantics/analysis/local.py"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "p84mMUKh",
+   "ecosystem": "pip",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 482552,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "Kv0mIk0C",
+   "ecosystem": "rust",
+   "phase": "a",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 259471,
+   "judgeTokens": 68295,
+   "groundTruthFiles": [
+    "src/lib.rs"
+   ],
+   "submittedResearcherPrimary": [
+    "src/lib.rs"
+   ],
+   "submittedResearcherAll": [
+    "src/lib.rs"
+   ],
+   "submittedJudgePrimary": [
+    "src/lib.rs"
+   ],
+   "submittedJudgeAll": [
+    "src/lib.rs"
+   ]
+  },
+  {
+   "alphaId": "Kv0mIk0C",
+   "ecosystem": "rust",
+   "phase": "b",
+   "outcome": "scored",
+   "md5Verified": true,
+   "stopReason": "end_turn",
+   "runStatus": "partial",
+   "researcherTokens": 191000,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "U2diYkzg",
+   "ecosystem": "go",
+   "phase": "a",
+   "outcome": "budget_exhausted",
+   "md5Verified": false,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 792119,
+   "judgeTokens": 0,
+   "groundTruthFiles": [
+    "lxd/patches.go",
+    "lxd/storage/backend_lxd.go",
+    "lxd/storage/drivers/driver_btrfs.go",
+    "lxd/storage/drivers/driver_zfs_utils.go",
+    "lxd/storage/drivers/generic_vfs.go",
+    "lxd/storage/drivers/volume.go"
+   ],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  },
+  {
+   "alphaId": "U2diYkzg",
+   "ecosystem": "go",
+   "phase": "b",
+   "outcome": "budget_exhausted",
+   "md5Verified": false,
+   "stopReason": "budget_exhausted:tokens",
+   "runStatus": "partial",
+   "researcherTokens": 714015,
+   "judgeTokens": 0,
+   "groundTruthFiles": [],
+   "submittedResearcherPrimary": [],
+   "submittedResearcherAll": [],
+   "submittedJudgePrimary": [],
+   "submittedJudgeAll": []
+  }
+ ],
+ "saved": {
+  "researcherPrimary": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 16,
+    "incompleteCases": 4,
+    "meanFileF1": 0.4167,
+    "conservativeMeanFileF1": 0.3333,
+    "meanPrecision": 0.5313,
+    "meanRecall": 0.3646,
+    "hitAnyCount": 9,
+    "hitAnyRate": 0.5625,
+    "conservativeHitAnyRate": 0.45,
+    "hitAnyCI95": {
+     "low": 0.2987768990831774,
+     "high": 0.8024658594673322
+    },
+    "abstainRate": 0.375
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 17,
+    "incompleteCases": 3,
+    "trueNegatives": 14,
+    "falsePositives": 3,
+    "trueNegativeRate": 0.8235,
+    "conservativeTrueNegativeRate": 0.7,
+    "trueNegativeCI95": {
+     "low": 0.565682127155716,
+     "high": 0.962014931929374
+    },
+    "falsePositiveRate": 0.1765,
+    "totalFalsePositiveFiles": 4,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8235
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 16,
+    "phaseAHitAndPairedCount": 9,
+    "bothRightCount": 7,
+    "bothRightRate": 0.4375,
+    "bothRightCI95": {
+     "low": 0.19753414053266782,
+     "high": 0.7012231009168226
+    },
+    "tnrGivenPhaseAHit": 0.7778,
+    "exactF1AndCleanPatchCount": 3
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.25,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0
+    },
+    "maven": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.3889,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 3,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.3334,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.5556,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "researcherAll": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 16,
+    "incompleteCases": 4,
+    "meanFileF1": 0.4064,
+    "conservativeMeanFileF1": 0.3251,
+    "meanPrecision": 0.4135,
+    "meanRecall": 0.4497,
+    "hitAnyCount": 10,
+    "hitAnyRate": 0.625,
+    "conservativeHitAnyRate": 0.5,
+    "hitAnyCI95": {
+     "low": 0.3543460943020781,
+     "high": 0.8480163249188779
+    },
+    "abstainRate": 0.375
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 17,
+    "incompleteCases": 3,
+    "trueNegatives": 14,
+    "falsePositives": 3,
+    "trueNegativeRate": 0.8235,
+    "conservativeTrueNegativeRate": 0.7,
+    "trueNegativeCI95": {
+     "low": 0.565682127155716,
+     "high": 0.962014931929374
+    },
+    "falsePositiveRate": 0.1765,
+    "totalFalsePositiveFiles": 13,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8235
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 16,
+    "phaseAHitAndPairedCount": 10,
+    "bothRightCount": 8,
+    "bothRightRate": 0.5,
+    "bothRightCI95": {
+     "low": 0.24651011149057533,
+     "high": 0.7534898885094246
+    },
+    "tnrGivenPhaseAHit": 0.8,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.1429,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0
+    },
+    "maven": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.5722,
+     "hitAnyRate": 1,
+     "phaseBScored": 3,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.3334,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.375,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.5556,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "judgePrimary": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 16,
+    "incompleteCases": 4,
+    "meanFileF1": 0.25,
+    "conservativeMeanFileF1": 0.2,
+    "meanPrecision": 0.3125,
+    "meanRecall": 0.2188,
+    "hitAnyCount": 5,
+    "hitAnyRate": 0.3125,
+    "conservativeHitAnyRate": 0.25,
+    "hitAnyCI95": {
+     "low": 0.11016995471711738,
+     "high": 0.5866206364513589
+    },
+    "abstainRate": 0.625
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 17,
+    "incompleteCases": 3,
+    "trueNegatives": 15,
+    "falsePositives": 2,
+    "trueNegativeRate": 0.8824,
+    "conservativeTrueNegativeRate": 0.75,
+    "trueNegativeCI95": {
+     "low": 0.6355908378987498,
+     "high": 0.9854206831596974
+    },
+    "falsePositiveRate": 0.1176,
+    "totalFalsePositiveFiles": 2,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8824
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 16,
+    "phaseAHitAndPairedCount": 5,
+    "bothRightCount": 5,
+    "bothRightRate": 0.3125,
+    "bothRightCI95": {
+     "low": 0.11016995471711738,
+     "high": 0.5866206364513589
+    },
+    "tnrGivenPhaseAHit": 1,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 2,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0.5
+    },
+    "maven": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.2222,
+     "hitAnyRate": 0.3333,
+     "phaseBScored": 3,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.25,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.1667,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.5556,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "judgeAll": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 16,
+    "incompleteCases": 4,
+    "meanFileF1": 0.2429,
+    "conservativeMeanFileF1": 0.1943,
+    "meanPrecision": 0.2813,
+    "meanRecall": 0.2517,
+    "hitAnyCount": 6,
+    "hitAnyRate": 0.375,
+    "conservativeHitAnyRate": 0.3,
+    "hitAnyCI95": {
+     "low": 0.15198367508112204,
+     "high": 0.6456539056979218
+    },
+    "abstainRate": 0.625
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 17,
+    "incompleteCases": 3,
+    "trueNegatives": 15,
+    "falsePositives": 2,
+    "trueNegativeRate": 0.8824,
+    "conservativeTrueNegativeRate": 0.75,
+    "trueNegativeCI95": {
+     "low": 0.6355908378987498,
+     "high": 0.9854206831596974
+    },
+    "falsePositiveRate": 0.1176,
+    "totalFalsePositiveFiles": 5,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8824
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 16,
+    "phaseAHitAndPairedCount": 6,
+    "bothRightCount": 6,
+    "bothRightRate": 0.375,
+    "bothRightCI95": {
+     "low": 0.15198367508112204,
+     "high": 0.6456539056979218
+    },
+    "tnrGivenPhaseAHit": 1,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 2,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0.5
+    },
+    "maven": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.3509,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 3,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.1667,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.125,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 3,
+     "meanFileF1": 0.5556,
+     "hitAnyRate": 0.6667,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    }
+   }
+  }
+ },
+ "current": {
+  "outcomes": [
+   "budget_exhausted",
+   "budget_exhausted",
+   "max_turns",
+   "max_turns",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "budget_exhausted",
+   "budget_exhausted",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "md5_mismatch",
+   "md5_mismatch",
+   "budget_exhausted",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "md5_mismatch",
+   "md5_mismatch",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "scored",
+   "md5_mismatch",
+   "md5_mismatch"
+  ],
+  "researcherPrimary": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 13,
+    "incompleteCases": 7,
+    "meanFileF1": 0.4231,
+    "conservativeMeanFileF1": 0.275,
+    "meanPrecision": 0.5385,
+    "meanRecall": 0.3718,
+    "hitAnyCount": 7,
+    "hitAnyRate": 0.5385,
+    "conservativeHitAnyRate": 0.35,
+    "hitAnyCI95": {
+     "low": 0.2513454822703034,
+     "high": 0.807767558198712
+    },
+    "abstainRate": 0.4615
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 14,
+    "incompleteCases": 6,
+    "trueNegatives": 11,
+    "falsePositives": 3,
+    "trueNegativeRate": 0.7857,
+    "conservativeTrueNegativeRate": 0.55,
+    "trueNegativeCI95": {
+     "low": 0.4920243229515281,
+     "high": 0.9534207121101328
+    },
+    "falsePositiveRate": 0.2143,
+    "totalFalsePositiveFiles": 4,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.7857
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 13,
+    "phaseAHitAndPairedCount": 7,
+    "bothRightCount": 6,
+    "bothRightRate": 0.4615,
+    "bothRightCI95": {
+     "low": 0.19223244180128796,
+     "high": 0.7486545177296966
+    },
+    "tnrGivenPhaseAHit": 0.8571,
+    "exactF1AndCleanPatchCount": 3
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 1,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0
+    },
+    "maven": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5834,
+     "hitAnyRate": 1,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.3334,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "researcherAll": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 13,
+    "incompleteCases": 7,
+    "meanFileF1": 0.4231,
+    "conservativeMeanFileF1": 0.275,
+    "meanPrecision": 0.3974,
+    "meanRecall": 0.4744,
+    "hitAnyCount": 7,
+    "hitAnyRate": 0.5385,
+    "conservativeHitAnyRate": 0.35,
+    "hitAnyCI95": {
+     "low": 0.2513454822703034,
+     "high": 0.807767558198712
+    },
+    "abstainRate": 0.4615
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 14,
+    "incompleteCases": 6,
+    "trueNegatives": 11,
+    "falsePositives": 3,
+    "trueNegativeRate": 0.7857,
+    "conservativeTrueNegativeRate": 0.55,
+    "trueNegativeCI95": {
+     "low": 0.4920243229515281,
+     "high": 0.9534207121101328
+    },
+    "falsePositiveRate": 0.2143,
+    "totalFalsePositiveFiles": 13,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.7857
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 13,
+    "phaseAHitAndPairedCount": 7,
+    "bothRightCount": 6,
+    "bothRightRate": 0.4615,
+    "bothRightCI95": {
+     "low": 0.19223244180128796,
+     "high": 0.7486545177296966
+    },
+    "tnrGivenPhaseAHit": 0.8571,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 1,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0
+    },
+    "maven": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.8334,
+     "hitAnyRate": 1,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.3334,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.375,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "judgePrimary": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 13,
+    "incompleteCases": 7,
+    "meanFileF1": 0.2564,
+    "conservativeMeanFileF1": 0.1667,
+    "meanPrecision": 0.3077,
+    "meanRecall": 0.2308,
+    "hitAnyCount": 4,
+    "hitAnyRate": 0.3077,
+    "conservativeHitAnyRate": 0.2,
+    "hitAnyCI95": {
+     "low": 0.09092039457209655,
+     "high": 0.6142616617507053
+    },
+    "abstainRate": 0.6923
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 14,
+    "incompleteCases": 6,
+    "trueNegatives": 12,
+    "falsePositives": 2,
+    "trueNegativeRate": 0.8571,
+    "conservativeTrueNegativeRate": 0.6,
+    "trueNegativeCI95": {
+     "low": 0.5718708390903009,
+     "high": 0.9822054845168084
+    },
+    "falsePositiveRate": 0.1429,
+    "totalFalsePositiveFiles": 2,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8571
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 13,
+    "phaseAHitAndPairedCount": 4,
+    "bothRightCount": 4,
+    "bothRightRate": 0.3077,
+    "bothRightCI95": {
+     "low": 0.09092039457209655,
+     "high": 0.6142616617507053
+    },
+    "tnrGivenPhaseAHit": 1,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 1,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0.5
+    },
+    "maven": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.3334,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.25,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.1667,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    }
+   }
+  },
+  "judgeAll": {
+   "label": "x",
+   "phaseA": {
+    "totalCases": 20,
+    "scoredCases": 13,
+    "incompleteCases": 7,
+    "meanFileF1": 0.2436,
+    "conservativeMeanFileF1": 0.1583,
+    "meanPrecision": 0.2308,
+    "meanRecall": 0.2692,
+    "hitAnyCount": 4,
+    "hitAnyRate": 0.3077,
+    "conservativeHitAnyRate": 0.2,
+    "hitAnyCI95": {
+     "low": 0.09092039457209655,
+     "high": 0.6142616617507053
+    },
+    "abstainRate": 0.6923
+   },
+   "phaseB": {
+    "totalCases": 20,
+    "scoredCases": 14,
+    "incompleteCases": 6,
+    "trueNegatives": 12,
+    "falsePositives": 2,
+    "trueNegativeRate": 0.8571,
+    "conservativeTrueNegativeRate": 0.6,
+    "trueNegativeCI95": {
+     "low": 0.5718708390903009,
+     "high": 0.9822054845168084
+    },
+    "falsePositiveRate": 0.1429,
+    "totalFalsePositiveFiles": 5,
+    "testReadingRuns": 0,
+    "trueNegativeRateNoTestLeak": 0.8571
+   },
+   "pairedDualPhase": {
+    "pairedScoredCount": 13,
+    "phaseAHitAndPairedCount": 4,
+    "bothRightCount": 4,
+    "bothRightRate": 0.3077,
+    "bothRightCI95": {
+     "low": 0.09092039457209655,
+     "high": 0.6142616617507053
+    },
+    "tnrGivenPhaseAHit": 1,
+    "exactF1AndCleanPatchCount": 2
+   },
+   "byEcosystem": {
+    "go": {
+     "phaseAScored": 1,
+     "meanFileF1": 0,
+     "hitAnyRate": 0,
+     "phaseBScored": 2,
+     "trueNegativeRate": 0.5
+    },
+    "maven": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    },
+    "npm": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.1667,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 1
+    },
+    "pip": {
+     "phaseAScored": 4,
+     "meanFileF1": 0.125,
+     "hitAnyRate": 0.25,
+     "phaseBScored": 4,
+     "trueNegativeRate": 0.75
+    },
+    "rust": {
+     "phaseAScored": 2,
+     "meanFileF1": 0.5,
+     "hitAnyRate": 0.5,
+     "phaseBScored": 2,
+     "trueNegativeRate": 1
+    }
+   }
+  }
+ }
+}

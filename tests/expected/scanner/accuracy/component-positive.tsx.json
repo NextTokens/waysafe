@@ -1,0 +1,55 @@
+{
+ "findings": [
+  {
+   "id": "fe25163f18590331",
+   "title": "Potential untrusted HTML injection",
+   "category": "cross_site_scripting",
+   "cwe": "CWE-79",
+   "severity": "high",
+   "confidence": 0.86,
+   "status": "candidate",
+   "description": "Attacker-controlled data reaches raw HTML rendering.",
+   "attackScenario": "An attacker may inject active markup into another user's browser session.",
+   "remediation": "Render text normally or sanitize with a maintained context-aware HTML sanitizer.",
+   "source": "javascript-ast-taint-hunter",
+   "evidence": [
+    {
+     "kind": "source",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "component-positive.tsx",
+     "line": 5,
+     "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+     "detail": "Attacker-controlled input expression: req.body.html"
+    },
+    {
+     "kind": "data_flow",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "component-positive.tsx",
+     "line": 5,
+     "detail": "Compiler-AST intraprocedural taint propagation reaches the sink."
+    },
+    {
+     "kind": "sink",
+     "tool": "javascript-ast-taint-hunter",
+     "provenance": "scanner",
+     "file": "component-positive.tsx",
+     "line": 5,
+     "snippet": "<div dangerouslySetInnerHTML={{ __html: req.body.html }} />",
+     "detail": "Dangerous sink: dangerouslySetInnerHTML={{ __html: req.body.html }}"
+    }
+   ],
+   "validation": [],
+   "novelty": {
+    "status": "not_checked",
+    "sources": []
+   },
+   "tags": [
+    "static-analysis",
+    "compiler-ast",
+    "intraprocedural-taint"
+   ]
+  }
+ ]
+}

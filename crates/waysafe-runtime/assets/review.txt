@@ -1,0 +1,17 @@
+Weakness in question:
+{weakness}
+
+File under review: {path}{part}
+{file}
+Functions of other files that it calls:
+{called}
+
+Review this one file for this weakness, function by function:
+1. Which values can come from outside? For a library that is whoever supplies the data it processes; for a security tool, whoever wants to get past it; for a configuration or API object, whoever may write it.
+2. What does each function rely on that such a value could break? Think of the unusual: empty, huge, deeply nested, repeated, negative, encoded twice, another type, another order, two at the same time, an error halfway.
+3. Follow the value line by line. Is there a check that really stops it? Read the check literally, do not assume that it does what its name says.
+
+Report a flaw only if you can name one exact input or sequence of events and the line where it goes wrong. Most files have none; an empty list is a good answer. Do not report that a check could be stricter, or what the code documents as the duty of its caller. Report the same cause once.
+
+Answer with one JSON object and nothing else:
+{"flaws": [{"title": "<a few words>", "line": <where it goes wrong, in this file>, "entry": <the line in this file where the value comes in>, "input": "<the exact input or sequence>", "why": "<at most three sentences>", "fix": "<one sentence>", "severity": "low" | "medium" | "high" | "critical", "certainty": <0 to 100>}]}

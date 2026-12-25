@@ -1,0 +1,4600 @@
+[
+ {
+  "options": {
+   "provider": "anthropic",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://localhost:1234/v1",
+    "host": "localhost:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://127.0.0.1/v1",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://[::1]:1234/v1",
+    "host": "[::1]:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://LOCALHOST",
+    "host": "localhost",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://127.0.0.2",
+    "host": "127.0.0.2",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://localhost.example",
+    "host": "localhost.example",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "nope",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "nope",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "http://0x7f.1/",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "apiKey": "k"
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "k",
+    "baseUrl": "https://api.anthropic.com"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "apiKey": ""
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic"
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "ea",
+    "baseUrl": "https://api.anthropic.com"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example",
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://a.example",
+    "host": "a.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "ea",
+    "baseUrl": "https://a.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "",
+   "OPENAI_BASE_URL": "",
+   "GEMINI_BASE_URL": ""
+  },
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic",
+   "baseUrl": "https://f.example",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic",
+    "baseUrl": "https://f.example",
+    "host": "f.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "k",
+    "baseUrl": "https://f.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://localhost:1234/v1",
+    "host": "localhost:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://localhost:1234/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://127.0.0.1/v1",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://127.0.0.1/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://[::1]:1234/v1",
+    "host": "[::1]:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://[::1]:1234/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://LOCALHOST",
+    "host": "localhost",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://LOCALHOST"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://127.0.0.2",
+    "host": "127.0.0.2",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://127.0.0.2"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://localhost.example",
+    "host": "localhost.example",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "nope",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "nope",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "http://0x7f.1/",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "local-no-key",
+    "baseUrl": "http://0x7f.1/"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "apiKey": "k"
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "k",
+    "baseUrl": "https://api.anthropic.com"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "apiKey": ""
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "ANTHROPIC_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible"
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://api.anthropic.com",
+    "host": "api.anthropic.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "ea",
+    "baseUrl": "https://api.anthropic.com"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example",
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://a.example",
+    "host": "a.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "ea",
+    "baseUrl": "https://a.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "",
+   "OPENAI_BASE_URL": "",
+   "GEMINI_BASE_URL": ""
+  },
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "anthropic-compatible",
+   "baseUrl": "https://f.example",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "anthropic-compatible",
+    "baseUrl": "https://f.example",
+    "host": "f.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "anthropic",
+    "key": "k",
+    "baseUrl": "https://f.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://localhost:1234/v1",
+    "host": "localhost:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://127.0.0.1/v1",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://[::1]:1234/v1",
+    "host": "[::1]:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://LOCALHOST",
+    "host": "localhost",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://127.0.0.2",
+    "host": "127.0.0.2",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://localhost.example",
+    "host": "localhost.example",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "nope",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "nope",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "http://0x7f.1/",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "apiKey": "k"
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "k",
+    "baseUrl": "https://api.openai.com/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "apiKey": ""
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai"
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "eo",
+    "baseUrl": "https://api.openai.com/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example",
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://o.example",
+    "host": "o.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "eo",
+    "baseUrl": "https://o.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "",
+   "OPENAI_BASE_URL": "",
+   "GEMINI_BASE_URL": ""
+  },
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai",
+   "baseUrl": "https://f.example",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai",
+    "baseUrl": "https://f.example",
+    "host": "f.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "k",
+    "baseUrl": "https://f.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://localhost:1234/v1",
+    "host": "localhost:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://localhost:1234/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://127.0.0.1/v1",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://127.0.0.1/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://[::1]:1234/v1",
+    "host": "[::1]:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://[::1]:1234/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://LOCALHOST",
+    "host": "localhost",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://LOCALHOST"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://127.0.0.2",
+    "host": "127.0.0.2",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://127.0.0.2"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://localhost.example",
+    "host": "localhost.example",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "nope",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "nope",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "http://0x7f.1/",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "local-no-key",
+    "baseUrl": "http://0x7f.1/"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "apiKey": "k"
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "k",
+    "baseUrl": "https://api.openai.com/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "apiKey": ""
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "An OpenAI-compatible API key is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible"
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.openai.com/v1",
+    "host": "api.openai.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "eo",
+    "baseUrl": "https://api.openai.com/v1"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example",
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://o.example",
+    "host": "o.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "eo",
+    "baseUrl": "https://o.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "",
+   "OPENAI_BASE_URL": "",
+   "GEMINI_BASE_URL": ""
+  },
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "openai-compatible",
+   "baseUrl": "https://f.example",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://f.example",
+    "host": "f.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "openai-compatible",
+    "key": "k",
+    "baseUrl": "https://f.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "host": "generativelanguage.googleapis.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "host": "generativelanguage.googleapis.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://H.Example:443/v1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://H.Example:443/v1/",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example:8443/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example:8443/v1",
+    "host": "h.example:8443",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://localhost:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://localhost:1234/v1",
+    "host": "localhost:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.1/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://127.0.0.1/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://127.0.0.1/v1",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://[::1]:1234/v1). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://[::1]:1234/v1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://[::1]:1234/v1",
+    "host": "[::1]:1234",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://LOCALHOST). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://LOCALHOST",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://LOCALHOST",
+    "host": "localhost",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://127.0.0.2). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://127.0.0.2",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://127.0.0.2",
+    "host": "127.0.0.2",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://localhost.example). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://localhost.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://localhost.example",
+    "host": "localhost.example",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://user:pass@h/x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://user:pass@h/x",
+    "host": "h",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "ftp://h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: ftp://h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "file:///x",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL must use http or https: file:///x"
+  },
+  "create": {
+   "error": "Provider base URL must use http or https: file:///x"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "nope",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "nope",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: nope"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: nope"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": " https://h.example ",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": " https://h.example ",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: https://"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: https://"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://h.example/v1?x=1",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://h.example/v1?x=1",
+    "host": "h.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://b\u00fccher.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://b\u00fccher.example",
+    "host": "xn--bcher-kva.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "//h.example",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: //h.example"
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": false
+  },
+  "env": {},
+  "endpoint": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  },
+  "create": {
+   "error": "Provider base URL uses plain HTTP (http://0x7f.1/). Source excerpts and the API key would be sent unencrypted. Pass --allow-insecure-http-base-url to accept this explicitly."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "http://0x7f.1/",
+   "allowInsecureHttp": true
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "http://0x7f.1/",
+    "host": "127.0.0.1",
+    "protocol": "http:",
+    "insecureHttp": true
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "apiKey": "k"
+  },
+  "env": {},
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "host": "generativelanguage.googleapis.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "gemini",
+    "key": "k",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "apiKey": ""
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "host": "generativelanguage.googleapis.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "error": "GEMINI_API_KEY is required."
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini"
+  },
+  "env": {
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+    "host": "generativelanguage.googleapis.com",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "gemini",
+    "key": "eg",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example",
+   "ANTHROPIC_API_KEY": "ea",
+   "OPENAI_API_KEY": "eo",
+   "GEMINI_API_KEY": "eg"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://g.example",
+    "host": "g.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "gemini",
+    "key": "eg",
+    "baseUrl": "https://g.example"
+   }
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "",
+   "OPENAI_BASE_URL": "",
+   "GEMINI_BASE_URL": ""
+  },
+  "endpoint": {
+   "error": "Provider base URL is not a valid URL: "
+  },
+  "create": {
+   "error": "Provider base URL is not a valid URL: "
+  }
+ },
+ {
+  "options": {
+   "provider": "gemini",
+   "baseUrl": "https://f.example",
+   "apiKey": "k"
+  },
+  "env": {
+   "ANTHROPIC_BASE_URL": "https://a.example",
+   "OPENAI_BASE_URL": "https://o.example",
+   "GEMINI_BASE_URL": "https://g.example"
+  },
+  "endpoint": {
+   "ok": {
+    "provider": "gemini",
+    "baseUrl": "https://f.example",
+    "host": "f.example",
+    "protocol": "https:",
+    "insecureHttp": false
+   }
+  },
+  "create": {
+   "ok": {
+    "name": "gemini",
+    "key": "k",
+    "baseUrl": "https://f.example"
+   }
+  }
+ }
+]

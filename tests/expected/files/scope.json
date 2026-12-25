@@ -1,0 +1,70 @@
+{
+ "targets": [
+  {
+   "target": "<root:work>/tree",
+   "ok": "<root:work>/tree"
+  },
+  {
+   "target": "<root:work>/tree/",
+   "ok": "<root:work>/tree"
+  },
+  {
+   "target": "<root:work>/tree/../tree",
+   "ok": "<root:work>/tree"
+  },
+  {
+   "target": "<root:work>/tree/a.js",
+   "error": "Target is not an accessible directory: <root:work>/tree/a.js"
+  },
+  {
+   "target": "<root:work>/missing",
+   "error": "Target is not an accessible directory: <root:work>/missing"
+  },
+  {
+   "target": "/",
+   "error": "Refusing to scan an entire filesystem root. Select a project directory."
+  },
+  {
+   "target": "",
+   "ok": "<current folder>"
+  },
+  {
+   "target": "//server/share",
+   "error": "remote share path refused before filesystem access: //server/share"
+  },
+  {
+   "target": "/dev",
+   "error": "special device path refused: /dev"
+  },
+  {
+   "target": "<root:work>/tree/linkdir",
+   "ok": "<root:work>/tree/linkdir"
+  }
+ ],
+ "outputs": [
+  {
+   "output": "<root:work>/tree",
+   "error": "Output directory must not be the scan target itself."
+  },
+  {
+   "output": "<root:work>/tree/",
+   "error": "Output directory must not be the scan target itself."
+  },
+  {
+   "output": "<root:work>/tree/reports",
+   "ok": "<root:work>/tree/reports"
+  },
+  {
+   "output": "<root:work>/out",
+   "ok": "<root:work>/out"
+  },
+  {
+   "output": "/",
+   "ok": "/"
+  },
+  {
+   "output": "//server/share",
+   "error": "remote share path refused before filesystem access: //server/share"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "drift": [
+  "B.js",
+  "a.js",
+  "b.js",
+  "hard.js"
+ ],
+ "snapshots": {
+  "a.js": {
+   "status": "ok",
+   "lines": [
+    "x",
+    ""
+   ]
+  },
+  "empty.js": {
+   "status": "ok",
+   "lines": [
+    ""
+   ]
+  },
+  "bom.js": {
+   "status": "ok",
+   "lines": [
+    "﻿x",
+    "y\rz w"
+   ]
+  },
+  "bad-utf8.js": {
+   "status": "ok",
+   "lines": [
+    "a�",
+    "b"
+   ]
+  },
+  "a.js later": {
+   "status": "changed",
+   "reason": "Content differs from the run manifest snapshot."
+  },
+  "b.js later": {
+   "status": "unreadable",
+   "reason": "<detail>"
+  },
+  "B.js later": {
+   "status": "unreadable",
+   "reason": "<detail>"
+  }
+ }
+}
