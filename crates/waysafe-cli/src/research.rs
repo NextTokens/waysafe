@@ -48,6 +48,11 @@ pub struct Args {
     /// Flaws of this project that are public already, as a JSON list, as a hint for --hunt
     #[arg(long, value_name = "path", requires = "hunt")]
     earlier_flaws: Option<String>,
+    /// For a large project: chooses the files for --review in rounds and has every finding
+    /// judged. Without limits of its own. If it is interrupted, the same command with the same
+    /// output folder goes on where it was
+    #[arg(long, requires = "review")]
+    large: bool,
     /// Filter SARIF output to judge-confirmed or validated findings only
     #[arg(long)]
     confirmed_only: bool,
@@ -88,6 +93,9 @@ pub struct Args {
     #[arg(long, value_name = "number", allow_hyphen_values = true)]
     max_wall_minutes: Option<String>,
 }
+
+/// A review of a large project ends when it is done. This only ends one that hangs.
+const A_DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
 fn provider(name: &str, flag: &str) -> Result<ProviderName> {
     let names = ProviderName::ALL.map(ProviderName::as_str).join(", ");
@@ -143,6 +151,7 @@ pub async fn run(args: Args) -> Result<()> {
         review: args.review.or(args.audit.then_some(1)).map(|files| ReviewOptions {
             audit: args.audit,
             files: files.max(1),
+            large: args.large,
             weakness: weakness(&args.cwe, args.prompt.as_deref()),
             cwes: args.cwe.clone(),
             earlier: None,
@@ -167,7 +176,10 @@ pub async fn run(args: Args) -> Result<()> {
             base_url: judge_base_url,
             api_key: process_environment(JUDGE_KEY),
             reasoning: judge_reasoning,
-            max_findings: args.review.map(|_| if args.hunt { CHECKED_IN_HUNT } else { CHECKED }),
+            max_findings: args
+                .review
+                .filter(|_| !args.large)
+                .map(|_| if args.hunt { CHECKED_IN_HUNT } else { CHECKED }),
             ..JudgeOptions::default()
         }),
         shared_max_total_tokens: None,
@@ -189,6 +201,10 @@ pub async fn run(args: Args) -> Result<()> {
                 Duration::try_from_secs_f64(minutes * 60.0).map_or(u64::MAX, |t| t.as_millis() as u64)
             }),
     };
+    if args.large {
+        options.limits.max_total_tokens.get_or_insert(u64::MAX);
+        options.limits.max_wall_time_ms.get_or_insert(A_DAY.as_millis() as u64);
+    }
     let providers = Providers::connect(&options, &process_environment)?;
     let show = args.progress;
     let progress = |stage: &str, detail: &str| {
@@ -220,6 +236,11 @@ pub async fn run(args: Args) -> Result<()> {
     crate::scan::print_paths(&result.paths, result.sarif.as_deref());
     let redacted = if options.scan.redact_tool_outputs { " (redacted)" } else { "" };
     println!("Transcript: {}{redacted}", result.transcript.display());
+    if result.can_go_on {
+        println!(
+            "Some questions got no answer. The same command with the same output folder asks them again."
+        );
+    }
     Ok(())
 }
 

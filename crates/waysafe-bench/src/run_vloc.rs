@@ -238,6 +238,7 @@ pub async fn run(mut args: Args) -> Result<()> {
         review: args.review.or(is_check.then_some(1)).map(|files| ReviewOptions {
             audit: false,
             files,
+            large: false,
             weakness: String::new(),
             cwes: vec![],
             earlier: None,

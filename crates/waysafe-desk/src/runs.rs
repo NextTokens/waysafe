@@ -21,6 +21,7 @@ use waysafe_core::util::time::now_iso;
 use waysafe_core::{Error, Result};
 use waysafe_runtime::advisories;
 use waysafe_runtime::model::endpoint::{ProviderName, WORKSPACE};
+use waysafe_runtime::model::saved::Saved;
 use waysafe_runtime::research::JUDGE_KEY;
 
 use crate::log::{Log, Origin};
@@ -371,8 +372,13 @@ impl Runs {
                 break end(&mut child).await.map_err(refused)?;
             }
         };
+        let has_gaps = run.kind == Kind::Review && Saved::is_in(&output);
         Ok(match why {
             Some(why) => (Status::Stopped, Some(why)),
+            None if ended.success() && has_gaps => {
+                let note = "Some questions got no answer. \"Go on\" asks only these again.";
+                (Status::Stopped, Some(note.to_owned()))
+            }
             None if ended.success() => (Status::Finished, None),
             None => (Status::Failed, Some(last_error(&log))),
         })
@@ -389,7 +395,7 @@ impl Runs {
         Ok(())
     }
 
-    /// A test goes on where it was. Anything else begins again.
+    /// A test and a check of a large project go on where they were. Anything else begins again.
     pub fn go_on(self: &Arc<Self>, id: &str, token_limit: Option<u64>) -> Result<()> {
         let run = self.get(id)?;
         if !matches!(run.status, Status::Stopped | Status::Failed) {
@@ -570,6 +576,6 @@ pub fn steps(log: &Path) -> Value {
         Some((stage.to_owned(), detail.to_owned()))
     };
     let steps: Vec<(String, String)> = text.lines().filter_map(step).collect();
-    let reviewed = steps.iter().rev().find(|(stage, _)| stage == "review").map(|(_, detail)| detail);
-    json!({ "now": steps.last().map(|(stage, _)| stage), "reviewed": reviewed })
+    let last = |name: &str| steps.iter().rev().find(|(stage, _)| stage == name).map(|(_, detail)| detail);
+    json!({ "now": steps.last().map(|(stage, _)| stage), "reviewed": last("review"), "judged": last("judge") })
 }

@@ -9,11 +9,12 @@ A page opens in your browser. If it does not, copy the link from the terminal. T
 ## What you can do
 
 - **Check a project.** Choose a folder and how thorough to be. The quick scan needs no AI and costs nothing. With AI, parts of the source code are sent to the model service that you choose.
+- **Check a large project.** *Large project* under *How thorough* reviews as many files as you say, chosen in rounds, and every finding is judged. Before you start you see about how many tokens it takes, what that costs if you have entered prices, and how long.
 - **Look for flaws that nobody has reported.** A choice under *Check a project*. For each file the AI gets two questions instead of one: where can input from outside go wrong, and which place did the existing protection forget? What the project has fixed before is a hint, from its change log and, if you want, from GitHub. This takes about twice the tokens. It is new and has not been measured yet.
 - **Follow up findings.** The main findings of a check with AI go into the *Findings log* by themselves; from other results you add them. There you say what you think of each (real, proven, reported, fixed, known, not a flaw), keep notes, and get a draft of a report for the makers of the project. WaySafe sends nothing by itself.
 - **See what is public already.** Optional, for each finding in the log: GitHub is asked for the published flaws of the project, and similar ones are shown. Only the name of the project is sent. That nothing is similar does not prove that a finding is new.
 - **Run a test.** WaySafe reviews projects whose flaws are known and counts how many it finds. Before you start you see about how many tokens it takes, what that costs if you have entered prices, and how long. You can set a limit of tokens.
-- **Stop and go on.** A stopped test keeps what it has finished and goes on from there, also after WaySafe was closed. A check of a project begins again.
+- **Stop and go on.** A stopped test keeps what it has finished and goes on from there, also after WaySafe was closed. So does a check of a large project. Any other check begins again.
 - **Results.** Click on a project to see what was found, where, and what the judge says. Choose two or more tests to compare them: the page says whether a difference is clear or could be chance.
 - **Save to share.** One HTML file with the whole result, which opens in any browser and can be printed as PDF. It holds no folders of your computer. Findings may be real flaws that nobody has published yet, so share it with care.
 

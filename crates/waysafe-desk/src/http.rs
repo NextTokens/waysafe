@@ -189,6 +189,9 @@ struct NewReview {
     #[serde(default)]
     wish: String,
     token_limit: Option<u64>,
+    /// Hundreds of files, chosen in rounds, and every finding judged.
+    #[serde(default)]
+    large: bool,
     /// Looks for flaws that nobody has reported.
     #[serde(default)]
     hunt: bool,
@@ -658,12 +661,19 @@ impl Page {
         let folder = existing(&new.folder)?;
         self.check_who(&new.reviewer, false)?;
         new.judge.as_ref().map(|judge| self.check_who(judge, false)).transpose()?;
+        let is_large = new.large && new.files.is_some();
         let mut args = vec!["research".to_owned(), folder.to_string_lossy().into_owned()];
-        args.extend(["--sarif", "--progress", "--max-wall-minutes=120"].map(str::to_owned));
+        args.extend(["--sarif", "--progress"].map(str::to_owned));
+        if !is_large {
+            args.push("--max-wall-minutes=120".to_owned());
+        }
         match new.files {
             None => args.push("--audit".to_owned()),
             Some(files) => {
-                args.push(format!("--review={}", files.clamp(1, 100)));
+                args.push(format!("--review={}", files.clamp(1, if is_large { 5000 } else { 100 })));
+                if is_large {
+                    args.push("--large".to_owned());
+                }
                 if !new.cwes.is_empty() {
                     let list: Vec<String> = new.cwes.iter().map(u32::to_string).collect();
                     args.push(format!("--cwe={}", list.join(",")));
@@ -689,11 +699,14 @@ impl Page {
         if new.judge.is_some() {
             args.push("--judge".to_owned());
         }
-        args.push(format!("--max-total-tokens={}", new.token_limit.unwrap_or(20_000_000).max(10_000)));
+        // A large review ends when it is done, or at the limit that the owner sets.
+        if let Some(limit) = new.token_limit.or((!is_large).then_some(20_000_000)) {
+            args.push(format!("--max-total-tokens={}", limit.max(10_000)));
+        }
         let run = self.runs.add(NewRun {
             kind: Kind::Review,
             title: name_of(&folder),
-            choices: json!({ "folder": folder, "files": new.files, "cwes": new.cwes, "wish": wish, "hunt": new.hunt }),
+            choices: json!({ "folder": folder, "files": new.files, "large": is_large, "cwes": new.cwes, "wish": wish, "hunt": new.hunt }),
             reviewer: Some(new.reviewer),
             judge: new.judge,
             test: None,

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaySafe</title>
+<meta name="description" content="WaySafe looks for security flaws in source code with the help of an AI model, and shows the evidence for each one. Free and open source.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<meta property="og:title" content="WaySafe">
+<meta property="og:description" content="Finds security flaws in source code, and shows the evidence. Free and open source.">
+<meta property="og:image" content="https://nexttokens.github.io/waysafe/preview.png">
+<link rel="icon" href="icon.svg">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #121416); --soft: light-dark(#eef1f3, #1a1d20); --ink: light-dark(#15181b, #eceff1); --quiet: light-dark(#4c555d, #a9b2ba);
+  --line: light-dark(#cfd6db, #343a40); --blue: #0b5394; --link: light-dark(#0b5394, #7ab8f0); --road: light-dark(#2c3034, #22262a); --post: light-dark(#a7afb6, #4b5259); --plate: light-dark(#ffffff, #e9ecee);
+  --sign: Bahnschrift, "DIN Alternate", Overpass, system-ui, -apple-system, "Segoe UI", sans-serif; --code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+.band { padding: clamp(48px, 7vw, 88px) max(5vw, 20px); }
+.band > * { max-width: 1160px; margin-inline: auto; }
+h1, h2, h3, .big, .brand { font-family: var(--sign); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 700; letter-spacing: -.015em; }
+h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 20px; font-weight: 700; }
+p { margin: 0; max-width: 66ch; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+code, pre { font-family: var(--code); }
+.quiet { color: var(--quiet); }
+.stack { display: grid; gap: 18px; align-content: start; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 9px; border: 2px solid var(--link); color: var(--link); font-weight: 650; text-decoration: none; }
+.button.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.button:hover { filter: brightness(1.1); text-decoration: underline; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+header.band { padding-block: 16px; }
+header div { display: flex; flex-wrap: wrap; gap: 2px 26px; align-items: center; }
+.brand { font-size: 23px; font-weight: 700; margin-right: auto; color: inherit; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.brand img { width: 30px; height: 30px; }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+header nav a { color: inherit; text-decoration: none; padding: 8px 0; }
+header nav a:hover { text-decoration: underline; }
+
+.hero { padding-block: clamp(20px, 3vw, 44px) 0; }
+.hero > div { display: grid; gap: clamp(36px, 4vw, 64px); align-items: start; }
+@media (min-width: 1000px) { .hero > div { grid-template-columns: 5fr 7fr; } .hero .stack { padding-top: 34px; } }
+.hero .stack { gap: 24px; padding-bottom: 12px; }
+.hero .stack > p { font-size: 19px; color: var(--quiet); }
+
+/* The sign: the route of a flaw, on two posts that stand at the road. */
+.post { position: relative; padding-bottom: 56px; }
+.post::before { content: ""; position: absolute; z-index: -1; top: 40px; bottom: 0; left: 16%; right: 16%; border: solid var(--post); border-width: 0 14px; }
+.sign { background: var(--blue); color: #fff; border-radius: 22px; padding: 9px; box-shadow: 0 2px 0 rgb(0 0 0 / .18); }
+.sign > div { border: 3px solid #fff; border-radius: 15px; padding: clamp(18px, 2.6vw, 30px); }
+.sign h2 { font-size: clamp(22px, 2.5vw, 29px); }
+.sign .where { font-size: 14px; opacity: .85; margin-top: 6px; }
+.route { list-style: none; margin: 22px 0 0; padding: 0; }
+.route li { position: relative; padding: 0 0 26px 50px; }
+.route li:last-child { padding-bottom: 0; }
+.route li::before { content: ""; position: absolute; left: 14px; top: 14px; bottom: -14px; width: 8px; background: #fff; }
+.route li:last-child::before { display: none; }
+.route li::after { content: ""; position: absolute; left: 3px; top: -1px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); border: 7px solid #fff; }
+.route li:last-child::after { display: none; }
+.route svg { position: absolute; left: -3px; top: -7px; width: 42px; height: 38px; }
+.route strong { font-family: var(--sign); font-size: 18px; }
+.route span { opacity: .9; font-size: 15.5px; }
+.route code { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; background: rgb(0 0 0 / .22); border-radius: 7px; padding: 7px 11px; }
+.plates { display: grid; gap: 8px; margin: 12px clamp(8px, 4vw, 44px) 0; padding: 0; list-style: none; }
+.plates li { background: var(--plate); color: #15181b; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 4px #15181b; padding: 10px 18px; font-size: 15.5px; line-height: 1.4; }
+.plates strong { font-family: var(--sign); }
+
+.road { background: var(--road); color: #f2f4f5; border-top: 10px solid light-dark(#c3cad0, #3a4046); position: relative; }
+.road .quiet { color: #c3cad0; }
+.road a { color: #9fd0ff; }
+.road > div { display: grid; gap: 34px; }
+.road .top { display: grid; gap: 14px 48px; align-items: end; }
+@media (min-width: 900px) { .road .top { grid-template-columns: 7fr 5fr; } }
+.middle { height: 9px; border: 0; margin: 0; background: repeating-linear-gradient(90deg, #f2f4f5 0 64px, transparent 64px 112px); }
+.compare { display: grid; gap: 30px 44px; margin: 0; }
+@media (min-width: 900px) { .compare { grid-template-columns: repeat(3, 1fr); } }
+.compare h3 { margin-bottom: 14px; font-size: 18px; }
+.compare dl { margin: 0; display: grid; gap: 4px; }
+.compare dt { font-size: 15px; margin-top: 8px; }
+.compare dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.compare dd i { display: block; height: 16px; border-radius: 3px; background: #8d979f; min-width: 4px; }
+.compare dd b { border-radius: 3px; background: #474d53; }
+.compare dd i.own { background: #ffcc1a; }
+.compare .big { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.notes { display: grid; gap: 14px 48px; }
+@media (min-width: 900px) { .notes { grid-template-columns: 5fr 7fr; } }
+
+.steps { list-style: none; padding: 0; margin: 40px auto 0; display: grid; }
+.steps li { position: relative; padding: 0 0 30px 48px; }
+.steps li::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: -14px; width: 8px; background: var(--blue); }
+.steps li::after { content: ""; position: absolute; left: 0; top: -3px; width: 30px; height: 30px; border-radius: 50%; background: var(--page); border: 7px solid var(--blue); }
+.steps li:last-child::before { display: none; }
+.steps p { margin-top: 8px; color: var(--quiet); font-size: 16px; }
+@media (min-width: 1000px) {
+  .steps { grid-template-columns: repeat(5, 1fr); }
+  .steps li { padding: 48px 26px 0 0; }
+  .steps li::before { left: 15px; right: -15px; top: 11px; bottom: auto; width: auto; height: 8px; }
+  .steps li::after { top: 0; }
+}
+@media (prefers-color-scheme: dark) { .steps li::before { background: #2f7cc4; } .steps li::after { border-color: #2f7cc4; } }
+
+.soft { background: var(--soft); }
+.two { display: grid; gap: clamp(32px, 4vw, 60px); align-items: center; }
+@media (min-width: 1000px) { .two { grid-template-columns: 4fr 7fr; } .two.even { grid-template-columns: 1fr 1fr; align-items: start; } }
+.shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 34px rgb(10 25 40 / .16); }
+.shot img { display: block; width: 100%; height: auto; }
+pre { margin: 0; background: var(--road); color: #f2f4f5; border-radius: 12px; padding: 20px 22px; overflow-x: auto; font-size: 15px; line-height: 1.7; }
+ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+ul.plain strong { display: block; }
+footer { border-top: 1px solid var(--line); }
+footer.band { padding-block: 32px; }
+footer div { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; }
+footer p { flex: 1 1 320px; }
+</style>
+</head>
+<body>
+<header class="band"><div>
+  <a class="brand" href="./"><img src="icon.svg" alt="">WaySafe</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#result">Result</a><a href="demo/">Demo</a><a href="#get">Get it</a><a href="https://github.com/NextTokens/waysafe">GitHub</a></nav>
+</div></header>
+
+<main>
+<section class="band hero"><div>
+  <div class="stack">
+    <h1>Finds security flaws in source code, and shows the evidence</h1>
+    <p>WaySafe reads your project with an AI model that you choose. It checks every quote against the code, then asks the AI again, this time to refute what it found.</p>
+    <p>It’s free, open source, and runs on your own computer.</p>
+    <div class="row"><a class="button main" href="demo/">Try the demo</a><a class="button" href="https://github.com/NextTokens/waysafe">Get it on GitHub</a></div>
+  </div>
+  <figure class="post" style="margin:0" aria-label="A finding of WaySafe in an invented online shop, drawn as a road sign">
+    <div class="sign"><div>
+      <h2>Customers can download any file of the server</h2>
+      <p class="where">Found in an invented online shop, in shop/invoices.py</p>
+      <ol class="route">
+        <li><strong>Comes in</strong> <span>A customer chooses the name.</span><code>15&nbsp; name = request.args["file"]</code></li>
+        <li><strong>Goes on</strong> <span>It’s joined to a folder, and nothing checks where it leads.</span></li>
+        <li><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M21 3.5 38.5 34h-35z" fill="#fff" stroke="#d3222a" stroke-width="6" stroke-linejoin="round"/><path d="M21 13.5v10" stroke="#15181b" stroke-width="3.6" stroke-linecap="round"/><circle cx="21" cy="28.6" r="2.1" fill="#15181b"/></svg><strong>Goes wrong</strong> <span>The page sends any file.</span><code>17&nbsp; return send_file(path)</code></li>
+      </ol>
+    </div></div>
+    <ul class="plates">
+      <li><strong>Quotes checked.</strong> Both lines are in the code, word for word.</li>
+      <li><strong>Not refuted.</strong> The judge finds it 96% likely.</li>
+      <li><strong>Not proven yet.</strong> For that, a test has to show the effect.</li>
+    </ul>
+  </figure>
+</div></section>
+
+<section class="band road" id="result"><div>
+  <div class="top">
+    <h2>1,299 of 1,899 known flaws found, for $2.68</h2>
+    <p class="quiet">Measured on the 66 Python projects of <a href="https://realvuln.com/dashboard.html">RealVuln</a>, which hold flaws on purpose. WaySafe used Claude Haiku 5.5, a small and cheap model.</p>
+  </div>
+  <hr class="middle">
+  <div class="compare">
+    <div><h3>Known flaws found, of 1,899</h3><dl>
+      <dt>WaySafe with Haiku 5.5</dt><dd><b><i class="own" style="width:68.4%"></i></b><span class="big">1,299</span></dd>
+      <dt>Claude Opus 5, a large model</dt><dd><b><i style="width:68.5%"></i></b><span class="big">1,301</span></dd></dl></div>
+    <div><h3>Reports that match no known flaw</h3><dl>
+      <dt>WaySafe with Haiku 5.5</dt><dd><i class="own" style="width:100%"></i><span class="big">1,668</span></dd>
+      <dt>Claude Opus 5, a large model</dt><dd><i style="width:47.9%"></i><span class="big">799</span></dd></dl></div>
+    <div><h3>Paid for the AI</h3><dl>
+      <dt>WaySafe with Haiku 5.5</dt><dd><i class="own" style="width:3%"></i><span class="big">$2.68</span></dd>
+      <dt>Claude Opus 5, a large model</dt><dd><i style="width:100%"></i><span class="big">$90.68</span></dd></dl></div>
+  </div>
+  <div class="notes quiet"><p>More than half of WaySafe’s reports match no known flaw, so a person has to look at each one. The numbers for Opus 5 are the ones that RealVuln has published.</p>
+  <p>We <a href="https://github.com/kolega-ai/Real-Vuln-Benchmark/pull/73">handed in our result</a> on 25 December 2026, and RealVuln hasn’t confirmed it yet. By our own calculation it would be place 9 of 35 for Python. <a href="https://github.com/NextTokens/waysafe/blob/main/docs/BENCHMARK_REALVULN.md">All details</a></p></div>
+</div></section>
+
+<section class="band" id="how"><div>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Finds the likely places</h3><p>A fixed program puts all files in order by how likely they hold a flaw. That needs no AI.</p></li>
+    <li><h3>Asks about one file</h3><p>The AI gets one file at a time, with the code it needs. So a small model can be enough.</p></li>
+    <li><h3>Checks every quote</h3><p>A finding that names a line which isn’t in the code is thrown out.</p></li>
+    <li><h3>Tries to refute it</h3><p>The AI is asked again as a judge, who looks for reasons why the finding is wrong.</p></li>
+    <li><h3>You decide</h3><p>You follow up findings in a log and get a draft of a report. WaySafe sends it to nobody.</p></li>
+  </ol>
+</div></section>
+
+<section class="band soft"><div class="two">
+  <div class="stack">
+    <h2>Look around first</h2>
+    <p>The demo is WaySafe’s real control page with an invented online shop. Start a check, read what it finds, and follow it up. Nothing is installed or sent.</p>
+    <p>The shop has a flaw that fixed rules don’t see: one page forgets a check that another page has.</p>
+    <div class="row"><a class="button main" href="demo/">Open the demo</a></div>
+  </div>
+  <a class="shot" href="demo/"><picture><source srcset="page-dark.webp" media="(prefers-color-scheme: dark)"><img src="page-light.webp" width="1280" height="860" alt="WaySafe’s control page with the findings in the invented shop" loading="lazy"></picture></a>
+</div></section>
+
+<section class="band" id="get"><div class="two even">
+  <div class="stack">
+    <h2>Get it</h2>
+    <p>WaySafe is one program for Linux and Windows. You need <a href="https://rustup.rs">Rust</a> to build it, and Python 3 to scan Python files without AI.</p>
+    <pre><code>git clone https://github.com/NextTokens/waysafe
+cd waysafe
+cargo build --release --locked
+target/release/waysafe ui</code></pre>
+    <p>The last line opens the control page in your browser. WaySafe also works <a href="https://github.com/NextTokens/waysafe#readme">without the page</a>.</p>
+  </div>
+  <div class="stack">
+    <h2>Good to know</h2>
+    <ul class="plain">
+      <li><strong>Your code goes to the AI service you choose.</strong> With OpenAI, Anthropic, Google and others, parts of it are sent there. With a model on your own computer, or in a scan without AI, it stays with you.</li>
+      <li><strong>It reads 14 languages.</strong> Python, JavaScript, TypeScript, Java, Go, PHP, Ruby, Rust, C, C++, C#, Kotlin, Scala and Swift. The scan without AI knows the first three.</li>
+      <li><strong>A finding is no proof.</strong> Read the code at that place first. WaySafe can be wrong.</li>
+      <li><strong>Only check code that you’re allowed to check.</strong> If you find a flaw in somebody else’s project, tell its makers in private.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div>
+  <p class="quiet">This page sets no cookies and loads nothing from other websites.</p>
+  <a href="https://github.com/NextTokens/waysafe/blob/main/docs/CONTROL_PAGE.md">Manual</a><a href="https://github.com/NextTokens/waysafe/blob/main/SECURITY.md">Report a flaw in WaySafe</a><a href="https://github.com/NextTokens/waysafe/blob/main/LICENSE">Apache-2.0</a>
+</div></footer>
+</body>
+</html>

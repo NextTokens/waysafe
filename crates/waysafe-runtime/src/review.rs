@@ -3,7 +3,9 @@
 //! enough, and it cannot lose its way in a long conversation. What it reports goes through
 //! the same evidence check as everything else.
 
+use std::cmp::Reverse;
 use std::collections::HashSet;
+use std::ops::Range;
 use std::sync::LazyLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -15,6 +17,7 @@ use tokio::time::Instant;
 use waysafe_core::documents::parse_json;
 use waysafe_core::finding::{PRIORITY, finding_id};
 use waysafe_core::known::KnownFlaw;
+use waysafe_core::report::REDTEAM_VALIDATOR_ID;
 use waysafe_core::types::*;
 
 use crate::model::agent_loop::Conversation;
@@ -22,7 +25,7 @@ use crate::model::verifier::{Decision, read_decision};
 use crate::model::{Pending, Provider, Request, text_block};
 use crate::ranking::classes::CLASSES;
 use crate::ranking::map;
-use crate::ranking::project::{Place, Project};
+use crate::ranking::project::{File, Place, Project};
 use crate::research::Progress;
 
 const FILE: &str = include_str!("../assets/review.txt");
@@ -47,6 +50,8 @@ const CONTEXT_SIZE: usize = 20_000;
 /// Files that the model chooses from: this many with some of their code, and names.
 const CHOICES: usize = 60;
 const NAMES: usize = 12_000;
+/// In a large project the model chooses from this many files for each one that is reviewed.
+const IN_QUESTION: usize = 2;
 const PARALLEL: usize = 6;
 /// More from one file are most likely the same thing again, or guesses.
 const FLAWS_PER_FILE: usize = 4;
@@ -66,6 +71,9 @@ pub struct ReviewOptions {
     pub audit: bool,
     /// How many files, the most likely ones first.
     pub files: usize,
+    /// For a project where one question about the choice does not reach far enough: the
+    /// model chooses in rounds, and the judge's answers put the findings in order.
+    pub large: bool,
     /// What to look for, in words.
     pub weakness: String,
     /// The same as CWE numbers, for the order of the files. Can be empty.
@@ -257,12 +265,13 @@ impl Reviewer<'_> {
     /// ones, and the model chooses among them, because it understands what the project
     /// does. Where it gives no usable answer, the order of the program counts. In a hunt it
     /// also says what to check in each file.
-    async fn choose(&self, count: usize) -> (Conversation, Result<Vec<(usize, String)>, String>) {
+    async fn choose(&self, from: Range<usize>, count: usize) -> (Conversation, Result<Vec<Chosen>, String>) {
         let mut talk = Conversation::default();
-        let files = &self.project.files;
-        let mut chosen: Vec<(usize, String)> = vec![];
+        let start = from.start;
+        let files = &self.project.files[from];
+        let mut chosen: Vec<Chosen> = vec![];
         if files.len() > count || self.hunt.is_some() && !files.is_empty() {
-            let question = choice(self.project, self.weakness, count.min(files.len()), self.hunt);
+            let question = choice(files, self.weakness, count.min(files.len()), self.hunt);
             let mut answer = self.ask(&mut talk, &question).await;
             if matches!(&answer, Ok(text) if read_choice(text).is_none())
                 && !talk.stop_reason.starts_with("refused")
@@ -284,7 +293,24 @@ impl Reviewer<'_> {
         let rest: Vec<usize> = (0..files.len()).filter(is_left).collect();
         chosen.extend(rest.into_iter().map(|at| (at, String::new())));
         chosen.truncate(count);
-        (talk, Ok(chosen))
+        (talk, Ok(chosen.into_iter().map(|(at, check)| (start + at, check)).collect()))
+    }
+
+    /// The same for a large project, in rounds.
+    async fn choose_in_rounds(&self, count: usize) -> (Conversation, Result<Vec<Chosen>, String>) {
+        // In boxes: otherwise the compiler cannot show that this may move between threads.
+        let all: Vec<Pending<_>> = rounds(self.project.files.len(), count)
+            .into_iter()
+            .map(|(files, count)| Box::pin(self.choose(files, count)) as _)
+            .collect();
+        let answers: Vec<_> = stream::iter(all).buffered(PARALLEL).collect().await;
+        let mut talk = Conversation::default();
+        let mut chosen = Ok(vec![]);
+        for (part, files) in answers {
+            talk.add(part);
+            chosen = chosen.and_then(|chosen| Ok([chosen, files?].concat()));
+        }
+        (talk, chosen)
     }
 
     /// The tool, not the model, copies the quotes, so they are always right. A line that
@@ -428,9 +454,9 @@ pub fn questions(
     templates.iter().map(|template| fill(template, &values)).collect()
 }
 
-/// The question which `count` files to review, and in a hunt what for.
-pub fn choice(project: &Project, weakness: &str, count: usize, hunt: Option<&str>) -> String {
-    let (files, rest) = map::choices(project, CHOICES, NAMES);
+/// The question which `count` of these files to review, and in a hunt what for.
+pub fn choice(files: &[File], weakness: &str, count: usize, hunt: Option<&str>) -> String {
+    let (files, rest) = map::choices(files, CHOICES, NAMES);
     let count = count.to_string();
     let earlier = hunt.unwrap_or_default();
     let values =
@@ -531,13 +557,33 @@ impl Reviewed {
     }
 }
 
+/// A file, by its place in the project, and what to check there.
+type Chosen = (usize, String);
 type Answered = (usize, Conversation, Result<Vec<Finding>, String>);
 
+/// The files that `count` ones are chosen from in a large project, most likely ones first, in
+/// rounds that each fit into one question, and how many to choose in each.
+fn rounds(files: usize, count: usize) -> Vec<(Range<usize>, usize)> {
+    let mut left = count.min(files);
+    let all = (IN_QUESTION * left).next_multiple_of(CHOICES).min(files);
+    let round = |start: usize| {
+        let files = start..all.min(start + CHOICES);
+        let share = (left * files.len()).div_ceil(all - start);
+        left -= share;
+        (files, share)
+    };
+    (0..all).step_by(CHOICES).map(round).collect()
+}
+
 /// Reviews `files` files of the project, as long as there are tokens.
-pub async fn review(reviewer: Reviewer<'_>, files: usize, max_tokens: u64) -> Reviewed {
+pub async fn review(reviewer: Reviewer<'_>, files: usize, large: bool, max_tokens: u64) -> Reviewed {
     let mut done = Reviewed::again(vec![]);
     (reviewer.progress)("choice", "Choosing the files to review.");
-    let (talk, chosen) = reviewer.choose(files).await;
+    let (talk, chosen) = if large {
+        reviewer.choose_in_rounds(files).await
+    } else {
+        reviewer.choose(0..reviewer.project.files.len(), files).await
+    };
     let used = AtomicU64::new(talk.total_tokens);
     done.talk.turns = talk.turns;
     done.talk.total_tokens = talk.total_tokens;
@@ -566,6 +612,7 @@ pub async fn review(reviewer: Reviewer<'_>, files: usize, max_tokens: u64) -> Re
     let all: Vec<Pending<Option<Answered>>> =
         chosen.into_iter().map(|(file, check)| Box::pin(one(file, check)) as _).collect();
     let parallel = if reviewer.hunt.is_some() { PARALLEL / 2 } else { PARALLEL };
+    let parallel = if large { 2 * parallel } else { parallel };
     let results: Vec<_> = stream::iter(all).buffered(parallel).collect().await;
 
     for result in results {
@@ -690,10 +737,50 @@ fn rated(answer: &str, mut decision: Decision) -> Decision {
     decision
 }
 
+/// The number that `rated` has written.
+fn likelihood(judge: &ValidationRecord) -> Option<u8> {
+    judge.rationale.split_once("] Likelihood ")?.1.split_once('%')?.0.parse().ok()
+}
+
+/// Puts the findings of a large project in order by what the judge says: there are too many
+/// to compare them in one question.
+pub fn order_by_judge(findings: &mut [Finding]) {
+    let judge = |f: &Finding| {
+        let judge = f.validation.iter().rev().find(|v| v.validator == REDTEAM_VALIDATOR_ID)?;
+        let place = [Verdict::Confirmed, Verdict::Inconclusive].iter().position(|v| *v == judge.verdict);
+        Some((place.unwrap_or(2), Reverse(likelihood(judge))))
+    };
+    let is_judged = |f: &Finding| f.status == FindingStatus::Triaged && judge(f).is_some();
+    findings.sort_by_key(|f| (!is_judged(f), judge(f)));
+    for (at, finding) in findings.iter_mut().take_while(|f| is_judged(f)).enumerate() {
+        finding.tags.push(format!("{PRIORITY}{}", at + 1));
+    }
+}
+
 /// A number, also as text.
 pub(crate) fn number(value: &Value) -> Option<i64> {
     value
         .as_i64()
         .or_else(|| value.as_f64().map(|n| n as i64))
         .or_else(|| value.as_str()?.trim().parse().ok())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_large_project_is_divided_into_rounds() {
+        assert_eq!(rounds(130, 70), [(0..60, 33), (60..120, 32), (120..130, 5)]);
+        // One round is enough, there are fewer files than wanted, or none.
+        assert_eq!(rounds(1000, 30), [(0..60, 30)]);
+        assert_eq!(rounds(40, 200), [(0..40, 40)]);
+        assert_eq!(rounds(0, 5), []);
+        for (files, count) in [(2474, 200), (6000, 1111), (61, 61), (421, 200), (90, 59), (5000, 5000)] {
+            let all = rounds(files, count);
+            assert_eq!(all.iter().map(|(_, share)| share).sum::<usize>(), count, "{files} {count}");
+            assert!(all.iter().all(|(files, share)| *share <= files.len() && files.len() <= CHOICES));
+            assert!(all.last().unwrap().0.end <= files && all.is_sorted_by_key(|(files, _)| files.start));
+        }
+    }
 }

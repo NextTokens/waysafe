@@ -179,8 +179,8 @@ fn measure_entry(args: &Args, entry: &Entry, changed: &Value) -> Result<(Value, 
             Some((path.clone(), json!({ "review": ask(None), "hunt": ask(Some(earlier.as_str())) })))
         };
         let question = json!({
-            "question": choice(&project, &weakness, 10, None),
-            "plan": choice(&project, &weakness, 15.min(project.files.len()), Some(&earlier)),
+            "question": choice(&project.files, &weakness, 10, None),
+            "plan": choice(&project.files, &weakness, 15.min(project.files.len()), Some(&earlier)),
             "files": project.files.iter().map(|f| &f.path).collect::<Vec<_>>(),
             "truth": entry.ground_truth_files,
             "aboutTruth": entry.ground_truth_files.iter().filter_map(about).collect::<serde_json::Map<_, _>>(),

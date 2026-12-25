@@ -7,6 +7,7 @@ mod gemini;
 pub mod http;
 mod openai;
 pub mod profile;
+pub mod saved;
 pub mod schema;
 pub mod tools;
 pub mod verifier;

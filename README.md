@@ -1,5 +1,7 @@
 # WaySafe
 
+[Website](https://nexttokens.github.io/waysafe/) · [Demo](https://nexttokens.github.io/waysafe/demo/)
+
 WaySafe looks for vulnerabilities in source code that you are allowed to analyse, and reports only what it can back with evidence. It is one program, written in Rust.
 
 A finding is a **candidate** until its evidence was checked: every file, line and snippet it cites must match a SHA-256 snapshot taken at the start. Nothing is called validated before a reproducer has shown the effect twice, and nothing is called a zero-day by a scanner or a model.
@@ -65,6 +67,12 @@ To look for flaws that nobody has reported yet, add `--hunt`. Each file then get
 
 ```bash
 waysafe research /path/to/source --provider anthropic --model <model> --review 15 --hunt --judge
+```
+
+For a project with hundreds or thousands of code files, add `--large`. The model then chooses the files for `--review` in rounds, from about twice as many as are reviewed, and the judge checks every finding instead of the first ones. There is no limit of time or tokens unless you set one. Answers are kept in the output folder until the report is written: if the run is interrupted, the same command goes on where it was. The control page shows about what it costs before it starts.
+
+```bash
+waysafe research /path/to/source --provider anthropic --model <model> --review 200 --large --hunt --judge
 ```
 
 Without `--review`, the model can list, read and search files, run the scanners, and submit findings. It cannot change files, run commands, or decide a finding's status. `--judge` lets a second model try to refute each finding; its opinion is advice. `--redact-transcript` keeps source out of the saved transcript.

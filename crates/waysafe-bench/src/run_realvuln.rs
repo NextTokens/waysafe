@@ -133,6 +133,7 @@ pub async fn run(args: Args) -> Result<()> {
         review: Some(ReviewOptions {
             audit: true,
             files: 1,
+            large: false,
             weakness: ANY_WEAKNESS.to_owned(),
             cwes: vec![],
             earlier: None,

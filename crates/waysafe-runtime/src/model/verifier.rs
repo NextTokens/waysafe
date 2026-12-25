@@ -79,6 +79,7 @@ pub async fn verify(
     order.truncate(options.max_findings.unwrap_or(usize::MAX));
 
     let end = options.total_time.map(|time| Instant::now() + time);
+    let (count, checked) = (order.len(), AtomicU64::new(0));
     // Used, or set aside for a check that is running.
     let taken = AtomicU64::new(0);
     let judge = async |at: usize| {
@@ -96,6 +97,8 @@ pub async fn verify(
         if let Some(reviewer) = options.reviewer {
             let reviewer = Reviewer { deadline: end, ..reviewer };
             let (talk, decision) = reviewer.examine(&findings[at]).await;
+            let number = checked.fetch_add(1, Ordering::Relaxed) + 1;
+            (reviewer.progress)("judge", &format!("{number} of {count}"));
             taken.fetch_add(talk.total_tokens, Ordering::Relaxed);
             taken.fetch_sub(all_tokens, Ordering::Relaxed);
             let refused = talk.stop_reason.starts_with("refused");

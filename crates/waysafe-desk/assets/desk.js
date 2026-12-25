@@ -131,8 +131,8 @@ function progress(run) {
       h('p.quiet.small', {}, total ? `${done} of ${total} done` : 'Getting ready', n.questions ? `, ${many(n.questions, 'question')} answered` : '', done || n.tokens ? `, ${tokens(n.tokens)} tokens` : '', dollars(n.cost) ? `, ${dollars(n.cost)}` : '', `, ${time(passed)} so far`))
   }
   const words = { inventory: 'Reading the project', research: 'Reading the project', choice: 'Choosing the files to review', review: 'Reviewing', adjudication: 'Checking every quote against the code', comparison: 'Putting the findings in order', judge: 'The judge tries to refute the findings', reporting: 'Writing the report' }
-  const at = run.steps?.reviewed?.match(/^(\d+) of (\d+)(.*)$/)
-  return h('div.stack', {}, at && bar(at[1] / at[2]), h('p', {}, words[run.steps?.now] ?? 'Getting ready', run.steps?.now === 'review' && at ? `: ${at[1]} of ${at[2]}` : '', '…'))
+  const now = run.steps?.now, at = (now === 'judge' ? run.steps.judged : run.steps?.reviewed)?.match(/^(\d+) of (\d+)/)
+  return h('div.stack', {}, at && bar(at[1] / at[2]), h('p', {}, words[now] ?? 'Getting ready', ['review', 'judge'].includes(now) && at ? `: ${at[1]} of ${at[2]}` : '', '…'))
 }
 
 // --- pages -----------------------------------------------------------------------------------
@@ -192,13 +192,15 @@ const JUDGES = [['same', 'The same model'], ['none', 'No judge']]
 const judgeOf = (choice, reviewer) => ({ same: reviewer, none: null })[choice] ?? (typeof choice === 'object' ? choice : null)
 
 // `written` is the part of the tokens that the model writes, at least and at most.
-function cost(amount, facts, written = [0, 1]) {
+function spend(amount, facts, written) {
   const prices = [facts?.m.input, facts?.m.output].filter(p => typeof p === 'number')
-  if (prices.length < 2) return null
-  const [low, high] = written.map(part => amount * (prices[0] * (1 - part) + prices[1] * part) / 1e6)
+  return prices.length < 2 ? null : written.map(part => amount * (prices[0] * (1 - part) + prices[1] * part) / 1e6)
+}
+function range([low, high]) {
   const money = x => x < 0.1 ? 'less than $0.10' : '$' + x.toFixed(x < 10 ? 2 : 0)
   return high < 0.1 ? money(high) : `${money(low)} to ${money(high)}`
 }
+function cost(amount, facts, written = [0, 1]) { const at = spend(amount, facts, written); return at && range(at) }
 
 function folderField(label, help) {
   const input = h('input', { type: 'text', placeholder: '/home/me/project', spellcheck: 'false' })
@@ -217,7 +219,7 @@ function folderField(label, help) {
 
 function choices(name, options, chosen) {
   const inputs = options.map(o => h('input', { type: 'radio', name, value: o.value, checked: o.value === chosen, disabled: !!o.off }))
-  const el = h('div.choices', {}, options.map((o, i) => h('label.choice', {}, inputs[i], h('strong', {}, o.title), h('span.help', {}, o.text))))
+  const el = h('div.choices' + (options.length === 5 ? '.five' : ''), {}, options.map((o, i) => h('label.choice', {}, inputs[i], h('strong', {}, o.title), h('span.help', {}, o.text))))
   return { el, read: () => inputs.find(i => i.checked)?.value }
 }
 
@@ -241,8 +243,10 @@ function check() {
     { value: '15', title: 'Standard', text: 'The AI picks the 15 most likely files and reviews each.' },
     { value: '30', title: 'Thorough', text: 'The same with 30 files. About twice the tokens.' },
     { value: 'all', title: 'Everything', text: 'Every file, every kind of weakness. For small projects.' },
+    { value: 'large', title: 'Large project', text: 'Hundreds of files, chosen in rounds, and every finding is judged. If it is stopped, it goes on where it was.' },
   ], state.connections.length ? '15' : 'scan')
-  const model = modelChoice(false), judge = modelChoice(false, JUDGES)
+  const files = numberField('Files to review', 200, { min: '10', max: '5000', step: '10' }, 'The most likely ones. The AI sees about twice as many and picks from them.')
+  const model = modelChoice(false), judge = modelChoice(false, JUDGES), judged = h('span.help'), guess = h('p')
   const boxes = WEAKNESSES.map(([name, cwes]) => ({ cwes, input: h('input', { type: 'checkbox' }), name }))
   const wish = h('textarea', { placeholder: 'For example: look closely at the upload of files' })
   const limit = numberField('Stop at (million tokens)', '', { min: '0.1', step: '0.1', placeholder: 'No limit' }, 'Leave empty for no limit.')
@@ -255,23 +259,34 @@ function check() {
   const what = h('fieldset', {}, h('legend', {}, 'What to look for'), h('p.help', {}, 'Choose nothing to look for everything.'), h('div.checks', {}, boxes.map(b => h('label.check', {}, b.input, b.name))))
   const ai = h('section.card.stack', {}, h('h2', {}, 'The model'),
     h('div.fields', {}, h('label', {}, h('span', {}, 'Who reviews'), model.select, h('span.help', {}, 'Parts of the source code are sent to this service.')),
-      h('label', {}, h('span', {}, 'Who judges'), judge.select, h('span.help', {}, 'The judge tries to refute the first findings.')), limit.el), warn)
+      h('label', {}, h('span', {}, 'Who judges'), judge.select, judged), limit.el), warn)
   const more = h('section.card.stack', {}, deep, what, h('label', {}, h('span', {}, 'Anything to add?'), wish))
+  // Measured: 11,500 tokens for a question about a file, 20,600 for a check by the judge, one
+  // finding for each file with two questions and one for every third file otherwise, 30 seconds
+  // for an answer, 12 questions or 6 checks at once, a sixth to a third of the tokens written.
+  const count = () => {
+    const n = Number(files.input.value) || 0, who = judgeOf(judge.read(), 'same'), questions = n * (hunt.checked ? 2 : 1), checks = who ? n * (hunt.checked ? 1 : .35) : 0
+    const parts = [spend(questions * 11500 + n * 600, model.facts(), [.15, .35]), checks ? spend(checks * 20600, who === 'same' ? model.facts() : judge.facts(), [.15, .35]) : [0, 0]]
+    const price = parts.every(Boolean) && range([0, 1].map(i => parts[0][i] + parts[1][i]))
+    guess.replaceChildren(h('strong', {}, many(n, 'file')), `, about ${tokens(questions * 11500 + n * 600 + checks * 20600)} tokens${price ? `, ${price}` : ''}, about ${time(questions * 30 / 12 + checks * 30 / 6)}. `, h('span.quiet', {}, 'Estimated from earlier runs.'))
+  }
   const follow = () => {
     const by = depth.read(); ai.hidden = by === 'scan'; more.hidden = by === 'scan'; what.hidden = deep.hidden = by === 'all'
     askGitHub.hidden = !hunt.checked; project.hidden = !lookup.checked
+    files.el.hidden = guess.hidden = by !== 'large'; judged.textContent = `The judge tries to refute ${by === 'large' ? 'every finding' : 'the first findings'}.`; count()
     const c = model.facts()?.c; warn.hidden = !c?.note; warn.textContent = c?.note ?? ''
   }
-  for (const el of [depth.el, model.select, hunt, lookup]) el.addEventListener('change', follow)
+  for (const el of [depth.el, model.select, judge.select, hunt, lookup]) el.addEventListener('change', follow)
+  files.input.addEventListener('input', count)
   follow()
   frame('check', head('Check a project', 'WaySafe reads the code and changes nothing in it.'),
-    h('section.card.stack', {}, folder.el, h('fieldset', {}, h('legend', {}, 'How thorough'), depth.el)), ai, more,
-    h('div.card.go', {}, h('p.quiet', {}, 'You can close this page while it runs, but leave WaySafe open.'), button('Start', { look: 'main' }, async () => {
+    h('section.card.stack', {}, folder.el, h('fieldset', {}, h('legend', {}, 'How thorough'), depth.el), files.el), ai, more,
+    h('div.card.go', {}, guess, h('p.quiet', {}, 'You can close this page while it runs, but leave WaySafe open.'), button('Start', { look: 'main' }, async () => {
       const by = depth.read(), reviewer = model.read()
       if (!folder.input.value.trim()) throw new Error('Choose a folder first.')
       if (by !== 'scan' && !reviewer.connection) throw new Error('Choose a model first.')
       const run = by === 'scan' ? await ask('start/scan', { folder: folder.input.value })
-        : await ask('start/review', { folder: folder.input.value, reviewer, judge: judgeOf(judge.read(), reviewer), files: by === 'all' ? null : Number(by),
+        : await ask('start/review', { folder: folder.input.value, reviewer, judge: judgeOf(judge.read(), reviewer), files: by === 'all' ? null : Number(by === 'large' ? files.input.value : by) || 200, large: by === 'large',
           cwes: boxes.filter(b => b.input.checked).flatMap(b => b.cwes), wish: wish.value, tokenLimit: limit.input.value ? Math.round(limit.input.value * 1e6) : null,
           hunt: hunt.checked, advisories: hunt.checked && lookup.checked ? project.value : null })
       await refresh(); go('run/' + run.id)
@@ -373,7 +388,7 @@ function actions(run) {
   const live = ['running', 'waiting'].includes(run.status)
   return [
     live && button('Stop', { look: 'danger' }, async () => { await ask(`runs/${run.id}/stop`, {}); await refresh() }),
-    !live && !run.earlier && ['stopped', 'failed'].includes(run.status) && button(run.kind === 'test' ? 'Go on' : 'Try again', { look: 'main' }, async () => { await ask(`runs/${run.id}/continue`, {}); await refresh() }),
+    !live && !run.earlier && ['stopped', 'failed'].includes(run.status) && button(run.kind === 'test' || run.choices?.large ? 'Go on' : 'Try again', { look: 'main' }, async () => { await ask(`runs/${run.id}/continue`, {}); await refresh() }),
     !live && (run.cases?.length || run.report) && h('a.button.main', { href: `/api/runs/${run.id}/share`, download: '' }, 'Save to share'),
     !live && run.report && ['markdown', 'sarif', 'json'].map(f => h('a.button', { href: `/api/runs/${run.id}/report/${f}`, download: '' }, { markdown: 'Markdown', sarif: 'SARIF', json: 'JSON' }[f])),
     !live && button('Rename', {}, async () => { const title = prompt('New name', run.title); if (title) { await ask(`runs/${run.id}/rename`, { title }); await refresh(true) } }),

@@ -1307,6 +1307,45 @@ async fn findings_are_checked_together_as_far_as_the_tokens_go() {
     }
 }
 
+/// A review of two files, with a judge.
+fn review_options(work: &Work) -> ResearchOptions {
+    ResearchOptions {
+        wrap_up: Some(WRAP_UP),
+        map: None,
+        review: Some(ReviewOptions {
+            audit: false,
+            files: 2,
+            large: false,
+            weakness: "CWE-22: Path Traversal".into(),
+            cwes: vec![22],
+            earlier: None,
+            hunt: false,
+            known_flaws: vec![],
+        }),
+        scan: ScanOptions {
+            target: format!("{}/target", work.path()),
+            output_dir: format!("{}/out", work.path()),
+            max_file_bytes: 1_000_000,
+            python_command: "python3".into(),
+            ..ScanOptions::default()
+        },
+        endpoint: EndpointOptions {
+            provider: ProviderName::OpenAiCompatible,
+            api_key: None,
+            base_url: None,
+            allow_insecure_http: false,
+            reasoning: None,
+        },
+        model: "m".into(),
+        agent: None,
+        prompt: None,
+        limits: Limits::default(),
+        judge: Some(JudgeOptions::default()),
+        shared_max_total_tokens: Some(1_000_000),
+        total_wall_time: None,
+    }
+}
+
 /// A review of two of three files with these answers, and what the model was asked after it
 /// had chosen the files.
 async fn reviewed(answers: Value, judge: Value) -> (ScanReport, Vec<Value>, Vec<Value>) {
@@ -1337,40 +1376,7 @@ async fn reviewed_with(
         "function target(folder, name) {\n  return path.join(folder, clean(name));\n}\n",
     );
     work.write("target/lib/names.js", "function clean(name) {\n  return name;\n}\n");
-    let mut options = ResearchOptions {
-        wrap_up: Some(WRAP_UP),
-        map: None,
-        review: Some(ReviewOptions {
-            audit: false,
-            files: 2,
-            weakness: "CWE-22: Path Traversal".into(),
-            cwes: vec![22],
-            earlier: None,
-            hunt: false,
-            known_flaws: vec![],
-        }),
-        scan: ScanOptions {
-            target: format!("{}/target", work.path()),
-            output_dir: format!("{}/out", work.path()),
-            max_file_bytes: 1_000_000,
-            python_command: "python3".into(),
-            ..ScanOptions::default()
-        },
-        endpoint: EndpointOptions {
-            provider: ProviderName::OpenAiCompatible,
-            api_key: None,
-            base_url: None,
-            allow_insecure_http: false,
-            reasoning: None,
-        },
-        model: "m".into(),
-        agent: None,
-        prompt: None,
-        limits: Limits::default(),
-        judge: Some(JudgeOptions::default()),
-        shared_max_total_tokens: Some(1_000_000),
-        total_wall_time: None,
-    };
+    let mut options = review_options(&work);
     change(&mut options);
     let (researcher, questions) = script("fake", &answers);
     let (judge, checks) = script("judge", &judge);
@@ -1511,6 +1517,144 @@ async fn the_model_chooses_the_files() {
     assert_eq!((files.len(), status, questions.len()), (3, RunStatus::Failed, 1));
 }
 
+/// Answers a review by what it is asked, and notes each question it has answered. After `most`
+/// answers it is silent, or gives an error.
+struct Answers {
+    answered: Arc<Mutex<Vec<String>>>,
+    most: usize,
+    /// Tells that it is silent now.
+    silent: Option<Arc<tokio::sync::Notify>>,
+    /// About this file it says nothing that can be read.
+    unclear: Option<usize>,
+}
+
+impl Provider for Answers {
+    fn name(&self) -> &str {
+        "answers"
+    }
+
+    fn complete<'a>(&'a self, request: &'a Request) -> Pending<'a, Result<Reply, String>> {
+        Box::pin(async move {
+            let ContentBlock::Text { text: question, .. } = &request.messages[0].content[0] else { panic!() };
+            let number = |before: &str| {
+                let at = question.split_once(before)?.1;
+                at.split(|c: char| !c.is_ascii_digit()).next()?.parse::<usize>().ok()
+            };
+            let answer = if let Some(count) = number("but only ") {
+                // Every second file.
+                json!({ "choose": (1..=count).map(|n| 2 * n).collect::<Vec<_>>() })
+            } else if let Some(file) = number("File under review: lib/f") {
+                if self.unclear == Some(file) {
+                    let content = vec![read(&say("Hm.")["content"][0])];
+                    return Ok(Reply { stop_reason: "end_turn".into(), content, usage: None });
+                }
+                json!({ "flaws": [{ "title": "Any file", "line": 2, "certainty": 60 }] })
+            } else {
+                let n = number("in lib/f").unwrap();
+                json!({ "decision": if n % 3 == 0 { "confirmed" } else { "rejected" }, "likelihood": n % 100, "reason": "So." })
+            };
+            if self.answered.lock().unwrap().len() >= self.most {
+                let Some(silent) = &self.silent else { return Err("gone".to_owned()) };
+                silent.notify_one();
+                return std::future::pending().await;
+            }
+            self.answered.lock().unwrap().push(question.clone());
+            let content = vec![read(&json!({ "type": "text", "text": answer.to_string() }))];
+            let usage = Some(Usage { input_tokens: Some(100), output_tokens: Some(10) });
+            Ok(Reply { stop_reason: "end_turn".into(), content, usage })
+        })
+    }
+}
+
+/// In a large project the model chooses in rounds, every finding is judged, and a run that was
+/// interrupted goes on without asking anything twice.
+#[tokio::test]
+async fn a_large_project_is_reviewed_in_rounds() {
+    let work = Work::new();
+    for n in 0..130 {
+        let code = format!("function f{n:03}(name) {{\n  return fs.readFileSync(name);\n}}\n");
+        work.write(&format!("target/lib/f{n:03}.js"), &code);
+    }
+    let mut options = review_options(&work);
+    let review = options.review.as_mut().unwrap();
+    (review.files, review.large) = (70, true);
+    options.shared_max_total_tokens = None;
+    let run = async |answered: &Arc<Mutex<Vec<String>>>, most: usize, is_silent: bool, unclear| {
+        let silent = Arc::new(tokio::sync::Notify::new());
+        let model = || {
+            let silent = is_silent.then(|| silent.clone());
+            Box::new(Answers { answered: answered.clone(), most, silent, unclear }) as Box<dyn Provider>
+        };
+        let providers = Providers { researcher: model(), judge: Some(model()) };
+        tokio::select! {
+            done = research(&options, &providers, &|_, _| {}) => Some(done.unwrap()),
+            () = silent.notified() => None,
+        }
+    };
+    let kept = Path::new(&options.scan.output_dir).join("answers-so-far.jsonl");
+    let questions = |answered: &Arc<Mutex<Vec<String>>>| answered.lock().unwrap().clone();
+
+    let asked = Arc::default();
+    let done = run(&asked, usize::MAX, false, None).await.unwrap();
+    let asked = questions(&asked);
+    // Three rounds, 70 files and 70 checks. No question compares all findings.
+    assert_eq!((asked.len(), done.can_go_on, kept.exists()), (3 + 70 + 70, false, false));
+    let counts = ["only 33 of its", "only 32 of its", "only 5 of its"];
+    for (question, count) in asked.iter().zip(counts) {
+        assert!(question.contains(count) && !question.contains("only by name"), "{question}");
+        // Each round begins with 1.
+        assert!(question.contains("\n1. lib/f") && !question.contains("\n61. "), "{question}");
+    }
+    let reviewed = done.report.model.as_ref().unwrap().coverage.as_ref().unwrap();
+    assert_eq!((done.read_files.len(), reviewed.uninspected_files.len()), (70, 60));
+    // What the judge finds most likely comes first.
+    let judges = done.report.judges.as_ref().unwrap();
+    assert_eq!((judges.judged, judges.skipped), (70, Some(0)));
+    let told = |f: &Finding| {
+        let judge = f.validation.last().unwrap();
+        let percent = judge.rationale.split_once("Likelihood ").unwrap().1.split_once('%').unwrap().0;
+        (judge.verdict == Verdict::Confirmed, percent.parse::<u32>().unwrap())
+    };
+    let order: Vec<_> = done.report.findings.iter().map(told).collect();
+    assert!(order.is_sorted_by(|a, b| a >= b) && order[0].0 && !order[69].0, "{order:?}");
+    let places: Vec<_> = done.report.findings.iter().filter_map(Finding::priority).collect();
+    assert_eq!(places, (1..=70).collect::<Vec<_>>());
+
+    // Ended from outside in the middle of an answer, first in the review and then at the judge.
+    let answered = Arc::default();
+    for most in [40, 100] {
+        assert!(run(&answered, most, true, None).await.is_none());
+        assert_eq!(questions(&answered).len(), most);
+        let cut = fs::read_to_string(&kept).unwrap() + "{\"question\":\"12";
+        fs::write(&kept, cut).unwrap();
+    }
+    // The service fails: the report has a gap, and the run can go on.
+    let failed = run(&answered, 120, false, None).await.unwrap();
+    assert_eq!((failed.can_go_on, failed.report.judges.unwrap().errors), (true, 23));
+    let end = run(&answered, usize::MAX, false, None).await.unwrap();
+    assert_eq!((end.can_go_on, kept.exists()), (false, false));
+    let mut all = questions(&answered);
+    all.sort_unstable();
+    let mut expected = asked;
+    expected.sort_unstable();
+    assert_eq!(all, expected);
+    let findings = |r: &ScanReport| -> Vec<_> { r.findings.iter().map(|f| f.id.clone()).collect() };
+    assert_eq!(findings(&end.report), findings(&done.report));
+    assert_eq!(end.report.model.unwrap().total_tokens, done.report.model.unwrap().total_tokens);
+
+    // An answer that cannot be read leaves a gap too, but asking again would not close it.
+    let reviewed = asked_about(&expected);
+    let unclear = run(&Arc::default(), usize::MAX, false, Some(reviewed)).await.unwrap();
+    assert_eq!((unclear.report.run_status, unclear.report.findings.len()), (RunStatus::Failed, 69));
+    assert_eq!((unclear.can_go_on, kept.exists()), (false, false));
+}
+
+/// A file that was reviewed, by the number in its name.
+fn asked_about(questions: &[String]) -> usize {
+    let name = questions.iter().find_map(|q| Some(q.split_once("File under review: lib/f")?.1));
+    name.unwrap()[..3].parse().unwrap()
+}
+
 /// All findings are compared, and the judge checks the first ones.
 #[tokio::test]
 async fn findings_are_put_in_order_before_they_are_checked() {
@@ -1623,6 +1767,7 @@ async fn an_audit_covers_every_file() {
         review: Some(ReviewOptions {
             audit: true,
             files: 1,
+            large: false,
             weakness: String::new(),
             cwes: vec![],
             earlier: None,

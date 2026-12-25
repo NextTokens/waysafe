@@ -29,11 +29,12 @@ done
 echo "Error: secret problem" >&2; [ ! -f "$main/fail" ]
 "#;
 
-/// Writes the report that lies next to it.
+/// Writes the report that lies next to it. If it is told to leave a gap, it does so once.
 const WAYSAFE: &str = r#"#!/bin/sh
 main=HERE; echo "$@" >> "$main/args"
 while [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; shift; done
 mkdir -p "$out"; cp "$main/report.json" "$out/research-2026-01-01T00-00-00-000Z-00000000.json"
+rm -f "$out/answers-so-far.jsonl"; [ ! -f "$main/gap" ] || mv "$main/gap" "$out/answers-so-far.jsonl"
 "#;
 
 struct Page {
@@ -439,6 +440,46 @@ async fn a_hunt_fills_the_log() {
         let refused = page.tell(&format!("/api/log/{entry}/compare"), json!({ "repository": wrong })).await;
         assert!(refused.unwrap_err().contains("owner/name"));
     }
+}
+
+/// A large project has no limits but the owner's, and goes on if questions got no answer.
+#[tokio::test]
+async fn a_large_project_goes_on() {
+    let page = Page::open().await;
+    let samples: Value =
+        serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
+    fs::write(page.folder.path().join("report.json"), samples["judges minimum"]["report"].to_string())
+        .unwrap();
+    fs::write(page.folder.path().join("gap"), "").unwrap();
+    let who = json!({ "connection": "free", "model": "m" });
+    let start = async |more: Value| {
+        let mut body = json!({ "folder": page.folder.path().join("vloc"), "reviewer": who, "judge": who });
+        body.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        page.tell("/api/start/review", body).await.unwrap()["id"].as_str().unwrap().to_owned()
+    };
+    let last = || page.file("args").lines().last().unwrap().to_owned();
+
+    let id = start(json!({ "files": 200, "large": true, "hunt": true })).await;
+    let run = page.until(&id, |r| r["status"] == "stopped").await;
+    assert!(run["note"].as_str().unwrap().contains("asks only these again"), "{run}");
+    assert!(run["report"].is_object() && run["choices"]["large"] == true, "{run}");
+    let args = last();
+    assert!(args.contains("--review=200 --large --hunt --judge") && !args.contains("--max-"), "{args}");
+    page.tell(&format!("/api/runs/{id}/continue"), json!({})).await.unwrap();
+    page.until(&id, |r| r["status"] == "finished").await;
+    assert_eq!(last(), args);
+
+    let id = start(json!({ "files": 9999, "large": true, "tokenLimit": 7_000_000 })).await;
+    page.until(&id, |r| r["status"] == "finished").await;
+    assert!(last().contains("--review=5000 --large --judge --max-total-tokens=7000000"), "{}", last());
+    // Everything else is as it was.
+    let id = start(json!({ "files": 9999 })).await;
+    page.until(&id, |r| r["status"] == "finished").await;
+    let args = last();
+    assert!(
+        args.contains("--max-wall-minutes=120 --review=100 --judge --max-total-tokens=20000000"),
+        "{args}"
+    );
 }
 
 /// The judge's check of saved answers is shown as what it is, and not as a test.

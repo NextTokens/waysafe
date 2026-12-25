@@ -2285,7 +2285,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-bench"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "clap",
  "futures-util",
@@ -2305,7 +2305,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-cli"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "clap",
  "regex",
@@ -2322,7 +2322,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-core"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "icu_collator",
  "icu_locale",
@@ -2336,7 +2336,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-desk"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "getrandom 0.4.4",
  "http-body-util",
@@ -2359,7 +2359,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-js"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -2373,7 +2373,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-runtime"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "futures-util",
  "httpdate",
@@ -2394,7 +2394,7 @@ dependencies = [
 
 [[package]]
 name = "waysafe-server"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "futures-util",
  "getrandom 0.4.4",

@@ -39,7 +39,7 @@ code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, m
 .shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
 .side { border-right: 1px solid var(--line); background: var(--surface); padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; }
 .brand { font-weight: 700; font-size: 18px; padding: 0 12px 16px; }
-.side a { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.side a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--ink); text-decoration: none; }
 .side a:hover { background: var(--soft); }
 .side a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .count { background: var(--accent); color: var(--on-accent); border-radius: 99px; min-width: 22px; padding: 0 7px; text-align: center; font-size: 12px; line-height: 22px; font-weight: 600; }
@@ -78,6 +78,7 @@ textarea { min-height: 72px; resize: vertical; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.choices.five { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 .choice { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-content: start; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; cursor: pointer; font-weight: 400; }
 .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .choice:has(input:disabled) { opacity: .55; cursor: default; }
@@ -145,7 +146,7 @@ dialog::backdrop { background: rgba(10,12,16,.45); }
 .log { max-height: 340px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 12px; background: var(--soft); border-radius: 8px; }
 
 @media (max-width: 820px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
   .brand { padding: 6px 12px 6px 0; }
   .side .foot { display: none; }
@@ -153,6 +154,9 @@ dialog::backdrop { background: rgba(10,12,16,.45); }
   .plot { grid-template-columns: minmax(0, 1fr) 80px; }
   .plot .who { grid-column: 1 / -1; margin-bottom: -6px; }
   .scale { grid-column: 1; }
+  /* A table that is too wide can be moved sideways. Names stay whole. */
+  td.name { min-width: 170px; }
+  td.name.mono { min-width: 130px; }
 }
 @media (prefers-reduced-motion: no-preference) { .bar > i { transition: width .4s; } }
 @media print {

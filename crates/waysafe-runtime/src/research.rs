@@ -18,12 +18,13 @@ use crate::model::Provider;
 use crate::model::agent_loop::{self, Conversation, MAX_OUTPUT_CHARS, Settings, WRAPPED_UP};
 use crate::model::endpoint::{self, Endpoint, EndpointOptions, Environment, Reasoning};
 use crate::model::profile::{Limits, PROMPT_VERSION, Profile, RESEARCHER};
+use crate::model::saved::{Saved, Saving};
 use crate::model::tools::Toolbox;
 use crate::model::verifier::{self, verify};
 use crate::pipeline::{self, Assessment, assess, check_evidence, drift, gaps, new_run_id, take_inventory};
 use crate::ranking::map;
 use crate::ranking::project::Project;
-use crate::review::{self, ReviewOptions, Reviewed, Reviewer, compare, review};
+use crate::review::{self, ReviewOptions, Reviewed, Reviewer, compare, order_by_judge, review};
 use crate::scanners::{JavaScript, Python};
 use crate::{ScanOptions, environment, history};
 
@@ -123,6 +124,9 @@ pub struct ResearchResult {
     pub sarif: Option<PathBuf>,
     pub transcript: PathBuf,
     pub read_files: Vec<String>,
+    /// Some questions of a large review got no answer. The same run with the same output
+    /// folder asks only these again.
+    pub can_go_on: bool,
 }
 
 /// Called with the name of each stage and what it is about to do.
@@ -153,6 +157,22 @@ pub async fn research(
 
     let scan = Arc::new(scan);
     let output_dir = Path::new(&scan.output_dir);
+    let is_large = options.review.as_ref().is_some_and(|review| review.large);
+    // The file holds what a redacted transcript leaves out.
+    let saved = (is_large && !scan.redact_tool_outputs).then(|| Saved::open(output_dir));
+    let saved = saved.transpose().map_err(|e| pipeline::cannot_write(&scan, e))?;
+    let judge = providers.judge.as_deref().unwrap_or(&*providers.researcher);
+    let saving = saved.as_ref().map(|saved| {
+        let saving = |provider| Saving { provider, saved };
+        (saving(&*providers.researcher), saving(judge))
+    });
+    let (researcher, judge): (&dyn Provider, &dyn Provider) = match &saving {
+        Some((researcher, judge)) => (researcher, judge),
+        None => (&*providers.researcher, judge),
+    };
+    if let Some(earlier) = saved.as_ref().map(Saved::earlier).filter(|n| *n > 0) {
+        progress("research", &format!("Going on with {earlier} answers from before the interruption."));
+    }
     let mut toolbox = Toolbox::new(inventory.clone(), manifest.clone(), scan.clone(), &profile.id);
     // It is about submitting, which not every agent can do.
     let wrap_up = options.wrap_up.filter(|_| profile.capabilities.iter().any(|c| c == "findings:submit"));
@@ -191,7 +211,7 @@ pub async fn research(
     };
     let reviewer =
         options.review.as_ref().zip(project.as_ref()).map(|(review, (project, earlier))| Reviewer {
-            provider: &*providers.researcher,
+            provider: researcher,
             model: &options.model,
             project,
             weakness: &review.weakness,
@@ -204,13 +224,15 @@ pub async fn research(
             let done = match &options.earlier {
                 Some(findings) => Reviewed::again(findings.clone()),
                 None if options.audit => audit(reviewer, &inventory, profile.budgets.max_total_tokens).await,
-                None => review(reviewer, options.files, profile.budgets.max_total_tokens).await,
+                None => {
+                    review(reviewer, options.files, options.large, profile.budgets.max_total_tokens).await
+                }
             };
             toolbox.ledger().files_read.extend(done.files);
             (done.talk, done.findings)
         }
         _ => {
-            let talk = agent_loop::run(&*providers.researcher, &toolbox, &settings).await;
+            let talk = agent_loop::run(researcher, &toolbox, &settings).await;
             (talk, toolbox.take_submitted())
         }
     };
@@ -231,8 +253,8 @@ pub async fn research(
 
     // A list of everything needs an order only to choose what the judge checks.
     let is_list = options.review.as_ref().is_some_and(|r| match &options.judge {
-        None => r.audit,
-        Some(judge) => r.earlier.is_some() && judge.max_findings.is_none(),
+        None => r.audit || r.large,
+        Some(judge) => (r.earlier.is_some() || r.large) && judge.max_findings.is_none(),
     });
     if let Some(reviewer) = reviewer.filter(|_| !is_list) {
         progress("comparison", "Putting the findings in order.");
@@ -248,27 +270,29 @@ pub async fn research(
     }
 
     let mut judges = None;
-    if let Some(judge) = &options.judge
+    if let Some(own) = &options.judge
         && findings.iter().any(|f| f.status == FindingStatus::Triaged)
     {
-        let model = judge.model.as_deref().unwrap_or(&options.model);
-        let name = judge.provider.map_or(provider_name, |p| p.as_str());
+        let model = own.model.as_deref().unwrap_or(&options.model);
+        let name = own.provider.map_or(provider_name, |p| p.as_str());
         progress("judge", &format!("Running red-team verifier ({name}/{model}) over triaged candidates."));
-        let provider = providers.judge.as_ref().unwrap_or(&providers.researcher);
         let limits = verifier::Options {
             model,
-            limits: judge.limits,
-            max_findings: judge.max_findings,
+            limits: own.limits,
+            max_findings: own.max_findings,
             shared_tokens: options.shared_max_total_tokens.map(|all| all.saturating_sub(talk.total_tokens)),
             total_time: options.total_wall_time.map(|all| all.saturating_sub(started.elapsed())),
             output_dir: Some(output_dir),
-            concurrency: 3,
-            reviewer: reviewer.map(|r| Reviewer { provider: &**provider, model, ..r }),
+            concurrency: if is_large { 6 } else { 3 },
+            reviewer: reviewer.map(|r| Reviewer { provider: judge, model, ..r }),
             asks_again: options.wrap_up.is_some(),
         };
-        let (judged, summary) = verify(&**provider, &toolbox, findings, &limits).await;
+        let (judged, summary) = verify(judge, &toolbox, findings, &limits).await;
         findings = judged;
         judges = Some(summary);
+        if is_large {
+            order_by_judge(&mut findings);
+        }
     }
     summary.post_run_drift = drift(&manifest).await?;
 
@@ -340,7 +364,11 @@ pub async fn research(
         .then(|| write_sarif(&report, output_dir, scan.sarif_confirmed_only))
         .transpose()
         .map_err(refused)?;
-    Ok(ResearchResult { report, paths, sarif, transcript, read_files })
+    let can_go_on = saved.as_ref().is_some_and(Saved::has_gaps);
+    if let Some(saved) = saved.filter(|_| !can_go_on) {
+        saved.remove().map_err(refused)?;
+    }
+    Ok(ResearchResult { report, paths, sarif, transcript, read_files, can_go_on })
 }
 
 fn agent_entry(agent: &str, talk: &Conversation, findings: Vec<Finding>, started: Instant) -> AgentRunResult {

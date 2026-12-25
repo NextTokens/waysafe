@@ -1,6 +1,6 @@
 # Status
 
-December 2026, version 0.3.2.
+December 2026, version 0.4.0.
 
 **Works:** the control page (`waysafe ui`), scan without a model, map, research with a model (long conversation, file by file with `--review`, whole project with `--audit`), judge, cases and reproduction in Docker, reports as JSON, Markdown and SARIF, the hosted service, and the benchmarks.
 
@@ -8,7 +8,7 @@ December 2026, version 0.3.2.
 
 **Result on RealVuln, Python** ([docs/BENCHMARK_REALVULN.md](docs/BENCHMARK_REALVULN.md)): version 0.3.0 with Haiku 5.5 found 1,299 of 1,899 flaws in 66 projects for $2.68 (F3 64.8). That would be place 9 of 35. Handed in on 25 December 2026 ([pull request 73](https://github.com/kolega-ai/Real-Vuln-Benchmark/pull/73)), not yet accepted.
 
-**Not measured yet:** `--hunt` as a whole, which looks for unknown flaws. Its two questions alone found 3 of 20 flaws that WaySafe had missed, the question of a normal review 2 ([details](docs/BENCHMARK_FRESH.md#the-two-questions-of-a-hunt-and-a-judge-for-what-they-report)). All tests of reviews so far told the model the kind of weakness (`waysafe-bench vloc --no-hint` does not).
+**Not measured yet:** `--large`, for projects with thousands of files. It was tried out with a stand-in for the model on a project with 10,531 files, not with a real one. Also `--hunt` as a whole, which looks for unknown flaws. Its two questions alone found 3 of 20 flaws that WaySafe had missed, the question of a normal review 2 ([details](docs/BENCHMARK_FRESH.md#the-two-questions-of-a-hunt-and-a-judge-for-what-they-report)). All tests of reviews so far told the model the kind of weakness (`waysafe-bench vloc --no-hint` does not).
 
 ## Next
 

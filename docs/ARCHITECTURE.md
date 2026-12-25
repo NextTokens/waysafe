@@ -41,11 +41,19 @@ A trial that failed through our fault is given back once.
 
 Each scan, review or test is a program of its own (`waysafe`, `waysafe-bench`) with a folder for its results. It gets only the key it needs. Results are read from those folders, so a page can be closed at any time. A test runs with a copy of the program it was started with, because it can only go on with the very same one.
 
+The website shows the same page as a demo. `site/demo.js` answers its questions with the stored answers in `site/demo.json`. After a change of the control page, `tools/site/site.py demo <waysafe>` makes them again: the real program checks an invented project with a scripted model. `tools/site/site.py build <folder>` puts the website together, which GitHub does with each push that changes it (`.github/workflows/website.yml`).
+
 ## Looking for unknown flaws
 
 `--hunt` changes three things in a review: the plan says for each file what must hold there (`plan.txt`), each file gets two questions (`follow.txt`, `gaps.txt`), and the judge checks eight findings instead of three. `history.rs` collects what the project has fixed before. In our samples of flaws from November and December 2026, 58 of 248 advisories (23%) name an earlier flaw or fix.
 
 `advisories.rs` asks GitHub for the published flaws of a project. No other part needs it. It gives a hint to a hunt and something to compare a finding with; it never decides that a finding is new.
+
+## Large projects
+
+A review shows the model some code of the 60 files that the ranking finds most likely, and only names of the rest. With `--large` it asks that question in rounds of 60 files, about two for each one that is reviewed. Then every finding goes to the judge, whose answers also give the order: hundreds of findings do not fit into one comparison. The questions are the same as in any other review.
+
+`saved.rs` keeps each answer in the output folder, under the SHA-256 of the whole request, until the report is written. A run that was interrupted asks the same questions and gets these answers without the service.
 
 ## Exact results
 

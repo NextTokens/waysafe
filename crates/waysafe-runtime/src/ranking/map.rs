@@ -39,9 +39,9 @@ pub fn draw(inventory: &Inventory, cwes: &[u32]) -> Option<String> {
 
 /// The most likely files with some of their lines, and the names of as many others as fit
 /// into `names` bytes, to choose from.
-pub fn choices(project: &Project, detailed: usize, names: usize) -> (String, String) {
+pub fn choices(files: &[File], detailed: usize, names: usize) -> (String, String) {
     let mut out = String::new();
-    for (at, file) in project.files.iter().take(detailed).enumerate() {
+    for (at, file) in files.iter().take(detailed).enumerate() {
         out.push_str(&format!("{}. {} ({} lines)\n", at + 1, file.path, file.lines.len()));
         let line = |number: usize| {
             let text = file.lines.get(number - 1).map_or("", |l| l.trim());
@@ -56,7 +56,7 @@ pub fn choices(project: &Project, detailed: usize, names: usize) -> (String, Str
         }
     }
     let mut rest = String::new();
-    let others = project.files.get(detailed..).unwrap_or_default();
+    let others = files.get(detailed..).unwrap_or_default();
     for (at, file) in others.iter().enumerate() {
         if rest.len() + file.path.len() > names {
             rest.push_str(&format!("and {} more", others.len() - at));
