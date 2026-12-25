@@ -22,7 +22,7 @@ html { scroll-padding-top: 16px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
 .band { padding: clamp(48px, 7vw, 88px) max(5vw, 20px); }
 .band > * { max-width: 1160px; margin-inline: auto; }
-h1, h2, h3, .big, .brand { font-family: var(--sign); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1, h2, h3, .big { font-family: var(--sign); line-height: 1.1; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 700; letter-spacing: -.015em; }
 h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.01em; }
 h3 { font-size: 20px; font-weight: 700; }
@@ -39,8 +39,8 @@ code, pre { font-family: var(--code); }
 
 header.band { padding-block: 16px; }
 header div { display: flex; flex-wrap: wrap; gap: 2px 26px; align-items: center; }
-.brand { font-size: 23px; font-weight: 700; margin-right: auto; color: inherit; text-decoration: none; display: flex; gap: 10px; align-items: center; }
-.brand img { width: 30px; height: 30px; }
+.brand { margin: 0 auto 0 -5px; }
+.brand img { display: block; }
 header nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 header nav a { color: inherit; text-decoration: none; padding: 8px 0; }
 header nav a:hover { text-decoration: underline; }
@@ -123,7 +123,7 @@ footer p { flex: 1 1 320px; }
 </head>
 <body>
 <header class="band"><div>
-  <a class="brand" href="./"><img src="icon.svg" alt="">WaySafe</a>
+  <a class="brand" href="./"><picture><source srcset="logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="logo-light.svg" width="163" height="40" alt="WaySafe"></picture></a>
   <nav aria-label="Main"><a href="#how">How it works</a><a href="#result">Result</a><a href="demo/">Demo</a><a href="#get">Get it</a><a href="https://github.com/NextTokens/waysafe">GitHub</a></nav>
 </div></header>
 
