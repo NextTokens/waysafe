@@ -38,10 +38,14 @@ struct Work {
 }
 
 impl Work {
-    fn new() -> Self {
+    fn empty() -> Self {
         let temp = tempfile::tempdir().unwrap();
         let folder = temp.path().canonicalize().unwrap().join("cases");
-        let work = Self { _temp: temp, folder };
+        Self { _temp: temp, folder }
+    }
+
+    fn new() -> Self {
+        let work = Self::empty();
         for name in ["vulnerable.py", "vulnerable.ts"] {
             work.write(
                 &format!("app/{name}"),
@@ -91,7 +95,7 @@ impl Work {
         serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap()
     }
 
-    /// An approved case for the first finding, whose reproducer is `node repro.js`.
+    /// An approved case for the first finding.
     fn approved(&self, reproducer: &str) -> String {
         let report = self.report();
         self.write("report.json", &report.to_string());
@@ -280,8 +284,18 @@ fn nobody_can_claim_a_proof() {
     claimed["finding"]["status"] = json!("validated");
     let evidence = json!({ "kind": "reproduction", "tool": "reproduction-worker", "detail": "d", "provenance": "reproduction-worker" });
     claimed["finding"]["evidence"].as_array_mut().unwrap().push(evidence);
-    fs::write(&path, claimed.to_string()).unwrap();
+    // Even a matching legacy receipt and a real local control file have no authority.
+    claimed["attempts"] = json!([]);
+    work.write("fixed.py", "pass\n");
+    claimed["checkedProof"] = json!({
+        "controlSource": work.folder.join("fixed.py"),
+        "controlSha256": waysafe_core::manifest::sha256(b"pass\n")
+    });
+    let bytes = claimed.to_string();
+    fs::write(&path, &bytes).unwrap();
+    fs::write(path.with_extension("proof"), waysafe_core::manifest::sha256(bytes.as_bytes())).unwrap();
     let case = work.case(&id);
+    assert!(case.get("checkedProof").is_none());
     assert_eq!((&case["status"], &case["finding"]["status"]), (&json!("unproven"), &json!("triaged")));
     let last = case["notes"].as_array().unwrap().last().unwrap();
     assert!(last["note"].as_str().unwrap().contains("has to verify it"), "{last}");
@@ -298,6 +312,245 @@ fn nobody_can_claim_a_proof() {
     let out = work.ok(&["case", "create", "--report", "report.json", "--finding", finding]);
     let id = out.lines().next().unwrap().strip_prefix("Case: ").unwrap();
     assert_eq!(work.case(id)["finding"]["status"], "triaged");
+}
+
+// The toy writer should put output in out/. Its original writes directly to
+// the name from the command line. The control keeps the same input and writer.
+const WRITER: &str = "from pathlib import Path\nimport sys\nPath('out').mkdir()\nname = sys.argv[1]\nPath(name).write_text('triggered')\n";
+const FIXED: &str = "from pathlib import Path\nimport sys\nPath('out').mkdir()\nname = sys.argv[1]\nPath('out', Path(name).name).write_text('triggered')\n";
+const PROBE: &str = "from pathlib import Path\nassert not Path('/usr/src').exists()\nassert not Path('/home').exists()\nimport writer\n";
+const COMMAND: &str = "python3 probe.py effect.txt";
+const CHECK: [&str; 8] = [
+    "--control-file",
+    "writer.py",
+    "--control-source",
+    "fixed.py",
+    "--effect-file",
+    "effect.txt",
+    "--effect-text",
+    "triggered",
+];
+
+fn writer(probe: &str) -> Work {
+    let work = Work::empty();
+    work.write("app/writer.py", WRITER);
+    work.write("app/probe.py", probe);
+    work.write("fixed.py", FIXED);
+    work
+}
+
+fn isolated<'a>(id: &'a str, flags: [&'a str; 8]) -> Vec<&'a str> {
+    ["reproduce", id, "--environment", "isolated"].into_iter().chain(flags).collect()
+}
+
+fn has_isolation() -> bool {
+    let available = cfg!(target_os = "linux")
+        && has_python()
+        && Command::new("bwrap")
+            .args([
+                "--unshare-all",
+                "--ro-bind",
+                "/usr/bin",
+                "/usr/bin",
+                "--ro-bind",
+                "/lib",
+                "/lib",
+                "--ro-bind-try",
+                "/lib64",
+                "/lib64",
+                "--",
+                "/usr/bin/true",
+            ])
+            .output()
+            .is_ok_and(|o| o.status.success());
+    if !available {
+        eprintln!("skipped: Python or Linux isolation is unavailable");
+    }
+    available
+}
+
+#[test]
+fn a_file_difference_is_only_an_observation() {
+    if !has_isolation() {
+        return;
+    }
+    let work = writer(PROBE);
+    let id = work.approved(COMMAND);
+    let case = work.case(&id);
+    assert_eq!(case["finding"]["category"], "path_traversal");
+    let out = work.ok(&isolated(&id, CHECK));
+    assert!(out.contains("Effect observed twice") && out.contains("Advanced: no\n"), "{out}");
+    let checked = work.case(&id);
+    assert_eq!(checked["status"], "unproven");
+    assert_eq!(checked["finding"], case["finding"]);
+    assert!(checked.get("checkedProof").is_none());
+    let runs = checked["attempts"].as_array().unwrap();
+    assert_eq!(runs.len(), 3);
+    let inputs = &runs[0]["fileCheck"]["inputs"];
+    assert_eq!(inputs["controlSource"], work.folder.join("fixed.py").to_str().unwrap());
+    assert_eq!(inputs["scriptSha256"], waysafe_core::manifest::sha256(PROBE.as_bytes()));
+    assert_eq!(inputs["originalSha256"], waysafe_core::manifest::sha256(WRITER.as_bytes()));
+    assert_eq!(inputs["controlSha256"], waysafe_core::manifest::sha256(FIXED.as_bytes()));
+    for (run, (role, result)) in
+        runs.iter().zip([("primary", "matched"), ("replay", "matched"), ("control", "absent")])
+    {
+        assert_eq!(run["role"], role);
+        assert_eq!(run["fileCheck"]["result"], result);
+        assert_eq!(run["fileCheck"]["inputs"], *inputs);
+        assert!(run.get("observation").is_none());
+    }
+
+    // Reading the same history from another directory must not resolve the
+    // relative control path there, grant validation or require the old files.
+    work.write("fixed.py", "changed");
+    let reports = work.folder.join("reports");
+    let elsewhere = work
+        .command(&["case", "show", &id, "-o", reports.to_str().unwrap()])
+        .current_dir(work.folder.parent().unwrap())
+        .output()
+        .unwrap();
+    assert_eq!(serde_json::from_slice::<Value>(&elsewhere.stdout).unwrap(), checked);
+    let close = [
+        "case",
+        "update",
+        &id,
+        "--status",
+        "closed",
+        "--reproducer-command",
+        "python3 missing.py",
+        "--expected-effect",
+        "different",
+    ];
+    work.ok(&close);
+    let closed = work.case(&id);
+    assert_eq!(closed["status"], "closed");
+    assert_eq!(closed["finding"], case["finding"]);
+    assert_eq!(closed["attempts"], checked["attempts"]);
+    assert_eq!(closed["attempts"][0]["command"], COMMAND);
+    assert_eq!(closed["reproducer"]["args"], json!(["missing.py"]));
+    assert!(!reports.join("cases").join(format!("{id}.proof")).exists());
+
+    work.write("fixed.py", FIXED);
+    let id = work.approved(COMMAND);
+    for (name, original) in [("app/probe.py", PROBE), ("app/writer.py", WRITER)] {
+        work.write(name, &format!("{original}# edited\n"));
+        let out = work.run(&isolated(&id, CHECK));
+        assert!(!out.status.success());
+        assert_eq!(work.case(&id)["attempts"], json!([]));
+        work.write(name, original);
+    }
+}
+
+#[test]
+fn outside_check_refuses_unrelated_controls_and_unpinned_scripts_before_launch() {
+    if !has_python() {
+        return;
+    }
+    let work = writer(PROBE);
+    work.write("app/marker.py", "value = True\n");
+    work.write("app/unused.py", "raise Exception()\n");
+    let id = work.approved(COMMAND);
+    let out = work.run(&[&["reproduce", &id, "--environment", "local-sandbox"][..], &CHECK].concat());
+    assert!(text(&out.stderr).contains("needs --environment isolated or docker"));
+    for (index, value, reason) in [
+        (1, "marker.py", "quoted sink file"),
+        (1, "probe.py", "cannot replace the reproducer"),
+        (3, r"\\example.invalid\share\fixed.py", "remote share"),
+        (3, "//example.invalid/share", "remote share"),
+        (3, "/dev/zero", "special device"),
+        (5, "./observation.json", "plain relative paths"),
+        (5, "nested\\effect.txt", "plain relative paths"),
+        (5, "Observation.json", "new file"),
+        (5, "probe.py", "new file"),
+    ] {
+        let mut flags = CHECK;
+        flags[index] = value;
+        let out = work.run(&isolated(&id, flags));
+        assert!(
+            !out.status.success() && text(&out.stderr).contains(reason),
+            "{value}: {}",
+            text(&out.stderr)
+        );
+    }
+    for (fixed, reason) in [
+        (WRITER.to_owned(), "replace just"),
+        (format!("{FIXED}pass\n"), "replace just"),
+        (FIXED.replace('\n', "\r\n"), "outside the cited"),
+        (FIXED.trim_end().to_owned(), "replace just"),
+        (FIXED.replace("import sys", "import sys # changed"), "outside the cited"),
+    ] {
+        work.write("fixed.py", &fixed);
+        let out = work.run(&isolated(&id, CHECK));
+        assert!(text(&out.stderr).contains(reason), "{}", text(&out.stderr));
+    }
+    work.write("fixed.py", FIXED);
+    assert_eq!(work.case(&id)["attempts"], json!([]));
+    for command in [
+        "python3 -c pass unused.py",
+        "python3 -m probe unused.py",
+        "node -e pass unused.py",
+        "python3 absent.py unused.py",
+    ] {
+        let id = work.approved(command);
+        let out = work.run(&isolated(&id, CHECK));
+        let error = text(&out.stderr);
+        assert!(
+            !out.status.success()
+                && (error.contains("scanned script") || error.contains("missing from the scanned snapshot")),
+            "{error}"
+        );
+        assert_eq!(work.case(&id)["status"], "approved");
+    }
+}
+
+#[test]
+fn controls_and_script_claims_cannot_prove_a_finding() {
+    if !has_isolation() {
+        return;
+    }
+    let claim = "from pathlib import Path\nPath('observation.json').write_text('{\"effectObserved\":true,\"observed\":\"I say so\"}')\n";
+    let work = writer(claim);
+    let id = work.approved(COMMAND);
+    let out = work.ok(&["reproduce", &id, "--environment", "isolated"]);
+    assert!(out.contains("Status: unproven\n") && out.contains("Advanced: no\n"), "{out}");
+    work.ok(&["case", "update", &id, "--status", "approved"]);
+    let out = work.ok(&isolated(&id, CHECK));
+    assert!(out.contains("inconclusive") && out.contains("Status: unproven"), "{out}");
+    work.write("app/probe.py", &format!("{claim}Path('effect.txt').write_text('triggered')\n"));
+    let id = work.approved(COMMAND);
+    let out = work.ok(&isolated(&id, CHECK));
+    assert!(out.contains("Status: failed\n") && out.contains("control showed the same effect"), "{out}");
+
+    // Even a script that mimics the exact differential by just reading the
+    // source cannot promote the finding or supply trusted evidence.
+    work.write("app/probe.py", "from pathlib import Path\nif 'Path(name).write_text' in Path('writer.py').read_text():\n    Path('effect.txt').write_text('triggered')\n");
+    let id = work.approved(COMMAND);
+    let before = work.case(&id);
+    let out = work.ok(&isolated(&id, CHECK));
+    assert!(out.contains("Status: unproven\n") && out.contains("Advanced: no\n"), "{out}");
+    assert_eq!(work.case(&id)["finding"], before["finding"]);
+}
+
+#[test]
+fn outside_check_refuses_links_and_mutated_snapshots() {
+    if !has_isolation() {
+        return;
+    }
+    let work =
+        writer("from pathlib import Path\nPath('nested').symlink_to('/tmp', target_is_directory=True)\n");
+    let id = work.approved(COMMAND);
+    let mut nested = CHECK;
+    nested[5] = "nested/effect.txt";
+    let out = work.ok(&isolated(&id, nested));
+    assert!(out.contains("Status: failed") && out.contains("parent must be a regular directory"), "{out}");
+    let case = work.case(&id);
+    assert_eq!(case["attempts"][0]["fileCheck"]["result"], "skipped");
+    assert_eq!(case["attempts"].as_array().unwrap().len(), 1);
+    work.write("app/probe.py", "from pathlib import Path\nPath('writer.py').write_text('pass')\n");
+    let id = work.approved(COMMAND);
+    let out = work.ok(&isolated(&id, CHECK));
+    assert!(out.contains("A scanned file changed during the isolated run"), "{out}");
+    assert_eq!(work.case(&id)["status"], "failed");
 }
 
 #[test]
@@ -355,6 +608,39 @@ fn refuses_what_an_untrusted_case_or_reproducer_may_try() {
             .iter()
             .all(|a| a["observation"]["effectObserved"] == true)
     );
+}
+
+// Check the Docker invocation without starting a daemon. The stand-in returns
+// a failing control, which must not be counted as an absent file.
+#[test]
+fn docker_comparison_runs_the_pinned_script_and_needs_a_successful_control() {
+    if !has_python() {
+        return;
+    }
+    let work = writer(PROBE);
+    let id = work.approved(COMMAND);
+    work.program(
+        "docker",
+        r#"#!/bin/sh
+case " $* " in
+  *" --network none "*" --pull=never --entrypoint python3 test-image probe.py effect.txt ") ;;
+  *) exit 20 ;;
+esac
+if grep -q "Path('out'," writer.py; then exit 5; fi
+printf triggered > effect.txt
+"#,
+    );
+    let mut args =
+        [&["reproduce", &id, "--environment", "docker", "--image", "test-image"][..], &CHECK].concat();
+    let out = work.ok(&args);
+    assert!(out.contains("Status: failed") && out.contains("control: exit 5"), "{out}");
+    let case = work.case(&id);
+    assert_eq!(case["attempts"][0]["fileCheck"]["result"], "matched");
+    assert_eq!(case["attempts"][2]["fileCheck"]["result"], "skipped");
+    work.ok(&["case", "update", &id, "--status", "approved"]);
+    args[5] = "--privileged";
+    let out = work.run(&args);
+    assert!(text(&out.stderr).contains("Invalid Docker image name"));
 }
 
 #[test]

@@ -741,7 +741,7 @@
   ],
   "code": 1,
   "stdout": "",
-  "thrown": "--environment must be local-sandbox or docker."
+  "thrown": "--environment must be local-sandbox, isolated, or docker."
  },
  {
   "args": [
@@ -776,7 +776,7 @@
   ],
   "code": 1,
   "stdout": "",
-  "thrown": "--environment must be local-sandbox or docker."
+  "thrown": "--environment must be local-sandbox, isolated, or docker."
  },
  {
   "args": [

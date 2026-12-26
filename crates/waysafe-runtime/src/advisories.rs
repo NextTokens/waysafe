@@ -1,5 +1,5 @@
-//! Asks GitHub which flaws of a project are public already. Nothing else depends on it: a
-//! review can take the list as a hint, and a person can compare a new finding with it. Only
+//! Asks GitHub which flaws of a project are public already, and which version is the newest.
+//! A review can take the list as a hint, and a person can compare a new finding with it. Only
 //! the name of the project is sent.
 
 use std::path::Path;
@@ -38,6 +38,25 @@ pub fn origin(folder: &Path) -> Option<String> {
 
 /// The newest ones first, at most 100.
 pub async fn published(api: &str, repository: &str) -> Result<Vec<KnownFlaw>> {
+    let question = format!("security-advisories?state=published&sort=published&per_page={MOST}");
+    let answer = ask(api, repository, &question, "application/vnd.github+json").await?;
+    let body: Value = serde_json::from_str(&answer).map_err(|_| unreadable())?;
+    Ok(body.as_array().ok_or_else(unreadable)?.iter().map(flaw).collect())
+}
+
+/// The newest commit of the main branch.
+pub async fn newest_commit(api: &str, repository: &str) -> Result<String> {
+    let answer = ask(api, repository, "commits/HEAD", "application/vnd.github.sha").await?;
+    let commit = answer.trim();
+    let is_commit = commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit());
+    if is_commit { Ok(commit.to_lowercase()) } else { Err(unreadable()) }
+}
+
+fn unreadable() -> Error {
+    Error::new("GitHub gave an answer that cannot be read.")
+}
+
+async fn ask(api: &str, repository: &str, question: &str, form: &str) -> Result<String> {
     let failed = |e: reqwest::Error| Error::new(format!("GitHub does not answer: {}", e.without_url()));
     let client = Client::builder()
         .no_proxy()
@@ -46,10 +65,8 @@ pub async fn published(api: &str, repository: &str) -> Result<Vec<KnownFlaw>> {
         .user_agent(TOOL_NAME)
         .build()
         .map_err(failed)?;
-    let address = format!(
-        "{api}/repos/{repository}/security-advisories?state=published&sort=published&per_page={MOST}"
-    );
-    let answer = client.get(address).header("accept", "application/vnd.github+json").send().await;
+    let address = format!("{api}/repos/{repository}/{question}");
+    let answer = client.get(address).header("accept", form).send().await;
     let answer = answer.map_err(failed)?;
     match answer.status().as_u16() {
         200 => {}
@@ -59,10 +76,7 @@ pub async fn published(api: &str, repository: &str) -> Result<Vec<KnownFlaw>> {
         }
         status => return Err(Error::new(format!("GitHub answered with status {status}."))),
     }
-    let unreadable = || Error::new("GitHub gave an answer that cannot be read.");
-    let body: Value =
-        serde_json::from_str(&answer.text().await.map_err(failed)?).map_err(|_| unreadable())?;
-    Ok(body.as_array().ok_or_else(unreadable)?.iter().map(flaw).collect())
+    answer.text().await.map_err(failed)
 }
 
 fn flaw(a: &Value) -> KnownFlaw {

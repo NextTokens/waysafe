@@ -41,7 +41,7 @@ enum Command {
     /// Manage the research case review queue
     #[command(subcommand)]
     Case(case::Command),
-    /// Run an approved case reproducer twice against the pinned snapshot
+    /// Run an approved reproducer twice, optionally comparing a third run with a control
     #[command(args_override_self = true)]
     Reproduce(case::ReproduceArgs),
     /// Open the control page: check projects, run tests and see the results in a browser

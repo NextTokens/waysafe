@@ -297,8 +297,11 @@ async fn says_why_something_failed() {
     assert!(page.ask("/api/runs/..%2f..%2fx").await["error"].is_string());
 }
 
-/// Answers every question like GitHub, and keeps the first line of it.
-async fn github(answer: Value) -> (String, std::sync::Arc<std::sync::Mutex<Vec<String>>>) {
+/// Answers every question like GitHub, and keeps the first line of it. `newest` can change.
+async fn github(
+    answer: Value,
+    newest: std::sync::Arc<std::sync::Mutex<String>>,
+) -> (String, std::sync::Arc<std::sync::Mutex<Vec<String>>>) {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = format!("http://{}", listener.local_addr().unwrap());
@@ -310,7 +313,8 @@ async fn github(answer: Value) -> (String, std::sync::Arc<std::sync::Mutex<Vec<S
             let size = stream.read(&mut question).await.unwrap();
             let question = String::from_utf8_lossy(&question[..size]).into_owned();
             seen.lock().unwrap().push(question.lines().next().unwrap_or_default().to_owned());
-            let body = answer.to_string();
+            let is_version = question.contains("/commits/HEAD ");
+            let body = if is_version { newest.lock().unwrap().clone() } else { answer.to_string() };
             let head =
                 format!("HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n", body.len());
             stream.write_all((head + &body).as_bytes()).await.unwrap();
@@ -381,7 +385,7 @@ async fn a_hunt_fills_the_log() {
     let mut page = Page::open().await;
     let public = json!([{ "ghsa_id": "GHSA-1", "summary": "Path traversal in unzip", "description": "In archive.js.",
         "published_at": "2026-01-02T00:00:00Z", "cwe_ids": ["CWE-22"], "html_url": "https://github.com/advisories/GHSA-1" }]);
-    let (address, asked) = github(public).await;
+    let (address, asked) = github(public, std::sync::Arc::default()).await;
     let mut settings: Value = serde_json::from_str(&page.file("data/settings.json")).unwrap();
     settings["github"] = json!(address);
     fs::write(page.folder.path().join("data/settings.json"), settings.to_string()).unwrap();
@@ -436,7 +440,9 @@ async fn a_hunt_fills_the_log() {
     let shown = page.ask(&format!("/api/log/{entry}")).await;
     assert_eq!((&shown["state"], &shown["known"]["similar"][0]["id"]), (&json!("real"), &json!("GHSA-1")));
     let draft = page.get(&format!("/api/log/{entry}/report")).await;
-    assert!(draft.starts_with("# Finding archive\n") && draft.contains("- Project: o/p"), "{draft}");
+    // Until somebody has checked and approved it, nobody can take it for a finished report.
+    assert!(draft.starts_with("# NOT READY TO SEND: Finding archive\n"), "{draft}");
+    assert!(draft.contains("- Project: o/p"), "{draft}");
     assert!(!draft.contains(page.folder.path().to_str().unwrap()));
     // GitHub learns the name of the project and nothing about the finding.
     let asked = asked.lock().unwrap().clone();
@@ -449,6 +455,126 @@ async fn a_hunt_fills_the_log() {
         let refused = page.tell(&format!("/api/log/{entry}/compare"), json!({ "repository": wrong })).await;
         assert!(refused.unwrap_err().contains("owner/name"));
     }
+}
+
+/// WaySafe looks for the quoted code in the newest version, and only then can the owner go on.
+#[tokio::test]
+async fn a_report_needs_the_newest_version() {
+    let mut page = Page::open().await;
+    let newest = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+    let (address, asked) = github(json!([]), std::sync::Arc::clone(&newest)).await;
+    let mut settings: Value = serde_json::from_str(&page.file("data/settings.json")).unwrap();
+    settings["github"] = json!(address);
+    fs::write(page.folder.path().join("data/settings.json"), settings.to_string()).unwrap();
+
+    let source = page.folder.path().join("my-project/server");
+    fs::create_dir_all(&source).unwrap();
+    let git = |args: &[&str]| {
+        let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
+        let out = std::process::Command::new("git").args(who).args(args).current_dir(&source).output();
+        let out = out.unwrap();
+        assert!(out.status.success(), "{args:?} {}", String::from_utf8_lossy(&out.stderr));
+        String::from_utf8(out.stdout).unwrap().trim().to_owned()
+    };
+    let save = |code: &str| {
+        fs::write(source.join("a.py"), code).unwrap();
+        git(&["add", "."]);
+        git(&["commit", "-q", "-m", "x"]);
+        git(&["rev-parse", "HEAD"])
+    };
+    git(&["init", "-q"]);
+    let first = save("def a(name):\n    return open(name)\n");
+    let entry = |id: &str, repository: Value, folder: &std::path::Path| {
+        json!({ "id": id, "project": "server", "folder": folder, "repository": repository, "commit": null, "run": "r", "state": "open",
+            "foundAt": "2026-01-01T00:00:00.000Z", "seenAt": "2026-01-01T00:00:00.000Z",
+            "finding": { "id": id, "title": "Any file", "severity": "high", "file": "a.py", "line": 2, "what": "W", "attack": "A", "fix": "F",
+                "evidence": [{ "file": "a.py", "line": 2, "snippet": "return open(name)" }] } })
+    };
+    let away = page.folder.path().join("away");
+    let log = json!([
+        entry("a", json!("o/p"), &source),
+        entry("b", Value::Null, &source),
+        entry("c", Value::Null, &away)
+    ]);
+    fs::write(page.folder.path().join("data/log.json"), log.to_string()).unwrap();
+    page.desk.take().unwrap().close().await;
+    page.start().await;
+    let page = &page;
+    let tell =
+        async |id: &str, what: &str, body: Value| page.tell(&format!("/api/log/{id}/{what}"), body).await;
+    let missing = async |id: &str| -> Vec<String> {
+        let entry = page.ask(&format!("/api/log/{id}")).await;
+        let steps = entry["steps"].as_array().unwrap().iter().filter(|s| !s["lacks"].is_null());
+        steps.map(|s| s["name"].as_str().unwrap().to_owned()).collect()
+    };
+
+    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("Say first"));
+    for id in ["a", "b", "c"] {
+        tell(id, "update", json!({ "state": "real" })).await.unwrap();
+    }
+    // GitHub has a newer one.
+    *newest.lock().unwrap() = "a".repeat(40);
+    let refused = tell("a", "current", json!({})).await.unwrap_err();
+    assert!(refused.contains(&first[..10]) && refused.contains("aaaaaaaaaa"), "{refused}");
+    *newest.lock().unwrap() = "<html>".into();
+    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("cannot be read"));
+    *newest.lock().unwrap() = first.clone();
+    // What lies in the folder does not count, but what the project has published.
+    fs::write(source.join("a.py"), "pass\n").unwrap();
+    tell("a", "current", json!({})).await.unwrap();
+    assert_eq!(missing("a").await, ["confirmed", "unknown", "rules", "approved"]);
+
+    let what = "I called the function with a name outside of the folder, and got that file.";
+    let said = [
+        json!({ "step": "confirmed", "who": "Ada", "text": what }),
+        json!({ "step": "unknown", "text": "Read their list and the open reports." }),
+        json!({ "step": "rules", "text": "https://example.com/private" }),
+        json!({ "step": "approved" }),
+    ];
+    assert!(tell("a", "check", said[3].clone()).await.unwrap_err().starts_with("Not yet."));
+    assert!(tell("a", "update", json!({ "state": "reported" })).await.is_err());
+    tell("a", "compare", json!({ "repository": "o/p" })).await.unwrap();
+    for step in said.clone() {
+        tell("a", "check", step).await.unwrap();
+    }
+    assert!(missing("a").await.is_empty());
+    let state = page.ask("/api/state").await;
+    let ready = |id: &str| {
+        let entry = state["log"].as_array().unwrap().iter().find(|e| e["id"] == id);
+        entry.unwrap()["ready"].clone()
+    };
+    assert_eq!((ready("a"), ready("b")), (json!(true), json!(false)));
+    let draft = page.get("/api/log/a/report").await;
+    assert!(draft.starts_with("# Any file\n") && draft.contains(&first) && draft.contains(what), "{draft}");
+
+    // The project has fixed it. What was approved before is worth nothing now.
+    let second = save("def a(name):\n    return open(safe(name))\n");
+    *newest.lock().unwrap() = second;
+    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("may be fixed"));
+    assert_eq!(missing("a").await, ["current", "approved"]);
+    assert!(page.get("/api/log/a/report").await.starts_with("# NOT READY TO SEND"));
+    assert!(tell("a", "update", json!({ "state": "reported" })).await.is_err());
+
+    // A project that is not on GitHub: somebody has to say which version it is.
+    fs::write(source.join("a.py"), "def a(name):\n    return open(name)\n").unwrap();
+    assert!(tell("b", "current", json!({ "version": " " })).await.unwrap_err().contains("which version"));
+    tell("b", "current", json!({ "version": "4.2, the newest on their page" })).await.unwrap();
+    for step in said {
+        tell("b", "check", step).await.unwrap();
+    }
+    assert!(page.get("/api/log/b/report").await.contains("- Version: 4.2, the newest on their page\n"));
+    tell("b", "update", json!({ "state": "reported" })).await.unwrap();
+    assert!(page.get("/api/log/b/report").await.starts_with("# Any file\n"));
+    assert!(
+        tell("c", "current", json!({ "version": "1" })).await.unwrap_err().contains("not on this computer")
+    );
+
+    // GitHub has learned the name of the project and nothing about the finding.
+    let asked = asked.lock().unwrap().clone();
+    let is_plain = |q: &String| {
+        q.starts_with("GET /repos/o/p/commits/HEAD ") || q.starts_with("GET /repos/o/p/security-advisories?")
+    };
+    assert!(asked.len() == 5 && asked.iter().all(is_plain), "{asked:?}");
 }
 
 /// A large project has no limits but the owner's, and goes on if questions got no answer.

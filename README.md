@@ -91,7 +91,23 @@ waysafe case update <case> --status approved --reproducer-command "node repro.js
 waysafe reproduce <case> --environment docker --image node:22-slim
 ```
 
-The reproducer runs twice, each time in a new copy of the snapshot, and must write `observation.json` with `{"effectObserved": true, "observed": "..."}`. That is its own word, so the case is then `unproven` and a person has to verify it. WaySafe cannot check an effect by itself yet, so at the moment nothing becomes `validated`. `--environment local-sandbox` runs it **with your own rights**; use Docker for anything you do not trust.
+Without an outside check, the reproducer runs twice in fresh copies of the snapshot and writes `observation.json` with `{"effectObserved": true, "observed": "..."}`. That is its own word, so the case stays `unproven` for a person to verify. `--environment local-sandbox` runs with your own rights and cannot perform an outside check.
+
+### Comparing a file effect
+
+WaySafe can check whether a run creates a new file with an exact value of 1 to 65,536 bytes. Use a separate scanned script such as `python3 probe.py` or `node repro.js`. Supply a control version of the file containing the operation flagged by the scanner (the sink). For now, the control must change only that quoted line. Keep the control source outside the scanned directory.
+
+```bash
+waysafe reproduce <case> --environment isolated \
+  --control-file writer.py --control-source /path/to/fixed.py \
+  --effect-file observed.txt --effect-text "expected result"
+```
+
+`isolated` requires Linux and `bwrap`. It runs with a private network, read-only system binaries and libraries, and a fresh workspace. For Docker, including on Windows and macOS, use `--environment docker --image <image>` with a trusted image already installed locally.
+
+The same command runs twice on the snapshot and once with the control. WaySafe reads the output after each successful exit and ignores the script's `observation.json`. If both original runs match and the file is absent on the control, WaySafe records **Effect observed**. If the control shows the same effect or a run fails, the check fails. Other differences are inconclusive.
+
+**The finding still needs a person to verify it.** A script can create the output itself. A file difference alone cannot establish what caused it or whether there is a security flaw. The case stays `unproven` after an observed effect. `case show` keeps each measurement and the hashes of the inputs in the attempt history. A later run checks the files again. Edited history and old proof receipts cannot grant `validated` status.
 
 ## Hosted service
 

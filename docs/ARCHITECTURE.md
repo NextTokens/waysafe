@@ -23,7 +23,8 @@ A finding's identity is its category and the place of its sink, so it is the sam
 
 ## Rules that must hold
 
-- `validated` needs an effect that WaySafe has seen itself, passed on by the running program (`Context::is_proven`) and never read from a report or a case. Nothing sets it yet: what a reproducer says about itself makes a case `unproven`.
+- `validated` requires independent proof of the specific finding. No current reproduction sets `Context::is_proven`. A script can create an output even if it never exercises the cited code.
+- The optional file check runs the same scanned script twice and then with a control changing only the quoted sink line. The worker reads the file after each successful isolated run. It stores measurements and input hashes on the attempts. Only the three live runs count for the comparison. Loading a case discards proof claims and never follows a saved control path.
 - Source code, model output and tool output are data, never instructions.
 - Children get a fixed list of environment variables, without keys. At a timeout the whole process group ends.
 - Something that failed or was skipped makes the run `partial` or `failed`.

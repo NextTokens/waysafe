@@ -63,7 +63,8 @@ async fn probe(command: &str, pattern: &str) -> Option<String> {
     Some(Regex::new(pattern).ok()?.captures(&text)?[1].to_owned())
 }
 
-async fn git_commit(target: &str) -> Option<String> {
+/// The commit of a folder, which can be a part of a project.
+pub async fn git_commit(target: &str) -> Option<String> {
     let folder = Path::new(target);
     if !folder.ancestors().any(|folder| folder.join(".git").exists()) {
         return None;
@@ -78,6 +79,17 @@ async fn git_commit(target: &str) -> Option<String> {
     let mut lines = out.stdout.lines();
     let commit = lines.next().filter(|commit| commit.len() == 40)?;
     lines.next().map(|_| commit.to_owned())
+}
+
+/// A file of the folder as it is in a commit, not as it lies there with changes of its own.
+pub async fn file_in_commit(folder: &Path, commit: &str, file: &str) -> Option<String> {
+    let place = format!("{commit}:./{}", file.replace('\\', "/"));
+    let run = Process::new("git", folder)
+        .args(["cat-file", "blob", &place])
+        .timeout(Duration::from_secs(10))
+        .max_output(8 * 1024 * 1024)
+        .run();
+    run.await.ok().filter(|o| o.succeeded()).map(|o| o.stdout)
 }
 
 #[cfg(test)]

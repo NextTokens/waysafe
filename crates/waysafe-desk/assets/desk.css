@@ -97,6 +97,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .note { border-radius: 10px; padding: 12px 16px; background: var(--soft); }
 .note.bad { background: var(--bad-soft); color: var(--bad); }
 .note.warn { background: var(--warn-soft); color: var(--warn); }
+.note.good { background: var(--good-soft); color: var(--good); }
 
 .tiles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .tile { display: grid; gap: 4px; align-content: start; }
@@ -127,6 +128,9 @@ tr.own > td { background: var(--accent-soft); font-weight: 600; }
 .finding pre { margin: 0; padding: 10px 12px; background: var(--soft); border-radius: 8px; overflow-x: auto; }
 details > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 details > summary:hover { color: var(--accent); }
+.step { border-top: 1px solid var(--line); padding: 4px 0; }
+.step > .stack { padding: 6px 0 12px; }
+.step .button, .step button { justify-self: start; }
 
 .plot { display: grid; grid-template-columns: minmax(120px, 260px) minmax(0, 1fr) 92px; gap: 10px 14px; align-items: center; }
 .plot .who { overflow-wrap: anywhere; font-size: 14px; }

@@ -64,10 +64,18 @@ FLAWS = [
         "fix": "Give the file a name of your own."},
      ("rejected", 6, "The command is a list and runs without a shell, so ; and spaces mean nothing. secure_filename also removes such characters, and only the owner of the shop can upload pictures.")),
 ]
-# What the owner of the demo has done with them: state and note, one after the other.
+# What the owner of the demo has done with them: a new state with a note, or a step before the report.
 FOLLOWED = {
-    0: [("real", "Opened /invoice?file=../../../etc/hostname on my test server and got the name of the server."), ("reported", "Sent to the shop in private.")],
-    1: [("real", "Tried it with two test customers. The address of the other one is on the page.")],
+    0: [("update", {"state": "real", "note": "Opened /invoice?file=../../../etc/hostname on my test server and got the name of the server."}),
+        ("check", {"step": "confirmed", "who": "Robin, who runs our servers", "text": "We opened the page on a test server with a name outside of the folder and got that file. There is no other check on the way."}),
+        ("current", {"version": "The version that the shop runs today"}),
+        ("check", {"step": "unknown", "text": "It is not in the change log of the shop, and there is no open report about it."}),
+        ("check", {"step": "rules", "text": "By mail to the owner of the shop, who has asked for it"}),
+        ("check", {"step": "approved"}),
+        ("update", {"state": "reported", "note": "Sent to the shop in private."})],
+    1: [("update", {"state": "real", "note": "Tried it with two test customers. The address of the other one is on the page."}),
+        ("check", {"step": "confirmed", "who": "Robin, who runs our servers", "text": "With two test customers, one could print the order of the other. The page before it has the check, this one does not."}),
+        ("current", {"version": "The version that the shop runs today"})],
 }
 # The browser refuses to connect the demo with any other address.
 LOCK = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">"""
@@ -175,8 +183,8 @@ def demo(program):
             agree = {entry["title"]: entry["opinions"][0]["verdict"] for entry in ask("state")["log"]}
             assert list(agree.values()).count("confirmed") == 3, agree
             for number, steps in FOLLOWED.items():
-                for state, note in steps:
-                    ask(f"log/{entries[FLAWS[number][3]['title']]}/update", {"state": state, "note": note})
+                for what, body in steps:
+                    ask(f"log/{entries[FLAWS[number][3]['title']]}/{what}", body)
             stored = {
                 "state": ask("state"),
                 "runs": {run: ask("runs/" + run) for run in runs},

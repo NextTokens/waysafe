@@ -4,6 +4,7 @@
 
 mod http;
 mod log;
+mod ready;
 pub mod results;
 pub mod runs;
 mod service;

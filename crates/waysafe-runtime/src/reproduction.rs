@@ -1,5 +1,10 @@
 //! Runs an approved reproducer twice, each time in a fresh copy of the files as they were
-//! scanned. What the reproducer says about itself is kept, but it proves nothing.
+//! scanned. An optional third run compares one changed line. A difference in
+//! output can guide a review but cannot establish the cause of a finding.
+
+mod file_check;
+pub use file_check::FileCheck;
+use file_check::{Measurement, Prepared};
 
 use std::fs;
 use std::path::Path;
@@ -20,6 +25,9 @@ use waysafe_core::{Error, Result};
 use crate::pipeline::blocking;
 use crate::process::{Output, Process};
 
+#[cfg(target_os = "linux")]
+const RUNTIME_DIRS: &[&str] = &["/usr/bin", "/usr/lib", "/usr/lib64", "/bin", "/lib", "/lib64"];
+
 const MAX_OUTPUT: usize = 2_000_000;
 const MAX_OBSERVATION: u64 = 64 * 1024;
 const OBSERVATION: &str = "observation.json";
@@ -29,6 +37,8 @@ const ACTOR: &str = "reproduction-worker";
 pub enum Environment {
     /// On this machine, with this user's rights. Only the variables are reduced.
     LocalSandbox,
+    /// Linux namespaces with a private network and read-only system directories.
+    Isolated,
     /// In a container without network. The image must be named: there is no image that
     /// fits every target.
     Docker { image: String },
@@ -38,6 +48,7 @@ impl Environment {
     fn as_str(&self) -> &'static str {
         match self {
             Self::LocalSandbox => "local-sandbox",
+            Self::Isolated => "isolated",
             Self::Docker { .. } => "docker",
         }
     }
@@ -53,6 +64,7 @@ pub async fn reproduce(
     mut case: ResearchCase,
     environment: &Environment,
     timeout: Duration,
+    check: Option<&FileCheck>,
 ) -> Result<Reproduction> {
     if case.status != CaseStatus::Approved {
         let status = case.status;
@@ -65,17 +77,37 @@ pub async fn reproduce(
     };
     check_reproducer(&reproducer)?;
 
+    #[cfg(target_os = "linux")]
+    if *environment == Environment::Isolated {
+        for folder in [Some(case.manifest.root.clone()), std::env::var("HOME").ok()].into_iter().flatten() {
+            check_boundary(&folder)?;
+            if let Ok(full) = fs::canonicalize(folder)
+                && RUNTIME_DIRS.iter().any(|dir| full.starts_with(dir))
+            {
+                return Err(Error::new(
+                    "The project or home folder is in a mounted runtime directory. Use Docker.",
+                ));
+            }
+        }
+    }
+    if let Environment::Docker { image } = environment
+        && (image.is_empty() || image.starts_with('-') || image.contains(char::is_whitespace))
+    {
+        return Err(Error::new("Invalid Docker image name."));
+    }
+    if let Some(check) = check {
+        return compare(case, &reproducer, environment, timeout, check).await;
+    }
+
     let mut attempts = vec![];
     for role in ["primary", "replay"] {
         let files = case.manifest.files.clone();
         let workspace = blocking(move || fresh_copy(&files, role)).await?;
-        attempts.push(attempt(&reproducer, workspace.path(), environment, timeout, role).await?);
+        attempts.push(attempt(&reproducer, workspace.path(), environment, timeout, role, false).await?);
     }
     let environment = environment.as_str();
     let failures: Vec<Option<String>> = attempts.iter().map(failure).collect();
-    let is_shown = failures.iter().all(Option::is_none);
-
-    if !is_shown {
+    if failures.iter().any(Option::is_some) {
         let failures = attempts.iter().zip(failures);
         let failures = failures.map(|(a, f)| format!("{}: {}", a.role, f.unwrap_or_else(|| "ok".to_owned())));
         let failures = failures.collect::<Vec<_>>().join("; ");
@@ -113,6 +145,65 @@ pub async fn reproduce(
     Ok(Reproduction { case, advanced: false, reason })
 }
 
+/// This path records measurements on attempts only. It has no authority to
+/// add reproduction evidence, change the finding or grant report approval.
+async fn compare(
+    mut case: ResearchCase,
+    reproducer: &ReproducerSpec,
+    environment: &Environment,
+    timeout: Duration,
+    check: &FileCheck,
+) -> Result<Reproduction> {
+    let prepared = Prepared::new(&case, reproducer, environment, check)?;
+    let previous = case.attempts.len();
+    let result = measure_runs(&mut case, reproducer, environment, timeout, &prepared).await;
+    use Measurement::{Absent, Matched};
+    let (status, reason) = match result {
+        // Before the first launch the caller can correct the inputs and retry.
+        Err(error) if case.attempts.len() == previous => return Err(error),
+        Err(error) => (CaseStatus::Failed, format!("The outside check failed ({error}).")),
+        Ok([_, _, Matched]) => (CaseStatus::Failed, "The control showed the same effect. The check failed.".to_owned()),
+        Ok([Matched, Matched, Absent]) => (
+            CaseStatus::Unproven,
+            "Effect observed twice. The output file was absent on the control. A person must verify whether the cited code caused the effect.".to_owned(),
+        ),
+        Ok(_) => (
+            CaseStatus::Unproven,
+            "The outside check was inconclusive. A person has to verify the finding.".to_owned(),
+        ),
+    };
+    case.status = status;
+    case.add_note(ACTOR, reason.clone());
+    Ok(Reproduction { case, advanced: false, reason })
+}
+
+async fn measure_runs(
+    case: &mut ResearchCase,
+    reproducer: &ReproducerSpec,
+    environment: &Environment,
+    timeout: Duration,
+    prepared: &Prepared<'_>,
+) -> Result<[Measurement; 3]> {
+    let mut measurements = [Measurement::Skipped; 3];
+    for (result, role) in measurements.iter_mut().zip(["primary", "replay", "control"]) {
+        let files = case.manifest.files.clone();
+        let workspace = blocking(move || fresh_copy(&files, role)).await?;
+        let control = role == "control";
+        prepared.before(workspace.path(), control)?;
+        let mut run = attempt(reproducer, workspace.path(), environment, timeout, role, true).await?;
+        let measurement = match execution_failure(&run) {
+            Some(reason) => Err(Error::new(reason)),
+            None => prepared.measure(&case.manifest.files, workspace.path(), control),
+        };
+        // Keep completed attempts even if the measurement or a later integrity check fails.
+        prepared.record(&mut run, measurement.as_ref().copied().unwrap_or(Measurement::Skipped));
+        case.attempts.push(run);
+        *result = measurement.map_err(|e| Error::new(format!("{role}: {e}")))?;
+    }
+    prepared.recheck(&case.manifest)?;
+    Ok(measurements)
+}
+
 /// Copies every pinned file, but only if it is still the one that was scanned.
 fn fresh_copy(files: &[ManifestFile], role: &str) -> Result<tempfile::TempDir> {
     let folder = tempfile::Builder::new().prefix(&format!("waysafe-repro-{role}-")).tempdir();
@@ -131,8 +222,7 @@ fn fresh_copy(files: &[ManifestFile], role: &str) -> Result<tempfile::TempDir> {
             let path = &file.relative_path;
             Error::new(format!("Pinned manifest contains an unsafe relative path ({path}): {e}"))
         })?;
-        let is_file = fs::symlink_metadata(&file.absolute_path).is_ok_and(|m| m.is_file());
-        let bytes = is_file.then(|| fs::read(&file.absolute_path).ok()).flatten();
+        let bytes = file_check::read_file(Path::new(&file.absolute_path), file.size).ok();
         let Some(bytes) = bytes.filter(|b| sha256(b) == file.sha256) else {
             drifted.push(file.relative_path.as_str());
             continue;
@@ -160,6 +250,7 @@ async fn attempt(
     environment: &Environment,
     timeout: Duration,
     role: &str,
+    comparing: bool,
 ) -> Result<ReproductionAttempt> {
     let started = Instant::now();
     let args = reproducer.args.iter().map(String::as_str);
@@ -172,11 +263,32 @@ async fn attempt(
             run(Process::new(&reproducer.command, workspace).args(args).environment(sandbox_variables()))
                 .await?
         }
+        Environment::Isolated => {
+            #[cfg(target_os = "linux")]
+            {
+                let options = isolated_options(workspace, reproducer);
+                run(Process::new("bwrap", workspace).args(options.iter().map(String::as_str))).await?
+            }
+            #[cfg(not(target_os = "linux"))]
+            {
+                return Err(Error::new("Isolated reproduction needs Linux; use Docker here."));
+            }
+        }
         Environment::Docker { image } => {
             let container = Container::new();
-            let options = docker_options(workspace, &container.name);
-            let options =
-                options.iter().map(String::as_str).chain([image.as_str(), &reproducer.command]).chain(args);
+            let mut options = docker_options(workspace, &container.name);
+            if comparing {
+                // The image's default entrypoint must not reinterpret the script.
+                options.extend([
+                    "--pull=never".to_owned(),
+                    "--entrypoint".to_owned(),
+                    reproducer.command.clone(),
+                    image.clone(),
+                ]);
+            } else {
+                options.extend([image.clone(), reproducer.command.clone()]);
+            }
+            let options = options.iter().map(String::as_str).chain(args);
             let out = run(Process::new("docker", workspace).args(options)).await?;
             // `--rm` has removed it, unless the client was killed.
             if out.exit_code.is_some() && !out.timed_out {
@@ -185,9 +297,13 @@ async fn attempt(
             out
         }
     };
-    let (observation, observation_error) = match read_observation(&workspace.join(OBSERVATION)) {
-        Ok(observation) => (Some(observation), None),
-        Err(e) => (None, Some(e)),
+    let (observation, observation_error) = if comparing {
+        (None, None)
+    } else {
+        match read_observation(&workspace.join(OBSERVATION)) {
+            Ok(observation) => (Some(observation), None),
+            Err(e) => (None, Some(e)),
+        }
     };
     let command = format!("{} {}", reproducer.command, reproducer.args.join(" "));
     Ok(ReproductionAttempt {
@@ -204,6 +320,39 @@ async fn attempt(
         observation_error,
         extra: Extra::new(),
     })
+}
+
+#[cfg(target_os = "linux")]
+fn isolated_options(workspace: &Path, reproducer: &ReproducerSpec) -> Vec<String> {
+    let mut args = ["--unshare-all", "--die-with-parent", "--new-session"].map(str::to_owned).to_vec();
+    for dir in RUNTIME_DIRS {
+        args.extend(["--ro-bind-try", dir, dir].map(str::to_owned));
+    }
+    args.extend(
+        ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/case", "--bind"]
+            .map(str::to_owned),
+    );
+    args.push(workspace.to_string_lossy().into_owned());
+    args.extend(
+        [
+            "/case",
+            "--chdir",
+            "/case",
+            "--clearenv",
+            "--setenv",
+            "PATH",
+            "/usr/bin:/bin",
+            "--setenv",
+            "HOME",
+            "/nonexistent",
+            "--",
+        ]
+        .iter()
+        .map(|s| (*s).to_owned()),
+    );
+    args.push(reproducer.command.clone());
+    args.extend(reproducer.args.clone());
+    args
 }
 
 /// Fewer than other child processes get: not even the home folder or the language.
@@ -332,15 +481,22 @@ fn read_observation(path: &Path) -> std::result::Result<Observation, String> {
 
 /// Why an attempt does not count.
 fn failure(attempt: &ReproductionAttempt) -> Option<String> {
-    if attempt.timed_out {
-        return Some("timed out".to_owned());
-    }
-    if attempt.exit_code != Some(0) {
-        return Some(format!("exit {}", attempt.exit_code.map_or("null".to_owned(), |c| c.to_string())));
+    if let Some(reason) = execution_failure(attempt) {
+        return Some(reason);
     }
     if let Some(e) = &attempt.observation_error {
         return Some(e.clone());
     }
     let is_seen = attempt.observation.as_ref().is_some_and(|o| o.effect_observed);
     (!is_seen).then(|| "observation states the effect was not observed".to_owned())
+}
+
+fn execution_failure(attempt: &ReproductionAttempt) -> Option<String> {
+    if attempt.timed_out {
+        return Some("timed out".to_owned());
+    }
+    if attempt.exit_code != Some(0) {
+        return Some(format!("exit {}", attempt.exit_code.map_or("null".to_owned(), |c| c.to_string())));
+    }
+    None
 }

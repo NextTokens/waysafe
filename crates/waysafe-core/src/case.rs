@@ -127,6 +127,9 @@ pub fn load(output_dir: &str, id: &str) -> Result<ResearchCase> {
     let opened = fs::read_to_string(path).ok().and_then(|text| open(&text).ok());
     match opened.map(|o| o.document) {
         Some(Document::Case(mut case)) => {
+            // A local receipt can be edited along with the case. Loading a case
+            // never reopens its control path or restores a claim of validation.
+            case.extra.remove("checkedProof");
             case.withdraw_proof();
             Ok(*case)
         }
@@ -159,7 +162,8 @@ impl ResearchCase {
             self.status = CaseStatus::Unproven;
         }
         if self.finding.withdraw_proof() || was_validated {
-            let note = "This was called validated without an effect that WaySafe has seen itself. It is unproven: a person has to verify it.";
+            let note =
+                "A saved case cannot establish proof. The finding is unproven and a person has to verify it.";
             self.add_note("waysafe", note.to_owned());
         }
     }

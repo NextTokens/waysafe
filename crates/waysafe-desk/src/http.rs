@@ -27,12 +27,15 @@ use waysafe_core::known::KnownFlaw;
 use waysafe_core::manifest::sha256;
 use waysafe_core::paths;
 use waysafe_core::util::json::{compact, document};
-use waysafe_core::util::time::iso;
+use waysafe_core::util::text::decode_utf8;
+use waysafe_core::util::time::{iso, now_iso};
 use waysafe_core::{Error, Result, TOOL_VERSION};
 use waysafe_runtime::advisories::{self, GITHUB};
+use waysafe_runtime::environment::{file_in_commit, git_commit};
 use waysafe_runtime::model::endpoint::ProviderName;
 
 use crate::log::{Entry, Origin, State};
+use crate::ready::{Current, Step, has_code};
 use crate::results;
 use crate::runs::{Kind, NewRun, Programs, Run, Runs, Status, Who, lock, steps, tail};
 use crate::settings::{Connection, Settings, TestKind, TestSet, is_key_name, replace, save_key};
@@ -260,6 +263,16 @@ struct NewNote {
     note: String,
 }
 
+/// What a person says before a finding may be reported.
+#[derive(Deserialize)]
+struct NewCheck {
+    step: Step,
+    #[serde(default)]
+    who: String,
+    #[serde(default)]
+    text: String,
+}
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct NewTest {
@@ -357,10 +370,11 @@ impl Page {
             }
             ["api", "runs", id, "share"] => self.share(id),
             ["api", "runs", id, "report", form] => self.report(id, form),
-            ["api", "log", id] => self.runs.log.get(id).map(|entry| reply_json(&json!(entry))),
+            ["api", "log", id] => self.runs.log.get(id).map(|entry| reply_json(&entry.full())),
             ["api", "log", id, "report"] => self.runs.log.get(id).map(|entry| {
                 let draft = reply(StatusCode::OK, "text/markdown; charset=utf-8", entry.draft());
-                download(draft, &format!("report-{id}.md"))
+                let is_locked = !entry.is_ready() && !entry.is_sent();
+                download(draft, &format!("{}report-{id}.md", if is_locked { "NOT-READY-" } else { "" }))
             }),
             _ => Err(Error::new("There is no such page.")),
         };
@@ -406,6 +420,13 @@ impl Page {
                 let (repository, flaws) =
                     self.published(body["repository"].as_str().unwrap_or_default()).await?;
                 self.runs.log.compare(id, &repository, &flaws).map(|()| json!({}))
+            }
+            ["api", "log", id, "check"] => {
+                let NewCheck { step, who, text } = read(body)?;
+                self.runs.log.say(id, step, &who, &text).map(|()| json!({}))
+            }
+            ["api", "log", id, "current"] => {
+                self.is_current(id, body["version"].as_str().unwrap_or_default()).await
             }
             ["api", "log", id, "remove"] => self.runs.log.remove(id).map(|()| json!({})),
             ["api", "models", "save"] => self.save_connection(read(body)?),
@@ -757,6 +778,74 @@ impl Page {
         let github = lock(&self.runs.settings).github.clone();
         let flaws = advisories::published(github.as_deref().unwrap_or(GITHUB), &name).await?;
         Ok((name, flaws))
+    }
+
+    /// Looks for the quoted code of a finding in the newest version. GitHub learns the name of
+    /// the project and nothing else. `version` is for projects that are not there.
+    async fn is_current(&self, id: &str, version: &str) -> Result<Value> {
+        let entry = self.runs.log.get(id)?;
+        if entry.state != State::Real {
+            return Err(Error::new("Say first that this finding is real."));
+        }
+        let folder = entry.folder.clone().filter(|folder| folder.is_dir()).ok_or_else(|| {
+            Error::new(
+                "The folder of this project is not on this computer any more. Check the project again.",
+            )
+        })?;
+        let quotes = entry.quotes();
+        if quotes.is_empty() {
+            return Err(Error::new("This finding quotes no code, so WaySafe cannot look for it."));
+        }
+        // What was said before does not hold any more.
+        let gone = |why: String| -> Result<Value> {
+            self.runs.log.set_current(id, Err(why.clone()))?;
+            Err(Error::new(why))
+        };
+        let version: String = version.trim().chars().take(200).collect();
+        let commit = match &entry.repository {
+            Some(repository) => {
+                let github = lock(&self.runs.settings).github.clone();
+                let newest =
+                    advisories::newest_commit(github.as_deref().unwrap_or(GITHUB), repository).await?;
+                let own = git_commit(&folder.to_string_lossy()).await.ok_or_else(|| {
+                    Error::new("The folder does not say which version it has. Get the project with `git clone`, and check that folder.")
+                })?;
+                if own != newest {
+                    return gone(format!(
+                        "The folder has version {}, but the newest one is {}. Get it, for example with `git pull`, and check here again.",
+                        &own[..10],
+                        &newest[..10]
+                    ));
+                }
+                Some(newest)
+            }
+            None if version.chars().any(char::is_alphanumeric) => None,
+            None => {
+                return Err(Error::new(
+                    "Write which version the folder has, and how you know that it is the newest.",
+                ));
+            }
+        };
+        for (file, code) in &quotes {
+            let source = match &commit {
+                Some(commit) => file_in_commit(&folder, commit, file).await,
+                None => paths::safe_child(&folder.to_string_lossy(), file)
+                    .ok()
+                    .and_then(|path| fs::read(path).ok())
+                    .map(|bytes| decode_utf8(&bytes)),
+            };
+            if !source.is_some_and(|source| has_code(&source, code)) {
+                return gone(format!(
+                    "The newest version does not have the quoted code in {file} any more. It may be fixed. Check the project again."
+                ));
+            }
+        }
+        let text = match &commit {
+            Some(commit) => format!("Commit {}", &commit[..10]),
+            None => version,
+        };
+        self.runs.log.set_current(id, Ok(Current { at: now_iso(), commit, text }))?;
+        Ok(json!({}))
     }
 
     async fn review(&self, new: NewReview) -> Result<Value> {

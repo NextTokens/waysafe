@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 --version && docker pull node:22-slim
+      # For the runs in isolation. Ubuntu refuses them to programs without a profile of their own.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap && sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: bwrap --ro-bind / / --unshare-all true
       - run: cargo test --workspace --locked
       - run: python3 tools/smoke_page.py target/debug/waysafe tests/fixtures/sample-app 4
   windows:

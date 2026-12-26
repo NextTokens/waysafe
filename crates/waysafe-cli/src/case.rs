@@ -10,7 +10,7 @@ use waysafe_core::types::*;
 use waysafe_core::util::json;
 use waysafe_core::util::text::utf16_prefix;
 use waysafe_core::{Error, Result};
-use waysafe_runtime::reproduction::{Environment, reproduce};
+use waysafe_runtime::reproduction::{Environment, FileCheck, reproduce};
 
 use crate::scan::positive;
 
@@ -90,12 +90,24 @@ pub enum Command {
 pub struct ReproduceArgs {
     #[arg(value_name = "caseId")]
     id: String,
-    /// local-sandbox or docker
+    /// local-sandbox, isolated (Linux), or docker
     #[arg(long, value_name = "kind", default_value = "local-sandbox", allow_hyphen_values = true)]
     environment: String,
     /// Docker image that can run the reproducer, required for docker
     #[arg(long, value_name = "image", allow_hyphen_values = true)]
     image: Option<String>,
+    /// Scanned file containing the cited sink, distinct from the reproducer script
+    #[arg(long, value_name = "relative-path")]
+    control_file: Option<String>,
+    /// Local control version that changes only the cited sink line
+    #[arg(long, value_name = "path")]
+    control_source: Option<String>,
+    /// New file written during each run and measured by WaySafe
+    #[arg(long, value_name = "relative-path")]
+    effect_file: Option<String>,
+    /// Exact content expected in the effect file on the flawed version only
+    #[arg(long, value_name = "text")]
+    effect_text: Option<String>,
     /// Per-attempt timeout
     #[arg(long, value_name = "number", default_value = "120", allow_hyphen_values = true)]
     timeout_seconds: String,
@@ -205,13 +217,25 @@ fn read_reproducer(command: &str, expected_effect: Option<String>) -> Result<Rep
 pub async fn run_reproduce(args: ReproduceArgs) -> Result<()> {
     let environment = match (args.environment.as_str(), given(args.image)) {
         ("local-sandbox", _) => Environment::LocalSandbox,
+        ("isolated", _) => Environment::Isolated,
         ("docker", Some(image)) => Environment::Docker { image },
         ("docker", None) => {
             return Err(Error::new(
                 "--environment docker needs --image with an image that can run the reproducer, such as node:22 or python:3.13.",
             ));
         }
-        _ => return Err(Error::new("--environment must be local-sandbox or docker.")),
+        _ => return Err(Error::new("--environment must be local-sandbox, isolated, or docker.")),
+    };
+    let check = match (args.control_file, args.control_source, args.effect_file, args.effect_text) {
+        (None, None, None, None) => None,
+        (Some(control_file), Some(control_source), Some(effect_file), Some(effect_text)) => {
+            Some(FileCheck { control_file, control_source, effect_file, effect_text })
+        }
+        _ => {
+            return Err(Error::new(
+                "An outside check needs --control-file, --control-source, --effect-file, and --effect-text together.",
+            ));
+        }
     };
     let seconds = positive(&args.timeout_seconds, "--timeout-seconds")?;
     let timeout = Duration::try_from_secs_f64(seconds).unwrap_or(Duration::from_secs(u64::from(u32::MAX)));
@@ -222,7 +246,7 @@ pub async fn run_reproduce(args: ReproduceArgs) -> Result<()> {
             "WARNING: local-sandbox reproduction runs with host privileges and only a minimal environment. Use --environment docker for reproducers you do not fully trust."
         );
     }
-    let result = reproduce(case, &environment, timeout).await?;
+    let result = reproduce(case, &environment, timeout, check.as_ref()).await?;
     let case = &result.case;
     case::save(&folder, case)?;
     println!("Case: {}", case.id);

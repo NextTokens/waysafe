@@ -588,6 +588,7 @@ function onlyRun(id) {
 // --- the log ---------------------------------------------------------------------------------
 
 const STATES = { open: ['warn', '?', 'To check'], real: ['busy', '!', 'Real'], proven: ['busy', '★', 'Proven'], reported: ['busy', '→', 'Reported'], fixed: ['good', '✓', 'Fixed'], known: ['', '=', 'Known already'], dismissed: ['', '✕', 'Not a flaw'] }
+const stateTag = e => e.ready ? tag('good', '✓', 'Ready to report') : tag(...STATES[e.state])
 let logFilter = 'open'
 
 const OPINION = { ...VERDICT, confirmed: ['good', '✓', 'Agrees'], rejected: ['bad', '✕', 'Disagrees'], inconclusive: ['', '?', 'Unsure'], gone: ['warn', '–', 'Code has changed'] }
@@ -628,12 +629,37 @@ function log(id) {
     h('td.name', {}, h('a', { href: link('log/' + e.id) }, e.title), h('div.small.quiet', {}, e.repository ?? e.project)),
     h('td.mono.name.small', {}, e.file, e.line ? ':' + e.line : ''),
     h('td', {}, tag(SEVERITY[e.severity], '▲', e.severity[0].toUpperCase() + e.severity.slice(1))),
-    h('td', {}, agreement(e)), h('td', {}, tag(...STATES[e.state])), h('td.small.quiet', {}, date(e.foundAt)))
+    h('td', {}, agreement(e)), h('td', {}, stateTag(e)), h('td.small.quiet', {}, date(e.foundAt)))
   const shown = state.log.filter(e => logFilter === 'all' || e.state === logFilter), canAsk = state.connections.length > 0 && shown.length > 0
   frame('log', head('Findings log', 'What WaySafe found and you follow up. Main findings of a check with AI come here by themselves; others with “Add to the log”.', canAsk && h('button', { type: 'button', onclick: () => askAnother(shown) }, `Ask another AI about ${shown.length === 1 ? 'this one' : `these ${shown.length}`}`)),
     state.log.length ? [h('div.row', { role: 'group', 'aria-label': 'State' }, tabs), h('section.card', {}, h('div.scroll', {}, h('table', {},
       h('thead', {}, h('tr', {}, ['Finding', 'Where', 'Severity', 'Judges that agree', 'State', 'Found'].map(t => h('th', {}, t)))), h('tbody', {}, shown.map(row)))))]
       : h('div.card.empty', {}, h('h2', {}, 'Nothing here yet'), h('p.quiet', {}, 'Check a project with AI, or open a result and add a finding.'), h('a.button.main', { href: link('check') }, 'Check a project')))
+}
+
+/** What is still to do before a report may go out. The program decides, the page only shows it. */
+function beforeReport(e, act) {
+  const box = (label, facts) => h('textarea', { 'aria-label': label, placeholder: label, ...facts }), line = (label, value) => h('input', { type: 'text', 'aria-label': label, placeholder: label, value: value ?? '' })
+  const say = (step, read, words = 'Save') => button(words, {}, () => act('check', { step, ...read() }))
+  const web = (path, text) => h('a', { href: `https://github.com/${e.repository}/${path}`, target: '_blank', rel: 'noreferrer noopener' }, text)
+  const saved = { confirmed: c => `${c.who}, ${date(c.at)}: ${c.text}`, current: c => `${date(c.at)}: ${c.commit ? 'commit ' + c.commit.slice(0, 10) : c.text}`, unknown: c => `${date(c.at)}: ${c.text}`, rules: c => `${date(c.at)}: ${c.text}`, approved: c => date(c.at) }
+  const who = line('Name of the person', e.checks.confirmed?.who), what = box('What was checked, and how? This text goes into the report.'), version = line('Version, and how you know that it is the newest'), where = box('Where did you look, and why is this another flaw?'), place = line('Where the report goes, for example the address of the private form')
+  const forms = {
+    confirmed: () => [h('p.quiet', {}, 'Ask somebody who knows security, if that is not you. Judges that agree are no confirmation: an AI does not count here.'), who, what, say('confirmed', () => ({ who: who.value, text: what.value }))],
+    current: () => e.repository ? [h('p.quiet', {}, 'WaySafe asks GitHub which version is the newest and looks for the quoted code in it. Only the name of the project is sent. If a fix in another place protects this code, only a person can see that.'), button('Check now', {}, () => act('current', {}))]
+      : [h('p.quiet', {}, 'WaySafe does not know this project on GitHub. If it is there, enter it below under “Is it public already?”. If not, say which version you have: WaySafe looks for the quoted code in the folder.'), version, button('Check now', {}, () => act('current', { version: version.value }))],
+    unknown: () => e.repository && !e.known ? [h('p.quiet', {}, 'First use “Ask GitHub” below, and read what it shows.')]
+      : [h('p.quiet', {}, 'Read the published flaws that look similar, and look at the open reports and the change log of the project.'), where, say('unknown', () => ({ text: where.value }))],
+    rules: () => [h('p.quiet', {}, 'Some projects do not want reports from AI tools, or ask for a certain form. ', e.repository && ['Read their ', web('security/policy', 'rules for reports'), '. Often there is a ', web('security/advisories/new', 'private form'), '.']), place, say('rules', () => ({ text: place.value }))],
+    approved: () => [h('p.quiet', {}, 'Always the last step. Read the draft from the first to the last line. If anything changes after that, you have to approve it again.'), say('approved', () => ({}), 'I have read it and approve it')],
+  }
+  // Once it is reported, only what was done counts, however long ago that was.
+  if (e.state !== 'real') return h('section.card.stack', {}, h('h2', {}, 'What was checked before the report'), h('ul', {}, e.steps.filter(s => e.checks[s.name]).map(s => h('li.name', {}, h('strong', {}, s.title), h('div', {}, saved[s.name](e.checks[s.name]))))))
+  const next = e.steps.find(s => s.lacks)?.name, open = e.steps.filter(s => s.lacks).length
+  return h('section.card.stack', {}, h('h2', {}, 'Before you report it'),
+    h('p' + (open ? '.note.warn' : '.note.good'), {}, open ? `Not ready: ${open} of ${e.steps.length} steps are still to do. A wrong report costs others their time, and some platforms ban people for it.` : 'Ready. You have approved the report. Now you can send it yourself: WaySafe never sends anything.'),
+    e.steps.map(s => h('details.step', { open: s.name === next || null }, h('summary', {}, tag(s.lacks ? 'warn' : 'good', s.lacks ? '?' : '✓', s.lacks ? 'To do' : 'Done'), ' ', s.title),
+      h('div.stack', {}, e.checks[s.name] && h('p.name', {}, saved[s.name](e.checks[s.name])), s.lacks && h('p', {}, s.lacks), forms[s.name]()))))
 }
 
 function logEntry(id) {
@@ -644,18 +670,19 @@ function logEntry(id) {
     const again = () => ask('log/' + id).then(show)
     const note = h('textarea', { placeholder: 'What did you see, and where? This stays in the log.', 'aria-label': 'Note' }), project = h('input', { type: 'text', value: e.repository ?? '', placeholder: 'owner/name', 'aria-label': 'Project on GitHub' })
     const move = (state_, text, look) => button(text, { look }, async () => { await ask(`log/${id}/update`, { state: state_, note: note.value }); await refresh(); await again() })
-    const next = { open: [['real', 'It is real', 'main'], ['dismissed', 'Not a flaw'], ['known', 'Known already']], real: [['reported', 'I have reported it', 'main'], ['known', 'Known already'], ['dismissed', 'Not a flaw']],
+    const next = { open: [['real', 'It is real', 'main'], ['dismissed', 'Not a flaw'], ['known', 'Known already']], real: [...(e.ready ? [['reported', 'I have reported it', 'main']] : []), ['known', 'Known already'], ['dismissed', 'Not a flaw']],
       reported: [['fixed', 'It is fixed', 'main'], ['dismissed', 'Not a flaw']] }[e.state] ?? [['open', 'Check it again']]
     const like = e.known && (e.known.similar.length
       ? h('div.stack', {}, h('p', {}, `The project has published ${many(e.known.all, 'flaw')}. These look similar. Read them before you decide:`), h('ul', {}, e.known.similar.map(k => h('li.name', {}, h('a', { href: /^https:\/\//.test(k.url) ? k.url : null, target: '_blank', rel: 'noreferrer noopener' }, k.id), ` ${k.title} `, h('span.small.quiet', {}, k.published.slice(0, 10))))))
       : h('p', {}, e.known.all ? `None of the ${many(e.known.all, 'published flaw')} of this project looks similar. That is a good sign, not a proof.` : 'This project has published no flaws on GitHub. That says little about whether this one is known.'))
-    frame('log', h('header.head', {}, h('div', {}, h('a.small', { href: link('log') }, '← Findings log'), h('div.row', {}, h('h1', {}, e.finding.title), tag(...STATES[e.state])), h('p.quiet', {}, e.repository ?? e.project, `, found ${date(e.foundAt)}`, e.commit && `, version ${e.commit.slice(0, 10)}`)),
-      h('div.row.no-print', {}, h('a.button', { href: `/api/log/${id}/report`, download: '' }, 'Draft of a report'), h('a.button', { href: link('run/' + e.run) }, 'Where it was found'))),
+    frame('log', h('header.head', {}, h('div', {}, h('a.small', { href: link('log') }, '← Findings log'), h('div.row', {}, h('h1', {}, e.finding.title), stateTag(e)), h('p.quiet', {}, e.repository ?? e.project, `, found ${date(e.foundAt)}`, e.commit && `, version ${e.commit.slice(0, 10)}`)),
+      h('div.row.no-print', {}, h('a.button', { href: `/api/log/${id}/report`, download: '' }, e.ready || ['reported', 'fixed'].includes(e.state) ? 'Draft of a report' : 'Draft, not ready to send'), h('a.button', { href: link('run/' + e.run) }, 'Where it was found'))),
       facts,
       h('section.card.stack', {}, h('h2', {}, 'Second opinion'), e.opinions.length ? e.opinions.map(o => h('div.stack', {}, h('div.row', {}, h('strong', {}, o.model), tag(...(OPINION[o.verdict] ?? OPINION.inconclusive)), h('a.small', { href: link('run/' + o.run) }, date(o.at))), h('p.name', {}, o.why)))
         : h('p.quiet', {}, 'Another AI can judge this finding without knowing what the first judge said. If it disagrees, look twice. If it agrees, that is still no proof: some models agree with almost everything.'), h('div', {}, button('Ask another AI', {}, async () => askAnother([e])))),
       h('section.card.stack', {}, h('h2', {}, 'What do you think?'), e.state === 'open' && h('p.quiet', {}, 'Read the code at this place first. WaySafe can be wrong.'), note, h('div.row', {}, next.map(([s, text, look]) => move(s, text, look)), move(null, 'Only save the note'))),
-      h('section.card.stack', {}, h('h2', {}, 'Is it public already?'), h('p.quiet', {}, 'Optional. Asks GitHub for the published flaws of the project. Only its name is sent, not the finding.'), like, h('div.row', {}, project, button('Ask GitHub', {}, async () => { await ask(`log/${id}/compare`, { repository: project.value }); await again() }))),
+      ['real', 'reported', 'fixed'].includes(e.state) && (e.state === 'real' || e.checks.confirmed) && beforeReport(e, async (what, body) => { await ask(`log/${id}/${what}`, body); await refresh(); await again() }),
+      h('section.card.stack', {}, h('h2', {}, 'Is it public already?'), h('p.quiet', {}, 'Asks GitHub for the published flaws of the project. Only its name is sent, not the finding. Needed before a report if the project is there.'), like, h('div.row', {}, project, button('Ask GitHub', {}, async () => { await ask(`log/${id}/compare`, { repository: project.value }); await again() }))),
       h('section.card.stack', {}, h('h2', {}, 'History'), h('ul', {}, h('li', {}, date(e.foundAt), ': found'), e.notes.map(n => h('li.name', {}, date(n.at), ': ', n.text)), e.seenAt !== e.foundAt && h('li', {}, date(e.seenAt), ': found again'))),
       h('p.note.warn', {}, 'A real flaw that is not public can harm people. Tell the makers of the project in private, for example with “Report a vulnerability” on its GitHub page, and publish nothing before it is fixed. WaySafe never sends anything by itself.'))
   }

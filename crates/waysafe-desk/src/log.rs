@@ -13,6 +13,7 @@ use waysafe_core::util::time::now_iso;
 use waysafe_core::{Error, Result};
 use waysafe_runtime::advisories::likeness;
 
+use crate::ready::{Checks, Current, Step};
 use crate::runs::lock;
 use crate::settings::replace;
 
@@ -75,6 +76,9 @@ pub struct Entry {
     pub known: Option<Comparison>,
     #[serde(default)]
     pub opinions: Vec<Opinion>,
+    /// What was done before it may be reported.
+    #[serde(default)]
+    pub checks: Checks,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -175,6 +179,7 @@ impl Log {
                 notes: vec![],
                 known: None,
                 opinions: vec![],
+                checks: Checks::default(),
             });
             Ok(id)
         })
@@ -187,12 +192,21 @@ impl Log {
                 "Nobody can say by hand that a finding is proven. Say that it is real, and describe in the note what you saw.",
             ));
         }
+        if state == Some(State::Reported) && !self.get(id)?.is_ready() {
+            return Err(Error::new(
+                "This finding is not ready to be reported. Do what is still open under \u{201c}Before you report it\u{201d}, and approve the report.",
+            ));
+        }
         self.edit(id, |entry| {
             let mut text = note.trim().chars().take(4000).collect::<String>();
             if let Some(state) = state.filter(|state| *state != entry.state) {
                 let moved = format!("{} → {}", entry.state.words(), state.words());
                 text = if text.is_empty() { moved } else { format!("{moved}: {text}") };
                 entry.state = state;
+                // Whoever looks at it again starts from the beginning.
+                if matches!(state, State::Open | State::Known | State::Dismissed) {
+                    entry.checks = Checks::default();
+                }
             }
             if !text.is_empty() {
                 entry.notes.push(Note { at: now_iso(), text });
@@ -213,6 +227,28 @@ impl Log {
             let similar = similar.into_iter().take(SIMILAR).map(|(_, flaw)| flaw.clone()).collect();
             entry.repository = Some(repository.to_owned());
             entry.known = Some(Comparison { at: now_iso(), all: flaws.len(), similar });
+        })
+    }
+
+    /// What a person says about one of the steps before a report.
+    pub fn say(&self, id: &str, step: Step, who: &str, text: &str) -> Result<()> {
+        self.change(|entries| {
+            let entry = entries.iter_mut().find(|e| e.id == id).ok_or_else(unknown)?;
+            let text = entry.say(step, who, text)?;
+            entry.notes.push(Note { at: now_iso(), text });
+            Ok(())
+        })
+    }
+
+    /// Whether the quoted code is in the newest version, or why it is not.
+    pub fn set_current(&self, id: &str, current: std::result::Result<Current, String>) -> Result<()> {
+        self.edit(id, |entry| {
+            let text = match &current {
+                Ok(current) => format!("Still in the newest version. {}", current.text),
+                Err(why) => why.clone(),
+            };
+            entry.checks.current = current.ok();
+            entry.notes.push(Note { at: now_iso(), text });
         })
     }
 
@@ -259,8 +295,16 @@ impl Entry {
         let f = &self.finding;
         json!({ "id": self.id, "project": self.project, "repository": self.repository, "state": self.state,
             "foundAt": self.found_at, "seenAt": self.seen_at, "title": f["title"], "severity": f["severity"], "cwe": f["cwe"],
-            "file": f["file"], "line": f["line"], "judge": f["judge"]["verdict"], "run": self.run,
+            "file": f["file"], "line": f["line"], "judge": f["judge"]["verdict"], "run": self.run, "ready": self.is_ready(),
             "opinions": self.opinions.iter().map(|o| json!({ "model": o.model, "verdict": o.verdict })).collect::<Vec<_>>() })
+    }
+
+    /// All of it, and what is still to do before a report.
+    pub fn full(&self) -> Value {
+        let mut all = json!(self);
+        all["steps"] = self.steps();
+        all["ready"] = json!(self.is_ready());
+        all
     }
 
     /// A draft for the people who maintain the project. The owner reads, changes and sends it.
@@ -271,12 +315,21 @@ impl Entry {
             Some(line) => format!("`{}`, line {line}", text("file")),
             None => format!("`{}`", text("file")),
         };
-        let mut out = format!("# {}\n\n", text("title"));
+        let is_locked = !self.is_ready() && !self.is_sent();
+        let mut out = if is_locked {
+            format!("# NOT READY TO SEND: {}\n\n{}\n", text("title"), self.warning())
+        } else {
+            format!("# {}\n\n", text("title"))
+        };
         out.push_str(&format!("- Project: {}\n", self.repository.as_ref().unwrap_or(&self.project)));
-        out.push_str(&format!(
-            "- Version: {}\n",
-            self.commit.as_deref().unwrap_or("(add the version or commit)")
-        ));
+        let version = match &self.checks.current {
+            Some(Current { commit: Some(commit), at, .. }) => {
+                format!("{commit}, the newest on {}", &at[..10])
+            }
+            Some(Current { text, .. }) => text.clone(),
+            None => self.commit.clone().unwrap_or_else(|| "(add the version or commit)".to_owned()),
+        };
+        out.push_str(&format!("- Version: {version}\n"));
         out.push_str(&format!("- Where: {place}\n"));
         if let Some(cwe) = f["cwe"].as_str() {
             out.push_str(&format!("- Kind of weakness: {cwe}\n"));
@@ -298,9 +351,17 @@ impl Entry {
         part("The code", &quotes.collect::<Vec<_>>().join("\n\n"));
         part("How it happens", &text("attack"));
         part("A possible fix", &text("fix"));
+        let confirmed = self.checks.confirmed.as_ref().map(|said| {
+            let end = if said.text.ends_with(['.', '!', '?']) { "" } else { "." };
+            format!(
+                "It was found by a review of the source code with WaySafe, and a person has checked it: {}{end} WaySafe itself has not reproduced it.",
+                said.text
+            )
+        });
         part(
             "How sure this is",
             match self.state {
+                _ if confirmed.is_some() => confirmed.as_deref().unwrap_or_default(),
                 State::Open => {
                     "It was found by a review of the source code with WaySafe. Nobody has checked it yet: do that before you send this."
                 }
@@ -315,12 +376,96 @@ impl Entry {
 
 #[cfg(test)]
 mod tests {
+    use waysafe_core::util::time::now_ms;
+
     use super::*;
 
     fn finding(line: i64, title: &str) -> Value {
         json!({ "id": format!("{line}{title}"), "title": title, "file": "lib/a.rb", "line": line, "cwe": "CWE-1333", "severity": "high",
             "what": "The pattern is quadratic.", "attack": "A long name.", "fix": "Anchor it.",
             "evidence": [{ "file": "lib/a.rb", "line": line, "snippet": "x = `a ``` b`" }] })
+    }
+
+    const WHAT: &str = "I read the function and its two callers, and nothing limits the name.";
+
+    fn make_ready(log: &Log, id: &str) {
+        let current = Current { at: now_iso(), commit: Some("c".repeat(40)), text: "Commit cc".into() };
+        log.set_current(id, Ok(current)).unwrap();
+        log.say(id, Step::Confirmed, "Ada", WHAT).unwrap();
+        log.say(id, Step::Unknown, "", "Read G2, which is another function.").unwrap();
+        log.say(id, Step::Rules, "", "https://example.com/private").unwrap();
+        log.say(id, Step::Approved, "", "").unwrap();
+    }
+
+    #[test]
+    fn a_report_is_locked_until_every_step_is_done() {
+        let folder = tempfile::tempdir().unwrap();
+        let log = Log::open(folder.path()).unwrap();
+        let origin = Origin { project: "p".into(), repository: Some("o/p".into()), ..Origin::default() };
+        let id = log.add(&origin, &finding(10, "Slow")).unwrap();
+        let entry = || log.get(&id).unwrap();
+        let refused = |step, who: &str, text: &str| log.say(&id, step, who, text).unwrap_err().to_string();
+
+        assert!(refused(Step::Confirmed, "Ada", WHAT).contains("Say first that this finding is real"));
+        log.update(&id, Some(State::Real), "").unwrap();
+        // A click is not enough, and GitHub comes before the opinion about it.
+        assert!(refused(Step::Confirmed, " 1 ", WHAT).contains("An AI does not count"));
+        assert!(refused(Step::Confirmed, "Ada", "Looks good to me").contains("what was checked"));
+        assert!(refused(Step::Unknown, "", "I looked everywhere.").contains("Ask GitHub"));
+        assert!(refused(Step::Rules, "", " - ").contains("where the report goes"));
+        assert!(refused(Step::Current, "", "Yes, it is.").contains("WaySafe has to check this itself"));
+        let early = refused(Step::Approved, "", "");
+        assert!(early.starts_with("Not yet.") && early.contains("newest version"), "{early}");
+        assert!(entry().checks == Checks::default() && !entry().is_ready());
+
+        log.compare(&id, "o/p", &[]).unwrap();
+        make_ready(&log, &id);
+        let draft = entry().draft();
+        assert!(entry().is_ready() && draft.starts_with("# Slow\n"), "{draft}");
+        assert!(draft.contains(WHAT) && draft.contains("WaySafe itself has not reproduced it"), "{draft}");
+        assert!(draft.contains(&format!("- Version: {}, the newest on 20", "c".repeat(40))), "{draft}");
+        // The name is for the log only.
+        assert!(!draft.contains("Ada"), "{draft}");
+
+        // Whatever is new after the approval needs another one.
+        let opinion = |verdict: &str| Opinion {
+            at: now_iso(),
+            model: "m".into(),
+            verdict: verdict.into(),
+            why: "w".into(),
+            run: "r".into(),
+        };
+        log.add_opinion(&id, opinion("rejected")).unwrap();
+        assert_eq!(entry().missing(now_ms()), [Step::Approved]);
+        assert!(log.update(&id, Some(State::Reported), "").is_err());
+        log.say(&id, Step::Approved, "", "").unwrap();
+        log.say(&id, Step::Rules, "", "https://example.com/another").unwrap();
+        assert_eq!(entry().missing(now_ms()), [Step::Approved]);
+        log.set_current(&id, Err("It is gone.".into())).unwrap();
+        assert_eq!(entry().missing(now_ms()), [Step::Current, Step::Approved]);
+        make_ready(&log, &id);
+        assert!(entry().is_ready());
+        // So does an approval that somebody writes into the file for another finding.
+        let file = folder.path().join("log.json");
+        let saved = fs::read_to_string(&file).unwrap();
+        fs::write(&file, saved.replace("The pattern is quadratic.", "Something else.")).unwrap();
+        let changed = Log::open(folder.path()).unwrap().get(&id).unwrap();
+        assert_eq!(changed.missing(now_ms()), [Step::Approved]);
+        fs::write(&file, saved).unwrap();
+
+        // After a week the newest version and the published flaws may be others.
+        let week = 7 * 86_400_000;
+        assert_eq!(entry().missing(now_ms() + week - 60_000), []);
+        assert_eq!(entry().missing(now_ms() + week + 60_000), [Step::Current, Step::Unknown]);
+        // Asking again means comparing again.
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        log.compare(&id, "o/p", &[]).unwrap();
+        assert_eq!(entry().missing(now_ms()), [Step::Unknown, Step::Approved]);
+        // Whoever takes it back starts again.
+        log.update(&id, Some(State::Dismissed), "").unwrap();
+        log.update(&id, Some(State::Open), "").unwrap();
+        log.update(&id, Some(State::Real), "").unwrap();
+        assert_eq!(entry().missing(now_ms()).len(), 5);
     }
 
     #[test]
@@ -347,7 +492,10 @@ mod tests {
         // A click is no proof, and the draft says so to the end.
         assert!(log.update(&id, Some(State::Proven), "I am sure.").is_err());
         assert_eq!(log.get(&id).unwrap().state, State::Real);
-        log.update(&id, Some(State::Reported), "").unwrap();
+        // Nothing is reported before all steps are done.
+        let refused = log.update(&id, Some(State::Reported), "").unwrap_err().to_string();
+        assert!(refused.contains("not ready to be reported"), "{refused}");
+        assert!(log.get(&id).unwrap().draft().starts_with("# NOT READY TO SEND: Slow\n\n> **Do not send"));
 
         let flaw = |id: &str, title: &str, cwe: &str| KnownFlaw {
             id: id.into(),
@@ -357,15 +505,17 @@ mod tests {
         };
         let public = [flaw("G1", "Header injection", "CWE-113"), flaw("G2", "Quadratic pattern", "CWE-1333")];
         log.compare(&id, "o/p", &public).unwrap();
+        make_ready(&log, &id);
+        log.update(&id, Some(State::Reported), "").unwrap();
 
         // It is all there after a restart.
         let entry = Log::open(folder.path()).unwrap().get(&id).unwrap();
         let notes: Vec<&str> = entry.notes.iter().map(|n| n.text.as_str()).collect();
-        assert_eq!(notes, ["To check → Real: Read it.", "Real → Reported"]);
+        assert_eq!((notes.len(), notes[0], notes[6]), (7, "To check → Real: Read it.", "Real → Reported"));
         let known = entry.known.as_ref().unwrap();
         assert_eq!((known.all, known.similar.len(), &*known.similar[0].id), (2, 1, "G2"));
         let draft = entry.draft();
-        assert!(draft.contains("- Project: o/p\n") && draft.contains("It was not reproduced"), "{draft}");
+        assert!(draft.contains("- Project: o/p\n") && draft.starts_with("# Slow\n"), "{draft}");
         assert!(draft.contains("lib/a.rb:10\n\n````\nx = `a ``` b`\n````"), "{draft}");
         // Folders of this computer are nobody else's business.
         assert!(!draft.contains("/home/me"));
@@ -377,7 +527,7 @@ mod tests {
         fs::write(&file, saved.replace(r#""state": "reported""#, r#""proven": true, "state": "proven""#))
             .unwrap();
         let old = Log::open(folder.path()).unwrap().get(&id).unwrap();
-        assert!(old.state == State::Real && old.draft().contains("It was not reproduced"), "{old:?}");
+        assert!(old.state == State::Real && old.draft().contains("has not reproduced it"), "{old:?}");
         assert!(old.notes.last().unwrap().text.starts_with("Proven → Real"), "{old:?}");
 
         log.remove(&id).unwrap();
