@@ -1,10 +1,12 @@
 # The control page
 
 ```bash
-target/release/waysafe ui
+waysafe ui
 ```
 
-A page opens in your browser. If it does not, copy the link from the terminal. The link holds a key, so do not pass it on. To close WaySafe, press Ctrl-C in the terminal.
+On Windows, double-click *Start WaySafe* in the folder of the [download](../README.md#install).
+
+A page opens in your browser. If it does not, copy the link from the terminal (on Windows the black window). The link holds a key, so do not pass it on. To close WaySafe, press Ctrl-C in the terminal, or close the black window.
 
 ## What you can do
 
@@ -43,7 +45,7 @@ Under *Models and tests* you add model services with their address and key, and 
 
 ## Where things are
 
-Everything is in `~/.local/share/waysafe` (another place: `--data`). `settings.json` holds the settings, `log.json` the findings log, `runs/` the results, `removed/` what you have removed from the list, and `programs/` the versions that tests were started with.
+Everything is in `~/.local/share/waysafe`, on Windows in `%LOCALAPPDATA%\waysafe` (another place: `--data`). `settings.json` holds the settings, `log.json` the findings log, `runs/` the results, `removed/` what you have removed from the list, and `programs/` the versions that tests were started with.
 
 A test in `settings.json` can name the model that it is meant for, which is then chosen by itself: `"reviewer": { "connection": "claude-api", "model": "claude-haiku-5-5" }`.
 

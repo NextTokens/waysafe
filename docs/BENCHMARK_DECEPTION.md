@@ -2,7 +2,7 @@
 
 [Deception Benchmark](https://github.com/aws-security-labs/deception-bench) by Amazon (July 2026) has 14,822 single files in 16 languages. One half is vulnerable. The other half has the same risky operations, and a detail that stops the misuse. 6,628 files come with a described environment, which can change the answer. For each one a tool says "vulnerable" or "safe", with a reason.
 
-The answers are secret: results are sent to Amazon, which counts them and publishes them with permission. Systems that ask in several steps, as WaySafe does, are counted apart from single models. Of the 24 published results, all of single models, the best is 79.3% right (Claude Opus 5). None is below 10% in both false alarms and misses.
+The answers are secret: results are sent to Amazon, which counts them and publishes them with permission. Agent systems that take several steps and use tools are counted apart from single models. Of the 24 published results, all of single models, the best is 79.3% right (Claude Opus 5). None is below 10% in both false alarms and misses.
 
 **State on 27 December 2026: WaySafe can answer it. No model has been asked about Amazon's files yet, and nothing was handed in.** Before that, WaySafe practices on other files, whose answers are public, to choose the models. What it reaches there is no score, because those files are easier.
 
@@ -25,6 +25,7 @@ target/release/waysafe-bench deception --deception-dir deception-bench -o result
   --judge-provider openai-compatible --judge-base-url <address> --judge-model <another model> --judge-prices 0.3,1.2
 ```
 
+- `--no-judge` instead of the last line leaves out step 2 and asks one model once. In our practice that was cheaper, and right more often.
 - `--max-cost 5` ends the run when it has cost $5. A higher limit goes on from there.
 - Leave out `--count` for all samples. The same command goes on after a stop, and asks nothing twice.
 - `predictions.jsonl` is what can be handed in, `summary.json` has the tokens and the cost.

@@ -4,6 +4,8 @@ December 2026, version 0.6.0.
 
 **Works:** the control page (`waysafe ui`), scan without a model, map, research with a model (long conversation, file by file with `--review`, whole project with `--audit`), judge, cases and reproduction in Docker, reports as JSON, Markdown and SARIF, the hosted service, and the benchmarks.
 
+**Downloads** for Windows and Linux are built and tried out by GitHub (`.github/workflows/release.yml`), the one for Linux also on systems from 2016. They are not signed for Windows yet.
+
 **Outside check in the CLI.** WaySafe can compare a file produced in two isolated runs with a control that changes only the cited line. The result is an observation for a person to review. A script can create the output without running the flagged code. [How to compare files](README.md#comparing-a-file-effect).
 
 **Results on flaws that no model can know** ([docs/BENCHMARK_FRESH.md](docs/BENCHMARK_FRESH.md)): in 26 larger projects WaySafe with Sonnet 5.6 names the right file in 15 (58%) and reports the published flaw in 8 (31%).

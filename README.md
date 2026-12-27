@@ -8,18 +8,27 @@ A finding is a **candidate** until its evidence was checked: every file, line an
 
 ## Install
 
+Download WaySafe for [Windows](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip) or [Linux](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz) (64 bit, Intel or AMD).
+
+- **Windows:** extract the zip file, open the new folder and double-click *Start WaySafe*. Windows may warn you, because the program is not signed yet.
+- **Linux:** `tar xzf waysafe-linux-x64.tar.gz`, then `waysafe/waysafe ui`. It runs on old and new systems.
+
+`python3` (on Windows `py`) is needed only to scan Python files without a model; without it such a run is reported as partial.
+
+GitHub builds the downloads from this source code. To check that a file comes from there: `gh attestation verify waysafe-linux-x64.tar.gz --repo NextTokens/waysafe`.
+
+To build WaySafe yourself, install [`rustup`](https://rustup.rs). It gets the right version of Rust from `rust-toolchain.toml`.
+
 ```bash
 cargo build --release --locked      # target/release/waysafe
 ```
 
-Rust 1.99 is installed by `rustup` from `rust-toolchain.toml`. `python3` (on Windows `py`) is needed only to scan Python files; without it such a run is reported as partial.
-
-WaySafe runs on Linux and Windows. macOS is not tested.
+macOS is not tested.
 
 ## The control page
 
 ```bash
-cargo build --release --locked && target/release/waysafe ui
+waysafe ui
 ```
 
 Opens a page in your browser where you check projects, run tests, follow them, and compare or share the results. It is only reachable on this computer, or with `--lan` also in your own network. See [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md).

@@ -133,7 +133,7 @@ footer p { flex: 1 1 320px; }
     <h1>Finds security flaws in source code, and shows the evidence</h1>
     <p>WaySafe reads your project with an AI model that you choose. It checks every quote against the code, then asks the AI again, this time to refute what it found.</p>
     <p>It’s free, open source, and runs on your own computer.</p>
-    <div class="row"><a class="button main" href="demo/">Try the demo</a><a class="button" href="https://github.com/NextTokens/waysafe">Get it on GitHub</a></div>
+    <div class="row"><a class="button main" href="demo/">Try the demo</a><a class="button" href="#get">Download</a></div>
   </div>
   <figure class="post" style="margin:0" aria-label="A finding of WaySafe in an invented online shop, drawn as a road sign">
     <div class="sign"><div>
@@ -198,12 +198,13 @@ footer p { flex: 1 1 320px; }
 <section class="band" id="get"><div class="two even">
   <div class="stack">
     <h2>Get it</h2>
-    <p>WaySafe is one program for Linux and Windows. You need <a href="https://rustup.rs">Rust</a> to build it, and Python 3 to scan Python files without AI.</p>
-    <pre><code>git clone https://github.com/NextTokens/waysafe
-cd waysafe
-cargo build --release --locked
-target/release/waysafe ui</code></pre>
-    <p>The last line opens the control page in your browser. WaySafe also works <a href="https://github.com/NextTokens/waysafe#readme">without the page</a>.</p>
+    <div class="row"><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip">Download for Windows</a><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz">Download for Linux</a></div>
+    <p><strong>On Windows,</strong> extract the zip file and double-click “Start WaySafe” in the new folder. Windows may warn you, because the program isn’t signed yet.</p>
+    <p><strong>On Linux,</strong> enter this in a terminal, in the folder of the download:</p>
+    <pre><code>tar xzf waysafe-linux-x64.tar.gz
+waysafe/waysafe ui</code></pre>
+    <p>The control page opens in your browser. You only need Python 3 to scan Python files without AI.</p>
+    <p>GitHub builds both downloads from the public source code. You can also <a href="https://github.com/NextTokens/waysafe#install">build WaySafe yourself</a>, or use it <a href="https://github.com/NextTokens/waysafe#readme">without the page</a>.</p>
   </div>
   <div class="stack">
     <h2>Good to know</h2>

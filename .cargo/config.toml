@@ -1,3 +1,7 @@
 # Leaves room for other work on the same computer.
 [build]
 jobs = 6
+
+# So that it runs on a Windows without Microsoft's C++ libraries.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
