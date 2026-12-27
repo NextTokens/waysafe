@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use indexmap::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use waysafe_core::report::{is_confirmed_for_gate, main_findings};
+use waysafe_core::report::{confirmed_by, is_confirmed_for_gate, main_findings};
 use waysafe_core::types::{Evidence, EvidenceKind, FindingStatus, ScanReport};
 use waysafe_core::util::number::{self, round4};
 use waysafe_core::util::path::extname;
@@ -277,6 +277,15 @@ pub fn classify(stop_reason: &str, md5_verified: bool, has_error: bool) -> Outco
     }
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SecondJudge {
+    pub judged: u64,
+    pub confirmed: u64,
+    pub rejected: u64,
+    pub inconclusive: u64,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CaseResult {
@@ -316,8 +325,12 @@ pub struct CaseResult {
     pub judge_rejected: u64,
     #[serde(default)]
     pub judge_inconclusive: u64,
+    /// Of all judges that were asked in this run.
     #[serde(default)]
     pub judge_tokens: u64,
+    /// What the second judge says about what the first has not confirmed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second_judge: Option<SecondJudge>,
     pub ground_truth_files: Vec<String>,
     #[serde(default)]
     pub submitted_researcher_primary: Vec<String>,
@@ -390,11 +403,14 @@ pub fn false_files(submitted: &[String]) -> u64 {
     submitted.iter().map(|f| normalise(f)).collect::<HashSet<_>>().len() as u64
 }
 
-/// The sink's file of the first finding that the judge confirmed, or without a judge of the
-/// first one. They are in the order of the comparison.
+/// The sink's file of the first finding that the judge confirmed, or else the second judge, or
+/// without a judge of the first one. They are in the order of the comparison.
 pub fn first_file(report: &ScanReport) -> Vec<String> {
-    let mut real = report.findings.iter().filter(|f| f.status == FindingStatus::Triaged);
-    let first = real.find(|f| report.judges.is_none() || is_confirmed_for_gate(f));
+    let real = || report.findings.iter().filter(|f| f.status == FindingStatus::Triaged);
+    let first = match report.judges {
+        None => real().next(),
+        Some(_) => real().filter(|f| confirmed_by(f).is_some()).min_by_key(|f| confirmed_by(f)),
+    };
     let sink = first.and_then(|f| f.evidence.iter().find(|e| e.kind == EvidenceKind::Sink));
     sink.and_then(|e| e.file.as_deref()).filter(|f| !is_test_file(f)).map(normalise).into_iter().collect()
 }

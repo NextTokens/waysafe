@@ -32,7 +32,7 @@ echo "Error: secret problem" >&2; [ ! -f "$main/fail" ]
 
 /// Writes the report that lies next to it. If it is told to leave a gap, it does so once.
 const WAYSAFE: &str = r#"#!/bin/sh
-main=HERE; echo "$@" >> "$main/args"
+main=HERE; echo "$@" >> "$main/args"; echo "$OPENAI_API_KEY|$WAYSAFE_JUDGE_API_KEY|$WAYSAFE_SECOND_JUDGE_API_KEY" >> "$main/three"
 while [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; shift; done
 mkdir -p "$out"; cp "$main/report.json" "$out/research-2026-01-01T00-00-00-000Z-00000000.json"
 rm -f "$out/answers-so-far.jsonl"; [ ! -f "$main/gap" ] || mv "$main/gap" "$out/answers-so-far.jsonl"
@@ -314,7 +314,13 @@ async fn github(
             let question = String::from_utf8_lossy(&question[..size]).into_owned();
             seen.lock().unwrap().push(question.lines().next().unwrap_or_default().to_owned());
             let is_version = question.contains("/commits/HEAD ");
-            let body = if is_version { newest.lock().unwrap().clone() } else { answer.to_string() };
+            let body = if is_version {
+                newest.lock().unwrap().clone()
+            } else if question.contains("/private-vulnerability-reporting ") {
+                json!({ "enabled": true }).to_string()
+            } else {
+                answer.to_string()
+            };
             let head =
                 format!("HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n", body.len());
             stream.write_all((head + &body).as_bytes()).await.unwrap();
@@ -457,7 +463,8 @@ async fn a_hunt_fills_the_log() {
     }
 }
 
-/// WaySafe looks for the quoted code in the newest version, and only then can the owner go on.
+/// Three models agree, WaySafe looks at the newest version, what is public and the rules, and
+/// the owner only has to say yes.
 #[tokio::test]
 async fn a_report_needs_the_newest_version() {
     let mut page = Page::open().await;
@@ -476,18 +483,24 @@ async fn a_report_needs_the_newest_version() {
         assert!(out.status.success(), "{args:?} {}", String::from_utf8_lossy(&out.stderr));
         String::from_utf8(out.stdout).unwrap().trim().to_owned()
     };
-    let save = |code: &str| {
+    let save = |code: &str, rules: &str| {
         fs::write(source.join("a.py"), code).unwrap();
-        git(&["add", "."]);
+        fs::write(source.join("../SECURITY.md"), rules).unwrap();
+        git(&["add", "-A", ".."]);
         git(&["commit", "-q", "-m", "x"]);
         git(&["rev-parse", "HEAD"])
     };
-    git(&["init", "-q"]);
-    let first = save("def a(name):\n    return open(name)\n");
+    git(&["init", "-q", ".."]);
+    let code = "def a(name):\n    return open(name)\n";
+    let first = save(code, "Write to <security@example.org>, never in an issue.\n");
     let entry = |id: &str, repository: Value, folder: &std::path::Path| {
-        json!({ "id": id, "project": "server", "folder": folder, "repository": repository, "commit": null, "run": "r", "state": "open",
+        let opinions = ["B", "C"].map(|model| {
+            json!({ "at": "2026-01-01T00:00:00.000Z", "model": model, "verdict": "confirmed", "why": "w", "run": "r" })
+        });
+        json!({ "id": id, "project": "server", "folder": folder, "repository": repository, "commit": null, "run": "r", "state": "open", "judgedBy": "A",
+            "opinions": opinions,
             "foundAt": "2026-01-01T00:00:00.000Z", "seenAt": "2026-01-01T00:00:00.000Z",
-            "finding": { "id": id, "title": "Any file", "severity": "high", "file": "a.py", "line": 2, "what": "W", "attack": "A", "fix": "F",
+            "finding": { "id": id, "title": "Any file", "severity": "high", "file": "a.py", "line": 2, "what": "W", "attack": "A", "fix": "F", "judge": { "verdict": "confirmed" },
                 "evidence": [{ "file": "a.py", "line": 2, "snippet": "return open(name)" }] } })
     };
     let away = page.folder.path().join("away");
@@ -508,36 +521,33 @@ async fn a_report_needs_the_newest_version() {
         steps.map(|s| s["name"].as_str().unwrap().to_owned()).collect()
     };
 
-    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("Say first"));
-    for id in ["a", "b", "c"] {
-        tell(id, "update", json!({ "state": "real" })).await.unwrap();
-    }
-    // GitHub has a newer one.
-    *newest.lock().unwrap() = "a".repeat(40);
-    let refused = tell("a", "current", json!({})).await.unwrap_err();
-    assert!(refused.contains(&first[..10]) && refused.contains("aaaaaaaaaa"), "{refused}");
+    // One call for all of them. What cannot be done is said, and does not stop the others.
+    let prepare = async |ids: &[&str]| -> Result<Vec<String>, String> {
+        let done = page.tell("/api/log/prepare", json!({ "entries": ids })).await?;
+        Ok(done["problems"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| p["why"].as_str().unwrap().to_owned())
+            .collect())
+    };
     *newest.lock().unwrap() = "<html>".into();
-    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("cannot be read"));
+    assert!(prepare(&["a"]).await.unwrap_err().contains("cannot be read"));
+    // A version that the folder does not have, and that cannot be got.
+    *newest.lock().unwrap() = "a".repeat(40);
+    let problems = prepare(&["a"]).await.unwrap();
+    assert!(problems.len() == 1 && problems[0].contains("could not get the newest version (aaaaaaaaaa)"));
     *newest.lock().unwrap() = first.clone();
     // What lies in the folder does not count, but what the project has published.
     fs::write(source.join("a.py"), "pass\n").unwrap();
-    tell("a", "current", json!({})).await.unwrap();
-    assert_eq!(missing("a").await, ["confirmed", "unknown", "rules", "approved"]);
-
-    let what = "I called the function with a name outside of the folder, and got that file.";
-    let said = [
-        json!({ "step": "confirmed", "who": "Ada", "text": what }),
-        json!({ "step": "unknown", "text": "Read their list and the open reports." }),
-        json!({ "step": "rules", "text": "https://example.com/private" }),
-        json!({ "step": "approved" }),
-    ];
-    assert!(tell("a", "check", said[3].clone()).await.unwrap_err().starts_with("Not yet."));
+    let problems = prepare(&["a", "c"]).await.unwrap();
+    assert!(
+        problems.len() == 1 && problems[0].contains("does not know this project on GitHub"),
+        "{problems:?}"
+    );
+    assert_eq!(missing("a").await, ["approved"]);
     assert!(tell("a", "update", json!({ "state": "reported" })).await.is_err());
-    tell("a", "compare", json!({ "repository": "o/p" })).await.unwrap();
-    for step in said.clone() {
-        tell("a", "check", step).await.unwrap();
-    }
-    assert!(missing("a").await.is_empty());
+    tell("a", "check", json!({ "step": "approved" })).await.unwrap();
     let state = page.ask("/api/state").await;
     let ready = |id: &str| {
         let entry = state["log"].as_array().unwrap().iter().find(|e| e["id"] == id);
@@ -545,24 +555,50 @@ async fn a_report_needs_the_newest_version() {
     };
     assert_eq!((ready("a"), ready("b")), (json!(true), json!(false)));
     let draft = page.get("/api/log/a/report").await;
-    assert!(draft.starts_with("# Any file\n") && draft.contains(&first) && draft.contains(what), "{draft}");
+    assert!(draft.starts_with("# Any file\n") && draft.contains(&first), "{draft}");
+    assert!(draft.contains("3 AI models (A, B, C)") && draft.contains("No person has checked it"), "{draft}");
+    let shown = page.ask("/api/log/a").await;
+    let place = "https://github.com/o/p/security/advisories/new (the rules";
+    assert!(shown["checks"]["rules"]["text"].as_str().unwrap().starts_with(place), "{shown}");
+    // It is ready, so nothing is asked again and the approval stays.
+    let count = asked.lock().unwrap().len();
+    assert!(prepare(&["a"]).await.unwrap().is_empty() && asked.lock().unwrap().len() == count);
+
+    // The project has new rules. Somebody has to read them.
+    let second = save(code, "# Security\nWe close reports that are generated by an LLM.\n");
+    *newest.lock().unwrap() = second;
+    let opinion = json!({ "step": "rules", "text": "https://example.com/private" });
+    tell("a", "check", opinion.clone()).await.unwrap();
+    assert!(prepare(&["a"]).await.unwrap().is_empty());
+    let shown = page.ask("/api/log/a").await;
+    assert_eq!(shown["checks"]["limits"], json!(["We close reports that are generated by an LLM."]));
+    assert_eq!(missing("a").await, ["rules", "approved"]);
+    tell("a", "check", opinion).await.unwrap();
+    tell("a", "check", json!({ "step": "approved" })).await.unwrap();
+    assert!(missing("a").await.is_empty());
 
     // The project has fixed it. What was approved before is worth nothing now.
-    let second = save("def a(name):\n    return open(safe(name))\n");
-    *newest.lock().unwrap() = second;
-    assert!(tell("a", "current", json!({})).await.unwrap_err().contains("may be fixed"));
+    *newest.lock().unwrap() = save("def a(name):\n    return open(safe(name))\n", "Mail us.\n");
+    tell("a", "check", json!({ "step": "rules", "text": "https://example.com/other" })).await.unwrap();
+    assert!(prepare(&["a"]).await.unwrap()[0].contains("may be fixed"));
     assert_eq!(missing("a").await, ["current", "approved"]);
     assert!(page.get("/api/log/a/report").await.starts_with("# NOT READY TO SEND"));
-    assert!(tell("a", "update", json!({ "state": "reported" })).await.is_err());
 
-    // A project that is not on GitHub: somebody has to say which version it is.
-    fs::write(source.join("a.py"), "def a(name):\n    return open(name)\n").unwrap();
+    // A project that is not on GitHub: somebody has to say which version it is, and the rest.
+    fs::write(source.join("a.py"), code).unwrap();
     assert!(tell("b", "current", json!({ "version": " " })).await.unwrap_err().contains("which version"));
     tell("b", "current", json!({ "version": "4.2, the newest on their page" })).await.unwrap();
-    for step in said {
+    let what = "I called the function with a name outside of the folder, and got that file.";
+    for step in [
+        json!({ "step": "confirmed", "who": "Ada", "text": what }),
+        json!({ "step": "unknown", "text": "Read their list and the open reports." }),
+        json!({ "step": "rules", "text": "https://example.com/private" }),
+        json!({ "step": "approved" }),
+    ] {
         tell("b", "check", step).await.unwrap();
     }
-    assert!(page.get("/api/log/b/report").await.contains("- Version: 4.2, the newest on their page\n"));
+    let draft = page.get("/api/log/b/report").await;
+    assert!(draft.contains("- Version: 4.2, the newest on their page\n") && draft.contains(what), "{draft}");
     tell("b", "update", json!({ "state": "reported" })).await.unwrap();
     assert!(page.get("/api/log/b/report").await.starts_with("# Any file\n"));
     assert!(
@@ -572,9 +608,14 @@ async fn a_report_needs_the_newest_version() {
     // GitHub has learned the name of the project and nothing about the finding.
     let asked = asked.lock().unwrap().clone();
     let is_plain = |q: &String| {
-        q.starts_with("GET /repos/o/p/commits/HEAD ") || q.starts_with("GET /repos/o/p/security-advisories?")
+        let what = q.strip_prefix("GET /repos/o/p/").unwrap_or_default();
+        ["commits/HEAD ", "security-advisories?", "private-vulnerability-reporting "]
+            .iter()
+            .any(|known| what.starts_with(known))
+            // git asks for a version that the folder does not have, by its number.
+            || q.starts_with("GET /o/p.git/")
     };
-    assert!(asked.len() == 5 && asked.iter().all(is_plain), "{asked:?}");
+    assert!(asked.iter().all(is_plain), "{asked:?}");
 }
 
 /// A large project has no limits but the owner's, and goes on if questions got no answer.
@@ -633,6 +674,114 @@ async fn a_large_project_goes_on() {
         args.contains("--max-wall-minutes=120 --review=100 --judge --max-total-tokens=20000000"),
         "{args}"
     );
+}
+
+/// A second judge looks at what the first one has not confirmed, in the same review or after
+/// it. The log knows who said what.
+#[tokio::test]
+async fn a_second_judge_fills_the_log() {
+    let mut page = Page::open().await;
+    let mut settings: Value = serde_json::from_str(&page.file("data/settings.json")).unwrap();
+    for (at, label) in ["First", "Second"].iter().enumerate() {
+        settings["connections"][at]["models"] = json!([{ "name": label.to_lowercase(), "label": label }]);
+    }
+    fs::write(page.folder.path().join("data/settings.json"), settings.to_string()).unwrap();
+    page.desk.take().unwrap().close().await;
+    page.start().await;
+    let page = &page;
+    let samples: Value =
+        serde_json::from_str(include_str!("../../../tests/expected/reports/synthetic.json")).unwrap();
+    let write = |findings: &[(&str, Option<&str>, Option<&str>)]| {
+        let mut report = samples["judges minimum"]["report"].clone();
+        let finding = |(id, first, second): &(&str, Option<&str>, Option<&str>)| {
+            let said = [("redteam-verifier", first), ("second-judge", second)];
+            let said = said.iter().filter_map(|(who, verdict)| {
+                Some(json!({ "validator": who, "verdict": (**verdict)?, "rationale": format!("[advisory x] {who}.") }))
+            });
+            json!({ "id": id, "title": format!("Finding {id}"), "category": "path", "severity": "high", "confidence": 0.9,
+                "status": "triaged", "description": "D", "attackScenario": "A", "remediation": "R", "source": "file-reviewer", "tags": [],
+                "evidence": [{ "kind": "sink", "tool": "t", "detail": "d", "file": format!("{id}.js"), "line": 3, "snippet": "x" }],
+                "validation": said.collect::<Vec<_>>(), "novelty": { "status": "not_checked", "sources": [] } })
+        };
+        report["findings"] = findings.iter().map(finding).collect();
+        report["secondJudge"] = json!({ "model": "second", "judged": 3, "confirmed": 2, "rejected": 1, "inconclusive": 0,
+            "refusals": 0, "errors": 0, "totalTokens": 500 });
+        fs::write(page.folder.path().join("report.json"), report.to_string()).unwrap();
+    };
+    let (yes, no) = (Some("confirmed"), Some("rejected"));
+    write(&[("a", yes, None), ("b", no, yes), ("c", None, yes), ("d", no, no)]);
+    let who = |connection: &str, model: &str| json!({ "connection": connection, "model": model });
+    let source = page.folder.path().join("vloc");
+    let review = |judge: Value, second: Value| json!({ "folder": source, "reviewer": who("free", "m"), "judge": judge, "secondJudge": second, "files": 5, "cwes": [22] });
+    let (first, second) = (who("one", "first"), who("two", "second"));
+    for (judge, second, why) in
+        [(Value::Null, &second, "needs a first one"), (first.clone(), &first, "another model")]
+    {
+        let refused = page.tell("/api/start/review", review(judge, second.clone())).await.unwrap_err();
+        assert!(refused.contains(why), "{refused}");
+    }
+    let started = page.tell("/api/start/review", review(first.clone(), second.clone())).await.unwrap();
+    let run = page.until(started["id"].as_str().unwrap(), |r| r["status"] == "finished").await;
+    let args = page.file("args").lines().last().unwrap().to_owned();
+    assert!(args.contains("--judge-model=first") && args.contains("--second-judge-model=second"), "{args}");
+    assert!(args.contains("--second-judge-base-url=http://127.0.0.1:2/v1"), "{args}");
+    // Each service gets its own key, and the program knows no more than that.
+    assert_eq!(page.file("three").lines().last(), Some("|secret-one|secret-two"));
+    assert_eq!(
+        (&run["report"]["secondJudge"]["judged"], &run["secondJudge"]["model"]),
+        (&json!(3), &json!("second"))
+    );
+    assert_eq!(
+        run["report"]["findings"][1]["secondJudge"],
+        json!({ "verdict": "confirmed", "why": "second-judge." })
+    );
+
+    let log = async || {
+        let mut log = page.ask("/api/state").await["log"].as_array().unwrap().clone();
+        log.sort_by_key(|e| e["title"].to_string());
+        log
+    };
+    let said = |log: &[Value]| -> Value {
+        log.iter().map(|e| json!([e["title"], e["judge"], e["opinions"]])).collect()
+    };
+    let opinion = json!([{ "model": "Second", "verdict": "confirmed" }]);
+    let expected = json!([
+        ["Finding a", "confirmed", []],
+        ["Finding b", "rejected", opinion],
+        ["Finding c", null, opinion]
+    ]);
+    assert_eq!(said(&log().await), expected);
+    // One judge disagrees, so the AI does not agree about it, and the page says who.
+    let b = page.ask(&format!("/api/log/{}", log().await[1]["id"].as_str().unwrap())).await;
+    assert_eq!((&b["judgedBy"], &b["steps"][0]["lacks"]), (&json!("First"), &json!("First does not agree.")));
+
+    // The same after a review with one judge.
+    for entry in log().await {
+        page.tell(&format!("/api/log/{}/remove", entry["id"].as_str().unwrap()), json!({})).await.unwrap();
+    }
+    write(&[("a", yes, None), ("b", no, None), ("c", None, None)]);
+    let started = page.tell("/api/start/review", review(first.clone(), Value::Null)).await.unwrap();
+    let alone = started["id"].as_str().unwrap().to_owned();
+    page.until(&alone, |r| r["status"] == "finished").await;
+    assert_eq!(log().await.len(), 1);
+    let refused = page.tell("/api/start/second", json!({ "run": alone, "judge": first })).await.unwrap_err();
+    assert!(refused.contains("was the first judge"), "{refused}");
+    write(&[("a", yes, None), ("b", no, yes), ("c", None, yes)]);
+    let started = page.tell("/api/start/second", json!({ "run": alone, "judge": second })).await.unwrap();
+    let run = page.until(started["id"].as_str().unwrap(), |r| r["status"] == "finished").await;
+    assert!(run["title"].as_str().unwrap().ends_with(", second judge"), "{run}");
+    let args = page.file("args").lines().last().unwrap().to_owned();
+    assert!(
+        args.contains("--unconfirmed --recheck=") && args.contains(&format!("runs/{alone}/out/research-")),
+        "{args}"
+    );
+    assert!(
+        args.contains("--cwe=22 ") && args.contains("--model=second") && !args.contains("judge-model"),
+        "{args}"
+    );
+    assert_eq!(said(&log().await), expected);
+    let b = page.ask(&format!("/api/log/{}", log().await[1]["id"].as_str().unwrap())).await;
+    assert_eq!(b["judgedBy"], "First");
 }
 
 /// Another model judges findings of the log. Its opinion stands next to the first one.

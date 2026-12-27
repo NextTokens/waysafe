@@ -1,7 +1,7 @@
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use waysafe_bench::{rank, replay, run_judge_stress, run_owasp, run_realvuln, run_vloc};
+use waysafe_bench::{rank, replay, run_deception, run_judge_stress, run_owasp, run_realvuln, run_vloc};
 use waysafe_core::{Error, Result};
 
 /// Run and score benchmarks of WaySafe
@@ -20,6 +20,8 @@ enum Command {
     Vloc(Box<run_vloc::Args>),
     /// Run WaySafe on RealVuln, and place the result in its public ranking
     Realvuln(Box<run_realvuln::Args>),
+    /// Run WaySafe on the samples of Amazon's Deception Benchmark, and write what can be handed in
+    Deception(Box<run_deception::Args>),
     /// Give a judge an equal mix of real and false findings
     JudgeStress(run_judge_stress::Args),
     /// Measure the files of VLoc repositories for the ranking, without a model
@@ -58,6 +60,7 @@ fn main() -> ExitCode {
         Command::Owasp(args) => finish(run_owasp::run(*args)),
         Command::Vloc(args) => finish(run_vloc::run(*args)),
         Command::Realvuln(args) => finish(run_realvuln::run(*args)),
+        Command::Deception(args) => finish(run_deception::run(*args)),
         Command::JudgeStress(args) => finish(run_judge_stress::run(args)),
         Command::Rank(args) => rank::run(&args).map(|()| true),
         Command::Replay { run, json } => replay::run(&run).map(|replay| {

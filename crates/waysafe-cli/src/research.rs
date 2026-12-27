@@ -2,14 +2,16 @@ use std::fs;
 use std::time::Duration;
 
 use waysafe_core::documents::{Document, open};
-use waysafe_core::types::Finding;
+use waysafe_core::types::{Finding, JudgeSummary, ScanReport};
 use waysafe_core::{Error, Result, known};
 use waysafe_runtime::model::endpoint::{
     Endpoint, EndpointOptions, ProviderName, Reasoning, process_environment,
 };
 use waysafe_runtime::model::profile::Limits;
-use waysafe_runtime::research::{JUDGE_KEY, JudgeOptions, Providers, ResearchOptions, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, ReviewOptions};
+use waysafe_runtime::research::{
+    JUDGE_KEY, JudgeOptions, Providers, ResearchOptions, SECOND_JUDGE_KEY, research,
+};
+use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, ReviewOptions};
 
 use crate::scan::{SourceArgs, positive};
 
@@ -47,11 +49,15 @@ pub struct Args {
     cwe: Vec<u32>,
     /// A second opinion: this model judges the findings of an earlier report, without a new
     /// review. Whose quotes are not in the code any more are rejected
-    #[arg(long, value_name = "report", conflicts_with_all = ["audit", "judge", "judge_model", "judge_provider", "judge_base_url"])]
+    #[arg(long, value_name = "report", conflicts_with_all = ["audit", "judge", "judge_model", "judge_provider", "judge_base_url", "second_judge_model"])]
     recheck: Option<String>,
     /// Only this finding of --recheck. Can be repeated
     #[arg(long, value_name = "id", requires = "recheck")]
     finding: Vec<String>,
+    /// With --recheck: only what the judge of that report has not confirmed. The new report
+    /// keeps what it said, and this model is its second judge
+    #[arg(long, requires = "recheck", conflicts_with = "finding")]
+    unconfirmed: bool,
     /// Look for flaws that nobody has reported yet: two questions for each file instead of
     /// one, with what the project has fixed before as a hint, and more findings are judged
     #[arg(long, requires = "review")]
@@ -91,6 +97,19 @@ pub struct Args {
     /// The same as --reasoning, for a judge with a service of its own
     #[arg(long, value_name = "level")]
     judge_reasoning: Option<String>,
+    /// Another model judges what the first judge has rejected, left open or not reached, and
+    /// what it confirms is reported as well (implies --judge)
+    #[arg(long, value_name = "name", allow_hyphen_values = true)]
+    second_judge_model: Option<String>,
+    /// The provider of the second judge, if it is not that of --provider
+    #[arg(long, value_name = "name", allow_hyphen_values = true, requires = "second_judge_model")]
+    second_judge_provider: Option<String>,
+    /// Override the API base URL for the second judge
+    #[arg(long, value_name = "url", allow_hyphen_values = true, requires = "second_judge_model")]
+    second_judge_base_url: Option<String>,
+    /// The same as --reasoning, for a second judge with a service of its own
+    #[arg(long, value_name = "level", requires = "second_judge_model")]
+    second_judge_reasoning: Option<String>,
     /// Override the model agent turn limit
     #[arg(long, value_name = "number", allow_hyphen_values = true)]
     max_turns: Option<String>,
@@ -128,19 +147,22 @@ fn given(text: Option<String>) -> Option<String> {
     text.filter(|t| !t.is_empty())
 }
 
-/// What a reviewer has submitted, as it was before anybody checked it.
-fn submitted(path: &str, ids: &[String]) -> Result<Vec<Finding>> {
+/// What a reviewer has submitted, as it was before anybody checked it, and what the judge has
+/// said about it.
+fn submitted(path: &str, ids: &[String]) -> Result<(Vec<Finding>, Option<Kept>)> {
     let refused = |e: String| Error::new(format!("Cannot read the report {path}: {e}"));
     let text = fs::read_to_string(path).map_err(|e| refused(e.to_string()))?;
     let Document::Report(report) = open(&text).map_err(|e| refused(e.to_string()))?.document else {
         return Err(refused("it is not a report of this version".to_owned()));
     };
-    let mut all: Vec<Finding> = report.agents.into_iter().flat_map(|agent| agent.findings).collect();
+    let ScanReport { agents, findings, judges, model, .. } = *report;
+    let kept = Kept::of(findings, judges, model);
+    let mut all: Vec<Finding> = agents.into_iter().flat_map(|agent| agent.findings).collect();
     if let Some(id) = ids.iter().find(|id| all.iter().all(|f| f.id != **id)) {
         return Err(refused(format!("it has no finding {id}")));
     }
     all.retain(|f| ids.is_empty() || ids.contains(&f.id));
-    if all.is_empty() { Err(refused("it has no findings".to_owned())) } else { Ok(all) }
+    if all.is_empty() { Err(refused("it has no findings".to_owned())) } else { Ok((all, kept)) }
 }
 
 /// What a review looks for, in words.
@@ -163,6 +185,12 @@ pub async fn run(args: Args) -> Result<()> {
     let judge_model = given(args.judge_model);
     let judge_base_url = given(args.judge_base_url);
     let judge_reasoning = args.judge_reasoning.as_deref().map(Reasoning::parse).transpose()?;
+    let second_model = given(args.second_judge_model);
+    let second_provider = given(args.second_judge_provider);
+    let second_provider =
+        second_provider.map(|name| provider(&name, "--second-judge-provider")).transpose()?;
+    let second_base_url = given(args.second_judge_base_url);
+    let second_reasoning = args.second_judge_reasoning.as_deref().map(Reasoning::parse).transpose()?;
     let mut scan = args.source.options()?;
     scan.sarif_confirmed_only = args.confirmed_only;
     scan.redact_tool_outputs = args.redact_transcript;
@@ -170,9 +198,32 @@ pub async fn run(args: Args) -> Result<()> {
     let known_flaws = args.earlier_flaws.as_deref().map(known::read).transpose()?.unwrap_or_default();
     let earlier = args.recheck.as_deref().map(|path| submitted(path, &args.finding)).transpose()?;
     let is_recheck = earlier.is_some();
-    let is_judged = args.judge || judge_model.is_some() || judge_provider.is_some() || is_recheck;
+    let (earlier, mut kept) = earlier.unzip();
+    if args.unconfirmed {
+        let first = kept.iter().flatten().next().map(|k| &k.judges);
+        let first = first.ok_or_else(|| {
+            Error::new(
+                "No judge has looked at this report yet. Leave --unconfirmed out to have all of it judged.",
+            )
+        })?;
+        if first.model.as_ref() == Some(&args.model) {
+            return Err(Error::new(format!(
+                "{} was the first judge of this report. The second one has to be another model.",
+                args.model
+            )));
+        }
+    } else {
+        kept = None;
+    }
+    let is_judged = !args.unconfirmed
+        && (args.judge
+            || judge_model.is_some()
+            || judge_provider.is_some()
+            || second_model.is_some()
+            || is_recheck);
     // The judge's address needs saying only if it may be another one.
     let has_own_judge = is_judged && (judge_provider.is_some() || judge_base_url.is_some());
+    let has_second_judge = second_model.is_some();
     let mut options = ResearchOptions {
         wrap_up: Some(waysafe_runtime::research::WRAP_UP),
         map: None,
@@ -183,6 +234,7 @@ pub async fn run(args: Args) -> Result<()> {
             weakness: weakness(&args.cwe, args.prompt.as_deref()),
             cwes: args.cwe.clone(),
             earlier,
+            kept: kept.flatten(),
             hunt: args.hunt,
             known_flaws: known_flaws.clone(),
         }),
@@ -210,12 +262,24 @@ pub async fn run(args: Args) -> Result<()> {
                 .map(|_| if args.hunt { CHECKED_IN_HUNT } else { CHECKED }),
             ..JudgeOptions::default()
         }),
+        second_judge: match second_model {
+            // Then the model of this command is the second judge.
+            None => args.unconfirmed.then(JudgeOptions::default),
+            Some(model) => Some(JudgeOptions {
+                provider: second_provider,
+                model: Some(model),
+                base_url: second_base_url,
+                api_key: process_environment(SECOND_JUDGE_KEY),
+                reasoning: second_reasoning,
+                ..JudgeOptions::default()
+            }),
+        },
         shared_max_total_tokens: None,
         total_wall_time: None,
     };
-    let (endpoint, judge) = options.endpoints(&process_environment)?;
-    let judge = judge.filter(|_| has_own_judge);
-    announce(&endpoint, judge.as_ref(), &options);
+    let (endpoint, [judge, second]) = options.endpoints(&process_environment)?;
+    let (judge, second) = (judge.filter(|_| has_own_judge), second.filter(|_| has_second_judge));
+    announce(&endpoint, [judge.as_ref(), second.as_ref()], &options);
 
     options.limits = Limits {
         max_turns: count(args.max_turns.as_ref(), "--max-turns")?,
@@ -249,15 +313,18 @@ pub async fn run(args: Args) -> Result<()> {
     if let Some(m) = &report.model {
         let text = |value: &Option<String>| value.clone().unwrap_or_default();
         println!("Provider/model: {}/{}", text(&m.provider), text(&m.model));
-        if let Some(j) = &report.judges {
+        let judged = |who: &str, j: &JudgeSummary| {
             println!(
-                "Judge: {}/{} ({} confirmed, {} rejected, {} inconclusive)",
+                "{who}: {}/{} ({} confirmed, {} rejected, {} inconclusive)",
                 text(&j.provider),
                 text(&j.model),
                 j.confirmed,
                 j.rejected,
                 j.inconclusive
             );
+        };
+        for (who, j) in [("Judge", &report.judges), ("Second judge", &report.second_judge)] {
+            j.iter().for_each(|j| judged(who, j));
         }
         println!("Turns/tool calls: {}/{}", m.turns, m.tool_calls);
         println!("Stop reason: {}", m.stop_reason);
@@ -275,24 +342,26 @@ pub async fn run(args: Args) -> Result<()> {
 }
 
 /// Says where the source goes before it goes there.
-fn announce(endpoint: &Endpoint, judge: Option<&Endpoint>, options: &ResearchOptions) {
+fn announce(endpoint: &Endpoint, judges: [Option<&Endpoint>; 2], options: &ResearchOptions) {
     println!(
         "Model research will send source excerpts and tool output to {} ({}//, provider \"{}\").",
         endpoint.host,
         endpoint.protocol(),
         endpoint.provider.as_str()
     );
-    if let Some(judge) = judge {
-        let own = options.judge.as_ref();
+    let who =
+        [("Adversarial judge", options.judge.as_ref()), ("Second judge", options.second_judge.as_ref())];
+    for ((who, own), judge) in who.into_iter().zip(judges) {
+        let Some(judge) = judge else { continue };
         println!(
-            "Adversarial judge will send source excerpts to {} ({}//, provider \"{}\", model \"{}\").",
+            "{who} will send source excerpts to {} ({}//, provider \"{}\", model \"{}\").",
             judge.host,
             judge.protocol(),
             own.and_then(|j| j.provider).unwrap_or(judge.provider).as_str(),
             own.and_then(|j| j.model.as_ref()).unwrap_or(&options.model)
         );
     }
-    if endpoint.insecure_http || judge.is_some_and(|j| j.insecure_http) {
+    if endpoint.insecure_http || judges.iter().flatten().any(|j| j.insecure_http) {
         println!("WARNING: an endpoint uses plain HTTP; source code and the API key travel unencrypted.");
     }
     println!();

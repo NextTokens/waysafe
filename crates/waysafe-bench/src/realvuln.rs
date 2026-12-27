@@ -228,7 +228,7 @@ impl Usage {
         })
     }
 
-    fn add(&mut self, reply: &Reply) {
+    pub fn add(&mut self, reply: &Reply) {
         let used = reply.usage.clone().unwrap_or_default();
         self.questions += 1;
         self.declined += u64::from(matches!(reply.stop_reason.as_str(), "refusal" | "content_filter"));
@@ -249,7 +249,12 @@ pub struct Account {
 
 impl Account {
     pub fn open(output: &Path, prices: Option<(f64, f64)>) -> Self {
-        let file = output.join(USAGE);
+        Self::named(output, USAGE, prices)
+    }
+
+    /// For a run in which several models are counted, each in a file of its own.
+    pub fn named(output: &Path, name: &str, prices: Option<(f64, f64)>) -> Self {
+        let file = output.join(name);
         let saved = fs::read_to_string(&file).ok().and_then(|text| serde_json::from_str(&text).ok());
         Self { file, prices, all: Mutex::new(saved.unwrap_or_default()) }
     }
@@ -258,7 +263,7 @@ impl Account {
         *self.all.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn add(&self, reply: &Reply) {
+    pub fn add(&self, reply: &Reply) {
         let mut all = self.all.lock().unwrap_or_else(PoisonError::into_inner);
         all.add(reply);
         let mut text = json!(*all);

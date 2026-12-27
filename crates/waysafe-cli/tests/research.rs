@@ -23,13 +23,15 @@ fn stored(name: &str) -> Vec<Value> {
 
 type Requests = Arc<Mutex<Vec<Value>>>;
 
-/// Submits one finding, then says it is done. Confirms whatever it is asked to judge.
+/// Submits one finding, then says it is done. Confirms whatever it is asked to judge, unless
+/// the model is `strict`.
 fn answer(sent: &Value) -> Value {
     let messages = sent["messages"].as_array().unwrap();
     let system = messages[0]["content"].as_str().unwrap_or_default();
     let question = messages.get(1).and_then(|m| m["content"].as_str()).unwrap_or_default();
     let (text, calls) = if question.contains("Another reviewer reports this flaw") {
-        (json!(r#"{"decision": "confirmed", "likelihood": 90, "reason": "Seen."}"#), None)
+        let verdict = if sent["model"] == "strict" { "rejected" } else { "confirmed" };
+        (json!(json!({ "decision": verdict, "likelihood": 90, "reason": "Seen." }).to_string()), None)
     } else if question.contains("File under review: vulnerable.py") {
         let flaw = json!({ "title": "Shell command from request", "line": 2, "entry": 1, "severity": "high", "certainty": 90 });
         (json!(json!({ "flaws": [flaw] }).to_string()), None)
@@ -226,6 +228,96 @@ fn reviews_file_by_file() {
     assert!(!out.status.success() && String::from_utf8_lossy(&out.stderr).contains("--review"));
     let out = run(&["--review", "1", "--cwe", "x"]);
     assert!(String::from_utf8_lossy(&out.stderr).contains("not a CWE number"));
+}
+
+/// The second judge is another model with its own service and key. It is asked about what the
+/// first one has rejected, in the same run or later.
+#[test]
+fn a_second_judge_has_its_own_service() {
+    let (setup, other) = (Setup::new(), Setup::new());
+    let [endpoint, second] = [&setup, &other].map(|s| format!("http://{}/v1", s.endpoint));
+    let run = |more: &[&str]| {
+        for setup in [&setup, &other] {
+            setup.requests.lock().unwrap().clear();
+        }
+        let out = Command::new(env!("CARGO_BIN_EXE_waysafe"))
+            .args(["research", "app", "-o", "out", "--base-url", &endpoint, "--allow-insecure-http-base-url"])
+            .args(more)
+            .current_dir(&setup.folder)
+            .env_clear()
+            .env("PATH", std::env::var("PATH").unwrap())
+            .env("OPENAI_API_KEY", "k1")
+            .env("WAYSAFE_SECOND_JUDGE_API_KEY", "k2")
+            .output()
+            .unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        let asked = [&setup, &other].map(|s| {
+            let seen = s.requests.lock().unwrap().clone();
+            seen.iter().map(|r| json!([r["model"], r["authorization"]])).collect::<Vec<_>>()
+        });
+        let report = text.lines().find_map(|l| l.strip_prefix("JSON report: ")).map(str::to_owned);
+        (report, text, String::from_utf8(out.stderr).unwrap(), asked)
+    };
+    let read = |report: &str| -> Value {
+        serde_json::from_str(&fs::read_to_string(setup.folder.join(report)).unwrap()).unwrap()
+    };
+    let review = ["--model", "m", "--review", "10", "--cwe", "78", "--judge-model"];
+    let two = [&review[..], &["strict", "--second-judge-model", "kind", "--second-judge-base-url", &second]];
+    let (report, text, error, asked) = run(&two.concat());
+    let report = read(&report.unwrap_or_else(|| panic!("{error}")));
+    assert!(
+        text.contains(&format!("Second judge will send source excerpts to {} (http://", other.endpoint)),
+        "{text}"
+    );
+    assert!(
+        text.contains("Second judge: openai-compatible/kind (1 confirmed, 0 rejected, 0 inconclusive)"),
+        "{text}"
+    );
+    // Each key goes to its own service only.
+    let own = json!(["m", "Bearer k1"]);
+    assert_eq!(json!(asked), json!([[own, own, ["strict", "Bearer k1"]], [["kind", "Bearer k2"]]]));
+    let said = |report: &Value| -> Value {
+        let all = report["findings"][0]["validation"].as_array().unwrap().iter();
+        let judge =
+            |v: &&Value| ["redteam-verifier", "second-judge"].contains(&v["validator"].as_str().unwrap());
+        all.filter(judge).map(|v| json!([v["validator"], v["verdict"]])).collect()
+    };
+    let both = json!([["redteam-verifier", "rejected"], ["second-judge", "confirmed"]]);
+    assert_eq!(said(&report), both);
+
+    // The same later, with the report of a run that had only one judge.
+    let (first, _, _, _) = run(&[&review[..], &["strict"]].concat());
+    let first = first.unwrap();
+    assert_eq!(said(&read(&first)), json!([["redteam-verifier", "rejected"]]));
+    let again = ["--recheck", &first, "--unconfirmed", "--cwe", "78", "--model"];
+    let (later, text, error, asked) = run(&[&again[..], &["kind"]].concat());
+    assert_eq!(json!(asked), json!([[["kind", "Bearer k1"]], []]), "{error}");
+    assert!(text.contains("Judge: openai-compatible/strict (0 confirmed, 1 rejected"), "{text}");
+    let later = read(&later.unwrap());
+    assert_eq!(said(&later), both);
+    assert_eq!(
+        (&later["judges"]["model"], &later["secondJudge"]["model"]),
+        (&json!("strict"), &json!("kind"))
+    );
+    // It has been confirmed, so there is nothing left to ask.
+    let (kind, ..) = run(&[&review[..], &["kind"]].concat());
+    let kind = kind.unwrap();
+    let (report, _, _, asked) = run(&["--recheck", &kind, "--unconfirmed", "--model", "strict"]);
+    assert_eq!((json!(asked), &read(&report.unwrap())["secondJudge"]), (json!([[], []]), &Value::Null));
+
+    let (unjudged, ..) = run(&["--model", "m", "--review", "10"]);
+    let unjudged = unjudged.unwrap();
+    for (more, expected) in [
+        (vec!["--recheck", &first, "--unconfirmed", "--model", "strict"], "strict was the first judge"),
+        (vec!["--recheck", &unjudged, "--unconfirmed", "--model", "x"], "No judge has looked at this report"),
+        (vec!["--unconfirmed", "--model", "x"], "--recheck"),
+        (vec!["--model", "m", "--review", "1", "--judge", "--second-judge-model", "m"], "another model"),
+        (vec!["--model", "m", "--second-judge-provider", "openai"], "--second-judge-model"),
+    ] {
+        let (report, _, error, asked) = run(&more);
+        assert!(report.is_none() && error.contains(expected), "{more:?} {error}");
+        assert_eq!(json!(asked), json!([[], []]), "nothing may be paid for");
+    }
 }
 
 /// Another model judges what an earlier review has found, and nothing else is asked.

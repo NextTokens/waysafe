@@ -10,6 +10,7 @@ use regex::Regex;
 use serde_json::{Value, json};
 use tokio::time::Instant;
 use waysafe_core::known::KnownFlaw;
+use waysafe_core::report::main_findings;
 use waysafe_core::types::*;
 use waysafe_core::util::json::compact;
 use waysafe_core::{inventory, manifest, paths};
@@ -22,7 +23,7 @@ use waysafe_runtime::model::tools::{Tool, Toolbox};
 use waysafe_runtime::model::verifier::{self, read_decision, verify};
 use waysafe_runtime::model::{Pending, Provider, Reply, Request, Usage, trim_window};
 use waysafe_runtime::research::{JudgeOptions, Providers, ResearchOptions, WRAP_UP, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, ReviewOptions};
+use waysafe_runtime::review::{ANY_WEAKNESS, Kept, ReviewOptions};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap()
@@ -530,6 +531,7 @@ async fn verification() {
         let (provider, requests) = script("fake", &input["script"]);
         let limit = |key: &str| input["budgetOverrides"][key].as_u64();
         let options = verifier::Options {
+            is_second: false,
             model: "jm",
             limits: Limits {
                 max_turns: limit("maxSteps"),
@@ -649,6 +651,7 @@ async fn research_runs() {
                 max_findings: input["judgeMaxFindings"].as_u64().map(|n| n as usize),
                 ..JudgeOptions::default()
             }),
+            second_judge: None,
             shared_max_total_tokens: input["sharedMaxTotalTokens"].as_u64(),
             total_wall_time: input["totalWallTimeMs"].as_u64().map(Duration::from_millis),
         };
@@ -658,6 +661,7 @@ async fn research_runs() {
         let providers = Providers {
             researcher: Box::new(researcher),
             judge: judge.map(|(p, _)| Box::new(p) as Box<dyn Provider>),
+            second_judge: None,
         };
         let stages = Mutex::new(vec![]);
         let progress = |stage: &str, detail: &str| stages.lock().unwrap().push(json!([stage, detail]));
@@ -762,10 +766,11 @@ async fn run_researcher(
         prompt: None,
         limits: Limits { max_wall_time_ms: wall_ms, ..Limits::default() },
         judge: Some(JudgeOptions::default()),
+        second_judge: None,
         shared_max_total_tokens: None,
         total_wall_time: None,
     };
-    let providers = Providers { researcher: Box::new(researcher), judge: None };
+    let providers = Providers { researcher: Box::new(researcher), judge: None, second_judge: None };
     research(&options, &providers, &|_, _| {}).await.unwrap().report
 }
 
@@ -909,6 +914,7 @@ async fn guided(
         prompt: None,
         limits,
         judge: judge.as_ref().map(|_| JudgeOptions::default()),
+        second_judge: None,
         shared_max_total_tokens: None,
         total_wall_time: None,
     };
@@ -918,6 +924,7 @@ async fn guided(
     let providers = Providers {
         researcher: Box::new(researcher),
         judge: judge.map(|(p, _)| Box::new(p) as Box<dyn Provider>),
+        second_judge: None,
     };
     let report = research(&options, &providers, &|_, _| {}).await.unwrap().report;
     let taken = |r: Arc<Mutex<Vec<Value>>>| r.lock().unwrap().clone();
@@ -1116,10 +1123,11 @@ async fn the_researcher_gets_a_map() {
             prompt: Some("Look.".into()),
             limits: Limits::default(),
             judge: None,
+            second_judge: None,
             shared_max_total_tokens: None,
             total_wall_time: None,
         };
-        let providers = Providers { researcher: Box::new(researcher), judge: None };
+        let providers = Providers { researcher: Box::new(researcher), judge: None, second_judge: None };
         research(&options, &providers, &|_, _| {}).await.unwrap();
         let request = requests.lock().unwrap()[0].clone();
         text(&request["messages"][0]["content"][0]["text"]).to_owned()
@@ -1288,6 +1296,7 @@ async fn findings_are_checked_together_as_far_as_the_tokens_go() {
         let seen = Arc::default();
         let provider = Busy { now: Default::default(), most: Arc::clone(&seen) };
         let options = verifier::Options {
+            is_second: false,
             model: "m",
             limits: Limits::default(),
             max_findings: None,
@@ -1321,6 +1330,7 @@ fn review_options(work: &Work) -> ResearchOptions {
             weakness: "CWE-22: Path Traversal".into(),
             cwes: vec![22],
             earlier: None,
+            kept: None,
             hunt: false,
             known_flaws: vec![],
         }),
@@ -1343,6 +1353,7 @@ fn review_options(work: &Work) -> ResearchOptions {
         prompt: None,
         limits: Limits::default(),
         judge: Some(JudgeOptions::default()),
+        second_judge: None,
         shared_max_total_tokens: Some(1_000_000),
         total_wall_time: None,
     }
@@ -1367,6 +1378,16 @@ async fn reviewed_with(
     judge: Value,
     change: impl FnOnce(&mut ResearchOptions),
 ) -> (ScanReport, Vec<Value>, Vec<Value>) {
+    let (report, questions, [checks, _]) = reviewed_by(answers, [judge, json!([])], change).await;
+    (report, questions, checks)
+}
+
+/// The same with two judges.
+async fn reviewed_by(
+    answers: Value,
+    judges: [Value; 2],
+    change: impl FnOnce(&mut ResearchOptions),
+) -> (ScanReport, Vec<Value>, [Vec<Value>; 2]) {
     let work = Work::new();
     work.write("target/CHANGES.md", "- Fix path traversal through the name of an entry\n");
     work.write(
@@ -1381,11 +1402,15 @@ async fn reviewed_with(
     let mut options = review_options(&work);
     change(&mut options);
     let (researcher, questions) = script("fake", &answers);
-    let (judge, checks) = script("judge", &judge);
-    let providers = Providers { researcher: Box::new(researcher), judge: Some(Box::new(judge)) };
+    let [(judge, checks), (second_judge, second_checks)] = judges.map(|judge| script("judge", &judge));
+    let providers = Providers {
+        researcher: Box::new(researcher),
+        judge: Some(Box::new(judge)),
+        second_judge: Some(Box::new(second_judge)),
+    };
     let report = research(&options, &providers, &|_, _| {}).await.unwrap().report;
     let taken = |r: Arc<Mutex<Vec<Value>>>| r.lock().unwrap().clone();
-    (report, taken(questions), taken(checks))
+    (report, taken(questions), [checks, second_checks].map(taken))
 }
 
 #[tokio::test]
@@ -1590,7 +1615,7 @@ async fn a_large_project_is_reviewed_in_rounds() {
             let silent = is_silent.then(|| silent.clone());
             Box::new(Answers { answered: answered.clone(), most, silent, unclear }) as Box<dyn Provider>
         };
-        let providers = Providers { researcher: model(), judge: Some(model()) };
+        let providers = Providers { researcher: model(), judge: Some(model()), second_judge: None };
         tokio::select! {
             done = research(options, &providers, &|_, _| {}) => Some(done.unwrap()),
             () = silent.notified() => None,
@@ -1660,6 +1685,49 @@ async fn a_large_project_is_reviewed_in_rounds() {
     assert_eq!((unclear.can_go_on, kept.exists()), (false, false));
 }
 
+/// The limit of a large project holds for the second judge too, and its answers are kept.
+#[tokio::test]
+async fn a_second_judge_of_a_large_project_can_go_on() {
+    let work = Work::new();
+    for n in 0..20 {
+        let code = format!("function f{n:03}(name) {{\n  return fs.readFileSync(name);\n}}\n");
+        work.write(&format!("target/lib/f{n:03}.js"), &code);
+    }
+    let mut options = review_options(&work);
+    let review = options.review.as_mut().unwrap();
+    (review.files, review.large) = (20, true);
+    options.second_judge = Some(JudgeOptions { model: Some("other".into()), ..JudgeOptions::default() });
+    let run = async |answered: &Arc<Mutex<Vec<String>>>, limit: Option<u64>| {
+        let model = || {
+            Box::new(Answers { answered: answered.clone(), most: usize::MAX, silent: None, unclear: None })
+                as Box<dyn Provider>
+        };
+        let providers = Providers { researcher: model(), judge: Some(model()), second_judge: Some(model()) };
+        let options = ResearchOptions { shared_max_total_tokens: limit, ..options.clone() };
+        research(&options, &providers, &|_, _| {}).await.unwrap()
+    };
+    let numbers = |j: &Option<JudgeSummary>| {
+        let j = j.as_ref().unwrap();
+        (j.judged, j.confirmed, j.rejected, j.skipped)
+    };
+    // 20 files and 20 checks take 4,400 tokens. The first judge confirms every third file, so
+    // 13 are left, and there is room for five of them and the beginning of a sixth.
+    let answered = Arc::default();
+    let cut = run(&answered, Some(5_000)).await;
+    assert_eq!(numbers(&cut.report.judges), (20, 7, 13, Some(0)));
+    let second = numbers(&cut.report.second_judge);
+    assert!(
+        cut.can_go_on && second.0 >= 5 && second.0 <= 6 && second.0 + second.3.unwrap() == 13,
+        "{second:?}"
+    );
+    let done = run(&answered, None).await;
+    assert_eq!((numbers(&done.report.second_judge), done.can_go_on), ((13, 0, 13, Some(0)), false));
+    // Nothing was asked twice.
+    assert_eq!(answered.lock().unwrap().len(), 20 + 20 + 13);
+    let places: Vec<_> = done.report.findings.iter().filter_map(Finding::priority).collect();
+    assert_eq!(places, (1..=20).collect::<Vec<_>>());
+}
+
 /// A file that was reviewed, by the number in its name.
 fn asked_about(questions: &[String]) -> usize {
     let name = questions.iter().find_map(|q| Some(q.split_once("File under review: lib/f")?.1));
@@ -1697,6 +1765,111 @@ async fn findings_are_put_in_order_before_they_are_checked() {
         json!([say(&json!({ "flaws": flaws }).to_string()), say(r#"{"flaws": []}"#), { "throws": "gone" }]);
     let (report, ..) = reviewed(answers, json!([yes])).await;
     assert_eq!((report.findings.len(), report.run_status), (3, RunStatus::Failed));
+}
+
+/// The second judge gets what the first one has rejected or not reached, and nothing else. It
+/// can also go on from a report that is there already.
+#[tokio::test]
+async fn a_second_judge_looks_at_the_rest() {
+    let flaws: Vec<Value> = [(3, 90), (4, 80), (5, 70)]
+        .iter()
+        .map(|(line, certainty)| json!({ "title": format!("T{line}"), "line": line, "certainty": certainty }))
+        .collect();
+    let choice = say(r#"{"choose": [{"file": 1}, {"file": 2}]}"#);
+    let flaws = say(&json!({ "flaws": flaws }).to_string());
+    // T5, T3, T4.
+    let order = say(r#"{"order": [{"report": 3}, {"report": 1}, {"report": 2}]}"#);
+    let answers = json!([choice, flaws, say(r#"{"flaws": []}"#), order]);
+    let verdict = |verdict: &str| say(&json!({ "decision": verdict, "reason": "So." }).to_string());
+    let (yes, no) = (verdict("confirmed"), verdict("rejected"));
+    let second = JudgeOptions { model: Some("other".into()), ..JudgeOptions::default() };
+    let first = JudgeOptions { max_findings: Some(2), ..JudgeOptions::default() };
+    let (report, questions, [checks, again]) =
+        reviewed_by(answers.clone(), [json!([no, yes]), json!([yes, no])], |options| {
+            (options.judge, options.second_judge) = (Some(first.clone()), Some(second.clone()));
+        })
+        .await;
+    assert_eq!((questions.len(), checks.len(), again.len()), (4, 2, 2));
+    // The very same question, for another model.
+    assert_eq!(checks[0]["messages"], again[0]["messages"]);
+    assert_eq!((&checks[0]["model"], &again[0]["model"]), (&json!("m"), &json!("other")));
+    assert!(again[0].to_string().contains("T5") && again[1].to_string().contains("T4"));
+    let said = |j: &Option<JudgeSummary>| {
+        let j = j.as_ref().unwrap();
+        (j.model.clone().unwrap(), j.judged, j.confirmed, j.rejected, j.skipped)
+    };
+    assert_eq!(said(&report.judges), ("m".into(), 2, 1, 1, Some(1)));
+    assert_eq!(said(&report.second_judge), ("other".into(), 2, 1, 1, Some(0)));
+    let main = |report: &ScanReport| -> Vec<String> {
+        main_findings(&report.findings, true).unwrap().iter().map(|f| f.title.clone()).collect()
+    };
+    assert_eq!(main(&report), ["T3", "T5"]);
+    assert!(report.limitations.iter().any(|l| l.contains("got only what the first one had not confirmed")));
+
+    // Later, with the report of a run that had only one judge.
+    let (alone, ..) = reviewed_by(answers.clone(), [json!([no, yes]), json!([])], |options| {
+        options.judge = Some(first.clone());
+    })
+    .await;
+    assert_eq!((main(&alone), &alone.second_judge), (vec!["T3".to_owned()], &None));
+    let kept = Kept::of(alone.findings.clone(), alone.judges.clone(), alone.model.clone()).unwrap();
+    let submitted = alone.agents[0].findings.clone();
+    let (later, questions, [checks, again]) =
+        reviewed_by(json!([]), [json!([]), json!([yes, no])], |options| {
+            let review = options.review.as_mut().unwrap();
+            (review.earlier, review.kept) = (Some(submitted), Some(kept));
+            (options.judge, options.second_judge) = (None, Some(second.clone()));
+        })
+        .await;
+    assert_eq!((questions.len(), checks.len(), again.len()), (0, 0, 2));
+    assert_eq!(
+        (said(&later.judges), said(&later.second_judge)),
+        (said(&report.judges), said(&report.second_judge))
+    );
+    assert_eq!(json!(later.findings), json!(report.findings));
+    // What the first judge took was paid for then, and the files count as looked at.
+    let tokens = |j: &Option<JudgeSummary>| j.as_ref().unwrap().total_tokens;
+    assert_eq!((tokens(&later.judges), tokens(&later.second_judge)), (None, Some(2000)));
+    let unread =
+        |r: &ScanReport| r.model.as_ref().unwrap().coverage.as_ref().unwrap().uninspected_files.clone();
+    assert_eq!((unread(&later), later.run_status), (unread(&alone), alone.run_status));
+
+    // Nothing is left for it, so nobody is asked.
+    let (report, _, [checks, again]) = reviewed_by(answers, [json!([yes]), json!([no])], |options| {
+        options.second_judge = Some(second.clone());
+    })
+    .await;
+    assert_eq!((checks.len(), again.len(), report.second_judge), (3, 0, None));
+}
+
+/// Two judges of the same kind would only cost twice.
+#[test]
+fn the_second_judge_is_another_model() {
+    let work = Work::new();
+    let judge = |model: &str, base_url: Option<&str>| {
+        Some(JudgeOptions {
+            model: Some(model.into()),
+            base_url: base_url.map(str::to_owned),
+            api_key: Some("k2".into()),
+            ..JudgeOptions::default()
+        })
+    };
+    let env = |name: &str| (name == "OPENAI_API_KEY").then(|| "k".to_owned());
+    let connect = |first: Option<JudgeOptions>, second: Option<JudgeOptions>| {
+        let mut options = review_options(&work);
+        options.endpoint.base_url = Some("https://one.example/v1".into());
+        (options.judge, options.second_judge) = (first, second);
+        Providers::connect(&options, &env).map(|p| (p.judge.is_some(), p.second_judge.is_some()))
+    };
+    let (one, two) = (Some("https://one.example/v1"), Some("https://two.example/v1"));
+    // The model of the review is `m`.
+    for same in [judge("m", None), judge("m", one)] {
+        let refused = connect(Some(JudgeOptions::default()), same).unwrap_err().to_string();
+        assert!(refused.contains("another model"), "{refused}");
+    }
+    assert_eq!(connect(judge("a", None), judge("b", None)).unwrap(), (false, false));
+    assert_eq!(connect(judge("a", None), judge("a", two)).unwrap(), (false, true));
+    assert_eq!(connect(judge("a", two), judge("b", None)).unwrap(), (true, false));
 }
 
 /// A file without an answer must not look like a file without a flaw.
@@ -1782,6 +1955,7 @@ async fn an_audit_covers_every_file() {
             weakness: String::new(),
             cwes: vec![],
             earlier: None,
+            kept: None,
             hunt: false,
             known_flaws: vec![],
         }),
@@ -1804,10 +1978,11 @@ async fn an_audit_covers_every_file() {
         prompt: None,
         limits: Limits::default(),
         judge: None,
+        second_judge: None,
         shared_max_total_tokens: None,
         total_wall_time: None,
     };
-    let providers = Providers { researcher: Box::new(researcher), judge: None };
+    let providers = Providers { researcher: Box::new(researcher), judge: None, second_judge: None };
     let report = research(&options, &providers, &|_, _| {}).await.unwrap().report;
     let got: Vec<(Option<&str>, Option<&str>)> =
         report.findings.iter().map(|f| (f.evidence[1].file.as_deref(), f.cwe.as_deref())).collect();

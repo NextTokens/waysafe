@@ -1,4 +1,4 @@
-use super::{ReportView, filled, last_judge, last_verifier, main_findings, percent};
+use super::{ReportView, filled, last_verifier, main_findings, opinions, percent};
 use crate::types::*;
 use crate::util::number::to_grouped;
 
@@ -43,7 +43,7 @@ pub fn render(report: ReportView) -> String {
         out.extend(["No candidates survived independent evidence adjudication.".to_owned(), String::new()]);
     }
     if let Some(j) = report.judges {
-        judges(&mut out, j);
+        judges(&mut out, j, report.second_judge);
     }
     if let Some(m) = report.model {
         model(&mut out, m);
@@ -95,9 +95,13 @@ fn by_priority(out: &mut Vec<String>, main: &[&Finding], active: &[&Finding]) {
         let place = f.primary_evidence().and_then(|e| {
             Some(format!("`{}:{}`", filled(&e.file)?, e.line.map_or("?".to_owned(), |l| l.to_string())))
         });
-        let judge = last_judge(f).map_or(String::new(), |j| format!(", judge: {}", j.verdict));
+        let [first, second] = opinions(f);
+        let said = |who: &str, judge: Option<&ValidationRecord>| {
+            judge.map_or(String::new(), |j| format!(", {who}: {}", j.verdict))
+        };
+        let judges = said("judge", first) + &said("second judge", second);
         let place = place.unwrap_or_else(|| "not supplied".to_owned());
-        out.push(format!("- {} ({place}, {}{judge}) `{}`", f.title, f.severity, f.id));
+        out.push(format!("- {} ({place}, {}{judges}) `{}`", f.title, f.severity, f.id));
     }
     out.push(String::new());
 }
@@ -201,37 +205,56 @@ fn finding(out: &mut Vec<String>, f: &Finding) {
     if let Some((record, _)) = verifier {
         out.extend([String::new(), format!("**Verifier:** {}", record.rationale)]);
     }
-    if let Some(judge) = last_judge(f) {
-        out.extend([
-            String::new(),
-            format!("**Adversarial judge ({}, advisory):** {}", judge.verdict, judge.rationale),
-        ]);
+    let said = opinions(f);
+    if let [Some(first), Some(second)] = said
+        && (first.verdict, second.verdict) == (Verdict::Rejected, Verdict::Confirmed)
+    {
+        let text =
+            "**The judges disagree.** The first one rejected this finding, the second one confirmed it.";
+        out.extend([String::new(), text.to_owned()]);
+    }
+    for (who, judge) in ["Adversarial judge", "Second judge"].into_iter().zip(said) {
+        if let Some(judge) = judge {
+            out.extend([
+                String::new(),
+                format!("**{who} ({}, advisory):** {}", judge.verdict, judge.rationale),
+            ]);
+        }
     }
     out.push(String::new());
 }
 
-fn judges(out: &mut Vec<String>, j: &JudgeSummary) {
-    let who = match (filled(&j.provider), filled(&j.model)) {
-        (Some(p), Some(m)) => format!(" (`{p}/{m}`)"),
-        _ => String::new(),
-    };
+fn judges(out: &mut Vec<String>, first: &JudgeSummary, second: Option<&JudgeSummary>) {
     let some = |n: u64, what: &str| if n > 0 { format!(", {n} {what}") } else { String::new() };
-    out.extend([
-        "## Adversarial judge (advisory)".to_owned(),
-        String::new(),
+    let said = |j: &JudgeSummary| {
+        let who = match (filled(&j.provider), filled(&j.model)) {
+            (Some(p), Some(m)) => format!(" (`{p}/{m}`)"),
+            _ => String::new(),
+        };
         format!(
-            "- Judged {} triaged candidate(s){who}: {} confirmed, {} rejected, {} inconclusive{}{}{}. \
-             Verdicts do not change candidate status.",
-            j.judged,
+            "{who}: {} confirmed, {} rejected, {} inconclusive{}{}{}",
             j.confirmed,
             j.rejected,
             j.inconclusive,
             some(j.skipped.unwrap_or(0), "skipped (budget cap)"),
             some(j.refusals, "refusal(s)"),
             some(j.errors, "error(s)"),
-        ),
+        )
+    };
+    out.extend([
+        "## Adversarial judge (advisory)".to_owned(),
         String::new(),
+        format!(
+            "- Judged {} triaged candidate(s){}. Verdicts do not change candidate status.",
+            first.judged,
+            said(first)
+        ),
     ]);
+    out.extend(second.map(|j| {
+        let count = j.judged;
+        format!("- Second judge, about {count} candidate(s) that the first one had not confirmed{}.", said(j))
+    }));
+    out.push(String::new());
 }
 
 fn model(out: &mut Vec<String>, m: &ModelRunSummary) {

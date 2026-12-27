@@ -222,6 +222,7 @@ impl Config {
                 },
                 max_findings: Some(self.trial_max_judged_findings),
             }),
+            second_judge: None,
             shared_max_total_tokens: Some(self.trial_max_total_tokens),
             total_wall_time: Some(Duration::from_millis(total_ms)),
         }

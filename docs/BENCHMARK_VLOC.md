@@ -62,4 +62,12 @@ waysafe-bench vloc --vloc-dir <list> --answers said.jsonl --judge-model <model> 
 - The result has no score, because the projects were chosen for the reports. The control page shows it under *Results*, and from there findings go into the log.
 - "Confirmed" is the opinion of a model, not a proof.
 
+## A second judge for a saved run
+
+`--judge-again <folder>` judges the findings of an earlier run with `--review` again, without a new review. With `--unconfirmed` the judge of that run keeps its word, and `--judge-model` names a second one, which is asked only about what the first has not confirmed. `--second-judge-model` does both in one run.
+
+```bash
+waysafe-bench vloc <options of the earlier run> --judge-again <its folder> --unconfirmed --judge-model <another model> -o <folder>
+```
+
 To repeat a run: `waysafe-bench vloc --help`.

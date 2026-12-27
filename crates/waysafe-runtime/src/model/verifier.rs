@@ -1,5 +1,6 @@
 //! A second model run that challenges each triaged finding. Its opinion is recorded next
-//! to the finding and never changes its status.
+//! to the finding and never changes its status. A second judge, another model, can do the same
+//! with what the first one has not confirmed: a judge also rejects flaws that are real.
 
 use std::path::Path;
 use std::sync::LazyLock;
@@ -11,7 +12,7 @@ use regex::Regex;
 use serde_json::Value;
 use tokio::time::Instant;
 use waysafe_core::documents::parse_json;
-use waysafe_core::report::REDTEAM_VALIDATOR_ID;
+use waysafe_core::report::{REDTEAM_VALIDATOR_ID, SECOND_JUDGE_ID, confirmed_by};
 use waysafe_core::types::*;
 use waysafe_core::util::number;
 use waysafe_core::util::text::{BLANK_CLASS, trim_space, utf16_prefix, utf16_slice};
@@ -33,6 +34,8 @@ const NO_REASON: &str =
     "Red-team verifier returned a decision without a detailed rationale; treat as low-weight advisory.";
 
 pub struct Options<'a> {
+    /// Only gets what the first judge has not confirmed.
+    pub is_second: bool,
     pub model: &'a str,
     pub limits: Limits,
     /// Findings beyond this number are skipped.
@@ -66,6 +69,11 @@ struct Judged {
     tokens: u64,
 }
 
+/// Whether a judge is asked about it.
+pub fn is_open(finding: &Finding, is_second: bool) -> bool {
+    finding.status == FindingStatus::Triaged && !(is_second && confirmed_by(finding).is_some())
+}
+
 pub async fn verify(
     provider: &dyn Provider,
     toolbox: &Toolbox,
@@ -73,8 +81,12 @@ pub async fn verify(
     options: &Options<'_>,
 ) -> (Vec<Finding>, JudgeSummary) {
     let profile = Profile::load(VERIFIER).expect("a built-in profile").with_limits(&options.limits);
+    let (stage, validator) = match options.is_second {
+        false => ("judge", REDTEAM_VALIDATOR_ID),
+        true => ("second judge", SECOND_JUDGE_ID),
+    };
     let mut order: Vec<usize> =
-        (0..findings.len()).filter(|i| findings[*i].status == FindingStatus::Triaged).collect();
+        (0..findings.len()).filter(|i| is_open(&findings[*i], options.is_second)).collect();
     if !options.in_order {
         order.sort_by(|a, b| rank(&findings[*b]).total_cmp(&rank(&findings[*a])));
     }
@@ -101,7 +113,7 @@ pub async fn verify(
             let reviewer = Reviewer { deadline: end, ..reviewer };
             let (talk, decision) = reviewer.examine(&findings[at]).await;
             let number = checked.fetch_add(1, Ordering::Relaxed) + 1;
-            (reviewer.progress)("judge", &format!("{number} of {count}"));
+            (reviewer.progress)(stage, &format!("{number} of {count}"));
             taken.fetch_add(talk.total_tokens, Ordering::Relaxed);
             taken.fetch_sub(all_tokens, Ordering::Relaxed);
             let refused = talk.stop_reason.starts_with("refused");
@@ -212,7 +224,7 @@ pub async fn verify(
             Verdict::Inconclusive | Verdict::Pending => &mut summary.inconclusive,
         } += 1;
         findings[at].validation.push(ValidationRecord {
-            validator: REDTEAM_VALIDATOR_ID.to_owned(),
+            validator: validator.to_owned(),
             verdict: decision.verdict,
             rationale: format!(
                 "[advisory red-team verifier; lifecycle status unchanged] {}",

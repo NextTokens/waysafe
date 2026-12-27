@@ -1,6 +1,7 @@
 //! `waysafe research`: a model looks for vulnerabilities, and everything it submits goes
 //! through the same evidence check as a scanner's findings.
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -55,13 +56,17 @@ pub struct ResearchOptions {
     /// Reviews file by file instead of letting the model find its own way with tools.
     pub review: Option<ReviewOptions>,
     pub judge: Option<JudgeOptions>,
-    /// For researcher and judge together.
+    /// Another model, for what the judge has not confirmed: rejected, unsure, or not reached.
+    pub second_judge: Option<JudgeOptions>,
+    /// For researcher and judges together.
     pub shared_max_total_tokens: Option<u64>,
     pub total_wall_time: Option<Duration>,
 }
 
 /// The variable with the key for the judge, if it is not the researcher's.
 pub const JUDGE_KEY: &str = "WAYSAFE_JUDGE_API_KEY";
+/// The same for the second judge.
+pub const SECOND_JUDGE_KEY: &str = "WAYSAFE_SECOND_JUDGE_API_KEY";
 
 /// What is not set is the same as for the researcher.
 #[derive(Debug, Clone, Default)]
@@ -80,7 +85,14 @@ impl ResearchOptions {
     /// Where the judge's requests go, if not to the researcher's service. The researcher's
     /// own key is never sent there.
     pub fn judge_endpoint(&self) -> Option<EndpointOptions> {
-        let judge = self.judge.as_ref()?;
+        self.endpoint_of(self.judge.as_ref()?)
+    }
+
+    pub fn second_judge_endpoint(&self) -> Option<EndpointOptions> {
+        self.endpoint_of(self.second_judge.as_ref()?)
+    }
+
+    fn endpoint_of(&self, judge: &JudgeOptions) -> Option<EndpointOptions> {
         let provider = judge.provider.filter(|p| *p != self.endpoint.provider);
         let base_url = judge.base_url.as_ref().filter(|url| self.endpoint.base_url.as_ref() != Some(url));
         (provider.is_some() || base_url.is_some()).then(|| EndpointOptions {
@@ -92,30 +104,50 @@ impl ResearchOptions {
         })
     }
 
-    /// The addresses that the source goes to: the researcher's and the judge's.
-    pub fn endpoints(&self, env: Environment) -> Result<(Endpoint, Option<Endpoint>)> {
+    /// The addresses that the source goes to: the researcher's and those of the two judges.
+    pub fn endpoints(&self, env: Environment) -> Result<(Endpoint, [Option<Endpoint>; 2])> {
         let researcher = endpoint::resolve(&self.endpoint, env)?;
-        let judge = match (&self.judge, self.judge_endpoint()) {
-            (None, _) => None,
-            (_, Some(options)) => Some(endpoint::resolve(&options, env)?),
-            _ => Some(researcher.clone()),
+        let of = |judge: &Option<JudgeOptions>| match judge {
+            None => Ok(None),
+            Some(judge) => match self.endpoint_of(judge) {
+                Some(options) => endpoint::resolve(&options, env).map(Some),
+                None => Ok(Some(researcher.clone())),
+            },
         };
-        Ok((researcher, judge))
+        let judges = [of(&self.judge)?, of(&self.second_judge)?];
+        Ok((researcher, judges))
+    }
+
+    /// The same model would say the same again.
+    fn check_judges(&self, env: Environment) -> Result<()> {
+        let (_, [Some(first), Some(second)]) = self.endpoints(env)? else { return Ok(()) };
+        let model = |judge: &Option<JudgeOptions>| {
+            judge.as_ref().and_then(|j| j.model.clone()).unwrap_or_else(|| self.model.clone())
+        };
+        if first.base_url == second.base_url && model(&self.judge) == model(&self.second_judge) {
+            return Err(Error::new("The second judge has to be another model than the first one."));
+        }
+        Ok(())
     }
 }
 
 pub struct Providers {
     pub researcher: Box<dyn Provider>,
     pub judge: Option<Box<dyn Provider>>,
+    pub second_judge: Option<Box<dyn Provider>>,
 }
 
 impl Providers {
-    /// Also checks the judge's key, before the researcher has used any tokens.
+    /// Also checks the judges' keys, before the researcher has used any tokens.
     pub fn connect(options: &ResearchOptions, env: Environment) -> Result<Self> {
-        let judge = options.judge_endpoint().map(|o| endpoint::connect(&o, env)).transpose()?;
+        options.check_judges(env)?;
+        let connect = |to: Option<EndpointOptions>| -> Result<Option<Box<dyn Provider>>> {
+            to.map(|to| Ok(Box::new(endpoint::connect(&to, env)?) as _)).transpose()
+        };
         Ok(Self {
+            judge: connect(options.judge_endpoint())?,
+            second_judge: connect(options.second_judge_endpoint())?,
             researcher: Box::new(endpoint::connect(&options.endpoint, env)?),
-            judge: judge.map(|j| Box::new(j) as Box<dyn Provider>),
         })
     }
 }
@@ -163,14 +195,15 @@ pub async fn research(
     // The file holds what a redacted transcript leaves out.
     let saved = (is_large && !scan.redact_tool_outputs).then(|| Saved::open(output_dir));
     let saved = saved.transpose().map_err(|e| pipeline::cannot_write(&scan, e))?;
-    let judge = providers.judge.as_deref().unwrap_or(&*providers.researcher);
-    let saving = saved.as_ref().map(|saved| {
-        let saving = |provider| Saving { provider, saved };
-        (saving(&*providers.researcher), saving(judge))
-    });
-    let (researcher, judge): (&dyn Provider, &dyn Provider) = match &saving {
-        Some((researcher, judge)) => (researcher, judge),
-        None => (&*providers.researcher, judge),
+    let asked: [&dyn Provider; 3] = [
+        &*providers.researcher,
+        providers.judge.as_deref().unwrap_or(&*providers.researcher),
+        providers.second_judge.as_deref().unwrap_or(&*providers.researcher),
+    ];
+    let saving = saved.as_ref().map(|saved| asked.map(|provider| Saving { provider, saved }));
+    let [researcher, judge, second_judge] = match &saving {
+        Some([researcher, judge, second]) => [researcher as &dyn Provider, judge, second],
+        None => asked,
     };
     if let Some(earlier) = saved.as_ref().map(Saved::earlier).filter(|n| *n > 0) {
         progress("research", &format!("Going on with {earlier} answers from before the interruption."));
@@ -231,6 +264,11 @@ pub async fn research(
                 }
             };
             toolbox.ledger().files_read.extend(done.files);
+            if let Some(kept) = &options.kept {
+                let unread: HashSet<&String> = kept.uninspected.iter().collect();
+                let files = manifest.files.iter().map(|f| &f.relative_path);
+                toolbox.ledger().files_read.extend(files.filter(|f| !unread.contains(f)).cloned());
+            }
             (done.talk, done.findings)
         }
         _ => {
@@ -253,9 +291,13 @@ pub async fn research(
     };
     let (mut findings, mut summary) = check_evidence(&scan, &manifest, candidates, traces).await?;
 
+    let kept = options.review.as_ref().and_then(|r| r.kept.as_ref());
+    if let Some(kept) = kept {
+        kept.put_back(&mut findings);
+    }
     // A list of everything needs an order only to choose what the judge checks.
     let is_list = options.review.as_ref().is_some_and(|r| match &options.judge {
-        None => r.audit || r.large,
+        None => r.audit || r.large || r.kept.is_some(),
         Some(judge) => (r.earlier.is_some() || r.large) && judge.max_findings.is_none(),
     });
     if let Some(reviewer) = reviewer.filter(|_| !is_list) {
@@ -271,24 +313,33 @@ pub async fn research(
         }
     }
 
-    let mut judges = None;
-    if let Some(own) = &options.judge
-        && findings.iter().any(|f| f.status == FindingStatus::Triaged)
-    {
+    let mut spent = talk.total_tokens;
+    let (mut judges, mut second) = (kept.map(|k| k.judges.clone()), None);
+    let asked = [(&options.judge, judge, false), (&options.second_judge, second_judge, true)];
+    for (own, judge, is_second) in asked {
+        let Some(own) = own else { continue };
+        if !findings.iter().any(|f| verifier::is_open(f, is_second)) {
+            continue;
+        }
         let model = own.model.as_deref().unwrap_or(&options.model);
         let name = own.provider.map_or(provider_name, |p| p.as_str());
-        progress("judge", &format!("Running red-team verifier ({name}/{model}) over triaged candidates."));
+        let (stage, what) = match is_second {
+            false => ("judge", "triaged candidates"),
+            true => ("second judge", "what the first judge has not confirmed"),
+        };
+        progress(stage, &format!("Running red-team verifier ({name}/{model}) over {what}."));
         let mut limits = own.limits;
         if is_large {
             // What a check usually takes, so that the last ones fit into a limit for all.
             limits.max_total_tokens.get_or_insert(CHECK_TOKENS);
         }
         let limits = verifier::Options {
+            is_second,
             model,
             limits,
             max_findings: own.max_findings,
             in_order: reviewer.is_some() && !is_large,
-            shared_tokens: options.shared_max_total_tokens.map(|all| all.saturating_sub(talk.total_tokens)),
+            shared_tokens: options.shared_max_total_tokens.map(|all| all.saturating_sub(spent)),
             total_time: options.total_wall_time.map(|all| all.saturating_sub(started.elapsed())),
             output_dir: Some(output_dir),
             concurrency: if is_large { 6 } else { 3 },
@@ -297,10 +348,11 @@ pub async fn research(
         };
         let (judged, summary) = verify(judge, &toolbox, findings, &limits).await;
         findings = judged;
-        judges = Some(summary);
-        if is_large {
-            order_by_judge(&mut findings);
-        }
+        spent += summary.total_tokens.unwrap_or(0);
+        *(if is_second { &mut second } else { &mut judges }) = Some(summary);
+    }
+    if is_large && judges.is_some() {
+        order_by_judge(&mut findings);
     }
     summary.post_run_drift = drift(&manifest).await?;
 
@@ -311,11 +363,12 @@ pub async fn research(
         runs.insert(0, AgentRunResult { findings: vec![], notes: vec![], ..agent.clone() });
     }
     let assessment = assess(&runs, &summary, scan.semgrep_config.is_some(), gaps(&inventory));
-    let assessment = add_model_reasons(assessment, &talk, &coverage, &manifest, judges.as_ref());
+    let said = [judges.as_ref(), second.as_ref()];
+    let assessment = add_model_reasons(assessment, &talk, &coverage, &manifest, said);
 
     let mut changed = summary.changed_files;
     changed.extend(summary.post_run_drift);
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = HashSet::new();
     changed.retain(|file| seen.insert(file.clone()));
     let mut read_files: Vec<String> = toolbox.ledger().files_read.iter().cloned().collect();
     read_files.sort_by(|a, b| cmp_utf16(a, b));
@@ -360,6 +413,7 @@ pub async fn research(
             extra: Extra::new(),
         }),
         judges,
+        second_judge: second,
         extra: Extra::new(),
     };
 
@@ -375,7 +429,7 @@ pub async fn research(
     let stop = report.model.as_ref().map_or("", |m| &m.stop_reason);
     let at_limit = stop.starts_with("budget_exhausted")
         || stop.ends_with(TIME_IS_UP)
-        || report.judges.as_ref().is_some_and(|j| j.skipped > Some(0));
+        || [&report.judges, &report.second_judge].into_iter().flatten().any(|j| j.skipped > Some(0));
     let can_go_on = saved.as_ref().is_some_and(|saved| saved.has_gaps() || at_limit);
     if let Some(saved) = saved.filter(|_| !can_go_on) {
         saved.remove().map_err(refused)?;
@@ -404,7 +458,7 @@ fn add_model_reasons(
     talk: &Conversation,
     coverage: &ModelCoverage,
     manifest: &RunManifest,
-    judges: Option<&JudgeSummary>,
+    judges: [Option<&JudgeSummary>; 2],
 ) -> Assessment {
     let mut add = |reason: String| {
         if !reasons.contains(&reason) {
@@ -457,9 +511,11 @@ fn add_model_reasons(
         ]
         .map(str::to_owned),
     );
-    if let Some(j) = judges {
-        limitations.push(describe_judge(j));
-    }
+    let [first, second] = judges;
+    limitations.extend(first.map(describe_judge));
+    limitations.extend(second.map(|j| {
+        format!("{} This second judge got only what the first one had not confirmed.", describe_judge(j))
+    }));
     let status = match (talk.error.is_some(), reasons.is_empty()) {
         (true, _) => RunStatus::Failed,
         (_, true) => RunStatus::Complete,

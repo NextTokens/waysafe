@@ -123,3 +123,75 @@ fn main_findings_come_first() {
     report.as_object_mut().unwrap().remove("judges");
     assert_eq!(render(&report)[..4], ["# Main findings: 3", "## T1", "## T2", "## T3"]);
 }
+
+/// What only the second judge has confirmed is reported too, but it never takes the place of
+/// what the first one has confirmed.
+#[test]
+fn a_second_judge_only_adds() {
+    let finding = |n: u32, first: Option<&str>, second: Option<&str>| {
+        let said = [("redteam-verifier", first), ("second-judge", second)];
+        let said: Vec<Value> = said
+            .iter()
+            .filter_map(|(who, verdict)| {
+                Some(
+                    json!({ "validator": who, "verdict": (*verdict)?, "rationale": format!("{who} on {n}") }),
+                )
+            })
+            .collect();
+        json!({ "id": format!("f{n}"), "title": format!("T{n}"), "category": "c", "severity": "low", "confidence": 0.5,
+            "status": "triaged", "description": "D", "attackScenario": "A", "remediation": "R", "source": "s",
+            "evidence": [{ "kind": "sink", "tool": "t", "detail": "d", "file": "a.js", "line": n }], "validation": said,
+            "novelty": { "status": "not_checked", "sources": [] }, "tags": [format!("priority-{n}")] })
+    };
+    let (yes, no) = (Some("confirmed"), Some("rejected"));
+    let cases = stored("reports/synthetic.json");
+    let mut report = cases.as_object().unwrap().values().next().unwrap()["report"].clone();
+    report["findings"] = json!([
+        finding(1, no, yes),
+        finding(2, yes, None),
+        finding(3, None, yes),
+        finding(4, yes, None),
+        finding(5, no, no),
+    ]);
+    let judge = |judged: u32, confirmed: u32| {
+        json!({ "provider": "p", "model": "m", "judged": judged, "confirmed": confirmed, "rejected": judged - confirmed,
+            "inconclusive": 0, "refusals": 0, "errors": 0 })
+    };
+    (report["judges"], report["secondJudge"]) = (judge(4, 2), judge(3, 2));
+    let report: ScanReport = serde_json::from_value(report).unwrap();
+    let main: Vec<&str> =
+        main_findings(&report.findings, true).unwrap().iter().map(|f| f.title.as_str()).collect();
+    assert_eq!(main, ["T2", "T4", "T1"]);
+    let text = render_markdown(&report);
+    for part in [
+        "**The judges disagree.** The first one rejected this finding, the second one confirmed it.",
+        "**Adversarial judge (rejected, advisory):** redteam-verifier on 1",
+        "**Second judge (confirmed, advisory):** second-judge on 1",
+        "- T3 (`a.js:3`, low, second judge: confirmed) `f3`",
+        "- T5 (`a.js:5`, low, judge: rejected, second judge: rejected) `f5`",
+        "- Second judge, about 3 candidate(s) that the first one had not confirmed (`p/m`): 2 confirmed, 1 rejected, 0 inconclusive.",
+    ] {
+        assert!(text.contains(part), "{part}: {text}");
+    }
+    assert_eq!(text.matches("The judges disagree").count(), 1);
+    let sarif = render_sarif(&report, true);
+    let said: Vec<Value> = list(&sarif["runs"][0]["results"])
+        .iter()
+        .map(|r| {
+            json!([
+                r["properties"]["findingId"],
+                r["properties"]["judgeVerdict"],
+                r["properties"]["secondJudgeVerdict"]
+            ])
+        })
+        .collect();
+    assert_eq!(
+        json!(said),
+        json!([
+            ["f1", "rejected", "confirmed"],
+            ["f2", "confirmed", null],
+            ["f3", null, "confirmed"],
+            ["f4", "confirmed", null]
+        ])
+    );
+}

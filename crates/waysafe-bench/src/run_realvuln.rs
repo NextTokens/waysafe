@@ -70,7 +70,7 @@ pub struct Args {
     python: String,
 }
 
-fn prices(text: &str) -> std::result::Result<(f64, f64), String> {
+pub fn prices(text: &str) -> std::result::Result<(f64, f64), String> {
     let price = |text: &str| text.trim().parse().ok().filter(|p: &f64| p.is_finite() && *p >= 0.0);
     let both = text.split_once(',').and_then(|(a, b)| Some((price(a)?, price(b)?)));
     both.ok_or_else(|| "two prices are needed, such as 0.1,0.5".to_owned())
@@ -137,6 +137,7 @@ pub async fn run(args: Args) -> Result<()> {
             weakness: ANY_WEAKNESS.to_owned(),
             cwes: vec![],
             earlier: None,
+            kept: None,
             hunt: false,
             known_flaws: vec![],
         }),
@@ -155,6 +156,7 @@ pub async fn run(args: Args) -> Result<()> {
             ..Limits::default()
         },
         judge: None,
+        second_judge: None,
         shared_max_total_tokens: None,
         total_wall_time: None,
     };

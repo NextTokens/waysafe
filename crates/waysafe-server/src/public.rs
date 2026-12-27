@@ -80,7 +80,7 @@ fn public_report(report: ScanReport, repo_url: &str) -> Option<ScanReport> {
             model.stop_reason = "error".to_owned();
         }
     }
-    if let Some(judges) = &mut report.judges {
+    for judges in [&mut report.judges, &mut report.second_judge].into_iter().flatten() {
         judges.provider = None;
         judges.model = None;
         judges.total_tokens = None;
@@ -132,6 +132,9 @@ pub fn page_report(paths: &SavedPaths, repo_url: &str) -> Option<Value> {
     if let Some(judges) = &r.judges {
         out["judges"] = json!(judges);
     }
+    if let Some(judges) = &r.second_judge {
+        out["secondJudge"] = json!(judges);
+    }
     Some(out)
 }
 
@@ -180,6 +183,7 @@ mod tests {
             "limitations": ["Adversarial judge verdicts via SECRET-PROVIDER/SECRET-MODEL are advisory"],
             "model": { "provider": "SECRET-PROVIDER", "model": "SECRET-MODEL", "agent": "a", "turns": 1, "toolCalls": 1, "stopReason": "error: SECRET-HOST", "totalTokens": 5 },
             "judges": { "provider": "SECRET-PROVIDER", "model": "SECRET-MODEL", "judged": 1, "confirmed": 0, "rejected": 0, "inconclusive": 1, "refusals": 0, "errors": 1, "totalTokens": 7 },
+            "secondJudge": { "provider": "SECRET-PROVIDER", "model": "SECRET-MODEL", "judged": 1, "confirmed": 1, "rejected": 0, "inconclusive": 0, "refusals": 0, "errors": 0, "totalTokens": 7 },
         });
         let folder = tempfile::tempdir().unwrap();
         let file = |name: &str| folder.path().join(name).to_str().unwrap().to_owned();

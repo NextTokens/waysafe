@@ -12,7 +12,7 @@ R = {r["alphaId"]: r for r in map(json.loads, filter(str.strip, open(f"{RUN}/vlo
 # The judge confirmed this very finding, and it is one of the main ones.
 def main(findings):
     place = lambda f: next((int(t[9:]) for t in f["tags"] if t.startswith("priority-")), 1)
-    yes = lambda f: any(v["validator"] == "redteam-verifier" and v["verdict"] == "confirmed" for v in f["validation"])
+    yes = lambda f: any(v["validator"] in ("redteam-verifier", "second-judge") and v["verdict"] == "confirmed" for v in f["validation"])
     return [f["id"] for f in sorted((f for f in findings if f["status"] != "rejected" and yes(f)), key=place)[:3]]
 sink = lambda f: next((e for e in f["evidence"] if e["kind"] == "sink"), {})
 

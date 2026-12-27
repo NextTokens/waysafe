@@ -31,11 +31,11 @@ use waysafe_core::util::text::decode_utf8;
 use waysafe_core::util::time::{iso, now_iso};
 use waysafe_core::{Error, Result, TOOL_VERSION};
 use waysafe_runtime::advisories::{self, GITHUB};
-use waysafe_runtime::environment::{file_in_commit, git_commit};
+use waysafe_runtime::environment::{fetch_commit, file_in_commit, file_of_project};
 use waysafe_runtime::model::endpoint::ProviderName;
 
 use crate::log::{Entry, Origin, State};
-use crate::ready::{Current, Step, has_code};
+use crate::ready::{Current, POLICIES, Step, has_code, place_for_report};
 use crate::results;
 use crate::runs::{Kind, NewRun, Programs, Run, Runs, Status, Who, lock, steps, tail};
 use crate::settings::{Connection, Settings, TestKind, TestSet, is_key_name, replace, save_key};
@@ -225,6 +225,8 @@ struct NewReview {
     folder: String,
     reviewer: Who,
     judge: Option<Who>,
+    /// Another model, for what the judge does not confirm.
+    second_judge: Option<Who>,
     /// None reviews every file.
     files: Option<u32>,
     #[serde(default)]
@@ -253,6 +255,13 @@ struct NewEntry {
 #[derive(Deserialize)]
 struct NewOpinion {
     entries: Vec<String>,
+    judge: Who,
+}
+
+/// Lets another model look at what the judge of a review has not confirmed.
+#[derive(Deserialize)]
+struct NewSecond {
+    run: String,
     judge: Who,
 }
 
@@ -386,6 +395,7 @@ impl Page {
         match parts.as_slice() {
             ["api", "start", "scan"] => self.scan(read(body)?),
             ["api", "start", "review"] => self.review(read(body)?).await,
+            ["api", "start", "second"] => self.second_judge(&read(body)?),
             ["api", "start", "test"] => self.test(read(body)?),
             ["api", "runs", id, "stop"] => self.runs.stop(id).map(|()| json!({})),
             ["api", "runs", id, "continue"] => {
@@ -411,6 +421,10 @@ impl Page {
             }
             ["api", "log", "add"] => self.follow_up(&read(body)?),
             ["api", "log", "opinion"] => self.second_opinion(read(body)?),
+            ["api", "log", "prepare"] => {
+                let entries: Vec<String> = read(body["entries"].clone())?;
+                self.prepare(&entries).await
+            }
             ["api", "log", id, "update"] => {
                 let NewNote { state, note } = read(body)?;
                 self.runs.log.update(id, state, &note).map(|()| json!({}))
@@ -514,8 +528,10 @@ impl Page {
             let Ok(report) = results::report(folder) else { return Value::Null };
             let all = report["findings"].as_array().cloned().unwrap_or_default();
             let count = |test: &dyn Fn(&Value) -> bool| all.iter().filter(|f| test(f)).count();
+            let spent =
+                ["model", "judge", "secondJudge"].map(|who| report[who]["tokens"].as_u64().unwrap_or(0));
             json!({ "main": count(&|f| f["main"] == true), "all": count(&|f| f["status"] != "rejected"),
-                "tokens": report["model"]["tokens"].as_u64().unwrap_or(0) + report["judge"]["tokens"].as_u64().unwrap_or(0) })
+                "tokens": spent.iter().sum::<u64>() })
         })
     }
 
@@ -651,7 +667,7 @@ impl Page {
         if !run["cases"].is_null() {
             run["opened"] = opened;
         }
-        for who in ["reviewer", "judge"] {
+        for who in ["reviewer", "judge", "secondJudge"] {
             if let Ok(known) = serde_json::from_value::<Who>(run[who].clone()) {
                 run[who]["label"] = json!(self.label_of(&known));
             } else if let Some(model) = run[who]["model"].as_str().map(str::to_owned) {
@@ -688,6 +704,7 @@ impl Page {
             title: name_of(&folder),
             reviewer: None,
             judge: None,
+            second_judge: None,
             test: None,
             choices: json!({ "folder": folder }),
             token_limit: None,
@@ -699,22 +716,59 @@ impl Page {
     /// A finding that the owner wants to follow up, of a review or of a test.
     fn follow_up(&self, new: &NewEntry) -> Result<Value> {
         let folder = self.place(&new.run)?;
-        let (origin, findings) = match &new.case {
+        let its = |all: &Value| {
+            let finding = all["findings"].as_array()?.iter().find(|f| f["id"] == new.finding);
+            finding.cloned()
+        };
+        let missing = || Error::new("There is no such finding.");
+        let id = match &new.case {
             Some(case) => {
                 let case = results::case(&folder, case)?;
                 let project = case["project"].as_str().unwrap_or_default().to_owned();
                 let repository = advisories::repository(&project);
                 let origin = Origin { project, repository, run: new.run.clone(), ..Origin::default() };
-                (origin, case["findings"].clone())
+                self.runs.log.add(&origin, &its(&case).ok_or_else(missing)?)?
             }
             None => {
                 let report = results::report(&folder)?;
-                (self.runs.origin(&self.runs.get(&new.run)?, &report), report["findings"].clone())
+                let run = self.runs.get(&new.run)?;
+                self.runs.keep(&run, &report, &its(&report).ok_or_else(missing)?)?
             }
         };
-        let finding = findings.as_array().into_iter().flatten().find(|f| f["id"] == new.finding);
-        let finding = finding.ok_or_else(|| Error::new("There is no such finding."))?;
-        Ok(json!({ "id": self.runs.log.add(&origin, finding)? }))
+        Ok(json!({ "id": id }))
+    }
+
+    /// Another model looks at what the judge of a review has not confirmed. The new report has
+    /// both opinions.
+    fn second_judge(&self, new: &NewSecond) -> Result<Value> {
+        self.check_who(&new.judge, false)?;
+        let first = self.runs.get(&new.run)?;
+        if first.judge.as_ref().is_some_and(|judge| judge.model == new.judge.model) {
+            return Err(Error::new("This model was the first judge. Choose another one."));
+        }
+        let output = self.runs.output(&first.id);
+        let report = results::report_file(&output).ok_or_else(|| Error::new("There is no report."))?;
+        let folder = existing(first.choices["folder"].as_str().unwrap_or_default())?;
+        let mut args = vec!["research".to_owned(), folder.to_string_lossy().into_owned()];
+        args.extend(["--sarif", "--progress", "--unconfirmed"].map(str::to_owned));
+        args.push(format!("--recheck={}", report.display()));
+        args.extend(asked_for(&first));
+        let mut choices = first.choices.clone();
+        choices["secondOf"] = json!(first.id);
+        // It asks about some findings, so it is no large review that goes on where it was.
+        choices["large"] = json!(false);
+        let run = self.runs.add(NewRun {
+            kind: Kind::Review,
+            title: format!("{}, second judge", first.title),
+            choices,
+            reviewer: Some(new.judge.clone()),
+            judge: None,
+            second_judge: None,
+            test: None,
+            token_limit: None,
+            args,
+        })?;
+        Ok(json!({ "id": run.id }))
     }
 
     /// Lets another model judge findings of the log. Those of the same run go together.
@@ -746,22 +800,14 @@ impl Page {
                 args.push(format!("--finding={finding}"));
                 opinion_for[finding] = json!(entry.id);
             }
-            // The same question that the first judge got.
-            let cwes = run.choices["cwes"].as_array().into_iter().flatten();
-            let cwes: Vec<String> = cwes.filter_map(Value::as_u64).map(|cwe| cwe.to_string()).collect();
-            if !cwes.is_empty() {
-                args.push(format!("--cwe={}", cwes.join(",")));
-            }
-            let wish = run.choices["wish"].as_str().unwrap_or_default();
-            if !wish.is_empty() {
-                args.push(format!("--prompt={wish}"));
-            }
+            args.extend(asked_for(&run));
             let run = self.runs.add(NewRun {
                 kind: Kind::Review,
                 title: format!("Second opinion: {}", run.title),
                 choices: json!({ "folder": folder, "opinionFor": opinion_for, "model": model, "repository": entries[0].repository }),
                 reviewer: Some(new.judge.clone()),
                 judge: None,
+                second_judge: None,
                 test: None,
                 token_limit: None,
                 args,
@@ -775,19 +821,21 @@ impl Page {
     async fn published(&self, project: &str) -> Result<(String, Vec<KnownFlaw>)> {
         let name = advisories::repository(project)
             .ok_or_else(|| Error::new("Give the project on GitHub as owner/name."))?;
-        let github = lock(&self.runs.settings).github.clone();
-        let flaws = advisories::published(github.as_deref().unwrap_or(GITHUB), &name).await?;
+        let flaws = advisories::published(&self.github().0, &name).await?;
         Ok((name, flaws))
     }
 
-    /// Looks for the quoted code of a finding in the newest version. GitHub learns the name of
-    /// the project and nothing else. `version` is for projects that are not there.
-    async fn is_current(&self, id: &str, version: &str) -> Result<Value> {
-        let entry = self.runs.log.get(id)?;
-        if entry.state != State::Real {
-            return Err(Error::new("Say first that this finding is real."));
+    /// The address of GitHub's questions, and that of its projects.
+    fn github(&self) -> (String, String) {
+        match lock(&self.runs.settings).github.clone() {
+            Some(other) => (other.clone(), other),
+            None => (GITHUB.to_owned(), "https://github.com".to_owned()),
         }
-        let folder = entry.folder.clone().filter(|folder| folder.is_dir()).ok_or_else(|| {
+    }
+
+    /// Whether the quoted code of a finding is in a commit, or in the folder as it is.
+    async fn look_for_code(&self, entry: &Entry, commit: Option<&str>, version: &str) -> Result<()> {
+        let folder = entry.folder.as_deref().filter(|folder| folder.is_dir()).ok_or_else(|| {
             Error::new(
                 "The folder of this project is not on this computer any more. Check the project again.",
             )
@@ -796,62 +844,112 @@ impl Page {
         if quotes.is_empty() {
             return Err(Error::new("This finding quotes no code, so WaySafe cannot look for it."));
         }
-        // What was said before does not hold any more.
-        let gone = |why: String| -> Result<Value> {
-            self.runs.log.set_current(id, Err(why.clone()))?;
-            Err(Error::new(why))
-        };
-        let version: String = version.trim().chars().take(200).collect();
-        let commit = match &entry.repository {
-            Some(repository) => {
-                let github = lock(&self.runs.settings).github.clone();
-                let newest =
-                    advisories::newest_commit(github.as_deref().unwrap_or(GITHUB), repository).await?;
-                let own = git_commit(&folder.to_string_lossy()).await.ok_or_else(|| {
-                    Error::new("The folder does not say which version it has. Get the project with `git clone`, and check that folder.")
-                })?;
-                if own != newest {
-                    return gone(format!(
-                        "The folder has version {}, but the newest one is {}. Get it, for example with `git pull`, and check here again.",
-                        &own[..10],
-                        &newest[..10]
-                    ));
-                }
-                Some(newest)
-            }
-            None if version.chars().any(char::is_alphanumeric) => None,
-            None => {
-                return Err(Error::new(
-                    "Write which version the folder has, and how you know that it is the newest.",
-                ));
-            }
-        };
         for (file, code) in &quotes {
-            let source = match &commit {
-                Some(commit) => file_in_commit(&folder, commit, file).await,
+            let source = match commit {
+                Some(commit) => file_in_commit(folder, commit, file).await,
                 None => paths::safe_child(&folder.to_string_lossy(), file)
                     .ok()
                     .and_then(|path| fs::read(path).ok())
                     .map(|bytes| decode_utf8(&bytes)),
             };
             if !source.is_some_and(|source| has_code(&source, code)) {
-                return gone(format!(
+                // What was said before does not hold any more.
+                let why = format!(
                     "The newest version does not have the quoted code in {file} any more. It may be fixed. Check the project again."
-                ));
+                );
+                self.runs.log.set_current(&entry.id, Err(why.clone()))?;
+                return Err(Error::new(why));
             }
         }
-        let text = match &commit {
-            Some(commit) => format!("Commit {}", &commit[..10]),
-            None => version,
-        };
-        self.runs.log.set_current(id, Ok(Current { at: now_iso(), commit, text }))?;
-        Ok(json!({}))
+        let text = commit.map_or_else(|| version.to_owned(), |commit| format!("Commit {}", &commit[..10]));
+        let commit = commit.map(str::to_owned);
+        self.runs.log.set_current(&entry.id, Ok(Current { at: now_iso(), commit, text }))
+    }
+
+    /// For a project that is not on GitHub: somebody says which version the folder has.
+    async fn is_current(&self, id: &str, version: &str) -> Result<Value> {
+        let entry = self.runs.log.get(id)?;
+        let version: String = version.trim().chars().take(200).collect();
+        if entry.repository.is_some() {
+            return self.prepare(&[id.to_owned()]).await;
+        }
+        if !version.chars().any(char::is_alphanumeric) {
+            return Err(Error::new(
+                "Write which version the folder has, and how you know that it is the newest.",
+            ));
+        }
+        self.look_for_code(&entry, None, &version).await.map(|()| json!({}))
+    }
+
+    /// Does all steps before a report that need nobody: the newest version, the published flaws
+    /// and the rules of the project. GitHub learns the names of the projects and nothing else,
+    /// and each question is asked once for each project.
+    async fn prepare(&self, entries: &[String]) -> Result<Value> {
+        let (api, site) = self.github();
+        let mut projects: HashMap<String, (String, Vec<KnownFlaw>, bool)> = HashMap::new();
+        let mut problems = vec![];
+        for id in entries {
+            let entry = self.runs.log.get(id)?;
+            // An approval would not hold after new answers.
+            if !entry.is_open() || entry.is_ready() {
+                continue;
+            }
+            let [judge, _] = self.runs.get(&entry.run).map(|run| self.runs.judges(&run)).unwrap_or_default();
+            self.runs.log.set_judge(id, judge)?;
+            let title = entry.finding["title"].as_str().unwrap_or_default();
+            let mut problem = |why: String| problems.push(json!({ "id": id, "title": title, "why": why }));
+            let Some(repository) = entry.repository.clone() else {
+                problem("WaySafe does not know this project on GitHub.".to_owned());
+                continue;
+            };
+            if !projects.contains_key(&repository) {
+                let newest = advisories::newest_commit(&api, &repository).await?;
+                let flaws = advisories::published(&api, &repository).await?;
+                let has_form = advisories::has_private_form(&api, &repository).await?;
+                projects.insert(repository.clone(), (newest, flaws, has_form));
+            }
+            let (newest, flaws, has_form) = &projects[&repository];
+            self.runs.log.compare(id, &repository, flaws)?;
+            let folder = entry.folder.as_deref().filter(|folder| folder.is_dir());
+            let Some(folder) = folder else {
+                problem("The folder of this project is not on this computer any more.".to_owned());
+                continue;
+            };
+            if !fetch_commit(folder, &format!("{site}/{repository}.git"), newest).await {
+                problem(format!(
+                    "WaySafe could not get the newest version ({}). The folder has to come from `git clone`.",
+                    &newest[..10]
+                ));
+                continue;
+            }
+            if let Err(e) = self.look_for_code(&entry, Some(newest), "").await {
+                problem(e.to_string());
+            }
+            let mut rules = None;
+            for name in POLICIES {
+                rules = file_of_project(folder, newest, name).await;
+                if rules.is_some() {
+                    break;
+                }
+            }
+            let form = has_form.then(|| format!("https://github.com/{repository}/security/advisories/new"));
+            self.runs.log.set_rules(id, place_for_report(rules.as_deref(), form))?;
+        }
+        Ok(json!({ "problems": problems }))
     }
 
     async fn review(&self, new: NewReview) -> Result<Value> {
         let folder = existing(&new.folder)?;
         self.check_who(&new.reviewer, false)?;
-        new.judge.as_ref().map(|judge| self.check_who(judge, false)).transpose()?;
+        for judge in [&new.judge, &new.second_judge].into_iter().flatten() {
+            self.check_who(judge, false)?;
+        }
+        if let Some(second) = &new.second_judge {
+            let first = new.judge.as_ref().ok_or_else(|| Error::new("A second judge needs a first one."))?;
+            if first.model == second.model {
+                return Err(Error::new("Choose another model for the second judge than for the first one."));
+            }
+        }
         let is_large = new.large && new.files.is_some();
         let mut args = vec!["research".to_owned(), folder.to_string_lossy().into_owned()];
         args.extend(["--sarif", "--progress"].map(str::to_owned));
@@ -902,6 +1000,7 @@ impl Page {
             choices: json!({ "folder": folder, "files": new.files, "large": is_large, "cwes": new.cwes, "wish": wish, "hunt": new.hunt, "repository": repository }),
             reviewer: Some(new.reviewer),
             judge: new.judge,
+            second_judge: new.second_judge,
             test: None,
             token_limit: new.token_limit,
             args,
@@ -968,6 +1067,7 @@ impl Page {
             choices,
             reviewer: Some(new.reviewer),
             judge: new.judge,
+            second_judge: None,
             test: Some(test.id),
             token_limit: new.token_limit,
             args,
@@ -976,10 +1076,7 @@ impl Page {
     }
 
     fn label_of(&self, who: &Who) -> String {
-        let settings = lock(&self.runs.settings);
-        let model = settings.connection(&who.connection).ok();
-        let model = model.and_then(|c| c.models.iter().find(|m| m.name == who.model));
-        model.map(|m| m.label.clone()).filter(|l| !l.is_empty()).unwrap_or_else(|| who.model.clone())
+        self.runs.label_of(who)
     }
 
     /// Dollars for a million tokens in and out, if the owner has entered them.
@@ -1131,6 +1228,15 @@ fn free_id(name: &str, is_taken: impl Fn(&str) -> bool) -> String {
 
 fn name_of(folder: &Path) -> String {
     folder.file_name().map_or_else(|| "Project".to_owned(), |n| n.to_string_lossy().into_owned())
+}
+
+/// What the owner wanted a review to look for, so that every judge gets the same question.
+fn asked_for(run: &Run) -> Vec<String> {
+    let cwes = run.choices["cwes"].as_array().into_iter().flatten();
+    let cwes: Vec<String> = cwes.filter_map(Value::as_u64).map(|cwe| cwe.to_string()).collect();
+    let wish = run.choices["wish"].as_str().filter(|wish| !wish.is_empty());
+    let cwes = (!cwes.is_empty()).then(|| format!("--cwe={}", cwes.join(",")));
+    cwes.into_iter().chain(wish.map(|wish| format!("--prompt={wish}"))).collect()
 }
 
 fn existing(folder: &str) -> Result<PathBuf> {

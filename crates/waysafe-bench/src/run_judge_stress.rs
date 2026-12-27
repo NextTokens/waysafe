@@ -361,6 +361,7 @@ async fn judge(
         "judge-stress",
     );
     let options = Options {
+        is_second: false,
         in_order: false,
         reviewer: None,
         asks_again: true,

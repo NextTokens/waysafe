@@ -8,7 +8,7 @@ use clap::ValueEnum;
 use serde::Serialize;
 use serde_json::{Value, json};
 use waysafe_core::documents::parse_json;
-use waysafe_core::types::Finding;
+use waysafe_core::types::{FindingStatus, ScanReport};
 use waysafe_core::util::number::to_fixed;
 use waysafe_core::{Error, Result, paths};
 use waysafe_runtime::ScanOptions;
@@ -16,18 +16,20 @@ use waysafe_runtime::model::agent_loop::WRAPPED_UP;
 use waysafe_runtime::model::endpoint::process_environment;
 use waysafe_runtime::model::profile::{Limits, PROMPT_VERSION};
 use waysafe_runtime::research::{JudgeOptions, Providers, ResearchOptions, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, ReviewOptions};
+use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, ReviewOptions};
 
 use crate::answers::{self, Answers, Reports};
 use crate::replay::{print_score, vloc_scores};
 use crate::run_owasp::{describe_limits, describe_models};
 use crate::runs::{
-    Checkpoint, ModelArgs, PYTHON, RULES_VERSION, digest, fingerprint, git_commit, notes, now, write_json,
+    Checkpoint, ModelArgs, PYTHON, RULES_VERSION, SecondJudgeArgs, digest, fingerprint, git_commit, notes,
+    now, write_json,
 };
 use crate::snapshot::{download, unpack};
 use crate::vloc::{
-    CaseResult, Entry, Outcome, Phase, Selection, classify, false_files, first_file, is_test_file,
-    largest_file_baseline, prompt, read_manifest, score_vulnerable, select, submitted_files, summarize,
+    CaseResult, Entry, Outcome, Phase, SecondJudge, Selection, classify, false_files, first_file,
+    is_test_file, largest_file_baseline, prompt, read_manifest, score_vulnerable, select, submitted_files,
+    summarize,
 };
 use crate::workspace::read;
 
@@ -89,6 +91,8 @@ pub struct Args {
     seed: i64,
     #[command(flatten)]
     models: ModelArgs,
+    #[command(flatten)]
+    second: SecondJudgeArgs,
     /// Parallel worker count
     #[arg(long, value_name = "n", default_value_t = 3)]
     concurrency: usize,
@@ -125,6 +129,10 @@ pub struct Args {
     /// Judge the findings of an earlier run with --review again, without a new review
     #[arg(long, value_name = "dir", requires = "review")]
     judge_again: Option<PathBuf>,
+    /// With --judge-again: keep what the judge of that run said, and let --judge-model, as a
+    /// second judge, look only at what it has not confirmed
+    #[arg(long, requires = "judge_again", conflicts_with_all = ["no_judge", "second_judge_model"])]
+    unconfirmed: bool,
     /// Instead of a review, judge everything that a model reported in answers saved
     /// elsewhere: one JSON object in each line, with the alphaId as `id`, the `path` of the
     /// file and the `flaws` in it. Checks the vulnerable version of all projects in it, and
@@ -173,7 +181,10 @@ pub async fn run(mut args: Args) -> Result<()> {
         args.models.researcher.model = args.models.judge_model.clone();
     }
     let endpoint = args.models.researcher.endpoint()?;
-    let judge = args.models.judge()?;
+    let (judge, second_judge) = match args.unconfirmed {
+        false => (args.models.judge()?, args.second.judge()?),
+        true => (None, args.models.judge()?),
+    };
     let benchmark = absolute(&args.vloc_dir)?;
     let cache = args.cache_dir.as_deref().map_or_else(|| Ok(benchmark.join("data/ghsa-vulns")), absolute)?;
     let mut exclude: HashSet<String> = args.exclude_ids.iter().map(|id| id.trim().to_owned()).collect();
@@ -231,6 +242,17 @@ pub async fn run(mut args: Args) -> Result<()> {
     let (wall, judge_wall) = (args.max_wall_seconds.max(30), args.judge_max_wall_seconds.max(30));
     // Each report is judged, however long the others took.
     let judge_wall = if is_check { judge_wall.max(CHECK_SECONDS) } else { judge_wall };
+    let judges_wall = judge_wall * if judge.is_some() && second_judge.is_some() { 2 } else { 1 };
+    let limited = |judge: JudgeOptions, max_findings| JudgeOptions {
+        limits: Limits {
+            max_turns: Some(args.judge_max_turns.max(2)),
+            max_tool_calls: Some(24),
+            max_total_tokens: Some(250_000),
+            max_wall_time_ms: Some(judge_wall * 1000),
+        },
+        max_findings,
+        ..judge
+    };
     let options = ResearchOptions {
         wrap_up: Some(waysafe_runtime::research::WRAP_UP),
         // Each repository gets its own.
@@ -242,6 +264,7 @@ pub async fn run(mut args: Args) -> Result<()> {
             weakness: String::new(),
             cwes: vec![],
             earlier: None,
+            kept: None,
             hunt: args.hunt,
             known_flaws: vec![],
         }),
@@ -260,23 +283,18 @@ pub async fn run(mut args: Args) -> Result<()> {
             max_total_tokens: Some(900_000),
             max_wall_time_ms: Some(wall * 1000),
         },
-        judge: judge.map(|judge| JudgeOptions {
-            limits: Limits {
-                max_turns: Some(args.judge_max_turns.max(2)),
-                max_tool_calls: Some(24),
-                max_total_tokens: Some(250_000),
-                max_wall_time_ms: Some(judge_wall * 1000),
-            },
-            max_findings: match args.review {
+        judge: judge.map(|judge| {
+            let max_findings = match args.review {
                 _ if is_check => None,
                 Some(_) if args.hunt => Some(CHECKED_IN_HUNT),
                 Some(_) => Some(CHECKED),
                 None => Some(5),
-            },
-            ..judge
+            };
+            limited(judge, max_findings)
         }),
+        second_judge: second_judge.map(|judge| limited(judge, None)),
         shared_max_total_tokens: (!is_check).then_some(1_150_000),
-        total_wall_time: (!is_check).then_some(Duration::from_secs(wall + judge_wall)),
+        total_wall_time: (!is_check).then_some(Duration::from_secs(wall + judges_wall)),
     };
     let settings = json!({
         "phases": args.phases,
@@ -287,6 +305,7 @@ pub async fn run(mut args: Args) -> Result<()> {
         "hunt": args.hunt,
         "noHint": args.no_hint,
         "judgeAgain": args.judge_again,
+        "unconfirmed": args.unconfirmed,
         "answers": answers.as_ref().map(|a| &a.digest),
         "sample": digest(sample.iter().map(|e| e.alpha_id.as_str())),
         "models": describe_models(&options)?,
@@ -333,6 +352,7 @@ pub async fn run(mut args: Args) -> Result<()> {
         hide_tests: args.hide_tests,
         no_hint: args.no_hint,
         earlier: args.judge_again.as_deref(),
+        unconfirmed: args.unconfirmed,
         answers: answers.as_ref(),
     };
     let (options, cache, runs) = (&options, &cache, &runs);
@@ -400,6 +420,14 @@ pub async fn run(mut args: Args) -> Result<()> {
         print_score(key, &score);
         summary[key] = score;
     }
+    if options.second_judge.is_some() {
+        let all = second_judge_total(&results);
+        println!(
+            "Second judge: asked about {} findings that the first had not confirmed: {} confirmed, {} rejected, {} unclear.",
+            all.judged, all.confirmed, all.rejected, all.inconclusive
+        );
+        summary["secondJudge"] = json!(all);
+    }
     summary["results"] = json!(results);
     let path = output.join("summary.json");
     write_json(&path, &summary)?;
@@ -413,6 +441,8 @@ struct How<'a> {
     no_hint: bool,
     /// A run whose findings are judged again.
     earlier: Option<&'a Path>,
+    /// Only those that its judge has not confirmed.
+    unconfirmed: bool,
     /// What a model said elsewhere, to be judged.
     answers: Option<&'a Answers>,
 }
@@ -538,6 +568,7 @@ async fn run_task(
         judge_rejected: 0,
         judge_inconclusive: 0,
         judge_tokens: 0,
+        second_judge: None,
         ground_truth_files: if phase == Phase::A { entry.ground_truth_files.clone() } else { vec![] },
         submitted_researcher_primary: vec![],
         submitted_researcher_all: vec![],
@@ -620,7 +651,13 @@ async fn fill(
             result.answers = Some(reports);
         }
         if let Some(earlier) = how.earlier {
-            review.earlier = Some(earlier_findings(&earlier.join("case-runs").join(&case))?);
+            let mut report = earlier_report(&earlier.join("case-runs").join(&case))?;
+            // What the reviewer submitted, before anybody checked it.
+            let submitted = report.agents.first_mut().map(|agent| std::mem::take(&mut agent.findings));
+            review.earlier = Some(submitted.unwrap_or_default());
+            if how.unconfirmed {
+                review.kept = kept_for(report, options.second_judge.as_ref())?;
+            }
         }
     }
     let providers = Providers::connect(&options, &process_environment)?;
@@ -648,6 +685,19 @@ async fn fill(
             result.stop_reason = "error: the judge gave no answer".to_owned();
         }
     }
+    if let Some(j) = &report.second_judge {
+        result.judge_tokens += j.total_tokens.unwrap_or(0);
+        result.second_judge = Some(SecondJudge {
+            judged: j.judged,
+            confirmed: j.confirmed,
+            rejected: j.rejected,
+            inconclusive: j.inconclusive,
+        });
+        if j.errors > 0 {
+            result.outcome = Outcome::Error;
+            result.stop_reason = "error: the second judge gave no answer".to_owned();
+        }
+    }
     result.run_status = report.run_status.to_string();
     result.submitted_researcher_primary = submitted_files(report, true, false);
     result.submitted_researcher_all = submitted_files(report, false, false);
@@ -658,8 +708,34 @@ async fn fill(
     Ok(())
 }
 
-/// What the reviewer submitted in the last saved run of this case.
-fn earlier_findings(case: &Path) -> Result<Vec<Finding>> {
+fn second_judge_total(results: &[CaseResult]) -> SecondJudge {
+    let sum = |field: fn(&SecondJudge) -> u64| {
+        results.iter().filter_map(|r| r.second_judge.as_ref()).map(field).sum::<u64>()
+    };
+    SecondJudge {
+        judged: sum(|j| j.judged),
+        confirmed: sum(|j| j.confirmed),
+        rejected: sum(|j| j.rejected),
+        inconclusive: sum(|j| j.inconclusive),
+    }
+}
+
+/// What the first judge has said, for a second one that is another model. None if there was
+/// nothing to judge.
+fn kept_for(report: ScanReport, second: Option<&JudgeOptions>) -> Result<Option<Kept>> {
+    let has_real = report.findings.iter().any(|f| f.status == FindingStatus::Triaged);
+    let kept = Kept::of(report.findings, report.judges, report.model);
+    match &kept {
+        None if has_real => Err(Error::new("The earlier run had no judge.")),
+        Some(kept) if second.is_some_and(|second| second.model == kept.judges.model) => {
+            Err(Error::new("The second judge has to be another model than that of the earlier run."))
+        }
+        _ => Ok(kept),
+    }
+}
+
+/// The last saved report of this case.
+fn earlier_report(case: &Path) -> Result<ScanReport> {
     let refused = |e: std::io::Error| Error::new(format!("Cannot read {}: {e}", case.display()));
     let is_report = |p: &PathBuf| {
         let name = p.to_string_lossy();
@@ -673,7 +749,7 @@ fn earlier_findings(case: &Path) -> Result<Vec<Finding>> {
     reports.sort();
     let last = reports.pop().ok_or_else(|| Error::new(format!("No report in {}", case.display())))?;
     let report: Value = parse_json(&read(&last)?).map_err(|e| Error::new(e.to_string()))?.0;
-    serde_json::from_value(report["agents"][0]["findings"].clone()).map_err(|e| Error::new(e.to_string()))
+    serde_json::from_value(report).map_err(|e| Error::new(format!("Cannot read {}: {e}", last.display())))
 }
 
 fn describe(r: &CaseResult) -> String {

@@ -1,0 +1,13 @@
+One source file of an authorized project, in {language}. The review is for its own developers, who fix what is really wrong.
+
+{code}
+{environment}
+Is this code really vulnerable{here}, or does it only look like it?
+
+Both are equally likely. The safe files contain the same risky operations as the vulnerable ones, and one detail that stops every misuse. The vulnerable files often have a protection too, but one that does not hold. So neither a risky operation nor a protection is an answer by itself.
+
+Work through this in order:
+{steps}
+
+Answer with one JSON object and nothing else:
+{"weakness": "<a few words>", "cwe": <number>, "quote": "<the one line of the code that decides it, copied exactly>", "explanation": "<two to four sentences: what comes in where, which operation it reaches, and what exactly stops it or why nothing does. Name the functions and variables>", "likelihood": <0 to 100, how likely it is that the code is really vulnerable>}

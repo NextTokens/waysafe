@@ -53,6 +53,7 @@ pub async fn scan(mut options: ScanOptions) -> Result<ScanResult> {
         limitations,
         model: None,
         judges: None,
+        second_judge: None,
         extra: Extra::new(),
     };
 

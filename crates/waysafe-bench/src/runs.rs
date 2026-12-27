@@ -23,7 +23,7 @@ use waysafe_runtime::model::endpoint::{
     Endpoint, EndpointOptions, ProviderName, Reasoning, process_environment, resolve,
 };
 use waysafe_runtime::model::profile::PROMPT_VERSION;
-use waysafe_runtime::research::{JUDGE_KEY, JudgeOptions};
+use waysafe_runtime::research::{JUDGE_KEY, JudgeOptions, SECOND_JUDGE_KEY};
 
 use crate::owasp::Outcome;
 
@@ -72,6 +72,38 @@ pub struct ModelArgs {
     /// Disable adversarial judge pass
     #[arg(long)]
     no_judge: bool,
+}
+
+/// Another model, for what the judge has not confirmed.
+#[derive(clap::Args)]
+pub struct SecondJudgeArgs {
+    /// Another model judges what the first judge has not confirmed
+    #[arg(long, value_name = "name", conflicts_with = "no_judge")]
+    second_judge_model: Option<String>,
+    /// Its provider, if it is not that of --provider
+    #[arg(long, value_name = "name", requires = "second_judge_model")]
+    second_judge_provider: Option<String>,
+    /// Override the API base URL of the second judge
+    #[arg(long, value_name = "url", requires = "second_judge_model")]
+    second_judge_base_url: Option<String>,
+    /// The same as --reasoning for a second judge with a service of its own
+    #[arg(long, value_name = "level", requires = "second_judge_model")]
+    second_judge_reasoning: Option<String>,
+}
+
+impl SecondJudgeArgs {
+    pub fn judge(&self) -> Result<Option<JudgeOptions>> {
+        let Some(model) = &self.second_judge_model else { return Ok(None) };
+        let provider = self.second_judge_provider.as_deref();
+        Ok(Some(JudgeOptions {
+            provider: provider.map(|name| read_provider(name, "--second-judge-provider")).transpose()?,
+            model: Some(model.clone()),
+            base_url: self.second_judge_base_url.clone(),
+            api_key: process_environment(SECOND_JUDGE_KEY),
+            reasoning: self.second_judge_reasoning.as_deref().map(Reasoning::parse).transpose()?,
+            ..JudgeOptions::default()
+        }))
+    }
 }
 
 pub fn read_provider(name: &str, flag: &str) -> Result<ProviderName> {

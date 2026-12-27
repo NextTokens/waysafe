@@ -172,6 +172,7 @@ impl Outside for Script {
         Ok(Providers {
             researcher: Box::new(Model { is_judge: false, fails }),
             judge: Some(Box::new(Model { is_judge: true, fails })),
+            second_judge: None,
         })
     }
 }

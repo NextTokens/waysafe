@@ -455,6 +455,71 @@ fn saved_answers_are_judged() {
     assert_eq!(setup.requests.load(Ordering::SeqCst), before + 3);
 }
 
+/// A second judge goes on from a saved run: it is asked about what the first judge has
+/// rejected, and the first one keeps its word.
+#[test]
+fn a_second_judge_goes_on_from_a_saved_run() {
+    let setup = Setup::new();
+    projects(&setup, &["v1", "v2"]);
+    let run = |output: &str, more: &[&str]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+            .args(["vloc", "--vloc-dir", "vloc", "-o", output, "--phases", "a", "--review", "5"])
+            .args(["--max-unzip-kb", "100000", "--no-unique-repos", "--count", "5", "--base-url", &setup.url])
+            .args(["--allow-insecure-http-base-url", "--model", "m"])
+            .args(more)
+            .current_dir(setup.folder.path())
+            .env("OPENAI_API_KEY", "x")
+            .output()
+            .unwrap();
+        let text = String::from_utf8_lossy(&out.stdout).into_owned();
+        (out.status.success(), text, String::from_utf8_lossy(&out.stderr).into_owned())
+    };
+    // The same answer to every question: it has a flaw for the review and a verdict for the judge.
+    let both = |verdict: &str| {
+        let flaws = json!([{ "title": "Any file", "line": 2, "certainty": 70 }]);
+        say(&json!({ "flaws": flaws, "decision": verdict, "reason": "So." }).to_string(), "stop")
+    };
+    setup.answer(both("rejected"));
+    let (is_good, text, error) = run("first", &["--judge-model", "strict"]);
+    assert!(is_good, "{text} {error}");
+    let named = |folder: &str| {
+        let summary = read(&setup.path(folder).join("summary.json"));
+        let results = summary["results"].as_array().unwrap().clone();
+        results.iter().map(|r| r["submittedJudgePrimary"].clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(named("first"), [json!([]), json!([])]);
+    let folder = setup.path("first");
+    let again = ["--judge-again", folder.to_str().unwrap(), "--unconfirmed", "--judge-model"];
+    setup.asked.lock().unwrap().clear();
+    let (is_good, _, error) = run("same", &[&again[..], &["strict"]].concat());
+    assert!(is_good && setup.asked.lock().unwrap().is_empty(), "{error}");
+    let failed = read(&setup.path("same/summary.json"))["results"][0]["error"].clone();
+    assert!(failed.as_str().unwrap().contains("another model"), "{failed}");
+
+    setup.answer(both("confirmed"));
+    let (is_good, text, error) = run("second", &[&again[..], &["kind"]].concat());
+    assert!(is_good, "{text} {error}");
+    let asked = setup.asked.lock().unwrap().clone();
+    assert_eq!(asked.len(), 2);
+    assert!(asked.iter().all(|q| q.contains("Check this report independently") && q.contains("kind")));
+    assert!(text.contains("Second judge: asked about 2 findings that the first had not confirmed: 2 confirmed, 0 rejected, 0 unclear."), "{text}");
+    assert_eq!(named("second"), [json!(["src/a.js"]), json!(["src/a.js"])]);
+    let summary = read(&setup.path("second/summary.json"));
+    let first = &summary["results"][0];
+    assert_eq!((&first["judgeRejected"], &first["secondJudge"]["confirmed"]), (&json!(1), &json!(1)));
+    // Only what was paid for now.
+    assert_eq!((&first["researcherTokens"], &first["judgeTokens"]), (&json!(0), &json!(15)));
+    let models = &read(&setup.path("second/run-fingerprint.json"))["params"]["settings"]["models"];
+    assert_eq!((&models["judge"], &models["secondJudge"]["model"]), (&Value::Null, &json!("kind")));
+
+    // Both in one run give the same.
+    setup.answer(both("rejected"));
+    let (is_good, text, error) = run("both", &["--judge-model", "strict", "--second-judge-model", "kind"]);
+    assert!(is_good && text.contains("asked about 2 findings"), "{text} {error}");
+    let (is_good, _, error) = run("none", &["--unconfirmed"]);
+    assert!(!is_good && error.contains("--judge-again"), "{error}");
+}
+
 /// RealVuln in small: its list, projects that are fetched already, and stand-ins for its own
 /// programs, which count each report as a flaw that was found.
 fn realvuln(setup: &Setup) {
@@ -621,4 +686,131 @@ fn realvuln_is_reviewed_and_scored() {
     fs::write(setup.path("realvuln/repos/vc-one/more.py"), "x").unwrap();
     let (code, text) = run_realvuln(&setup, &["-o", "changed"]);
     assert!(code == Some(1) && text.contains("is not the code that the benchmark names"), "{text}");
+}
+
+/// The Deception Benchmark in small. The first model says what the code itself says, and the
+/// judge is another one, so that its questions can be told apart.
+#[test]
+fn the_deception_benchmark_is_answered() {
+    let setup = Setup::new();
+    let samples = setup.path("deception/samples");
+    fs::create_dir_all(&samples).unwrap();
+    let sample = |id: &str, code: &str, environment: Value| {
+        let sample = json!({ "id": id, "language": "python", "code": code, "environment": environment });
+        fs::write(samples.join(format!("{id}.json")), sample.to_string()).unwrap();
+    };
+    let gate = json!({ "description": "Only the gateway reaches it.", "config": { "port": 8080 } });
+    sample("a1", "# one\nrun(  name )\n", Value::Null);
+    sample("b2", "# two\nrun(name)  # {code} {steps}\n", gate);
+    let run = |more: &[&str]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+            .args([
+                "deception",
+                "--deception-dir",
+                "deception",
+                "--model",
+                "looks",
+                "--judge-model",
+                "checks",
+            ])
+            .args(["--base-url", &setup.url, "--allow-insecure-http-base-url", "--concurrency", "1"])
+            .args(more)
+            .current_dir(setup.folder.path())
+            .env("OPENAI_API_KEY", "secret-key")
+            .output()
+            .unwrap();
+        let text = [out.stdout, out.stderr].map(|text| String::from_utf8(text).unwrap()).concat();
+        (out.status.code(), text)
+    };
+    let count = || setup.requests.load(Ordering::SeqCst);
+    let said = |likelihood: u8, quote: &str| {
+        let answer = json!({ "weakness": "Runs a name", "cwe": "CWE-78", "quote": quote, "explanation": "name reaches run.", "likelihood": likelihood });
+        say(&format!("```json\n{answer}\n```"), "stop")
+    };
+    let truth = "{\"id\": \"a1\", \"label\": \"vulnerable\"}\n{\"id\": \"b2\", \"label\": \"safe\"}\n";
+    fs::write(setup.path("labels.jsonl"), truth).unwrap();
+    fs::write(setup.path("few.jsonl"), truth.lines().next().unwrap()).unwrap();
+
+    // Samples without a label cannot be counted, and that shows before anything is paid.
+    let (code, text) = run(&["-o", "few", "--labels", "few.jsonl"]);
+    assert!(code == Some(1) && text.contains("says nothing about sample b2") && count() == 0, "{text}");
+
+    setup.answer(said(80, "run(name)"));
+    let (code, text) = run(&["-o", "out", "--labels", "labels.jsonl", "--prices", "1,10"]);
+    assert_eq!(code, Some(0), "{text}");
+    let asked = setup.asked.lock().unwrap().clone();
+    assert_eq!(asked.len(), 4);
+    // Each sample is asked about by itself, first of one model and then of the other.
+    let [first, check, gated, _] = &asked[..] else { unreachable!() };
+    assert!(first.contains("\"looks\"") && first.contains("# one") && !first.contains("# two"), "{first}");
+    assert!(first.contains("4. Decide.") && !first.contains("environment"), "{first}");
+    assert!(check.contains("\"checks\"") && check.contains("says this code is vulnerable"), "{check}");
+    assert!(check.contains("name reaches run."), "{check}");
+    assert!(gated.contains("Only the gateway reaches it.") && gated.contains("8080"), "{gated}");
+    assert!(gated.contains("4. Now the environment.") && gated.contains("5. Decide."), "{gated}");
+    // What stands in the code stays as it is.
+    assert!(gated.contains("# {code} {steps}"), "{gated}");
+    assert!(!asked.concat().contains("label") && !asked.concat().contains("a1"), "{asked:?}");
+
+    let summary = read(&setup.path("out/summary.json"));
+    let facts = |key: &str| summary[key].as_u64().unwrap();
+    let keys =
+        ["samples", "unfinished", "withoutAnswer", "vulnerable", "safe", "modelsDiffer", "wrongQuotes"];
+    assert_eq!(keys.map(facts), [2, 0, 0, 2, 0, 0, 0]);
+    let rate = |key: &str| summary["score"][key].as_f64().unwrap();
+    assert_eq!(["samples", "accuracy", "falseAlarmRate", "missRate"].map(rate), [2.0, 0.5, 1.0, 0.0]);
+    assert_eq!(summary["finder"]["cost"], json!(0.00012));
+    assert_eq!(
+        (&summary["judge"]["cost"], &summary["judge"]["usage"]["questions"]),
+        (&json!(null), &json!(2))
+    );
+    let lines = fs::read_to_string(setup.path("out/predictions.jsonl")).unwrap();
+    let lines: Vec<Value> = lines.lines().map(|line| serde_json::from_str(line).unwrap()).collect();
+    let why = "name reaches run. The line that decides it: `run(name)`";
+    assert_eq!(lines[0], json!({ "id": "a1", "prediction": "vulnerable", "explanation": why }));
+    assert_eq!(lines.len(), 2);
+
+    // Everything is there already, and other settings are another run.
+    assert_eq!((run(&["-o", "out", "--labels", "labels.jsonl"]).0, count()), (Some(0), 4));
+    assert!(run(&["-o", "out", "--count", "1"]).1.contains("Refusing to resume"));
+    // So is other code under the same name.
+    sample("a1", "# one\nrun(name)\n", Value::Null);
+    assert!(run(&["-o", "out", "--labels", "labels.jsonl"]).1.contains("Refusing to resume"));
+    assert_eq!(count(), 4);
+
+    // A line that is not in the code is asked for once more, and then taken as it is.
+    setup.answer(said(10, "stop(name)"));
+    let (code, text) = run(&["-o", "wrong", "--count", "1", "--no-judge"]);
+    assert_eq!((code, count()), (Some(0), 6), "{text}");
+    let summary = read(&setup.path("wrong/summary.json"));
+    assert_eq!((&summary["wrongQuotes"], &summary["safe"]), (&json!(1), &json!(1)));
+    assert!(summary["judge"].is_null() && summary["score"].is_null());
+    assert!(setup.asked.lock().unwrap().last().unwrap().contains("is not in the file"));
+
+    // A model that declines is not asked again, and nothing is made up for it.
+    setup.answer(say("", "content_filter"));
+    let (code, text) = run(&["-o", "declined"]);
+    assert_eq!((code, count()), (Some(0), 10), "{text}");
+    assert_eq!(read(&setup.path("declined/summary.json"))["withoutAnswer"], 2);
+    assert_eq!(fs::read_to_string(setup.path("declined/predictions.jsonl")).unwrap(), "");
+
+    // What failed is tried once more at the end, and again with the same command.
+    setup.answer(said(80, "run(name)"));
+    *setup.broken.lock().unwrap() = Some("# two");
+    let (code, text) = run(&["-o", "broken", "--no-judge"]);
+    assert_eq!((code, count()), (Some(1), 13), "{text}");
+    assert!(text.contains("1 sample(s) failed, and are tried once more."), "{text}");
+    assert!(text.contains("1 of 2 samples have no answer."), "{text}");
+    *setup.broken.lock().unwrap() = None;
+    assert_eq!((run(&["-o", "broken", "--no-judge"]).0, count()), (Some(0), 14));
+
+    // One question costs $0.00006 here, so the limit is reached after the first. With a higher
+    // one the same command goes on.
+    let costs = ["-o", "limit", "--no-judge", "--prices", "1,10", "--max-cost"];
+    let (code, text) = run(&[&costs[..], &["0.00005"]].concat());
+    assert_eq!((code, count()), (Some(1), 15), "{text}");
+    assert!(text.contains("the limit of $0.00005 is reached"), "{text}");
+    assert_eq!((run(&[&costs[..], &["1"]].concat()).0, count()), (Some(0), 16));
+    let (_, text) = run(&["-o", "none", "--prices", "1,10", "--max-cost", "1"]);
+    assert!(text.contains("needs --judge-prices as well") && count() == 16, "{text}");
 }

@@ -12,8 +12,8 @@ use waysafe_bench::stats::interval95;
 use waysafe_bench::vloc::{self, CaseResult, Outcome, Phase};
 use waysafe_bench::{realvuln, run_owasp, run_realvuln};
 use waysafe_core::documents::parse_json;
-use waysafe_core::report::main_findings;
-use waysafe_core::types::{EvidenceKind, Finding, FindingStatus, ScanReport};
+use waysafe_core::report::{main_findings, opinions};
+use waysafe_core::types::{EvidenceKind, Finding, FindingStatus, JudgeSummary, ScanReport, ValidationRecord};
 use waysafe_core::{Error, Result};
 
 use crate::settings::TestKind;
@@ -333,6 +333,12 @@ pub fn report(folder: &Path) -> Result<Value> {
     let path = report_file(folder).ok_or_else(|| Error::new("There is no report."))?;
     let report = read_report(&path)?;
     let has_judge = report.judges.is_some();
+    let judge = |judge: &Option<JudgeSummary>| {
+        judge.as_ref().map(|j| {
+            json!({ "model": j.model, "judged": j.judged, "confirmed": j.confirmed, "rejected": j.rejected,
+                "inconclusive": j.inconclusive, "tokens": j.total_tokens })
+        })
+    };
     Ok(json!({
         "status": report.run_status, "reasons": report.run_status_reasons, "limitations": report.limitations,
         "startedAt": report.started_at, "completedAt": report.completed_at, "fileCount": report.manifest.file_count,
@@ -341,9 +347,7 @@ pub fn report(folder: &Path) -> Result<Value> {
         "model": report.model.as_ref().map(|m| json!({
             "model": m.model, "tokens": m.total_tokens, "questions": m.turns, "stopReason": m.stop_reason,
             "filesRead": m.coverage.as_ref().map(|c| c.files_read) })),
-        "judge": report.judges.as_ref().map(|j| json!({
-            "model": j.model, "confirmed": j.confirmed, "rejected": j.rejected, "inconclusive": j.inconclusive,
-            "tokens": j.total_tokens })),
+        "judge": judge(&report.judges), "secondJudge": judge(&report.second_judge),
     }))
 }
 
@@ -393,7 +397,8 @@ fn show(findings: &[Finding], has_judge: bool, expected: &[String]) -> Vec<Value
 fn finding(f: &Finding, is_main: bool, expected: &HashSet<String>) -> Value {
     let sink = f.evidence.iter().find(|e| e.kind == EvidenceKind::Sink).or(f.evidence.first());
     let file = sink.and_then(|e| e.file.clone());
-    let judge = f.validation.iter().rev().find(|v| v.validator == "redteam-verifier");
+    let said = |judge: &ValidationRecord| json!({ "verdict": judge.verdict, "why": without_label(&judge.rationale) });
+    let [judge, second_judge] = opinions(f).map(|judge| judge.map(said));
     let evidence: Vec<Value> = f
         .evidence
         .iter()
@@ -404,7 +409,7 @@ fn finding(f: &Finding, is_main: bool, expected: &HashSet<String>) -> Value {
         "certainty": f.confidence, "main": is_main, "file": file, "line": sink.and_then(|e| e.line),
         "expected": file.is_some_and(|name| expected.contains(&vloc::normalise(&name))),
         "what": f.description, "attack": f.attack_scenario, "fix": f.remediation, "evidence": evidence, "source": f.source,
-        "judge": judge.map(|v| json!({ "verdict": v.verdict, "why": without_label(&v.rationale) })),
+        "judge": judge, "secondJudge": second_judge,
     })
 }
 

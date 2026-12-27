@@ -1,7 +1,7 @@
 use indexmap::IndexMap;
 use serde_json::{Map, Value, json};
 
-use super::{ReportView, filled, last_judge, last_verifier, percent};
+use super::{ReportView, confirmed_by, filled, last_verifier, opinions, percent};
 use crate::types::*;
 use crate::{TOOL_NAME, TOOL_VERSION};
 
@@ -51,11 +51,11 @@ pub fn render(report: ReportView, confirmed_only: bool) -> Value {
     })
 }
 
-/// Past independent validation, or triaged and confirmed by the model judge.
+/// Past independent validation, or triaged and confirmed by a model judge.
 pub fn is_confirmed_for_gate(f: &Finding) -> bool {
     match f.status {
         FindingStatus::Validated | FindingStatus::NoveltyChecked | FindingStatus::ProbableZeroDay => true,
-        FindingStatus::Triaged => last_judge(f).is_some_and(|j| j.verdict == Verdict::Confirmed),
+        FindingStatus::Triaged => confirmed_by(f).is_some(),
         _ => false,
     }
 }
@@ -145,13 +145,16 @@ fn physical_location(e: &Evidence) -> Value {
 fn result(rule_id: String, f: &Finding) -> Option<Value> {
     let primary = f.primary_evidence()?;
     let verifier = last_verifier(f);
-    let judge = last_judge(f);
+    let [judge, second_judge] = opinions(f);
     let mut status = format!("Status: {}", f.status);
     if let Some((_, confidence)) = verifier {
         status += &format!(" (verifier confidence {})", percent(confidence));
     }
     if let Some(judge) = judge {
         status += &format!(" | adversarial judge: {}", judge.verdict);
+    }
+    if let Some(judge) = second_judge {
+        status += &format!(" | second judge: {}", judge.verdict);
     }
     let message = format!("{}. {}\n\nRemediation: {}\n\n{status}.", f.title, f.description, f.remediation);
     let label = |e: &Evidence| json!({ "text": format!("[{}] {}", e.kind, e.detail) });
@@ -201,6 +204,9 @@ fn result(rule_id: String, f: &Finding) -> Option<Value> {
     }
     if let Some(judge) = judge {
         put("judgeVerdict", json!(judge.verdict));
+    }
+    if let Some(judge) = second_judge {
+        put("secondJudgeVerdict", json!(judge.verdict));
     }
     put("source", json!(f.source));
     put("noveltyStatus", json!(f.novelty.status));

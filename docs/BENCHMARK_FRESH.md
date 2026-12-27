@@ -153,3 +153,21 @@ Then WaySafe let Sonnet 5.6 judge all 101 reports (`--answers`), which are 79 wi
 - **The judge rejected all five that are known to be right**, so "rejected" is no proof of a false report. These are flaws that the same model had missed as a reviewer.
 - "Confirmed" is the opinion of a model. Nobody has checked yet whether the 17 are real, already published elsewhere, or still in the code of today.
 - No question was declined. About 1.5 million tokens.
+
+## A second judge
+
+26 December 2026. Development: the 26 projects are those of the check above, which are used up as a test. Of the 12 flaws that Sonnet had found in them, 8 were reported; four were lost because the judge rejected them or never saw them. DeepSeek V4.1 Flash with low reasoning was asked about the 116 findings that the first judge (Sonnet 5.6) had not confirmed, once and with the same question.
+
+Written down before: it is worth having if at least 2 of the 4 come back, and no more than half of the 116 are confirmed.
+
+| | First judge alone | With the second judge |
+|---|---:|---:|
+| Published flaw confirmed | 8 of 26 | 10 of 26 |
+| Published flaw among the three main findings | 8 of 26 | 9 of 26 |
+| Confirmed findings | 44 | 119 |
+
+- **2 of the 4 came back, but 75 of the 116 were confirmed (65%). So it did not pass**, and it is not used unless somebody asks for it.
+- The other 72 confirmed findings are not all wrong. Nobody has checked them.
+- Being stricter does not help. Counting only what the second judge is at least 75% sure of leaves 44 more findings and one of the four flaws; from 80%, 30 more findings and none.
+- In a test with 20 known flaws and their fixed versions, the same model had confirmed 17 of the flaws and 3 of the fixed versions. A whole review also reports many small things that nobody has published, and to these it says yes as well.
+- 2.1 million tokens, about $1.

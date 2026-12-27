@@ -19,6 +19,8 @@ pub use transcript::redact;
 
 /// The validator name of the model judge. Its verdicts are advice only.
 pub const REDTEAM_VALIDATOR_ID: &str = "redteam-verifier";
+/// That of the second judge, another model, which only gets what the first has not confirmed.
+pub const SECOND_JUDGE_ID: &str = "second-judge";
 
 /// What the renderers need, from any report version. `None` means the version did not
 /// record it.
@@ -36,6 +38,7 @@ pub struct ReportView<'a> {
     pub limitations: &'a [String],
     pub model: Option<&'a ModelRunSummary>,
     pub judges: Option<&'a JudgeSummary>,
+    pub second_judge: Option<&'a JudgeSummary>,
 }
 
 impl<'a> From<&'a ScanReport> for ReportView<'a> {
@@ -53,6 +56,7 @@ impl<'a> From<&'a ScanReport> for ReportView<'a> {
             limitations: &r.limitations,
             model: r.model.as_ref(),
             judges: r.judges.as_ref(),
+            second_judge: r.second_judge.as_ref(),
         }
     }
 }
@@ -72,6 +76,7 @@ impl<'a> From<&'a ReportV1> for ReportView<'a> {
             limitations: &r.limitations,
             model: None,
             judges: None,
+            second_judge: None,
         }
     }
 }
@@ -126,21 +131,28 @@ fn last_verifier(finding: &Finding) -> Option<(&ValidationRecord, f64)> {
 const MAIN: usize = 3;
 
 /// After a comparison: the first ones in its order, and if there was a judge, only those
-/// that it confirmed. None if the findings were not compared.
+/// that were confirmed. What only the second judge has confirmed comes last, so that it takes
+/// no place away. None if the findings were not compared.
 pub fn main_findings(findings: &[Finding], is_judged: bool) -> Option<Vec<&Finding>> {
     let mut order: Vec<&Finding> = findings.iter().filter(|f| f.status != FindingStatus::Rejected).collect();
     if order.iter().all(|f| f.priority().is_none()) {
         return None;
     }
-    order.retain(|f| f.priority().is_some());
-    order.sort_by_key(|f| f.priority());
-    order.retain(|f| !is_judged || last_judge(f).is_some_and(|j| j.verdict == Verdict::Confirmed));
+    order.retain(|f| f.priority().is_some() && (!is_judged || confirmed_by(f).is_some()));
+    order.sort_by_key(|f| (confirmed_by(f).filter(|_| is_judged), f.priority()));
     order.truncate(MAIN);
     Some(order)
 }
 
-fn last_judge(finding: &Finding) -> Option<&ValidationRecord> {
-    finding.validation.iter().rev().find(|r| r.validator == REDTEAM_VALIDATOR_ID)
+/// What the first and the second judge say about a finding.
+pub fn opinions(finding: &Finding) -> [Option<&ValidationRecord>; 2] {
+    let last = |judge: &str| finding.validation.iter().rev().find(|r| r.validator == judge);
+    [last(REDTEAM_VALIDATOR_ID), last(SECOND_JUDGE_ID)]
+}
+
+/// The first judge that has confirmed a finding: 0, or 1 for the second one.
+pub fn confirmed_by(finding: &Finding) -> Option<usize> {
+    opinions(finding).iter().position(|said| said.is_some_and(|j| j.verdict == Verdict::Confirmed))
 }
 
 fn percent(confidence: f64) -> String {

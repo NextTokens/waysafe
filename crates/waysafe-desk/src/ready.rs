@@ -1,6 +1,11 @@
 //! What has to be done before a finding may be reported. A wrong report costs the people who
-//! maintain a project their time, and can get its sender banned. WaySafe checks what it can;
-//! the rest is the word of a person, kept with the day.
+//! maintain a project their time, and can get its sender banned. Several AI models judge a
+//! finding, and WaySafe checks the rest itself. The owner only has to say yes at the end. A
+//! person can stand in for each of these steps, and the report says who has checked it.
+
+use std::sync::LazyLock;
+
+use regex::Regex;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -14,17 +19,20 @@ use crate::log::{Entry, State};
 
 /// Projects change, and others report flaws too.
 const DAYS: i64 = 7;
+/// So many different models have to agree, and nobody may disagree. In a test three did so on
+/// 14 of 20 known flaws, and on 2 of the 20 versions in which they were fixed.
+const JUDGES: usize = 3;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Step {
-    /// A person with security knowledge has checked it.
+    /// Several AI models agree, or a person has checked it.
     Confirmed,
     /// The quoted code is in the newest version.
     Current,
-    /// Nobody has published it, as far as a person can see.
+    /// Nothing that the project has published looks like it, or a person says that it is another.
     Unknown,
-    /// The project's rules for reports are read, and there is a private place for this one.
+    /// The project's rules do not speak against it, and there is a private place for it.
     Rules,
     /// The owner says yes to all of it. Always the last one.
     Approved,
@@ -35,10 +43,10 @@ impl Step {
 
     pub fn title(self) -> &'static str {
         match self {
-            Self::Confirmed => "A person with security knowledge has confirmed it",
+            Self::Confirmed => "Three AI models agree, or a person has confirmed it",
             Self::Current => "The code is still in the newest version",
             Self::Unknown => "It is not known already",
-            Self::Rules => "The rules of the project are read, and the report goes to a private place",
+            Self::Rules => "The rules of the project allow it, and there is a private place for it",
             Self::Approved => "The owner has approved the report",
         }
     }
@@ -75,6 +83,8 @@ pub struct Checks {
     pub current: Option<Current>,
     pub unknown: Option<Said>,
     pub rules: Option<Said>,
+    /// What the rules say about AI and scanners, which somebody has to read.
+    pub limits: Vec<String>,
     pub approved: Option<Approval>,
 }
 
@@ -85,7 +95,7 @@ fn is_fresh(at: &str, now: i64) -> bool {
 
 impl Entry {
     fn seal(&self) -> String {
-        let Checks { confirmed, current, unknown, rules, .. } = &self.checks;
+        let Checks { confirmed, current, unknown, rules, limits, .. } = &self.checks;
         let all = json!([
             self.finding,
             self.project,
@@ -93,40 +103,78 @@ impl Entry {
             self.commit,
             self.known,
             self.opinions,
-            [json!(confirmed), json!(current), json!(unknown), json!(rules)]
+            self.judged_by,
+            [json!(confirmed), json!(current), json!(unknown), json!(rules), json!(limits)]
         ]);
         sha256(compact(&all).as_bytes())
     }
 
+    /// The models that have all confirmed it, or why that is not enough.
+    pub fn agreement(&self) -> std::result::Result<Vec<&str>, String> {
+        const UNKNOWN: &str = "The first judge";
+        let first = self.finding["judge"]["verdict"].as_str();
+        let first = first.map(|verdict| (self.judged_by.as_deref().unwrap_or(UNKNOWN), verdict));
+        let others = self.opinions.iter().map(|o| (o.model.as_str(), o.verdict.as_str()));
+        let all: Vec<(&str, &str)> = first.into_iter().chain(others).collect();
+        if let Some((model, verdict)) = all.iter().find(|(_, verdict)| *verdict != "confirmed") {
+            return Err(match *verdict {
+                "rejected" => format!("{model} does not agree."),
+                "gone" => format!("The code had changed when {model} looked at it."),
+                _ => format!("{model} is not sure."),
+            });
+        }
+        // It could be one of the others.
+        let mut models: Vec<&str> =
+            all.into_iter().map(|(model, _)| model).filter(|m| *m != UNKNOWN).collect();
+        models.sort_unstable();
+        models.dedup();
+        match models.len() {
+            n if n >= JUDGES => Ok(models),
+            n => Err(format!("{n} of {JUDGES} different AI models have confirmed it so far.")),
+        }
+    }
+
+    /// Nobody has set it aside or sent it.
+    pub fn is_open(&self) -> bool {
+        matches!(self.state, State::Open | State::Real)
+    }
+
     /// Why a step is still to do. None if it is done.
-    fn lacks(&self, step: Step, now: i64) -> Option<&'static str> {
+    fn lacks(&self, step: Step, now: i64) -> Option<String> {
         const OLD: &str = "That was more than 7 days ago. Check it again.";
         let checks = &self.checks;
         match step {
-            Step::Confirmed => checks.confirmed.is_none().then_some("Nobody has confirmed it yet."),
+            Step::Confirmed if checks.confirmed.is_some() => None,
+            Step::Confirmed => self.agreement().err(),
             Step::Current => match &checks.current {
-                None => Some("Not checked yet."),
-                Some(current) => (!is_fresh(&current.at, now)).then_some(OLD),
+                None => Some("Not checked yet.".to_owned()),
+                Some(current) => (!is_fresh(&current.at, now)).then(|| OLD.to_owned()),
             },
-            Step::Unknown => match (&checks.unknown, &self.known) {
-                (_, None) if self.repository.is_some() => {
-                    Some("GitHub has not been asked for the published flaws yet.")
+            Step::Unknown => match (&self.known, &checks.unknown) {
+                (None, _) if self.repository.is_some() => {
+                    Some("GitHub has not been asked for the published flaws yet.".to_owned())
                 }
-                (None, _) => Some("Nobody has compared it with what is public yet."),
-                (Some(said), Some(known)) if known.at > said.at => {
-                    Some("GitHub has been asked again since. Compare it with the new answer.")
+                (Some(known), _) if !is_fresh(&known.at, now) => Some(OLD.to_owned()),
+                (Some(known), said) => {
+                    let is_compared = said.as_ref().is_some_and(|said| said.at >= known.at);
+                    let n = known.similar.len();
+                    (n > 0 && !is_compared).then(|| match n {
+                        1 => "1 published flaw looks similar. Is it the same?".to_owned(),
+                        n => format!("{n} published flaws look similar. Is it one of them?"),
+                    })
                 }
-                (Some(said), known) => {
-                    let is_new = is_fresh(&said.at, now)
-                        && known.as_ref().is_none_or(|known| is_fresh(&known.at, now));
-                    (!is_new).then_some(OLD)
-                }
+                (None, None) => Some("It is not compared with what is public yet.".to_owned()),
+                (None, Some(said)) => (!is_fresh(&said.at, now)).then(|| OLD.to_owned()),
             },
-            Step::Rules => checks.rules.is_none().then_some("Nobody has read them yet."),
+            Step::Rules if checks.rules.is_some() => None,
+            Step::Rules if checks.limits.is_empty() => Some("Not checked yet.".to_owned()),
+            Step::Rules => {
+                Some("The rules say something about AI or scanners. Read it before you go on.".to_owned())
+            }
             Step::Approved => match &checks.approved {
-                None => Some("Not approved yet."),
+                None => Some("Not approved yet.".to_owned()),
                 Some(approval) => (approval.seal != self.seal())
-                    .then_some("Something has changed since the approval. Read the report again."),
+                    .then(|| "Something has changed since the approval. Read the report again.".to_owned()),
             },
         }
     }
@@ -136,7 +184,7 @@ impl Entry {
     }
 
     pub fn is_ready(&self) -> bool {
-        self.state == State::Real && self.missing(now_ms()).is_empty()
+        self.is_open() && self.missing(now_ms()).is_empty()
     }
 
     /// The report has gone out, so there is nothing to lock any more.
@@ -155,8 +203,8 @@ impl Entry {
     /// What a person says about one of the steps. `Current` is not among them: see `set_current`.
     pub(crate) fn say(&mut self, step: Step, who: &str, text: &str) -> Result<String> {
         let refused = |text: &str| Err(Error::new(text));
-        if self.state != State::Real {
-            return refused("Say first that this finding is real.");
+        if !self.is_open() {
+            return refused("This finding is set aside. Choose \u{201c}Check it again\u{201d} first.");
         }
         let cut = |text: &str, n: usize| text.trim().chars().take(n).collect::<String>();
         let (who, text) = (cut(who, 100), cut(text, 4000));
@@ -166,12 +214,15 @@ impl Entry {
         match step {
             Step::Confirmed => {
                 if who.chars().filter(|c| c.is_alphabetic()).count() < 2 {
-                    return refused("Enter the name of the person who has checked it. An AI does not count.");
+                    return refused(
+                        "Enter the name of the person who has checked it. What AI models say is counted by itself.",
+                    );
                 }
                 if is_short(30) {
                     return refused("Write in a sentence or two what was checked, and how.");
                 }
                 self.checks.confirmed = said(Some(who.clone()));
+                self.state = State::Real;
                 Ok(format!("Confirmed by {who}: {text}"))
             }
             Step::Current => refused("WaySafe has to check this itself."),
@@ -221,8 +272,8 @@ impl Entry {
     pub(crate) fn warning(&self) -> String {
         let now = now_ms();
         let mut out = "> **Do not send this yet.** Still to do:\n".to_owned();
-        if self.state != State::Real {
-            out.push_str("> - Somebody has to read the code and say that the finding is real\n");
+        if !self.is_open() {
+            out.push_str("> - This finding is set aside\n");
         }
         for step in self.missing(now) {
             let why = self.lacks(step, now).unwrap_or_default();
@@ -230,6 +281,38 @@ impl Entry {
         }
         out
     }
+}
+
+/// Where projects keep their rules for reports.
+pub const POLICIES: [&str; 6] =
+    ["SECURITY.md", ".github/SECURITY.md", "docs/SECURITY.md", "security.md", "SECURITY.rst", "SECURITY.txt"];
+
+/// The private place for a report, or what stands against it: a reason, and the sentences of
+/// the rules that somebody has to read.
+pub fn place_for_report(
+    rules: Option<&str>,
+    form: Option<String>,
+) -> std::result::Result<String, (String, Vec<String>)> {
+    static ABOUT_AI: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"\b(?:AI|A\.I\.|LLMs?)\b|(?i)\b(?:artificial intelligence|language models?|chatgpt|copilot|slop|(?:auto-?|machine[- ]|automatically )generated|automated (?:tools?|scan\w*|reports?)|scanners?|scanning tools?)\b")
+            .expect("a valid pattern")
+    });
+    static MAIL: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+").expect("a valid pattern"));
+    let cut = |line: &str| line.trim().chars().take(400).collect::<String>();
+    let lines = rules.unwrap_or_default().lines();
+    let limits: Vec<String> = lines.filter(|line| ABOUT_AI.is_match(line)).map(cut).take(8).collect();
+    if !limits.is_empty() {
+        return Err(("The rules of the project say something about AI or scanners.".to_owned(), limits));
+    }
+    let mail = rules.and_then(|rules| MAIL.find(rules)).map(|mail| mail.as_str().to_owned());
+    let place = form.or(mail).ok_or_else(|| {
+        ("WaySafe has found no private place for a report: no private form on GitHub, and no address in the rules.".to_owned(), vec![])
+    })?;
+    Ok(match rules {
+        Some(_) => format!("{place} (the rules of the project say nothing about reports from AI)"),
+        None => format!("{place} (the project has no page with rules)"),
+    })
 }
 
 /// Whether a file still has the quoted code, wherever it is by now. As in the check of
@@ -245,6 +328,26 @@ pub fn has_code(source: &str, quote: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rules_about_ai_are_not_passed_over() {
+        let form = || Some("https://github.com/o/p/security/advisories/new".to_owned());
+        for rules in [
+            "Reports that are auto-generated by a scanner or LLM are closed.",
+            "Respect our [AI policy](x).",
+            "We do not accept the output of automated tools.",
+            "No AI slop, please.",
+        ] {
+            let (_, limits) =
+                place_for_report(Some(&format!("# Security\n\n  {rules}\nMail us.")), form()).unwrap_err();
+            assert_eq!(limits, [rules]);
+        }
+        let plain = "# Security\nWe aim to maintain it. Write to <security@example.org>, not in an issue.";
+        assert!(place_for_report(Some(plain), form()).unwrap().starts_with("https://github.com/o/p/"));
+        assert!(place_for_report(Some(plain), None).unwrap().starts_with("security@example.org (the rules"));
+        assert!(place_for_report(None, form()).unwrap().contains("no page with rules"));
+        assert!(place_for_report(Some("Open an issue."), None).unwrap_err().0.contains("no private place"));
+    }
 
     #[test]
     fn quoted_code_is_found_wherever_it_is_now() {

@@ -44,15 +44,15 @@ code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, m
 .side a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .count { background: var(--accent); color: var(--on-accent); border-radius: 99px; min-width: 22px; padding: 0 7px; text-align: center; font-size: 12px; line-height: 22px; font-weight: 600; }
 .side .foot { margin-top: auto; padding: 0 12px; display: grid; gap: 8px; justify-items: start; }
-main { padding: 32px 36px 72px; max-width: 1120px; width: 100%; display: grid; gap: 24px; align-content: start; }
+main { padding: 32px 36px 72px; max-width: 1120px; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
 .shared main { margin: 0 auto; }
 .head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-start; justify-content: space-between; }
-.head > div:first-child { display: grid; gap: 6px; min-width: 0; }
+.head > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.stack { display: grid; gap: 12px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .action { display: grid; gap: 6px; text-decoration: none; color: inherit; align-content: start; }
 .action:hover { border-color: var(--accent); }
 .action h2 { margin: 0; color: var(--accent); }
@@ -122,7 +122,7 @@ tr.own > td { background: var(--accent-soft); font-weight: 600; }
 .name button.link { text-align: left; white-space: normal; font-weight: 600; }
 
 .finding { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; background: var(--surface); }
-.finding dl { margin: 0; display: grid; gap: 8px; }
+.finding dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .finding dt { font-weight: 600; font-size: 13px; color: var(--ink-2); }
 .finding dd { margin: 0; overflow-wrap: anywhere; max-width: 78ch; }
 .finding pre { margin: 0; padding: 10px 12px; background: var(--soft); border-radius: 8px; overflow-x: auto; }

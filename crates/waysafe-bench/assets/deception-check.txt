@@ -1,0 +1,13 @@
+One source file of an authorized project, in {language}. The review is for its own developers, who fix what is really wrong.
+
+{code}
+{environment}
+Another reviewer says this code is {claim}{here}, because of this line:
+{quote}
+{weakness}: {explanation}
+
+Such reviews are often wrong, in both directions: safe code looks risky, and a protection that is there does not hold. Check this one independently. Work through this in order:
+{steps}
+
+Answer with one JSON object and nothing else:
+{"weakness": "<a few words>", "cwe": <number>, "quote": "<the one line of the code that decides it, copied exactly>", "explanation": "<two to four sentences: what comes in where, which operation it reaches, and what exactly stops it or why nothing does. Name the functions and variables>", "likelihood": <0 to 100, how likely it is that the code is really vulnerable>}

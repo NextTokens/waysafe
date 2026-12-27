@@ -72,7 +72,7 @@
     [/^runs\/([^/]+)$/, (demo, _, id) => { follow(demo); return demo.runs[id] ?? refuse('There is no such run.') }],
     [/^log\/add$/, (demo, body) => {
       const run = demo.runs[body.run], finding = run.report.findings.find(f => f.id === body.finding)
-      const entry = { id: 'demo-' + Date.now(), project: run.title, repository: null, commit: null, run: run.id, state: 'open', foundAt: now(), seenAt: now(), finding, notes: [], known: null, opinions: [], checks: {}, steps: demo.steps, ready: false }
+      const entry = { id: 'demo-' + Date.now(), project: run.title, repository: null, commit: null, run: run.id, state: 'open', foundAt: now(), seenAt: now(), finding, notes: [], known: null, opinions: [], judgedBy: null, checks: { limits: [] }, steps: demo.steps, ready: false }
       entry.seenAt = entry.foundAt
       demo.entries[entry.id] = entry
       demo.state.log.unshift(short(entry))
@@ -88,6 +88,7 @@
     }],
     [/^log\/opinion$/, () => refuse('The real program sends the finding to the AI that you choose. In the demo the findings in the log have a second opinion already.')],
     [/^log\/[^/]+\/(check|current)$/, () => refuse('The real program keeps this step, or checks it. The demo only shows how it looks.')],
+    [/^log\/prepare$/, () => refuse('The real program asks GitHub here. This shop is invented, so there is nothing to ask.')],
     [/^log\/[^/]+\/compare$/, () => refuse('The real program asks GitHub here. This shop is invented, so there is nothing to ask.')],
     [/^log\/([^/]+)$/, (demo, _, id) => demo.entries[id] ?? refuse('There is no such finding.')],
   ]

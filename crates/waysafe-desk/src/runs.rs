@@ -22,7 +22,7 @@ use waysafe_core::{Error, Result};
 use waysafe_runtime::advisories;
 use waysafe_runtime::model::endpoint::{ProviderName, WORKSPACE};
 use waysafe_runtime::model::saved::Saved;
-use waysafe_runtime::research::JUDGE_KEY;
+use waysafe_runtime::research::{JUDGE_KEY, SECOND_JUDGE_KEY};
 use waysafe_runtime::review::{DECLINED, is_opinion};
 
 use crate::log::{Log, Opinion, Origin};
@@ -74,6 +74,9 @@ pub struct Run {
     pub note: Option<String>,
     pub reviewer: Option<Who>,
     pub judge: Option<Who>,
+    /// Another model, for what the first judge has not confirmed.
+    #[serde(default)]
+    pub second_judge: Option<Who>,
     /// The test it belongs to.
     pub test: Option<String>,
     /// What the owner chose, to show it again.
@@ -91,6 +94,7 @@ pub struct NewRun {
     pub title: String,
     pub reviewer: Option<Who>,
     pub judge: Option<Who>,
+    pub second_judge: Option<Who>,
     pub test: Option<String>,
     pub choices: Value,
     pub token_limit: Option<u64>,
@@ -195,6 +199,7 @@ impl Runs {
             note: None,
             reviewer: new.reviewer,
             judge: new.judge,
+            second_judge: new.second_judge,
             test: new.test,
             choices: new.choices,
             token_limit: new.token_limit,
@@ -314,14 +319,48 @@ impl Runs {
                 .collect();
             return Ok((!notes.is_empty()).then(|| notes.join(" ")));
         }
-        let origin = self.origin(&run, &report);
         let findings = report["findings"].as_array().into_iter().flatten();
         for finding in findings.filter(|f| f["status"] != "rejected") {
-            if finding["main"] == true || finding["judge"]["verdict"] == "confirmed" {
-                self.log.add(&origin, finding)?;
+            let is_confirmed =
+                ["judge", "secondJudge"].iter().any(|who| finding[who]["verdict"] == "confirmed");
+            if finding["main"] == true || is_confirmed {
+                self.keep(&run, &report, finding)?;
             }
         }
         Ok(None)
+    }
+
+    /// Puts a finding of a review into the log, with what its judges say.
+    pub fn keep(&self, run: &Run, report: &Value, finding: &Value) -> Result<String> {
+        let id = self.log.add(&self.origin(run, report), finding)?;
+        let [first, second] = self.judges(run);
+        // One that was there before keeps its first judge.
+        if self.log.get(&id)?.run == run.id {
+            self.log.set_judge(&id, first)?;
+        }
+        let text = |name: &str| finding["secondJudge"][name].as_str().unwrap_or_default().to_owned();
+        let (verdict, why) = (text("verdict"), text("why"));
+        if let Some(model) = second.filter(|_| !verdict.is_empty() && is_opinion(&why)) {
+            self.log.add_opinion(&id, Opinion { at: now_iso(), model, verdict, why, run: run.id.clone() })?;
+        }
+        Ok(id)
+    }
+
+    /// The first and the second judge of a run, as the page calls them. If a second judge went
+    /// on from another run, the first one is there.
+    pub fn judges(&self, run: &Run) -> [Option<String>; 2] {
+        let label = |who: &Option<Who>| who.as_ref().map(|who| self.label_of(who));
+        match run.choices["secondOf"].as_str() {
+            Some(first) => [self.get(first).ok().and_then(|run| label(&run.judge)), label(&run.reviewer)],
+            None => [label(&run.judge), label(&run.second_judge)],
+        }
+    }
+
+    pub fn label_of(&self, who: &Who) -> String {
+        let settings = lock(&self.settings);
+        let model = settings.connection(&who.connection).ok();
+        let model = model.and_then(|c| c.models.iter().find(|m| m.name == who.model));
+        model.map(|m| m.label.clone()).filter(|l| !l.is_empty()).unwrap_or_else(|| who.model.clone())
     }
 
     pub fn origin(&self, run: &Run, report: &Value) -> Origin {
@@ -355,16 +394,19 @@ impl Runs {
                 variables.push((key_variable(&service).to_owned(), key));
             }
             let mut services = vec![service.clone()];
-            if let Some(judge) = &run.judge {
+            let judges =
+                [(&run.judge, "judge-", JUDGE_KEY), (&run.second_judge, "second-judge-", SECOND_JUDGE_KEY)];
+            for (judge, prefix, variable) in judges {
+                let Some(judge) = judge else { continue };
                 let own = settings.connection(&judge.connection)?.clone();
-                args.extend(service_args(&own, "judge-", &judge.model));
+                args.extend(service_args(&own, prefix, &judge.model));
                 if own.id != service.id {
                     if let Some(name) = &own.key_name {
                         let key = settings.key(data, name).ok_or_else(|| no_key(&own))?;
-                        variables.push((JUDGE_KEY.to_owned(), key));
+                        variables.push((variable.to_owned(), key));
                     } else {
                         // Or the reviewer's key would go there.
-                        variables.push((JUDGE_KEY.to_owned(), "local-no-key".to_owned()));
+                        variables.push((variable.to_owned(), "local-no-key".to_owned()));
                     }
                     services.push(own);
                 }
@@ -563,7 +605,10 @@ fn start(
 ) -> std::io::Result<Box<dyn ChildWrapper>> {
     let mut command = CommandWrap::with_new(program, |command| {
         // Keys that are not needed for this run stay here.
-        for name in ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", JUDGE_KEY, WORKSPACE] {
+        for name in ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", WORKSPACE] {
+            command.env_remove(name);
+        }
+        for name in [JUDGE_KEY, SECOND_JUDGE_KEY] {
             command.env_remove(name);
         }
         for name in ["OPENAI_BASE_URL", "ANTHROPIC_BASE_URL", "GEMINI_BASE_URL"] {
@@ -624,5 +669,7 @@ pub fn steps(log: &Path) -> Value {
     };
     let steps: Vec<(String, String)> = text.lines().filter_map(step).collect();
     let last = |name: &str| steps.iter().rev().find(|(stage, _)| stage == name).map(|(_, detail)| detail);
-    json!({ "now": steps.last().map(|(stage, _)| stage), "reviewed": last("review"), "judged": last("judge") })
+    let now = steps.last().map(|(stage, _)| stage.as_str());
+    let judge = if now == Some("second judge") { "second judge" } else { "judge" };
+    json!({ "now": now, "reviewed": last("review"), "judged": last(judge) })
 }

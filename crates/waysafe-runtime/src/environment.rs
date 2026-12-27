@@ -81,11 +81,42 @@ pub async fn git_commit(target: &str) -> Option<String> {
     lines.next().map(|_| commit.to_owned())
 }
 
+/// Gets a commit from the web if the project of this folder does not have it yet. Its files,
+/// branches and settings stay as they are.
+pub async fn fetch_commit(folder: &Path, address: &str, commit: &str) -> bool {
+    let has_it = async || {
+        let object = format!("{commit}^{{commit}}");
+        let run = Process::new("git", folder).args(["cat-file", "-e", &object]);
+        run.timeout(Duration::from_secs(10)).run().await.is_ok_and(|o| o.succeeded())
+    };
+    if has_it().await {
+        return true;
+    }
+    // Nothing that the folder brings along may take part: no hook, key or other protocol.
+    let settings = ["core.hooksPath=/dev/null", "credential.helper=", "protocol.allow=never"];
+    let allowed = ["protocol.https.allow=always", "protocol.http.allow=always", "gc.auto=0"];
+    let settings = settings.iter().chain(&allowed).flat_map(|setting| ["-c", setting]);
+    let run = Process::new("git", folder)
+        .args(settings)
+        .args(["fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules"])
+        .args(["--", address, commit])
+        .timeout(Duration::from_secs(180));
+    run.run().await.is_ok_and(|o| o.succeeded()) && has_it().await
+}
+
 /// A file of the folder as it is in a commit, not as it lies there with changes of its own.
 pub async fn file_in_commit(folder: &Path, commit: &str, file: &str) -> Option<String> {
-    let place = format!("{commit}:./{}", file.replace('\\', "/"));
+    blob(folder, &format!("{commit}:./{}", file.replace('\\', "/"))).await
+}
+
+/// A file at the top of the project, also if the folder is only a part of it.
+pub async fn file_of_project(folder: &Path, commit: &str, file: &str) -> Option<String> {
+    blob(folder, &format!("{commit}:{file}")).await
+}
+
+async fn blob(folder: &Path, place: &str) -> Option<String> {
     let run = Process::new("git", folder)
-        .args(["cat-file", "blob", &place])
+        .args(["cat-file", "blob", place])
         .timeout(Duration::from_secs(10))
         .max_output(8 * 1024 * 1024)
         .run();

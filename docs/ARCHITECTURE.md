@@ -16,7 +16,7 @@
 2. **Snapshot.** The inventory does not follow links. Each file's path, size and SHA-256 go into one manifest. Scanners and model see only these files.
 3. **Discovery.** Scanners run side by side. A model gets a fixed list of read-only tools and hard limits on turns, calls, tokens and time. Near a limit it gets a last turn in which it can only submit what it has verified. A single answer has no limit: in a review, no new question is asked when time or tokens are used up, but the answers on their way still count.
 4. **Evidence check** (`adjudicate`). A cited file, line or snippet that does not match the snapshot is fabricated: the finding is rejected. If the file has changed since, it stays a candidate. Status, validation and novelty claimed by a model or scanner are discarded.
-5. **Judge** (optional). A second model tries to refute the finding. It can only add an opinion.
+5. **Judge** (optional). A second model tries to refute the finding. It can only add an opinion. A second judge, which has to be another model, gets the same question about what the first one has not confirmed. What only it confirms comes after what the first one has confirmed (`confirmed_by`), so it can add to a report and take nothing away.
 6. **Report.** JSON, Markdown and SARIF, with what was *not* looked at and why.
 
 A finding's identity is its category and the place of its sink, so it is the same in the next run.

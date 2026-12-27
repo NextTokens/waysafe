@@ -1,4 +1,5 @@
-//! Asks GitHub which flaws of a project are public already, and which version is the newest.
+//! Asks GitHub which flaws of a project are public already, which version is the newest, and
+//! whether it takes private reports.
 //! A review can take the list as a hint, and a person can compare a new finding with it. Only
 //! the name of the project is sent.
 
@@ -50,6 +51,14 @@ pub async fn newest_commit(api: &str, repository: &str) -> Result<String> {
     let commit = answer.trim();
     let is_commit = commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit());
     if is_commit { Ok(commit.to_lowercase()) } else { Err(unreadable()) }
+}
+
+/// Whether the project takes reports through GitHub's private form.
+pub async fn has_private_form(api: &str, repository: &str) -> Result<bool> {
+    let answer =
+        ask(api, repository, "private-vulnerability-reporting", "application/vnd.github+json").await?;
+    let body: Value = serde_json::from_str(&answer).map_err(|_| unreadable())?;
+    body["enabled"].as_bool().ok_or_else(unreadable)
 }
 
 fn unreadable() -> Error {

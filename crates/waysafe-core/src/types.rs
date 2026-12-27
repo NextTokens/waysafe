@@ -389,7 +389,12 @@ object!(ScanReport {
     findings: Vec<Finding>,
     limitations: Vec<String>,
 }
-optional { model: ModelRunSummary, judges: JudgeSummary });
+optional {
+    model: ModelRunSummary,
+    judges: JudgeSummary,
+    /// Another model, which only got what the first judge had not confirmed.
+    second_judge: JudgeSummary,
+});
 
 object!(
     /// Schema 1.0: without the status of the run and without a manifest. Only read.

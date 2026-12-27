@@ -81,6 +81,12 @@ For a second opinion, `--recheck report.json` lets another model judge what an e
 waysafe research /path/to/source --provider openai --model <another model> --recheck reports/<run>.json
 ```
 
+A judge also rejects flaws that are real. `--second-judge-model` names another model, which looks at everything that the first judge has rejected, left open or not reached. What it confirms is reported too, after what the first judge has confirmed, and the report shows both opinions. `--second-judge-provider` and `--second-judge-base-url` name its service, and its key is `WAYSAFE_SECOND_JUDGE_API_KEY`. With `--recheck report.json --unconfirmed`, a second judge goes on from a report that is there already. It finds more and lets more through: in 26 projects it brought back 2 of 4 lost flaws, and confirmed 72 other findings that nobody has checked ([details](docs/BENCHMARK_FRESH.md#a-second-judge)).
+
+```bash
+waysafe research /path/to/source --provider anthropic --model <model> --review 15 --judge --second-judge-provider openai --second-judge-model <another model>
+```
+
 Without `--review`, the model can list, read and search files, run the scanners, and submit findings. It cannot change files, run commands, or decide a finding's status. `--judge` lets a second model try to refute each finding; its opinion is advice. `--redact-transcript` keeps source out of the saved transcript.
 
 ## Cases and reproduction
@@ -122,7 +128,7 @@ Set `WAYSAFE_CREATE_STATE=true` for the first start only. Without it the service
 
 ## Benchmarks
 
-`waysafe-bench` runs OWASP BenchmarkPython, Cisco VLoc Bench and RealVuln, and scores saved runs again without a model (`waysafe-bench replay`). Results: [OWASP](docs/BENCHMARK_OWASP.md), [VLoc](docs/BENCHMARK_VLOC.md), [new vulnerabilities](docs/BENCHMARK_FRESH.md), [RealVuln](docs/BENCHMARK_REALVULN.md).
+`waysafe-bench` runs OWASP BenchmarkPython, Cisco VLoc Bench, RealVuln and Amazon's [Deception Benchmark](docs/BENCHMARK_DECEPTION.md), and scores saved runs again without a model (`waysafe-bench replay`). Results: [OWASP](docs/BENCHMARK_OWASP.md), [VLoc](docs/BENCHMARK_VLOC.md), [new vulnerabilities](docs/BENCHMARK_FRESH.md), [RealVuln](docs/BENCHMARK_REALVULN.md).
 
 ## More
 

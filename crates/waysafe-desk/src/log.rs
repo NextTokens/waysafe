@@ -13,7 +13,7 @@ use waysafe_core::util::time::now_iso;
 use waysafe_core::{Error, Result};
 use waysafe_runtime::advisories::likeness;
 
-use crate::ready::{Checks, Current, Step};
+use crate::ready::{Checks, Current, Said, Step};
 use crate::runs::lock;
 use crate::settings::replace;
 
@@ -76,6 +76,9 @@ pub struct Entry {
     pub known: Option<Comparison>,
     #[serde(default)]
     pub opinions: Vec<Opinion>,
+    /// The first judge, as the page calls it.
+    #[serde(default)]
+    pub judged_by: Option<String>,
     /// What was done before it may be reported.
     #[serde(default)]
     pub checks: Checks,
@@ -179,6 +182,7 @@ impl Log {
                 notes: vec![],
                 known: None,
                 opinions: vec![],
+                judged_by: None,
                 checks: Checks::default(),
             });
             Ok(id)
@@ -237,6 +241,28 @@ impl Log {
             let text = entry.say(step, who, text)?;
             entry.notes.push(Note { at: now_iso(), text });
             Ok(())
+        })
+    }
+
+    pub fn set_judge(&self, id: &str, model: Option<String>) -> Result<()> {
+        self.edit(id, |entry| entry.judged_by = model.or_else(|| entry.judged_by.take()))
+    }
+
+    /// Where the report goes, or why it cannot go there yet.
+    pub fn set_rules(
+        &self,
+        id: &str,
+        found: std::result::Result<String, (String, Vec<String>)>,
+    ) -> Result<()> {
+        self.edit(id, |entry| {
+            let at = now_iso();
+            let (text, limits) = match &found {
+                Ok(place) => (format!("Private place for a report: {place}"), vec![]),
+                Err((why, limits)) => (why.clone(), limits.clone()),
+            };
+            entry.checks.rules = found.ok().map(|text| Said { at: at.clone(), who: None, text });
+            entry.checks.limits = limits;
+            entry.notes.push(Note { at, text });
         })
     }
 
@@ -358,6 +384,15 @@ impl Entry {
                 said.text
             )
         });
+        // Whoever reads the report has to know that no person stands behind it.
+        let confirmed = confirmed.or_else(|| {
+            let models = self.agreement().ok()?;
+            Some(format!(
+                "It was found by AI: a review of the source code with the tool WaySafe. {} AI models ({}) have judged it, each without knowing what the others said, and all of them agreed. No person has checked it, and it was not reproduced.",
+                models.len(),
+                models.join(", ")
+            ))
+        });
         part(
             "How sure this is",
             match self.state {
@@ -406,10 +441,8 @@ mod tests {
         let entry = || log.get(&id).unwrap();
         let refused = |step, who: &str, text: &str| log.say(&id, step, who, text).unwrap_err().to_string();
 
-        assert!(refused(Step::Confirmed, "Ada", WHAT).contains("Say first that this finding is real"));
-        log.update(&id, Some(State::Real), "").unwrap();
         // A click is not enough, and GitHub comes before the opinion about it.
-        assert!(refused(Step::Confirmed, " 1 ", WHAT).contains("An AI does not count"));
+        assert!(refused(Step::Confirmed, " 1 ", WHAT).contains("Enter the name of the person"));
         assert!(refused(Step::Confirmed, "Ada", "Looks good to me").contains("what was checked"));
         assert!(refused(Step::Unknown, "", "I looked everywhere.").contains("Ask GitHub"));
         assert!(refused(Step::Rules, "", " - ").contains("where the report goes"));
@@ -457,15 +490,86 @@ mod tests {
         let week = 7 * 86_400_000;
         assert_eq!(entry().missing(now_ms() + week - 60_000), []);
         assert_eq!(entry().missing(now_ms() + week + 60_000), [Step::Current, Step::Unknown]);
-        // Asking again means comparing again.
+        // A new answer from GitHub needs a new approval, and a flaw that looks similar a word.
         std::thread::sleep(std::time::Duration::from_millis(5));
         log.compare(&id, "o/p", &[]).unwrap();
+        assert_eq!(entry().missing(now_ms()), [Step::Approved]);
+        log.compare(&id, "o/p", &[alike()]).unwrap();
         assert_eq!(entry().missing(now_ms()), [Step::Unknown, Step::Approved]);
         // Whoever takes it back starts again.
         log.update(&id, Some(State::Dismissed), "").unwrap();
         log.update(&id, Some(State::Open), "").unwrap();
-        log.update(&id, Some(State::Real), "").unwrap();
+        assert!(refused(Step::Rules, "", " - ").contains("where the report goes"));
         assert_eq!(entry().missing(now_ms()).len(), 5);
+        log.update(&id, Some(State::Known), "").unwrap();
+        assert!(refused(Step::Confirmed, "Ada", WHAT).contains("set aside"));
+        assert!(entry().draft().contains("This finding is set aside"));
+    }
+
+    /// Something published that looks like the finding of these tests.
+    fn alike() -> KnownFlaw {
+        KnownFlaw {
+            id: "G2".into(),
+            title: "Quadratic pattern".into(),
+            cwes: vec!["CWE-1333".into()],
+            ..KnownFlaw::default()
+        }
+    }
+
+    #[test]
+    fn three_models_that_agree_are_enough_and_the_report_says_so() {
+        let folder = tempfile::tempdir().unwrap();
+        let log = Log::open(folder.path()).unwrap();
+        let origin = Origin { project: "p".into(), repository: Some("o/p".into()), ..Origin::default() };
+        let mut found = finding(10, "Slow");
+        found["judge"] = json!({ "verdict": "confirmed", "why": "w" });
+        let id = log.add(&origin, &found).unwrap();
+        let entry = || log.get(&id).unwrap();
+        let opinion = |model: &str, verdict: &str| {
+            let (model, verdict) = (model.to_owned(), verdict.to_owned());
+            log.add_opinion(&id, Opinion { at: now_iso(), model, verdict, why: "w".into(), run: "r".into() })
+                .unwrap();
+        };
+        let missing = || entry().missing(now_ms()).contains(&Step::Confirmed);
+        opinion("B", "confirmed");
+        opinion("C", "confirmed");
+        // Nobody knows which model the first judge was: it could be one of the others.
+        assert!(entry().agreement().unwrap_err().starts_with("2 of 3 different"));
+        log.set_judge(&id, Some("B".into())).unwrap();
+        assert!(entry().agreement().unwrap_err().starts_with("2 of 3 different"));
+        log.set_judge(&id, Some("A".into())).unwrap();
+        assert_eq!(entry().agreement().unwrap(), ["A", "B", "C"]);
+        // One who disagrees is enough to stop it, however many agree.
+        for (verdict, why) in
+            [("rejected", "D does not agree."), ("inconclusive", "D is not sure."), ("gone", "had changed")]
+        {
+            opinion("D", verdict);
+            assert!(missing() && entry().agreement().unwrap_err().contains(why), "{verdict}");
+        }
+        opinion("D", "confirmed");
+        assert!(!missing());
+
+        // The rest is done by WaySafe, and nobody has said that the finding is real.
+        let current = Current { at: now_iso(), commit: Some("c".repeat(40)), text: "Commit cc".into() };
+        log.set_current(&id, Ok(current)).unwrap();
+        log.compare(&id, "o/p", &[]).unwrap();
+        log.set_rules(&id, Err(("Read it.".into(), vec!["No AI.".into()]))).unwrap();
+        assert!(entry().steps()[3]["lacks"].as_str().unwrap().contains("AI or scanners"));
+        log.set_rules(&id, Ok("https://example.com/private (no rules)".into())).unwrap();
+        assert_eq!((entry().missing(now_ms()), entry().state), (vec![Step::Approved], State::Open));
+        assert!(log.update(&id, Some(State::Reported), "").is_err());
+        log.say(&id, Step::Approved, "", "").unwrap();
+        let draft = entry().draft();
+        assert!(entry().is_ready() && draft.starts_with("# Slow\n"), "{draft}");
+        for part in ["found by AI", "4 AI models (A, B, C, D)", "No person has checked it", "not reproduced"]
+        {
+            assert!(draft.contains(part), "{part}: {draft}");
+        }
+        // Who changes the mind takes everything back.
+        opinion("C", "rejected");
+        assert_eq!(entry().missing(now_ms()), [Step::Confirmed, Step::Approved]);
+        assert!(entry().draft().starts_with("# NOT READY TO SEND"));
+        assert!(!entry().draft().contains("all of them agreed"));
     }
 
     #[test]

@@ -234,6 +234,7 @@ pub async fn run(args: Args) -> Result<()> {
             max_wall_time_ms: Some(180_000),
         },
         judge,
+        second_judge: None,
         shared_max_total_tokens: Some(550_000),
         total_wall_time: Some(Duration::from_secs(240)),
     };
@@ -306,9 +307,16 @@ pub fn describe_models(options: &ResearchOptions) -> Result<Value> {
         let endpoint = options.judge_endpoint().unwrap_or_else(|| options.endpoint.clone());
         describe_model(&endpoint, judge.model.as_deref().unwrap_or(&options.model))
     });
-    Ok(
-        json!({ "researcher": describe_model(&options.endpoint, &options.model)?, "judge": judge.transpose()? }),
-    )
+    let second = options.second_judge.as_ref().map(|judge| {
+        let endpoint = options.second_judge_endpoint().unwrap_or_else(|| options.endpoint.clone());
+        describe_model(&endpoint, judge.model.as_deref().unwrap_or(&options.model))
+    });
+    let researcher = describe_model(&options.endpoint, &options.model)?;
+    let mut out = json!({ "researcher": researcher, "judge": judge.transpose()? });
+    if let Some(second) = second {
+        out["secondJudge"] = second?;
+    }
+    Ok(out)
 }
 
 pub fn describe_limits(options: &ResearchOptions) -> Value {
