@@ -202,6 +202,8 @@ fn run(session: &Value, normaliser: &Normaliser) -> Vec<String> {
             service.script.gate.send_replace(true);
         } else if let Some(who) = step["wait"].as_str() {
             service.wait(&json!({ "id": talk.known[who]["id"], "accessToken": talk.known[who]["token"] }));
+            // Its end is told before it is saved, and a slow disk needs a while for that.
+            service.rest();
         } else if let Some(who) = step["hold"].as_str() {
             let known = &talk.known[who];
             let path = format!("/api/scans/{}/events", known["id"]);

@@ -272,6 +272,17 @@ impl Service {
         panic!("the job does not end");
     }
 
+    /// Waits until no job is worked on.
+    pub fn rest(&self) {
+        for _ in 0..1000 {
+            if self.numbers()["queue"]["active"] == 0 {
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        panic!("the service does not come to rest: {}", self.numbers());
+    }
+
     pub fn numbers(&self) -> Value {
         self.send("GET", "/api/admin/stats", &[("authorization", &format!("Bearer {ADMIN}"))], None).json()
     }
