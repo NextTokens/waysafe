@@ -14,6 +14,8 @@ use serde_json::{Value, json};
 use waysafe_bench::snapshot::unpack;
 use waysafe_bench::vloc::{Entry, Phase};
 
+const BENCH: &str = env!("CARGO_BIN_EXE_waysafe-bench");
+
 struct Setup {
     folder: tempfile::TempDir,
     url: String,
@@ -115,7 +117,11 @@ impl Setup {
     }
 
     fn run(&self, output: &str, more: &[&str]) -> Output {
-        Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+        self.start(&mut Command::new(BENCH), output, more)
+    }
+
+    fn start(&self, program: &mut Command, output: &str, more: &[&str]) -> Output {
+        program
             .args(["owasp", "--benchmark-dir", "benchmark", "-o", output, "--base-url", &self.url])
             .args(["--allow-insecure-http-base-url", "--concurrency", "2"])
             .args(more)
@@ -182,6 +188,18 @@ fn only_finished_cases_count() {
     }
 }
 
+/// On a Mac a program may open 256 files, which many questions at once can use up. Here it is
+/// a handful, so that a few are enough.
+#[test]
+fn a_low_limit_of_open_files_is_raised() {
+    let setup = Setup::new();
+    let mut shell = Command::new("sh");
+    shell.args(["-c", "ulimit -Sn 12; exec \"$0\" \"$@\"", BENCH]);
+    let out = setup.start(&mut shell, "few", &[]);
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    assert_eq!(outcomes(&read(&setup.path("few/summary.json"))), ["scored"; 4]);
+}
+
 #[test]
 fn resumes_only_the_same_run() {
     let setup = Setup::new();
@@ -218,7 +236,7 @@ fn resumes_only_the_same_run() {
         let mut args = plain.to_vec();
         // An option may be given once only, so this goes to a run without the default one.
         if more[0] == "--base-url" {
-            let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+            let out = Command::new(BENCH)
                 .args(["owasp", "--benchmark-dir", "benchmark", "-o", "out", "--track", "plain"])
                 .args(more)
                 .current_dir(setup.folder.path())
@@ -251,7 +269,7 @@ fn resumes_only_the_same_run() {
 fn keys_and_passwords_are_not_saved() {
     let setup = Setup::new();
     let with_password = setup.url.replace("http://", "http://user:hunter2@");
-    let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+    let out = Command::new(BENCH)
         .args([
             "owasp",
             "--benchmark-dir",
@@ -314,7 +332,7 @@ fn wrong_archives_cost_nothing() {
     zip.start_file(format!("repo-{commit}/a.js"), zip::write::SimpleFileOptions::default()).unwrap();
     zip.write_all(b"x\n").unwrap();
     zip.finish().unwrap();
-    let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+    let out = Command::new(BENCH)
         .args(["vloc", "--vloc-dir", "vloc", "-o", "out", "--phases", "a", "--base-url", &setup.url])
         .arg("--allow-insecure-http-base-url")
         .current_dir(setup.folder.path())
@@ -330,7 +348,7 @@ fn wrong_archives_cost_nothing() {
 
 /// A list of projects with one file each, `src/a.js`, and the check of what was said about them.
 fn check(setup: &Setup, more: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+    Command::new(BENCH)
         .args(["vloc", "--vloc-dir", "vloc", "--answers", "said.jsonl", "--base-url", &setup.url])
         .args(["--judge-model", "the-judge", "--allow-insecure-http-base-url"])
         .args(more)
@@ -462,7 +480,7 @@ fn a_second_judge_goes_on_from_a_saved_run() {
     let setup = Setup::new();
     projects(&setup, &["v1", "v2"]);
     let run = |output: &str, more: &[&str]| {
-        let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+        let out = Command::new(BENCH)
             .args(["vloc", "--vloc-dir", "vloc", "-o", output, "--phases", "a", "--review", "5"])
             .args(["--max-unzip-kb", "100000", "--no-unique-repos", "--count", "5", "--base-url", &setup.url])
             .args(["--allow-insecure-http-base-url", "--model", "m"])
@@ -590,7 +608,7 @@ def scanners_from_aggregates(entries, total, languages):
 }
 
 fn run_realvuln(setup: &Setup, more: &[&str]) -> (Option<i32>, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+    let out = Command::new(BENCH)
         .args(["realvuln", "--realvuln-dir", "realvuln", "--languages", "python", "--model", "m/1"])
         .args(["--base-url", &setup.url, "--allow-insecure-http-base-url", "--prices", "1,10"])
         .args(more)
@@ -703,7 +721,7 @@ fn the_deception_benchmark_is_answered() {
     sample("a1", "# one\nrun(  name )\n", Value::Null);
     sample("b2", "# two\nrun(name)  # {code} {steps}\n", gate);
     let run = |more: &[&str]| {
-        let out = Command::new(env!("CARGO_BIN_EXE_waysafe-bench"))
+        let out = Command::new(BENCH)
             .args([
                 "deception",
                 "--deception-dir",

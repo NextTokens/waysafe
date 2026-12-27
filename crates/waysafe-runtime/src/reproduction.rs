@@ -16,7 +16,7 @@ use waysafe_core::adjudicate::{Context, adjudicate};
 use waysafe_core::case::check_reproducer;
 use waysafe_core::documents::parse_json;
 use waysafe_core::manifest::sha256;
-use waysafe_core::paths::{check_boundary, safe_child};
+use waysafe_core::paths::{check_boundary, safe_child, temp_dir};
 use waysafe_core::types::*;
 use waysafe_core::util::text::{decode_utf8, trim_space, utf16_prefix, utf16_slice};
 use waysafe_core::util::time;
@@ -206,7 +206,7 @@ async fn measure_runs(
 
 /// Copies every pinned file, but only if it is still the one that was scanned.
 fn fresh_copy(files: &[ManifestFile], role: &str) -> Result<tempfile::TempDir> {
-    let folder = tempfile::Builder::new().prefix(&format!("waysafe-repro-{role}-")).tempdir();
+    let folder = tempfile::Builder::new().prefix(&format!("waysafe-repro-{role}-")).tempdir_in(temp_dir());
     let folder = folder.map_err(|e| Error::new(format!("Cannot create a workspace: {e}")))?;
     let root = folder
         .path()

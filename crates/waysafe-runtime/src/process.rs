@@ -177,6 +177,20 @@ impl<'a> Process<'a> {
     }
 }
 
+/// A Mac lets a program open 256 files. That is too few for many questions at once.
+#[cfg(unix)]
+pub fn allow_more_files() {
+    use rustix::process::{Resource, Rlimit, getrlimit, setrlimit};
+    /// macOS refuses more.
+    const ENOUGH: u64 = 10_240;
+    let limit = getrlimit(Resource::Nofile);
+    let enough = limit.maximum.map_or(ENOUGH, |most| most.min(ENOUGH));
+    // Without a number there is no limit.
+    if limit.current.is_some_and(|now| now < enough) {
+        let _ = setrlimit(Resource::Nofile, Rlimit { current: Some(enough), ..limit });
+    }
+}
+
 /// A program with everything it started.
 struct Group(Box<dyn ChildWrapper>);
 
@@ -261,6 +275,11 @@ mod tests {
 
     /// Whether any process still runs with this marker in its command line.
     fn alive(marker: &str) -> bool {
+        if !cfg!(target_os = "linux") {
+            let all = std::process::Command::new("ps").args(["-axwwo", "command="]).output().unwrap();
+            assert!(all.status.success());
+            return String::from_utf8_lossy(&all.stdout).split_whitespace().any(|a| a == marker);
+        }
         std::fs::read_dir("/proc").unwrap().flatten().any(|p| {
             std::fs::read(p.path().join("cmdline"))
                 .is_ok_and(|c| String::from_utf8_lossy(&c).split('\0').any(|a| a == marker))

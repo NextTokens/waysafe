@@ -880,6 +880,10 @@ async fn a_finding_gets_a_second_opinion() {
 /// Other devices reach the page only if the owner wants it, and only with the link.
 #[tokio::test]
 async fn the_own_network_can_be_let_in() {
+    if std::net::TcpListener::bind("127.0.0.2:0").is_err() {
+        eprintln!("skipped: a Mac needs `sudo ifconfig lo0 alias 127.0.0.2` for this");
+        return;
+    }
     let mut page = Page::open().await;
     let status = async |page: &Page, host: &str, name: Option<&str>, cookie: &str| {
         let port = page.desk.as_ref().unwrap().address.port();
@@ -983,7 +987,7 @@ async fn realvuln_gets_a_score_and_a_place() {
     let project = |language: &str| json!({ "repo_url": "https://example.com/x", "commit_sha": "a".repeat(40), "language": language });
     let list = json!({ "repos": { "realvuln-dsvpwa": project("python"), "vc-one": project("python"), "vc-two": project("java") } });
     write("rv/benchmark-manifest.json", list.to_string());
-    let folder = page.folder.path().join("rv");
+    let folder = page.folder.path().canonicalize().unwrap().join("rv");
     page.tell("/api/tests/save", json!({ "folder": folder, "name": "RealVuln" })).await.unwrap();
     let test = page.ask("/api/state").await["tests"][1].clone();
     assert_eq!((&test["kind"], &test["cases"]), (&json!("realvuln"), &json!(3)));

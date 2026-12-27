@@ -88,13 +88,29 @@ fn target_and_output_folders() {
     }
 }
 
+/// A Mac takes names that differ only in case for the same file, so these would only write
+/// into others.
+fn can_be_there(name: &str) -> bool {
+    !(cfg!(target_os = "macos") && ["b.js", "dockerfile", "Node_Modules/p/i.js"].contains(&name))
+}
+
 #[test]
 fn inventory_manifest_and_drift() {
     let work = Work::new("tree");
-    let g = work.expected(&stored("files/inventory.json"));
+    let mut g = work.expected(&stored("files/inventory.json"));
+    if cfg!(target_os = "macos") {
+        for part in ["inventory", "manifest"] {
+            let files = g[part]["files"].as_array_mut().unwrap();
+            files.retain(|f| can_be_there(f["relativePath"].as_str().unwrap()));
+        }
+        for part in ["/inventory/languages", "/languages"] {
+            let counts = g.pointer_mut(part).unwrap();
+            (counts["iac"], counts["javascript"]) = (json!(2), json!(21));
+        }
+    }
     let put = |name: &str, body: &[u8]| work.put(&format!("tree/{name}"), body);
-    for name in list(&g["created"]) {
-        put(name.as_str().unwrap(), b"x\n");
+    for name in list(&g["created"]).iter().map(|name| name.as_str().unwrap()).filter(|n| can_be_there(n)) {
+        put(name, b"x\n");
     }
     put(".gitignore", b"git-ignored.js\n");
     put("limit-100.js", &[b'x'; 100]);
@@ -129,13 +145,17 @@ fn inventory_manifest_and_drift() {
         compare(name, name);
     }
     put("a.js", b"changed\n");
-    fs::remove_file(work.path("tree/b.js")).unwrap();
+    if can_be_there("b.js") {
+        fs::remove_file(work.path("tree/b.js")).unwrap();
+    }
     chmod(&work.path("tree/B.js"), 0o000);
     put("á.js", b"x\n");
-    for name in ["a.js", "b.js", "B.js"] {
+    for name in ["a.js", "b.js", "B.js"].into_iter().filter(|n| can_be_there(n)) {
         compare(name, &format!("{name} later"));
     }
-    assert_eq!(json!(built.drift()), g["drift"]);
+    let mut drift = g["drift"].clone();
+    drift.as_array_mut().unwrap().retain(|name| can_be_there(name.as_str().unwrap()));
+    assert_eq!(json!(built.drift()), drift);
 }
 
 #[test]

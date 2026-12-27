@@ -41,6 +41,9 @@ impl Work {
     fn empty() -> Self {
         let temp = tempfile::tempdir().unwrap();
         let folder = temp.path().canonicalize().unwrap().join("cases");
+        // The folder for temporary files is behind a link, as on every Mac.
+        fs::create_dir(folder.with_file_name("temp")).unwrap();
+        std::os::unix::fs::symlink("temp", folder.with_file_name("link")).unwrap();
         Self { _temp: temp, folder }
     }
 
@@ -74,6 +77,7 @@ impl Work {
         let bin = self.folder.parent().unwrap().join("bin");
         let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
         command.args(args).current_dir(&self.folder).env_clear().env("PATH", path).env("HOME", "/nowhere");
+        command.env("TMPDIR", self.folder.with_file_name("link"));
         command
     }
 

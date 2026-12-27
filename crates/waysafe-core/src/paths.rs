@@ -38,15 +38,17 @@ pub fn file_in(folder: &Path, name: &str) -> PathBuf {
 /// The full name of a folder that exists. Windows often gives a short one, such as `RUNNER~1`,
 /// which is refused as a place to scan or to write to. Elsewhere nothing changes.
 pub fn full_name(folder: PathBuf) -> PathBuf {
-    if !cfg!(windows) {
-        return folder;
-    }
+    if cfg!(windows) { without_links(folder) } else { folder }
+}
+
+fn without_links(folder: PathBuf) -> PathBuf {
     folder.canonicalize().ok().and_then(|full| text(&full)).map_or(folder, PathBuf::from)
 }
 
-/// The folder for temporary files.
+/// The folder for temporary files. On a Mac it is behind a link, and a check of the files in
+/// it would refuse that.
 pub fn temp_dir() -> PathBuf {
-    full_name(std::env::temp_dir())
+    without_links(std::env::temp_dir())
 }
 
 fn uses_windows_style(raw: &str) -> bool {

@@ -68,9 +68,13 @@ impl Work {
             }
         }
         let text = value.to_string().replace(self.path("").trim_end_matches('/'), "<root:work>");
-        let temp = std::env::temp_dir().canonicalize().unwrap();
         let folder = regex::Regex::new("waysafe-python-[A-Za-z0-9]{6}").unwrap();
-        let text = folder.replace_all(&text, "<tmp-python>").replace(temp.to_str().unwrap(), "<root:tmp>");
+        let mut text = folder.replace_all(&text, "<tmp-python>").into_owned();
+        // On a Mac it is behind a link and has two names.
+        let temp = std::env::temp_dir();
+        for name in [temp.canonicalize().unwrap(), temp] {
+            text = text.replace(name.to_str().unwrap().trim_end_matches('/'), "<root:tmp>");
+        }
         serde_json::from_str(&text).unwrap()
     }
 }

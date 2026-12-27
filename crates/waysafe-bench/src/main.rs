@@ -49,6 +49,8 @@ fn finish(work: impl Future<Output = Result<()>>) -> Result<bool> {
 }
 
 fn main() -> ExitCode {
+    #[cfg(unix)]
+    waysafe_runtime::process::allow_more_files();
     let cli = match Cli::try_parse() {
         Ok(cli) => cli,
         Err(e) => {

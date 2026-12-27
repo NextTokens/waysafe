@@ -37,6 +37,14 @@ jobs:
       - run: cargo test --workspace --locked --no-fail-fast
       # Tests that need a Unix shell are left out there. This uses the real program and its page.
       - run: py tools/smoke_page.py target/debug/waysafe.exe tests/fixtures/sample-app 4
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # A second address of its own, as other systems have them. A test needs it.
+      - run: sudo ifconfig lo0 alias 127.0.0.2
+      - run: cargo test --workspace --locked --no-fail-fast
+      - run: python3 tools/smoke_page.py target/debug/waysafe tests/fixtures/sample-app 4
   dependencies:
     runs-on: ubuntu-latest
     steps:

@@ -1,10 +1,10 @@
 # Status
 
-December 2026, version 0.6.0.
+December 2026, version 0.7.0.
 
 **Works:** the control page (`waysafe ui`), scan without a model, map, research with a model (long conversation, file by file with `--review`, whole project with `--audit`), judge, cases and reproduction in Docker, reports as JSON, Markdown and SARIF, the hosted service, and the benchmarks.
 
-**Downloads** for Windows and Linux are built and tried out by GitHub (`.github/workflows/release.yml`), the one for Linux also on systems from 2016. They are not signed for Windows yet.
+**Downloads** for Windows, Linux and Mac are built and tried out by GitHub (`.github/workflows/release.yml`), the one for Linux also on systems from 2016, the one for Mac on macOS 15 and 26, with Apple's chips and with Intel. They are not signed for Windows and macOS yet.
 
 **Outside check in the CLI.** WaySafe can compare a file produced in two isolated runs with a control that changes only the cited line. The result is an observation for a person to review. A script can create the output without running the flagged code. [How to compare files](README.md#comparing-a-file-effect).
 
@@ -31,5 +31,6 @@ A new test needs flaws published after 22 December 2026.
 
 ## Not tested
 
-- macOS, and the Railway file.
+- The Railway file.
 - On Windows: reproduction in Docker and the benchmarks. Scans, research and the control page are tested there.
+- On a Mac: reproduction in Docker.

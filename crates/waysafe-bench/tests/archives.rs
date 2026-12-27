@@ -84,7 +84,7 @@ fn archives() {
                 continue;
             }
             let mut expected = expected.clone();
-            if cfg!(windows) && name == "order and names" {
+            if cfg!(any(windows, target_os = "macos")) && name == "order and names" {
                 // `b.js` and `B.js` are the same file there. What is counted does not change.
                 assert_eq!(got["files"].as_array().unwrap().len(), 6, "{got}");
                 expected["files"] = got["files"].clone();

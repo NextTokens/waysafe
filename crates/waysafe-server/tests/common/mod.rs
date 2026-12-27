@@ -311,8 +311,10 @@ impl Answer {
                     break;
                 }
             }
-        } else {
-            reader.read_to_end(&mut body).unwrap();
+        } else if let Err(e) = reader.read_to_end(&mut body) {
+            // If the service has not read all of a request that it refuses, a Mac says after the
+            // answer that the connection was reset.
+            assert!(cfg!(target_os = "macos") && e.kind() == std::io::ErrorKind::ConnectionReset, "{e}");
         }
         Self { status, headers, body: String::from_utf8(body).unwrap() }
     }

@@ -113,6 +113,8 @@ header nav a:hover { text-decoration: underline; }
 .shot { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 34px rgb(10 25 40 / .16); }
 .shot img { display: block; width: 100%; height: auto; }
 pre { margin: 0; background: var(--road); color: #f2f4f5; border-radius: 12px; padding: 20px 22px; overflow-x: auto; font-size: 15px; line-height: 1.7; }
+/* A long command must be seen as a whole. It is still copied as one line. */
+#get pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
 ul.plain strong { display: block; }
 footer { border-top: 1px solid var(--line); }
@@ -198,13 +200,16 @@ footer p { flex: 1 1 320px; }
 <section class="band" id="get"><div class="two even">
   <div class="stack">
     <h2>Get it</h2>
-    <div class="row"><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip">Download for Windows</a><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz">Download for Linux</a></div>
+    <div class="row"><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip">For Windows</a><a class="button main" href="https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz">For Linux</a><a class="button main" href="#mac">For Mac</a></div>
     <p><strong>On Windows,</strong> extract the zip file and double-click “Start WaySafe” in the new folder. Windows may warn you, because the program isn’t signed yet.</p>
     <p><strong>On Linux,</strong> enter this in a terminal, in the folder of the download:</p>
     <pre><code>tar xzf waysafe-linux-x64.tar.gz
 waysafe/waysafe ui</code></pre>
+    <p id="mac"><strong>On a Mac,</strong> enter this in the Terminal. macOS blocks WaySafe if you download it with a browser, because the program isn’t signed yet.</p>
+    <pre><code>curl -fL https://github.com/<wbr>NextTokens/waysafe/<wbr>releases/latest/<wbr>download/<wbr>waysafe-macos.tar.gz | tar xz
+waysafe/waysafe ui</code></pre>
     <p>The control page opens in your browser. You only need Python 3 to scan Python files without AI.</p>
-    <p>GitHub builds both downloads from the public source code. You can also <a href="https://github.com/NextTokens/waysafe#install">build WaySafe yourself</a>, or use it <a href="https://github.com/NextTokens/waysafe#readme">without the page</a>.</p>
+    <p>GitHub builds all downloads from the public source code. You can also <a href="https://github.com/NextTokens/waysafe#install">build WaySafe yourself</a>, or use it <a href="https://github.com/NextTokens/waysafe#readme">without the page</a>.</p>
   </div>
   <div class="stack">
     <h2>Good to know</h2>

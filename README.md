@@ -8,10 +8,18 @@ A finding is a **candidate** until its evidence was checked: every file, line an
 
 ## Install
 
-Download WaySafe for [Windows](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip) or [Linux](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz) (64 bit, Intel or AMD).
+Download WaySafe for [Windows](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-windows-x64.zip) or [Linux](https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-linux-x64.tar.gz) (64 bit, Intel or AMD). On a Mac, use the terminal.
 
 - **Windows:** extract the zip file, open the new folder and double-click *Start WaySafe*. Windows may warn you, because the program is not signed yet.
 - **Linux:** `tar xzf waysafe-linux-x64.tar.gz`, then `waysafe/waysafe ui`. It runs on old and new systems.
+- **Mac:** the first command gets WaySafe, for Apple's chips and for Intel. The second one starts it.
+
+  ```bash
+  curl -fL https://github.com/NextTokens/waysafe/releases/latest/download/waysafe-macos.tar.gz | tar xz
+  waysafe/waysafe ui
+  ```
+
+  Do not download it with a browser: macOS blocks what comes from there and is not signed with an Apple account.
 
 `python3` (on Windows `py`) is needed only to scan Python files without a model; without it such a run is reported as partial.
 
@@ -22,8 +30,6 @@ To build WaySafe yourself, install [`rustup`](https://rustup.rs). It gets the ri
 ```bash
 cargo build --release --locked      # target/release/waysafe
 ```
-
-macOS is not tested.
 
 ## The control page
 
