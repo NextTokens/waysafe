@@ -15,7 +15,7 @@ Download WaySafe for [Windows](https://github.com/NextTokens/waysafe/releases/la
 
 `python3` (on Windows `py`) is needed only to scan Python files without a model; without it such a run is reported as partial.
 
-GitHub builds the downloads from this source code. To check that a file comes from there: `gh attestation verify waysafe-linux-x64.tar.gz --repo NextTokens/waysafe`.
+GitHub builds the downloads from this source code. To check that a file comes from there: `gh attestation verify waysafe-linux-x64.tar.gz --repo NextTokens/waysafe` (`gh` 2.49 or newer).
 
 To build WaySafe yourself, install [`rustup`](https://rustup.rs). It gets the right version of Rust from `rust-toolchain.toml`.
 
