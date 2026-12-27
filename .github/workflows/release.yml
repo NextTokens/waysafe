@@ -37,6 +37,8 @@ jobs:
           - { system: ubuntu-latest, target: x86_64-unknown-linux-musl }
           - { system: macos-26-intel, target: x86_64-apple-darwin }
     runs-on: ${{ matrix.system }}
+    # The Intel machine takes 17 minutes. If GitHub loses it, that is otherwise only noticed after an hour.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - if: runner.os == 'Linux'
