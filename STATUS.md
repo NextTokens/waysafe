@@ -1,10 +1,12 @@
 # Status
 
-December 2026, version 0.7.0.
+December 2026, version 0.8.0.
 
 **Works:** the control page (`waysafe ui`), scan without a model, map, research with a model (long conversation, file by file with `--review`, whole project with `--audit`), judge, cases and reproduction in Docker, reports as JSON, Markdown and SARIF, the hosted service, and the benchmarks.
 
 **Downloads** for Windows, Linux and Mac are built and tried out by GitHub (`.github/workflows/release.yml`), the one for Linux also on systems from 2016, the one for Mac on macOS 15 and 26, with Apple's chips and with Intel. They are not signed for Windows and macOS yet.
+
+**In GitHub Actions** ([docs/GITHUB_ACTION.md](docs/GITHUB_ACTION.md)) WaySafe reads what a pull request changes, or the whole project. It asks the same questions as `--audit`, so the result on RealVuln below is the one for its usual settings. How many false alarms there are in everyday projects, with a judge and without, is not measured. There is no download for Linux on ARM yet.
 
 **Outside check in the CLI.** WaySafe can compare a file produced in two isolated runs with a control that changes only the cited line. The result is an observation for a person to review. A script can create the output without running the flagged code. [How to compare files](README.md#comparing-a-file-effect).
 

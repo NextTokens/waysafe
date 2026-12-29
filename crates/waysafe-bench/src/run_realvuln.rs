@@ -15,7 +15,7 @@ use waysafe_runtime::ScanOptions;
 use waysafe_runtime::model::endpoint::process_environment;
 use waysafe_runtime::model::profile::{Limits, PROMPT_VERSION};
 use waysafe_runtime::research::{Providers, ResearchOptions, WRAP_UP, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, ReviewOptions};
+use waysafe_runtime::review::{Part, ReviewOptions};
 
 use crate::realvuln::{
     Account, Benchmark, Counted, Counts, Language, Project, Score, Usage, as_semgrep, fetch, score,
@@ -130,17 +130,7 @@ pub async fn run(args: Args) -> Result<()> {
     let options = ResearchOptions {
         wrap_up: Some(WRAP_UP),
         map: None,
-        review: Some(ReviewOptions {
-            audit: true,
-            files: 1,
-            large: false,
-            weakness: ANY_WEAKNESS.to_owned(),
-            cwes: vec![],
-            earlier: None,
-            kept: None,
-            hunt: false,
-            known_flaws: vec![],
-        }),
+        review: Some(ReviewOptions::audit(Part::default())),
         scan: ScanOptions {
             max_file_bytes: MAX_FILE_BYTES,
             python_command: args.python.clone(),

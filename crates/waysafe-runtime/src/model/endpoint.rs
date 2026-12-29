@@ -96,7 +96,8 @@ pub struct Endpoint {
     /// With the port, unless it is the usual one.
     pub host: String,
     pub insecure_http: bool,
-    is_local: bool,
+    /// On this computer.
+    pub is_local: bool,
 }
 
 impl Endpoint {

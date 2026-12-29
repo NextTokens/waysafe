@@ -1,0 +1,117 @@
+name: WaySafe AI security review
+description: An AI model of your choice looks for vulnerabilities in each pull request or the whole project, with your own key
+author: NextTokens
+branding:
+  icon: shield
+  color: green
+
+# All of it is explained in docs/GITHUB_ACTION.md.
+inputs:
+  api-key:
+    description: The key for the AI service, from a secret. Without it only the scan without AI runs, which finds far less
+  provider:
+    description: The AI service. anthropic, openai, gemini, or openai-compatible and anthropic-compatible for others
+    default: anthropic
+  model:
+    description: The model that reads the code. Needed for each provider but anthropic, where it is claude-haiku-5-5
+  judge-model:
+    description: A better model of the same service, which tries to refute the findings. Only what it confirms is shown then
+  max-judged:
+    description: How many findings the judge checks at most, the most important ones first
+    default: "10"
+  reasoning:
+    description: How much the models think. low, medium or high. The service decides without it
+  base-url:
+    description: The address of the service, if it is not the usual one
+  path:
+    description: The folder to check
+    default: .
+  max-files:
+    description: How many files the model reads at most, the most likely ones first
+    default: "300"
+  fail-on:
+    description: Fail if a finding is at least this severe. never, low, medium, high or critical
+    default: never
+  code-scanning:
+    description: Show the findings under Security. true, false, or auto, which means only for public repositories
+    default: auto
+  program:
+    description: A waysafe program that is on the machine already, to use instead of the download
+
+outputs:
+  findings:
+    description: The number of findings. With a judge only those that it has confirmed
+    value: ${{ steps.check.outputs.findings }}
+  report:
+    description: The file with the whole report, in JSON
+    value: ${{ steps.check.outputs.report }}
+  sarif:
+    description: The file with the findings, in SARIF
+    value: ${{ steps.check.outputs.sarif }}
+
+runs:
+  using: composite
+  steps:
+    # The program of this version. GitHub has built it from the public source code and signed that.
+    - id: get
+      if: ${{ inputs.program == '' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        MACHINE: ${{ runner.os }} ${{ runner.arch }}
+      run: |
+        case "$MACHINE" in
+          "Linux X64") file=waysafe-linux-x64.tar.gz ;;
+          "Windows X64" | "Windows ARM64") file=waysafe-windows-x64.zip ;;
+          "macOS X64" | "macOS ARM64") file=waysafe-macos.tar.gz ;;
+          *) echo "::error title=WaySafe::There is no WaySafe for $MACHINE yet. Use runs-on: ubuntu-latest."; exit 1 ;;
+        esac
+        version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$GITHUB_ACTION_PATH/Cargo.toml" | head -n 1)
+        from=https://github.com/NextTokens/waysafe/releases/download/v$version
+        mkdir -p "$RUNNER_TEMP/waysafe-$version" && cd "$RUNNER_TEMP/waysafe-$version"
+        curl -fsSL --retry 3 -O "$from/$file" -O "$from/SHA256SUMS"
+        sum=$(command -v sha256sum || echo shasum -a 256)
+        grep " $file\$" SHA256SUMS | $sum -c -
+        if [ "$GITHUB_SERVER_URL" = https://github.com ] && gh attestation --help > /dev/null 2>&1; then
+          gh attestation verify "$file" --repo NextTokens/waysafe --source-ref "refs/tags/v$version" \
+            --signer-workflow NextTokens/waysafe/.github/workflows/release.yml
+          echo "The signature is right: GitHub has built this from the source code of version $version."
+        else
+          echo "Only the checksum was compared. To check the signature, this machine needs gh 2.49 or newer."
+        fi
+        # Bash on Windows has no unzip, but the tar of Windows itself can do it.
+        case "$file" in *.zip) "$SYSTEMROOT/System32/tar.exe" -xf "$file" ;; *) tar xzf "$file" ;; esac
+        echo "program=$PWD/waysafe/waysafe" >> "$GITHUB_OUTPUT"
+
+    - id: check
+      shell: bash
+      env:
+        PROGRAM: ${{ inputs.program || steps.get.outputs.program }}
+        WAYSAFE_API_KEY: ${{ inputs.api-key }}
+        WAYSAFE_PROVIDER: ${{ inputs.provider }}
+        WAYSAFE_MODEL: ${{ inputs.model }}
+        WAYSAFE_JUDGE_MODEL: ${{ inputs.judge-model }}
+        WAYSAFE_MAX_JUDGED: ${{ inputs.max-judged }}
+        WAYSAFE_REASONING: ${{ inputs.reasoning }}
+        WAYSAFE_BASE_URL: ${{ inputs.base-url }}
+        WAYSAFE_PATH: ${{ inputs.path }}
+        WAYSAFE_MAX_FILES: ${{ inputs.max-files }}
+        WAYSAFE_FAIL_ON: ${{ inputs.fail-on }}
+        WAYSAFE_CODE_SCANNING: ${{ inputs.code-scanning }}
+      run: '"$PROGRAM" action'
+
+    # Also if the check has failed because of `fail-on`.
+    - id: upload
+      if: ${{ !cancelled() && steps.check.outputs.upload == 'true' }}
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: ${{ steps.check.outputs.sarif }}
+        category: ${{ steps.check.outputs.category }}
+        checkout_path: ${{ steps.check.outputs.root }}
+
+    - if: ${{ !cancelled() && steps.upload.outcome == 'failure' }}
+      shell: bash
+      run: |
+        echo "::error title=WaySafe::GitHub did not take the findings. The job needs the permission security-events: write. In a private repository GitHub Code Security has to be on, or leave out code-scanning."
+        exit 1

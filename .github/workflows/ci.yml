@@ -30,6 +30,8 @@ jobs:
       - run: bwrap --ro-bind / / --unshare-all true
       - run: cargo test --workspace --locked
       - run: python3 tools/smoke_page.py target/debug/waysafe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: target/debug/waysafe, python: python3 }
   windows:
     runs-on: windows-latest
     steps:
@@ -37,6 +39,8 @@ jobs:
       - run: cargo test --workspace --locked --no-fail-fast
       # Tests that need a Unix shell are left out there. This uses the real program and its page.
       - run: py tools/smoke_page.py target/debug/waysafe.exe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: target/debug/waysafe.exe, python: py }
   macos:
     runs-on: macos-latest
     steps:
@@ -45,6 +49,8 @@ jobs:
       - run: sudo ifconfig lo0 alias 127.0.0.2
       - run: cargo test --workspace --locked --no-fail-fast
       - run: python3 tools/smoke_page.py target/debug/waysafe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: target/debug/waysafe, python: python3 }
   dependencies:
     runs-on: ubuntu-latest
     steps:

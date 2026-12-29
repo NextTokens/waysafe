@@ -23,7 +23,7 @@ use waysafe_runtime::model::tools::{Tool, Toolbox};
 use waysafe_runtime::model::verifier::{self, read_decision, verify};
 use waysafe_runtime::model::{Pending, Provider, Reply, Request, Usage, trim_window};
 use waysafe_runtime::research::{JudgeOptions, Providers, ResearchOptions, WRAP_UP, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, Kept, ReviewOptions};
+use waysafe_runtime::review::{ANY_WEAKNESS, Kept, Part, ReviewOptions};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap()
@@ -1325,6 +1325,7 @@ fn review_options(work: &Work) -> ResearchOptions {
         map: None,
         review: Some(ReviewOptions {
             audit: false,
+            part: Part::default(),
             files: 2,
             large: false,
             weakness: "CWE-22: Path Traversal".into(),
@@ -1950,6 +1951,7 @@ async fn an_audit_covers_every_file() {
         map: None,
         review: Some(ReviewOptions {
             audit: true,
+            part: Part::default(),
             files: 1,
             large: false,
             weakness: String::new(),
@@ -2003,4 +2005,52 @@ async fn an_audit_covers_every_file() {
     );
     // Only the test file was not looked at.
     assert_eq!(report.model.unwrap().coverage.unwrap().uninspected_files, ["test/login.test.js"]);
+}
+
+/// For a pull request, or for a project that is too large to be read as a whole. The model still
+/// sees the names of all files, and the report says that this was only a part.
+#[tokio::test]
+async fn an_audit_can_read_a_part() {
+    let work = Work::new();
+    work.write("target/a/plain.js", "function add(a, b) {\n  return a + b;\n}\n");
+    work.write(
+        "target/b/run.js",
+        "const { exec } = require('child_process');\nfunction run(req) {\n  exec('ls ' + req.query.name);\n}\n",
+    );
+    work.write("target/c/other.js", "function name(user) {\n  return user.name;\n}\n");
+    work.write("target/settings.yml", "debug: true\n");
+    let only = |names: &[&str]| Some(names.iter().map(|n| n.to_string()).collect());
+    for (part, expected) in [
+        (
+            Part { only: only(&["c/other.js", "settings.yml", "gone.js"]), most: None },
+            vec!["c/other.js", "settings.yml"],
+        ),
+        (Part { only: None, most: Some(1) }, vec!["b/run.js"]),
+        // In the old order, and settings come after the code.
+        (Part { only: None, most: Some(3) }, vec!["a/plain.js", "b/run.js", "c/other.js"]),
+        (Part { only: only(&["b/run.js", "a/plain.js"]), most: Some(1) }, vec!["b/run.js"]),
+        (Part { only: only(&["README.md"]), most: None }, vec![]),
+    ] {
+        let (researcher, requests) =
+            script("fake", &json!([say(r#"{"flaws": []}"#), say(r#"{"flaws": []}"#)]));
+        let options = ResearchOptions {
+            review: Some(ReviewOptions::audit(part)),
+            judge: None,
+            ..review_options(&work)
+        };
+        let providers = Providers { researcher: Box::new(researcher), judge: None, second_judge: None };
+        let report = research(&options, &providers, &|_, _| {}).await.unwrap().report;
+        let requests = requests.lock().unwrap();
+        // Two questions, or none if there is nothing to read.
+        assert_eq!(requests.len(), if expected.is_empty() { 0 } else { 2 }, "{expected:?}");
+        for request in requests.iter() {
+            let question = request["messages"][0]["content"][0]["text"].as_str().unwrap();
+            let (tree, read) = question.split_once("Files under review:").unwrap();
+            let shown: Vec<&str> = read.lines().filter_map(|l| l.strip_prefix("=== ")).collect();
+            assert_eq!(shown, expected);
+            assert!(tree.contains("a/plain.js\nb/run.js\nc/other.js\nsettings.yml\n"), "{tree}");
+        }
+        assert_eq!(report.run_status, RunStatus::Partial);
+        assert!(report.limitations.iter().any(|l| l.contains("only a part of the project")));
+    }
 }

@@ -8,7 +8,7 @@ use waysafe_core::util::number;
 use waysafe_core::{Error, Result};
 use waysafe_runtime::{ScanOptions, pipeline};
 
-const PYTHON: &str = if cfg!(windows) { "py" } else { "python3" };
+pub const PYTHON: &str = if cfg!(windows) { "py" } else { "python3" };
 
 /// The flags that `scan` and `research` have in common. A value may start with `-`, and
 /// the last one counts if a flag is repeated.

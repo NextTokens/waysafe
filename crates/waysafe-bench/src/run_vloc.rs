@@ -16,7 +16,7 @@ use waysafe_runtime::model::agent_loop::WRAPPED_UP;
 use waysafe_runtime::model::endpoint::process_environment;
 use waysafe_runtime::model::profile::{Limits, PROMPT_VERSION};
 use waysafe_runtime::research::{JudgeOptions, Providers, ResearchOptions, research};
-use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, ReviewOptions};
+use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, Part, ReviewOptions};
 
 use crate::answers::{self, Answers, Reports};
 use crate::replay::{print_score, vloc_scores};
@@ -259,6 +259,7 @@ pub async fn run(mut args: Args) -> Result<()> {
         map: args.map.then(Vec::new),
         review: args.review.or(is_check.then_some(1)).map(|files| ReviewOptions {
             audit: false,
+            part: Part::default(),
             files,
             large: false,
             weakness: String::new(),

@@ -195,3 +195,64 @@ fn a_second_judge_only_adds() {
         ])
     );
 }
+
+/// GitHub shows the name of a rule as the title of all its alerts, and takes their severity from
+/// there. A model describes each finding in words of its own, so these must not become the rule.
+#[test]
+fn findings_of_a_model_share_only_the_kind_of_weakness() {
+    let finding = |n: u32, file: &str, cwe: &str, severity: &str, verdicts: Value| {
+        json!({ "id": format!("f{n}"), "title": format!("Title {n}."), "category": "sql", "cwe": cwe, "severity": severity,
+            "confidence": 0.7, "status": "triaged", "description": format!("Why {n}."), "attackScenario": format!("How {n}."),
+            "remediation": "", "source": "file-reviewer",
+            "evidence": [{ "kind": "sink", "tool": "file-reviewer", "detail": "d", "provenance": "model", "file": file, "line": n, "snippet": "x" }],
+            "validation": verdicts, "novelty": { "status": "not_checked", "sources": [] }, "tags": [format!("priority-{n}")] })
+    };
+    let yes = json!([{ "validator": "redteam-verifier", "verdict": "confirmed", "rationale": "R" }]);
+    let cases = stored("reports/synthetic.json");
+    let mut report = cases.as_object().unwrap().values().next().unwrap()["report"].clone();
+    report["findings"] = json!([
+        finding(1, "app/[id]/a b.js", "CWE-89", "medium", yes),
+        finding(2, "ünit/50%.py", "CWE-89", "critical", json!([])),
+        finding(3, "c.py", "CWE-89", "low", json!([])),
+        finding(4, "d.py", "CWE-99999", "low", json!([])),
+    ]);
+    let sarif = render_sarif(&serde_json::from_value::<ScanReport>(report).unwrap(), false);
+    let run = &sarif["runs"][0];
+    let rules = list(&run["tool"]["driver"]["rules"]);
+    let said = |r: &Value| {
+        json!([r["id"], r["name"], r["defaultConfiguration"]["level"], r["properties"]["security-severity"]])
+    };
+    assert_eq!(
+        json!(rules.iter().map(said).collect::<Vec<_>>()),
+        json!([
+            ["waysafe/sql/cwe-89", "SQL injection", "error", "9.5"],
+            ["waysafe/sql/cwe-99999", "Weakness of the kind CWE-99999", "note", "3.0"]
+        ])
+    );
+    let first = rules[0].to_string();
+    assert!(!first.contains("Title") && !first.contains("Why") && !first.contains("priority"), "{first}");
+    assert!(
+        rules[0]["help"]["markdown"]
+            .as_str()
+            .unwrap()
+            .ends_with("[CWE-89](https://cwe.mitre.org/data/definitions/89.html)")
+    );
+    let results = list(&run["results"]);
+    let of = |r: &Value| {
+        let place = &r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"];
+        json!([r["ruleId"], place, r["level"], r["fingerprints"]["waysafe/v1"], r["partialFingerprints"]])
+    };
+    assert_eq!(
+        json!(results.iter().map(of).collect::<Vec<_>>()),
+        json!([
+            ["waysafe/sql/cwe-89", "app/%5Bid%5D/a%20b.js", "warning", "f1", null],
+            ["waysafe/sql/cwe-89", "%C3%BCnit/50%25.py", "error", "f2", null],
+            ["waysafe/sql/cwe-89", "c.py", "note", "f3", null],
+            ["waysafe/sql/cwe-99999", "d.py", "note", "f4", null],
+        ])
+    );
+    assert_eq!(
+        results[0]["message"]["text"],
+        "Title 1. Why 1.\n\nHow: How 1.\n\nSeverity: medium. The model was 70% sure. The judge says: confirmed."
+    );
+}

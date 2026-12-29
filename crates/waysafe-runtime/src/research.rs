@@ -258,7 +258,9 @@ pub async fn research(
         (Some(reviewer), Some(options)) => {
             let done = match &options.earlier {
                 Some(findings) => Reviewed::again(findings.clone()),
-                None if options.audit => audit(reviewer, &inventory, profile.budgets.max_total_tokens).await,
+                None if options.audit => {
+                    audit(reviewer, &inventory, &options.part, profile.budgets.max_total_tokens).await
+                }
                 None => {
                     review(reviewer, options.files, options.large, profile.budgets.max_total_tokens).await
                 }
@@ -298,7 +300,7 @@ pub async fn research(
     // A list of everything needs an order only to choose what the judge checks.
     let is_list = options.review.as_ref().is_some_and(|r| match &options.judge {
         None => r.audit || r.large || r.kept.is_some(),
-        Some(judge) => (r.earlier.is_some() || r.large) && judge.max_findings.is_none(),
+        Some(judge) => r.large || r.earlier.is_some() && judge.max_findings.is_none(),
     });
     if let Some(reviewer) = reviewer.filter(|_| !is_list) {
         progress("comparison", "Putting the findings in order.");
@@ -364,7 +366,10 @@ pub async fn research(
     }
     let assessment = assess(&runs, &summary, scan.semgrep_config.is_some(), gaps(&inventory));
     let said = [judges.as_ref(), second.as_ref()];
-    let assessment = add_model_reasons(assessment, &talk, &coverage, &manifest, said);
+    let mut assessment = add_model_reasons(assessment, &talk, &coverage, &manifest, said);
+    let part =
+        options.review.as_ref().filter(|r| r.audit).and_then(|r| r.part.describe(manifest.files.len()));
+    assessment.limitations.extend(part);
 
     let mut changed = summary.changed_files;
     changed.extend(summary.post_run_drift);

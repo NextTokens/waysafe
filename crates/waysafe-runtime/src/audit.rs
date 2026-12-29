@@ -1,6 +1,7 @@
 //! Reviews every file of a project for every kind of weakness, in bundles that fit into
 //! one question. Made for small projects and for people who want a list of everything. It
-//! finds more than a review for one weakness, and more of it is minor or wrong.
+//! finds more than a review for one weakness, and more of it is minor or wrong. It can also
+//! read only a part, such as what a pull request changes.
 
 use std::collections::HashSet;
 use std::fs;
@@ -16,7 +17,8 @@ use crate::model::agent_loop::Conversation;
 use crate::ranking::is_test;
 use crate::ranking::project::{Place, Project};
 use crate::review::{
-    ONLY_JSON, Reviewed, Reviewer, as_finding, fill, number, once, or_none, place, read_cwe, read_object,
+    ONLY_JSON, Part, Reviewed, Reviewer, as_finding, fill, number, once, or_none, place, read_cwe,
+    read_object,
 };
 
 const QUESTION: &str = include_str!("../assets/audit.txt");
@@ -92,21 +94,22 @@ fn bundles(files: &[(&InventoryFile, Vec<String>)]) -> Vec<Bundle> {
     all
 }
 
-pub async fn audit(reviewer: Reviewer<'_>, inventory: &Inventory, max_tokens: u64) -> Reviewed {
+pub async fn audit(reviewer: Reviewer<'_>, inventory: &Inventory, part: &Part, max_tokens: u64) -> Reviewed {
     let read = |f: &InventoryFile| {
         let text = fs::read(&f.absolute_path).map(|bytes| decode_utf8(&bytes)).unwrap_or_default();
         split_lines(&text).into_iter().map(str::to_owned).collect::<Vec<_>>()
     };
-    let files: Vec<(&InventoryFile, Vec<String>)> =
-        inventory.files.iter().filter(|f| is_relevant(f)).map(|f| (f, read(f))).collect();
+    let all: Vec<&InventoryFile> = inventory.files.iter().filter(|f| is_relevant(f)).collect();
     let mut tree = String::new();
-    for (file, _) in &files {
+    for file in &all {
         if tree.len() > TREE {
             tree.push_str("…\n");
             break;
         }
         tree.push_str(&format!("{}\n", file.relative_path));
     }
+    let files: Vec<(&InventoryFile, Vec<String>)> =
+        part.of(all, reviewer.project).into_iter().map(|f| (f, read(f))).collect();
     let bundles = bundles(&files);
     let questions: Vec<(String, &Bundle)> = bundles
         .iter()

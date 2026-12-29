@@ -4,7 +4,7 @@
 //! the same evidence check as everything else.
 
 use std::cmp::Reverse;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::sync::LazyLock;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -67,10 +67,55 @@ pub const CHECKED_IN_HUNT: usize = 8;
 /// What to look for if nobody says it.
 pub const ANY_WEAKNESS: &str = "Any security weakness: input from outside that makes the project read or change what belongs to others, run code, let someone in without the right, reveal a secret, or stop working for everyone.";
 
+/// The part of a project that an audit reads.
+#[derive(Debug, Clone, Default)]
+pub struct Part {
+    /// Only these files, by their names in the project.
+    pub only: Option<HashSet<String>>,
+    /// At most so many, the most likely ones.
+    pub most: Option<usize>,
+}
+
+impl Part {
+    /// In the order that they had, because neighbours are best read together.
+    pub fn of<'a>(&self, mut files: Vec<&'a InventoryFile>, project: &Project) -> Vec<&'a InventoryFile> {
+        if let Some(only) = &self.only {
+            files.retain(|f| only.contains(&f.relative_path));
+        }
+        let Some(most) = self.most.filter(|most| *most < files.len()) else { return files };
+        let places: HashMap<&str, usize> =
+            project.files.iter().enumerate().map(|(place, f)| (&*f.path, place)).collect();
+        // What the ranking does not know, such as settings, comes after the code.
+        let place = |at: &usize| places.get(&*files[*at].relative_path).copied().unwrap_or(usize::MAX);
+        let mut chosen: Vec<usize> = (0..files.len()).collect();
+        chosen.sort_by_key(place);
+        chosen.truncate(most);
+        chosen.sort_unstable();
+        chosen.into_iter().map(|at| files[at]).collect()
+    }
+
+    /// For the report, so that a part never looks like the whole. None for a project of this many
+    /// files if it is the whole.
+    pub fn describe(&self, files: usize) -> Option<String> {
+        let changed = self.only.is_some().then(|| "files that have changed".to_owned());
+        let most = self.most.filter(|most| *most < files);
+        let most = most.map(|most| format!("at most {most} files, the most likely ones"));
+        let what: Vec<String> = changed.into_iter().chain(most).collect();
+        (!what.is_empty()).then(|| {
+            format!(
+                "The model was asked to read only a part of the project: {}. Everything else is not checked.",
+                what.join(", ")
+            )
+        })
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct ReviewOptions {
     /// Reviews every file for every kind of weakness. The next three do not matter then.
     pub audit: bool,
+    /// For an audit of only a part of the project.
+    pub part: Part,
     /// How many files, the most likely ones first.
     pub files: usize,
     /// For a project where one question about the choice does not reach far enough: the
@@ -89,6 +134,24 @@ pub struct ReviewOptions {
     pub hunt: bool,
     /// Flaws of this project that are public, as a hint for a hunt.
     pub known_flaws: Vec<KnownFlaw>,
+}
+
+impl ReviewOptions {
+    /// Every kind of weakness in every file of this part.
+    pub fn audit(part: Part) -> Self {
+        Self {
+            audit: true,
+            part,
+            files: 1,
+            large: false,
+            weakness: ANY_WEAKNESS.to_owned(),
+            cwes: vec![],
+            earlier: None,
+            kept: None,
+            hunt: false,
+            known_flaws: vec![],
+        }
+    }
 }
 
 /// The result of an earlier review with a judge, for a second judge to go on from.
@@ -410,7 +473,8 @@ impl Reviewer<'_> {
 }
 
 const NO_PLACE: &str = "The place of this finding is not in the reviewed code.";
-const CHECK_FAILED: &str = "The check failed:";
+/// The reason of a verdict that could not be given because the service failed, before its words.
+pub const CHECK_FAILED: &str = "The check failed:";
 /// Why there is no verdict if the judge did not want to give one.
 pub const DECLINED: &str = "The model declined to check this finding.";
 

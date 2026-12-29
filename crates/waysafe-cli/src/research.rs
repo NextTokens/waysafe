@@ -1,9 +1,13 @@
 use std::fs;
+use std::num::NonZeroUsize;
+use std::path::Path;
 use std::time::Duration;
 
 use waysafe_core::documents::{Document, open};
+use waysafe_core::paths::validate_target;
 use waysafe_core::types::{Finding, JudgeSummary, ScanReport};
 use waysafe_core::{Error, Result, known};
+use waysafe_runtime::environment::changed_since;
 use waysafe_runtime::model::endpoint::{
     Endpoint, EndpointOptions, ProviderName, Reasoning, process_environment,
 };
@@ -11,7 +15,7 @@ use waysafe_runtime::model::profile::Limits;
 use waysafe_runtime::research::{
     JUDGE_KEY, JudgeOptions, Providers, ResearchOptions, SECOND_JUDGE_KEY, research,
 };
-use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, ReviewOptions};
+use waysafe_runtime::review::{ANY_WEAKNESS, CHECKED, CHECKED_IN_HUNT, Kept, Part, ReviewOptions};
 
 use crate::scan::{SourceArgs, positive};
 
@@ -44,6 +48,13 @@ pub struct Args {
     /// Review every file for every kind of weakness, without tools. For small projects
     #[arg(long, conflicts_with_all = ["review", "cwe"])]
     audit: bool,
+    /// With --audit: only the files that have changed since this commit or branch. What is not
+    /// committed does not count
+    #[arg(long, value_name = "commit", requires = "audit")]
+    changed_since: Option<String>,
+    /// With --audit: only this many files, the most likely ones first
+    #[arg(long, value_name = "number", requires = "audit")]
+    max_files: Option<NonZeroUsize>,
     /// Kinds of weakness to review for, as CWE numbers. All kinds without it
     #[arg(long, value_name = "list", value_delimiter = ',', value_parser = crate::map::cwe, requires = "what")]
     cwe: Vec<u32>,
@@ -97,6 +108,9 @@ pub struct Args {
     /// The same as --reasoning, for a judge with a service of its own
     #[arg(long, value_name = "level")]
     judge_reasoning: Option<String>,
+    /// The judge checks only this many findings, the most important ones first
+    #[arg(long, value_name = "number")]
+    max_judged: Option<NonZeroUsize>,
     /// Another model judges what the first judge has rejected, left open or not reached, and
     /// what it confirms is reported as well (implies --judge)
     #[arg(long, value_name = "name", allow_hyphen_values = true)]
@@ -125,7 +139,7 @@ pub struct Args {
 }
 
 /// A review of a large project ends when it is done. This only ends one that hangs.
-const A_DAY: Duration = Duration::from_secs(24 * 60 * 60);
+pub const A_DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
 fn provider(name: &str, flag: &str) -> Result<ProviderName> {
     let names = ProviderName::ALL.map(ProviderName::as_str).join(", ");
@@ -221,6 +235,17 @@ pub async fn run(args: Args) -> Result<()> {
             || judge_provider.is_some()
             || second_model.is_some()
             || is_recheck);
+    if args.max_judged.is_some() && !is_judged {
+        return Err(Error::new("--max-judged is for a judge. Add --judge."));
+    }
+    let part = Part {
+        only: match args.changed_since.as_deref().filter(|since| !since.is_empty()) {
+            // Refused by its name, before git looks at it.
+            Some(since) => Some(changed_since(Path::new(&validate_target(&scan.target)?), since).await?),
+            None => None,
+        },
+        most: args.max_files.map(NonZeroUsize::get),
+    };
     // The judge's address needs saying only if it may be another one.
     let has_own_judge = is_judged && (judge_provider.is_some() || judge_base_url.is_some());
     let has_second_judge = second_model.is_some();
@@ -229,6 +254,7 @@ pub async fn run(args: Args) -> Result<()> {
         map: None,
         review: args.review.or((args.audit || is_recheck).then_some(1)).map(|files| ReviewOptions {
             audit: args.audit,
+            part: part.clone(),
             files: files.max(1),
             large: args.large,
             weakness: weakness(&args.cwe, args.prompt.as_deref()),
@@ -256,10 +282,10 @@ pub async fn run(args: Args) -> Result<()> {
             base_url: judge_base_url,
             api_key: process_environment(JUDGE_KEY),
             reasoning: judge_reasoning,
-            max_findings: args
+            max_findings: args.max_judged.map(NonZeroUsize::get).or(args
                 .review
                 .filter(|_| !args.large)
-                .map(|_| if args.hunt { CHECKED_IN_HUNT } else { CHECKED }),
+                .map(|_| if args.hunt { CHECKED_IN_HUNT } else { CHECKED })),
             ..JudgeOptions::default()
         }),
         second_judge: match second_model {
@@ -342,7 +368,7 @@ pub async fn run(args: Args) -> Result<()> {
 }
 
 /// Says where the source goes before it goes there.
-fn announce(endpoint: &Endpoint, judges: [Option<&Endpoint>; 2], options: &ResearchOptions) {
+pub fn announce(endpoint: &Endpoint, judges: [Option<&Endpoint>; 2], options: &ResearchOptions) {
     println!(
         "Model research will send source excerpts and tool output to {} ({}//, provider \"{}\").",
         endpoint.host,

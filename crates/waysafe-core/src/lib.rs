@@ -3,6 +3,7 @@
 pub mod adjudicate;
 pub mod case;
 pub mod coverage;
+pub mod cwe;
 pub mod documents;
 pub mod error;
 pub mod finding;

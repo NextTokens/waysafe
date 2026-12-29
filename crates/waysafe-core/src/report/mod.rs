@@ -87,7 +87,13 @@ pub fn render_markdown<'a>(report: impl Into<ReportView<'a>>) -> String {
 
 /// SARIF 2.1.0. `confirmed_only` keeps what a strict pull-request gate should act on.
 pub fn render_sarif<'a>(report: impl Into<ReportView<'a>>, confirmed_only: bool) -> Value {
-    sarif::render(report.into(), confirmed_only)
+    sarif::render(report.into(), confirmed_only, "")
+}
+
+/// The same for a report about one folder of a project, such as `server/api/`. GitHub looks for
+/// the files from the top of the project.
+pub fn render_sarif_in<'a>(folder: &str, report: impl Into<ReportView<'a>>, confirmed_only: bool) -> Value {
+    sarif::render(report.into(), confirmed_only, folder)
 }
 
 #[derive(Debug, Clone)]

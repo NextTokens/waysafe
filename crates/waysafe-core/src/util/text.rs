@@ -102,3 +102,17 @@ pub fn split_lines(s: &str) -> Vec<&str> {
 pub fn decode_utf8(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).into_owned()
 }
+
+/// For an address, in which a space, a bracket or an umlaut is not allowed. Letters, digits and
+/// what is in `kept` stay as they are.
+pub fn percent_encoded(text: &str, kept: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for byte in text.bytes() {
+        if byte.is_ascii_alphanumeric() || kept.as_bytes().contains(&byte) {
+            out.push(byte.into());
+        } else {
+            out.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    out
+}

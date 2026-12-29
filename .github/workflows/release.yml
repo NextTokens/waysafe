@@ -57,6 +57,8 @@ jobs:
         with:
           name: linux
       - run: tar xzf waysafe-linux-x64.tar.gz && python3 tools/smoke_page.py waysafe/waysafe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: waysafe/waysafe, python: python3 }
       - run: |
           for system in ubuntu:16.04 debian:9 centos:7 alpine:3.12; do
             echo "$system"
@@ -71,6 +73,8 @@ jobs:
         with:
           name: windows
       - run: Expand-Archive waysafe-windows-x64.zip .; py tools/smoke_page.py waysafe/waysafe.exe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: waysafe/waysafe.exe, python: py }
       - name: Double click
         run: |
           Start-Process "waysafe\Start WaySafe.cmd"
@@ -100,6 +104,8 @@ jobs:
           name: macos
       - run: tar xzf waysafe-macos.tar.gz && codesign --verify --strict waysafe/waysafe waysafe/waysafe-bench
       - run: python3 tools/smoke_page.py waysafe/waysafe tests/fixtures/sample-app 4
+      - uses: ./.github/actions/try
+        with: { program: waysafe/waysafe, python: python3 }
       - name: With the old Python that Apple ships
         run: |
           /usr/bin/python3 --version

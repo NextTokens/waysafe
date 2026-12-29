@@ -4,26 +4,17 @@ use std::collections::HashMap;
 
 use serde_json::{Map, Value, json};
 use waysafe_core::types::{ContentBlock, Role};
+use waysafe_core::util::text::percent_encoded;
 
 use super::{Reply, Request, new_call_id, read_usage, text_block, tool_call};
 
 pub fn path(model: &str) -> String {
-    let model =
-        if model.starts_with("models/") { model.to_owned() } else { format!("models/{}", encode(model)) };
+    let model = if model.starts_with("models/") {
+        model.to_owned()
+    } else {
+        format!("models/{}", percent_encoded(model, "-_.!~*'()"))
+    };
     format!("{model}:generateContent")
-}
-
-/// Percent-encoding, for one part of an address.
-fn encode(text: &str) -> String {
-    let mut out = String::new();
-    for byte in text.bytes() {
-        if byte.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&byte) {
-            out.push(byte.into());
-        } else {
-            out.push_str(&format!("%{byte:02X}"));
-        }
-    }
-    out
 }
 
 pub fn body(request: &Request) -> Value {

@@ -1,6 +1,6 @@
 # WaySafe
 
-[Website](https://nexttokens.github.io/waysafe/) · [Demo](https://nexttokens.github.io/waysafe/demo/)
+[Website](https://nexttokens.github.io/waysafe/) · [Demo](https://nexttokens.github.io/waysafe/demo/) · [GitHub Action](#in-github-actions)
 
 WaySafe looks for vulnerabilities in source code that you are allowed to analyse, and reports only what it can back with evidence. It is one program, written in Rust.
 
@@ -30,6 +30,32 @@ To build WaySafe yourself, install [`rustup`](https://rustup.rs). It gets the ri
 ```bash
 cargo build --release --locked      # target/release/waysafe
 ```
+
+## In GitHub Actions
+
+An AI model reads the files that a pull request changes, or the whole project once a week. The findings are shown under *Security*, and next to the changed lines.
+
+```yaml
+name: WaySafe
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  waysafe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: NextTokens/waysafe@v0.8.0
+        with:
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+It needs your own key for an AI service, and sends the code that is read there and nowhere else. The usual model is Claude Haiku 5.5, which costs about 20 cents for a megabyte of code, so about a cent for a pull request. In [a test with 66 Python projects](docs/BENCHMARK_REALVULN.md) it found 68% of the known flaws, and 44% of its reports were right. A better model as a judge takes out most of the wrong ones, and some of the right ones. How to set it up, other services and all settings: [docs/GITHUB_ACTION.md](docs/GITHUB_ACTION.md). If something is wrong, or the AI gives a strange answer, please [open an issue](https://github.com/NextTokens/waysafe/issues).
 
 ## The control page
 
@@ -148,6 +174,7 @@ Set `WAYSAFE_CREATE_STATE=true` for the first start only. Without it the service
 ## More
 
 - [docs/CONTROL_PAGE.md](docs/CONTROL_PAGE.md): using WaySafe in the browser
+- [docs/GITHUB_ACTION.md](docs/GITHUB_ACTION.md): using WaySafe in GitHub Actions
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built
 - [STATUS.md](STATUS.md): what works and what comes next
 - [SECURITY.md](SECURITY.md): how to report a flaw in WaySafe

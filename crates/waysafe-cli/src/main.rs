@@ -1,3 +1,4 @@
+mod action;
 mod agents;
 mod case;
 mod known;
@@ -51,6 +52,8 @@ enum Command {
     Serve,
     /// Ask the service on this computer whether it is running. For container health checks
     Health,
+    /// Check a project as a step of GitHub Actions. Its settings are environment variables
+    Action,
     /// List the scanners and model agents
     Agents,
     /// Read saved reports. Never changes them
@@ -83,6 +86,7 @@ fn run(command: Command) -> Outcome {
         Command::Ui(args) => Ok(tokio::runtime::Runtime::new()?.block_on(ui::run(args))?),
         Command::Serve => Ok(serve::run()?),
         Command::Health => Ok(serve::check_health()?),
+        Command::Action => finish(action::run()),
         Command::Agents => Ok(agents::run()?),
         Command::Report(command) => report::run(command),
     }

@@ -221,8 +221,8 @@
               ]
             }
           ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "3ead99cdde22d232"
+          "fingerprints": {
+            "waysafe/v1": "3ead99cdde22d232"
           },
           "properties": {
             "findingId": "3ead99cdde22d232",
@@ -356,8 +356,8 @@
               ]
             }
           ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "2135976abd924e63"
+          "fingerprints": {
+            "waysafe/v1": "2135976abd924e63"
           },
           "properties": {
             "findingId": "2135976abd924e63",
@@ -491,8 +491,8 @@
               ]
             }
           ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "fb6add367c10fcb5"
+          "fingerprints": {
+            "waysafe/v1": "fb6add367c10fcb5"
           },
           "properties": {
             "findingId": "fb6add367c10fcb5",
@@ -626,8 +626,8 @@
               ]
             }
           ],
-          "partialFingerprints": {
-            "primaryLocationLineHash": "e290f7b98a0cea94"
+          "fingerprints": {
+            "waysafe/v1": "e290f7b98a0cea94"
           },
           "properties": {
             "findingId": "e290f7b98a0cea94",

@@ -1,0 +1,35 @@
+name: Try the action
+description: Runs action.yml with a program that was just built and a stand-in for the AI service
+inputs:
+  program:
+    description: The program
+    required: true
+  python:
+    description: How Python is called here
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        ${{ inputs.python }} tools/stand_in.py 4700 > /dev/null 2>&1 &
+        for i in $(seq 30); do curl -s -o /dev/null http://127.0.0.1:4700/ && exit 0; sleep 1; done
+        exit 1
+    # The sample project is a folder of this repository, and its flaws are no news.
+    - id: checked
+      uses: ./
+      with:
+        program: ${{ inputs.program }}
+        api-key: not-a-key
+        base-url: http://127.0.0.1:4700
+        judge-model: stand-in
+        path: tests/fixtures/sample-app
+        code-scanning: false
+    - shell: bash
+      env:
+        FINDINGS: ${{ steps.checked.outputs.findings }}
+        SARIF: ${{ steps.checked.outputs.sarif }}
+      run: |
+        echo "findings: $FINDINGS"
+        grep '"uri"' "$SARIF" | sort | uniq -c
+        [ "$FINDINGS" -gt 0 ] && grep -q '"uri": "tests/fixtures/sample-app/vulnerable.py"' "$SARIF"

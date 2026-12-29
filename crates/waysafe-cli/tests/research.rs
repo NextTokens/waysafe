@@ -2,14 +2,14 @@
 //! server in this process, reached through the real HTTP client.
 #![cfg(unix)]
 
-use std::collections::HashMap;
+mod common;
+
 use std::fs;
-use std::io::{BufRead, BufReader, Read, Write};
-use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{Arc, Mutex};
 
+use common::Asked;
 use regex::Regex;
 use serde_json::{Value, json};
 
@@ -35,7 +35,7 @@ fn answer(sent: &Value) -> Value {
     } else if question.contains("File under review: vulnerable.py") {
         let flaw = json!({ "title": "Shell command from request", "line": 2, "entry": 1, "severity": "high", "certainty": 90 });
         (json!(json!({ "flaws": [flaw] }).to_string()), None)
-    } else if question.contains("File under review") {
+    } else if question.contains("File under review") || question.contains("Files under review") {
         (json!(r#"{"flaws": []}"#), None)
     } else if system.contains("red-team verification") {
         let decision = r#"{"decision":"confirmed","evidenceChecked":["vulnerable.py:1"],"reason":"checked"}"#;
@@ -62,34 +62,20 @@ fn answer(sent: &Value) -> Value {
     json!({ "choices": [{ "finish_reason": reason, "message": message }], "usage": { "prompt_tokens": 10, "completion_tokens": 5 } })
 }
 
-fn serve(stream: TcpStream, requests: &Requests) -> std::io::Result<()> {
-    let mut reader = BufReader::new(stream);
-    let mut line = String::new();
-    reader.read_line(&mut line)?;
-    let url = line.split(' ').nth(1).unwrap_or_default().to_owned();
-    let mut headers = HashMap::new();
-    loop {
-        line.clear();
-        reader.read_line(&mut line)?;
-        let Some((name, value)) = line.trim().split_once(':') else { break };
-        headers.insert(name.to_lowercase(), value.trim().to_owned());
-    }
-    let mut body = vec![0; headers.get("content-length").map_or(0, |n| n.parse().unwrap())];
-    reader.read_exact(&mut body)?;
-    let sent: Value = serde_json::from_slice(&body)?;
-    let first = &sent["messages"][0]["content"];
-    let system = first.as_str().map_or(first.clone(), |s| json!(s.chars().take(40).collect::<String>()));
-    requests.lock().unwrap().push(json!({
-        "url": url, "authorization": headers.get("authorization"), "model": sent["model"],
-        "tools": sent["tools"].as_array().map_or(0, Vec::len), "system": system,
-    }));
-    let reply = answer(&sent).to_string();
-    let mut stream = reader.into_inner();
-    write!(
-        stream,
-        "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{reply}",
-        reply.len()
-    )
+/// The stand-in and what it was asked.
+fn service() -> (String, Requests) {
+    let requests = Requests::default();
+    let seen = Arc::clone(&requests);
+    let endpoint = common::serve(move |Asked { path, headers, body: sent }| {
+        let first = &sent["messages"][0]["content"];
+        let system = first.as_str().map_or(first.clone(), |s| json!(s.chars().take(40).collect::<String>()));
+        seen.lock().unwrap().push(json!({
+            "url": path, "authorization": headers.get("authorization"), "model": sent["model"],
+            "tools": sent["tools"].as_array().map_or(0, Vec::len), "system": system,
+        }));
+        (200, answer(&sent))
+    });
+    (endpoint, requests)
 }
 
 struct Setup {
@@ -109,15 +95,7 @@ impl Setup {
             fs::copy(root().join("tests/fixtures/sample-app").join(name), folder.join("app").join(name))
                 .unwrap();
         }
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let endpoint = listener.local_addr().unwrap().to_string();
-        let requests = Requests::default();
-        let seen = Arc::clone(&requests);
-        std::thread::spawn(move || {
-            for stream in listener.incoming() {
-                serve(stream.unwrap(), &seen).unwrap();
-            }
-        });
+        let (endpoint, requests) = service();
         Self { _temp: temp, folder, endpoint, requests }
     }
 
@@ -228,6 +206,56 @@ fn reviews_file_by_file() {
     assert!(!out.status.success() && String::from_utf8_lossy(&out.stderr).contains("--review"));
     let out = run(&["--review", "1", "--cwe", "x"]);
     assert!(String::from_utf8_lossy(&out.stderr).contains("not a CWE number"));
+}
+
+/// For what a branch changes, and for a large project. What cannot be seen is an error.
+#[test]
+fn an_audit_can_be_limited() {
+    let setup = Setup::new();
+    let endpoint = format!("http://{}/v1", setup.endpoint);
+    let run = |target: &str, more: &[&str]| {
+        setup.requests.lock().unwrap().clear();
+        let out = Command::new(env!("CARGO_BIN_EXE_waysafe"))
+            .args(["research", target, "-o", "out", "--model", "m", "--base-url", &endpoint])
+            .arg("--allow-insecure-http-base-url")
+            .args(more)
+            .current_dir(&setup.folder)
+            .env_clear()
+            .env("PATH", std::env::var("PATH").unwrap())
+            .env("OPENAI_API_KEY", "k")
+            .output()
+            .unwrap();
+        let error = String::from_utf8(out.stderr).unwrap();
+        (out.status.success(), error, setup.requests.lock().unwrap().len())
+    };
+    let git = |args: &[&str]| {
+        let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
+        let out = Command::new("git").args(who).args(args).current_dir(setup.folder.join("app")).output();
+        assert!(out.unwrap().status.success(), "{args:?}");
+    };
+    git(&["init", "-q"]);
+    git(&["add", "."]);
+    git(&["commit", "-q", "-m", "First"]);
+    // Two questions about both files. Nothing has changed since, so there is nothing to ask.
+    assert_eq!(run("app", &["--audit"]), (true, String::new(), 2));
+    assert_eq!(run("app", &["--audit", "--changed-since", "HEAD"]), (true, String::new(), 0));
+    fs::write(setup.folder.join("app/new.py"), "print(1)\n").unwrap();
+    git(&["add", "."]);
+    git(&["commit", "-q", "-m", "Second"]);
+    assert_eq!(
+        run("app", &["--audit", "--changed-since", "HEAD^", "--max-files", "5"]),
+        (true, String::new(), 2)
+    );
+    for (target, more, expected) in [
+        ("app", vec!["--audit", "--changed-since", "nowhere"], "what has changed since nowhere"),
+        ("//server/share", vec!["--audit", "--changed-since", "HEAD"], "refused before filesystem access"),
+        ("app", vec!["--changed-since", "HEAD"], "--audit"),
+        ("app", vec!["--audit", "--max-files", "0"], "--max-files"),
+        ("app", vec!["--audit", "--max-judged", "3"], "--max-judged is for a judge"),
+    ] {
+        let (is_ok, error, asked) = run(target, &more);
+        assert!(!is_ok && error.contains(expected) && asked == 0, "{more:?} {error}");
+    }
 }
 
 /// The second judge is another model with its own service and key. It is asked about what the

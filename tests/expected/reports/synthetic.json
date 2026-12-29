@@ -1965,8 +1965,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "candidate"
+       "fingerprints": {
+        "waysafe/v1": "candidate"
        },
        "properties": {
         "findingId": "candidate",
@@ -2067,8 +2067,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "triaged"
+       "fingerprints": {
+        "waysafe/v1": "triaged"
        },
        "properties": {
         "findingId": "triaged",
@@ -2169,8 +2169,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "reproduced"
+       "fingerprints": {
+        "waysafe/v1": "reproduced"
        },
        "properties": {
         "findingId": "reproduced",
@@ -2271,8 +2271,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "validated"
+       "fingerprints": {
+        "waysafe/v1": "validated"
        },
        "properties": {
         "findingId": "validated",
@@ -2373,8 +2373,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "novelty_checked"
+       "fingerprints": {
+        "waysafe/v1": "novelty_checked"
        },
        "properties": {
         "findingId": "novelty_checked",
@@ -2475,8 +2475,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "probable_zero_day"
+       "fingerprints": {
+        "waysafe/v1": "probable_zero_day"
        },
        "properties": {
         "findingId": "probable_zero_day",
@@ -2577,8 +2577,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "known"
+       "fingerprints": {
+        "waysafe/v1": "known"
        },
        "properties": {
         "findingId": "known",
@@ -2735,8 +2735,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "validated"
+       "fingerprints": {
+        "waysafe/v1": "validated"
        },
        "properties": {
         "findingId": "validated",
@@ -2837,8 +2837,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "novelty_checked"
+       "fingerprints": {
+        "waysafe/v1": "novelty_checked"
        },
        "properties": {
         "findingId": "novelty_checked",
@@ -2939,8 +2939,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "probable_zero_day"
+       "fingerprints": {
+        "waysafe/v1": "probable_zero_day"
        },
        "properties": {
         "findingId": "probable_zero_day",
@@ -3415,8 +3415,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "critical"
+       "fingerprints": {
+        "waysafe/v1": "critical"
        },
        "properties": {
         "findingId": "critical",
@@ -3517,8 +3517,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "high"
+       "fingerprints": {
+        "waysafe/v1": "high"
        },
        "properties": {
         "findingId": "high",
@@ -3619,8 +3619,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "medium"
+       "fingerprints": {
+        "waysafe/v1": "medium"
        },
        "properties": {
         "findingId": "medium",
@@ -3721,8 +3721,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "low"
+       "fingerprints": {
+        "waysafe/v1": "low"
        },
        "properties": {
         "findingId": "low",
@@ -3823,8 +3823,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "info"
+       "fingerprints": {
+        "waysafe/v1": "info"
        },
        "properties": {
         "findingId": "info",
@@ -4470,8 +4470,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "a"
+       "fingerprints": {
+        "waysafe/v1": "a"
        },
        "properties": {
         "findingId": "a",
@@ -4572,8 +4572,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "b"
+       "fingerprints": {
+        "waysafe/v1": "b"
        },
        "properties": {
         "findingId": "b",
@@ -4674,8 +4674,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "c"
+       "fingerprints": {
+        "waysafe/v1": "c"
        },
        "properties": {
         "findingId": "c",
@@ -4776,8 +4776,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "d"
+       "fingerprints": {
+        "waysafe/v1": "d"
        },
        "properties": {
         "findingId": "d",
@@ -4879,8 +4879,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "e"
+       "fingerprints": {
+        "waysafe/v1": "e"
        },
        "properties": {
         "findingId": "e",
@@ -4982,8 +4982,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "f"
+       "fingerprints": {
+        "waysafe/v1": "f"
        },
        "properties": {
         "findingId": "f",
@@ -5086,8 +5086,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "g"
+       "fingerprints": {
+        "waysafe/v1": "g"
        },
        "properties": {
         "findingId": "g",
@@ -6327,8 +6327,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p0"
+       "fingerprints": {
+        "waysafe/v1": "p0"
        },
        "properties": {
         "findingId": "p0",
@@ -6429,8 +6429,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p1"
+       "fingerprints": {
+        "waysafe/v1": "p1"
        },
        "properties": {
         "findingId": "p1",
@@ -6532,8 +6532,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p2"
+       "fingerprints": {
+        "waysafe/v1": "p2"
        },
        "properties": {
         "findingId": "p2",
@@ -6634,8 +6634,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p3"
+       "fingerprints": {
+        "waysafe/v1": "p3"
        },
        "properties": {
         "findingId": "p3",
@@ -6737,8 +6737,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p4"
+       "fingerprints": {
+        "waysafe/v1": "p4"
        },
        "properties": {
         "findingId": "p4",
@@ -6839,8 +6839,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p5"
+       "fingerprints": {
+        "waysafe/v1": "p5"
        },
        "properties": {
         "findingId": "p5",
@@ -6942,8 +6942,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p6"
+       "fingerprints": {
+        "waysafe/v1": "p6"
        },
        "properties": {
         "findingId": "p6",
@@ -7044,8 +7044,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p7"
+       "fingerprints": {
+        "waysafe/v1": "p7"
        },
        "properties": {
         "findingId": "p7",
@@ -7147,8 +7147,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p8"
+       "fingerprints": {
+        "waysafe/v1": "p8"
        },
        "properties": {
         "findingId": "p8",
@@ -7249,8 +7249,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p9"
+       "fingerprints": {
+        "waysafe/v1": "p9"
        },
        "properties": {
         "findingId": "p9",
@@ -7352,8 +7352,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p10"
+       "fingerprints": {
+        "waysafe/v1": "p10"
        },
        "properties": {
         "findingId": "p10",
@@ -7454,8 +7454,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p11"
+       "fingerprints": {
+        "waysafe/v1": "p11"
        },
        "properties": {
         "findingId": "p11",
@@ -7557,8 +7557,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p12"
+       "fingerprints": {
+        "waysafe/v1": "p12"
        },
        "properties": {
         "findingId": "p12",
@@ -7659,8 +7659,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p13"
+       "fingerprints": {
+        "waysafe/v1": "p13"
        },
        "properties": {
         "findingId": "p13",
@@ -7762,8 +7762,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p14"
+       "fingerprints": {
+        "waysafe/v1": "p14"
        },
        "properties": {
         "findingId": "p14",
@@ -7864,8 +7864,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "p15"
+       "fingerprints": {
+        "waysafe/v1": "p15"
        },
        "properties": {
         "findingId": "p15",
@@ -8556,8 +8556,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "t-pending"
+       "fingerprints": {
+        "waysafe/v1": "t-pending"
        },
        "properties": {
         "findingId": "t-pending",
@@ -8660,8 +8660,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "t-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "t-confirmed"
        },
        "properties": {
         "findingId": "t-confirmed",
@@ -8764,8 +8764,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "t-rejected"
+       "fingerprints": {
+        "waysafe/v1": "t-rejected"
        },
        "properties": {
         "findingId": "t-rejected",
@@ -8868,8 +8868,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "t-inconclusive"
+       "fingerprints": {
+        "waysafe/v1": "t-inconclusive"
        },
        "properties": {
         "findingId": "t-inconclusive",
@@ -8972,8 +8972,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "last-wins"
+       "fingerprints": {
+        "waysafe/v1": "last-wins"
        },
        "properties": {
         "findingId": "last-wins",
@@ -9075,8 +9075,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "last-wins-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "last-wins-confirmed"
        },
        "properties": {
         "findingId": "last-wins-confirmed",
@@ -9178,8 +9178,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "candidate-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "candidate-confirmed"
        },
        "properties": {
         "findingId": "candidate-confirmed",
@@ -9281,8 +9281,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "known-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "known-confirmed"
        },
        "properties": {
         "findingId": "known-confirmed",
@@ -9384,8 +9384,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "reproduced-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "reproduced-confirmed"
        },
        "properties": {
         "findingId": "reproduced-confirmed",
@@ -9487,8 +9487,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "adjudicator-only"
+       "fingerprints": {
+        "waysafe/v1": "adjudicator-only"
        },
        "properties": {
         "findingId": "adjudicator-only",
@@ -9646,8 +9646,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "t-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "t-confirmed"
        },
        "properties": {
         "findingId": "t-confirmed",
@@ -9750,8 +9750,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "last-wins-confirmed"
+       "fingerprints": {
+        "waysafe/v1": "last-wins-confirmed"
        },
        "properties": {
         "findingId": "last-wins-confirmed",
@@ -10232,8 +10232,8 @@
          }
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "no-line"
+       "fingerprints": {
+        "waysafe/v1": "no-line"
        },
        "properties": {
         "findingId": "no-line",
@@ -10263,8 +10263,8 @@
          }
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "line-zero"
+       "fingerprints": {
+        "waysafe/v1": "line-zero"
        },
        "properties": {
         "findingId": "line-zero",
@@ -10297,8 +10297,8 @@
          }
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "empty-snippet"
+       "fingerprints": {
+        "waysafe/v1": "empty-snippet"
        },
        "properties": {
         "findingId": "empty-snippet",
@@ -10347,8 +10347,8 @@
          }
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "source-first"
+       "fingerprints": {
+        "waysafe/v1": "source-first"
        },
        "properties": {
         "findingId": "source-first",
@@ -10381,8 +10381,8 @@
          }
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "sink-without-file-then-file"
+       "fingerprints": {
+        "waysafe/v1": "sink-without-file-then-file"
        },
        "properties": {
         "findingId": "sink-without-file-then-file",
@@ -10512,8 +10512,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "backslashes"
+       "fingerprints": {
+        "waysafe/v1": "backslashes"
        },
        "properties": {
         "findingId": "backslashes",
@@ -10700,8 +10700,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "all-kinds"
+       "fingerprints": {
+        "waysafe/v1": "all-kinds"
        },
        "properties": {
         "findingId": "all-kinds",
@@ -10790,8 +10790,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "same-item-twice"
+       "fingerprints": {
+        "waysafe/v1": "same-item-twice"
        },
        "properties": {
         "findingId": "same-item-twice",
@@ -11892,8 +11892,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r0"
+       "fingerprints": {
+        "waysafe/v1": "r0"
        },
        "properties": {
         "findingId": "r0",
@@ -11994,8 +11994,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r0cwe"
+       "fingerprints": {
+        "waysafe/v1": "r0cwe"
        },
        "properties": {
         "findingId": "r0cwe",
@@ -12097,8 +12097,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r1"
+       "fingerprints": {
+        "waysafe/v1": "r1"
        },
        "properties": {
         "findingId": "r1",
@@ -12199,8 +12199,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r1cwe"
+       "fingerprints": {
+        "waysafe/v1": "r1cwe"
        },
        "properties": {
         "findingId": "r1cwe",
@@ -12302,8 +12302,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r2"
+       "fingerprints": {
+        "waysafe/v1": "r2"
        },
        "properties": {
         "findingId": "r2",
@@ -12404,8 +12404,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r2cwe"
+       "fingerprints": {
+        "waysafe/v1": "r2cwe"
        },
        "properties": {
         "findingId": "r2cwe",
@@ -12507,8 +12507,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r3"
+       "fingerprints": {
+        "waysafe/v1": "r3"
        },
        "properties": {
         "findingId": "r3",
@@ -12609,8 +12609,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r3cwe"
+       "fingerprints": {
+        "waysafe/v1": "r3cwe"
        },
        "properties": {
         "findingId": "r3cwe",
@@ -12711,8 +12711,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r4"
+       "fingerprints": {
+        "waysafe/v1": "r4"
        },
        "properties": {
         "findingId": "r4",
@@ -12813,8 +12813,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r4cwe"
+       "fingerprints": {
+        "waysafe/v1": "r4cwe"
        },
        "properties": {
         "findingId": "r4cwe",
@@ -12916,8 +12916,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r5"
+       "fingerprints": {
+        "waysafe/v1": "r5"
        },
        "properties": {
         "findingId": "r5",
@@ -13018,8 +13018,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r5cwe"
+       "fingerprints": {
+        "waysafe/v1": "r5cwe"
        },
        "properties": {
         "findingId": "r5cwe",
@@ -13121,8 +13121,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r6"
+       "fingerprints": {
+        "waysafe/v1": "r6"
        },
        "properties": {
         "findingId": "r6",
@@ -13223,8 +13223,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r6cwe"
+       "fingerprints": {
+        "waysafe/v1": "r6cwe"
        },
        "properties": {
         "findingId": "r6cwe",
@@ -13326,8 +13326,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r7"
+       "fingerprints": {
+        "waysafe/v1": "r7"
        },
        "properties": {
         "findingId": "r7",
@@ -13428,8 +13428,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "r7cwe"
+       "fingerprints": {
+        "waysafe/v1": "r7cwe"
        },
        "properties": {
         "findingId": "r7cwe",
@@ -13725,8 +13725,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "first"
+       "fingerprints": {
+        "waysafe/v1": "first"
        },
        "properties": {
         "findingId": "first",
@@ -13829,8 +13829,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "second"
+       "fingerprints": {
+        "waysafe/v1": "second"
        },
        "properties": {
         "findingId": "second",
@@ -14150,8 +14150,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "x"
+       "fingerprints": {
+        "waysafe/v1": "x"
        },
        "properties": {
         "findingId": "x",
@@ -14251,8 +14251,8 @@
          ]
         }
        ],
-       "partialFingerprints": {
-        "primaryLocationLineHash": "y"
+       "fingerprints": {
+        "waysafe/v1": "y"
        },
        "properties": {
         "findingId": "y",
