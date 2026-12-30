@@ -51,6 +51,7 @@ jobs:
   linux:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
@@ -67,6 +68,7 @@ jobs:
   windows:
     needs: build
     runs-on: windows-2025
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
@@ -97,6 +99,8 @@ jobs:
       matrix:
         system: [macos-15, macos-15-intel, macos-26, macos-26-intel]
     runs-on: ${{ matrix.system }}
+    # Two minutes are normal. GitHub loses an Intel Mac now and then, and notices that after 45.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
